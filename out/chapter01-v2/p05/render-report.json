@@ -10,65 +10,65 @@
       "id": "P05-01",
       "file": "pages/00-p05-01.jpg",
       "height": 1180,
-      "ms": 696
+      "ms": 724
     },
     {
       "id": "P05-02",
       "file": "pages/01-p05-02.jpg",
       "height": 860,
-      "ms": 1388
+      "ms": 1214
     },
     {
       "id": "P05-03",
       "file": "pages/02-p05-03.jpg",
       "height": 900,
-      "ms": 1995
+      "ms": 1756
     },
     {
       "id": "P05-04",
       "file": "pages/03-p05-04.jpg",
       "height": 760,
-      "ms": 2441
+      "ms": 2157
     },
     {
       "id": "P05-05",
       "file": "pages/04-p05-05.jpg",
       "height": 960,
-      "ms": 3064
+      "ms": 2645
     },
     {
       "id": "P05-06",
       "file": "pages/05-p05-06.jpg",
       "height": 860,
-      "ms": 3489
+      "ms": 3071
     },
     {
       "id": "P05-07",
       "file": "pages/06-p05-07.jpg",
       "height": 780,
-      "ms": 3909
+      "ms": 3491
     },
     {
       "id": "P05-08",
       "file": "pages/07-p05-08.jpg",
       "height": 720,
-      "ms": 4282
+      "ms": 3847
     },
     {
       "id": "P05-09",
       "file": "pages/08-p05-09.jpg",
       "height": 920,
-      "ms": 4810
+      "ms": 4356
     },
     {
       "id": "P05-10",
       "file": "pages/09-p05-10.jpg",
       "height": 1180,
-      "ms": 5531
+      "ms": 4994
     }
   ],
   "skipped": [],
-  "ms": 5558,
+  "ms": 5017,
   "validation": {
     "ok": true,
     "warnings": [],

@@ -5,6 +5,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { mulberry32, hashString } from '../../webtoon/shuffle.mjs';
 import { drawEffect, effectSource, cutoutBox } from './effects.mjs';
+import { edgeBlendConfig, buildEdgeTexture } from './edge-blend.mjs';
 
 const require = createRequire(import.meta.url);
 const { createCanvas, GlobalFonts, loadImage } = require('@napi-rs/canvas');
@@ -127,10 +128,29 @@ function drawImageLayer(ctx, layer, W, H) {
   ctx.restore();
 }
 
+function drawCutoutGeometry(ctx, img, layer, { dw, dh, cx, cy }) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(((layer.rotate || 0) * Math.PI) / 180);
+  ctx.scale(layer.mirror ? -1 : 1, 1);
+  ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+  ctx.restore();
+}
+
 function drawCutoutLayer(ctx, layer, W, H) {
   const img = imageCache.get(layer.src);
   if (!img) return;
-  const { bx, by, boxW, boxH, dw, dh, cx, cy } = cutoutBox(img, layer, W, H);
+  const geometry = cutoutBox(img, layer, W, H);
+  const { bx, by, boxW, boxH, dw, dh, cx, cy } = geometry;
+  const edgeConfig = edgeBlendConfig(layer);
+
+  // Freeze the already-composited lower layers before this actor is painted.
+  // The edge pass samples this backdrop, never the cutout or its shadow.
+  let backdrop = null;
+  if (edgeConfig) {
+    backdrop = createCanvas(W, H);
+    backdrop.getContext('2d').drawImage(ctx.canvas, 0, 0);
+  }
 
   let source = img;
   if (layer.tint) {
@@ -153,10 +173,7 @@ function drawCutoutLayer(ctx, layer, W, H) {
     ctx.shadowBlur = layer.shadowBlur ?? 28;
     ctx.shadowOffsetY = layer.shadowOffsetY ?? 10;
   }
-  ctx.translate(cx, cy);
-  ctx.rotate(((layer.rotate || 0) * Math.PI) / 180);
-  ctx.scale(layer.mirror ? -1 : 1, 1);
-  ctx.drawImage(source, -dw / 2, -dh / 2, dw, dh);
+  drawCutoutGeometry(ctx, source, layer, geometry);
   ctx.restore();
 
   // A soft contact shadow anchors the actor to the floor.
@@ -171,6 +188,24 @@ function drawCutoutLayer(ctx, layer, W, H) {
     ctx.fillRect(cx - dw * 0.7, sy - dw * 0.2, dw * 1.4, dw * 0.4);
     ctx.restore();
   }
+
+  // Draw the backdrop texture back through the feathered alpha band. The mask
+  // is the cutout's own alpha at output resolution, so the band scales with the
+  // drawn size and does not alter fully opaque or fully transparent pixels.
+  if (edgeConfig && backdrop) {
+    const maskCanvas = createCanvas(W, H);
+    drawCutoutGeometry(maskCanvas.getContext('2d'), img, layer, geometry);
+    const maskData = maskCanvas.getContext('2d').getImageData(0, 0, W, H).data;
+    const backdropData = backdrop.getContext('2d').getImageData(0, 0, W, H).data;
+    const texture = buildEdgeTexture({ backdropData, maskData, width: W, height: H, config: edgeConfig });
+    if (texture) {
+      ctx.save();
+      ctx.globalAlpha = (layer.opacity ?? 1) * edgeConfig.strength;
+      ctx.globalCompositeOperation = edgeConfig.mode;
+      ctx.drawImage(texture.canvas, 0, 0);
+      ctx.restore();
+    }
+  }
 }
 
 function drawSilhouetteLayer(ctx, layer, W, H) {
@@ -178,6 +213,9 @@ function drawSilhouetteLayer(ctx, layer, W, H) {
   // layer type makes the intent explicit in the contract and in QA.
   drawCutoutLayer(ctx, {
     ...layer,
+    // A silhouette is a graphic shape, not a textured actor; only opt in
+    // explicitly if a silhouette ever needs the edge blend.
+    edgeBlend: layer.edgeBlend ?? false,
     tint: layer.color || '#05080f',
     tintAlpha: 1,
     shadow: false,

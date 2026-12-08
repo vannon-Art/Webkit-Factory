@@ -1,6 +1,6 @@
 {
   "format": "agent-factory.cast-tests/1",
-  "generatedAt": "2026-12-08T20:53:28.105Z",
+  "generatedAt": "2026-12-08T21:24:13.272Z",
   "cast": {
     "characters": 4,
     "variants": 12,
@@ -74,6 +74,16 @@
       "id": "cast-alpha-feather",
       "ok": true,
       "detail": "vannon-desk-guarded:14123 vannon-stand-wary:9415 vannon-close-defensive:10386 shinon-terminal-neutral:10111 shinon-command:11746 shinon-close-concerned:13456 lhytaria-edit-focused:11478 lhytaria-arms-crossed:9324 lhytaria-close-skeptical:9104 lillith-lean-smirk:8561 lillith-challenge:12961 lillith-close-amused:14598"
+    },
+    {
+      "id": "edge-blend-real-band",
+      "ok": true,
+      "detail": "170 px changed (170 in band), max Δ38"
+    },
+    {
+      "id": "edge-blend-preserves-core",
+      "ok": true,
+      "detail": "outside band=0, outside max Δ0, core Δ0, corner Δ0"
     },
     {
       "id": "resolver-vannon",
@@ -162,8 +172,8 @@
     }
   ],
   "summary": {
-    "total": 26,
-    "passed": 26,
+    "total": 28,
+    "passed": 28,
     "failed": 0
   },
   "status": "PASS"

@@ -2,7 +2,7 @@
   "version": 2,
   "scene": "P05-V2",
   "renderer": "2.1.0",
-  "generatedAt": "2026-12-08T20:53:28.636Z",
+  "generatedAt": "2026-12-08T21:24:13.875Z",
   "contract": "chapter01/v2/scene-p05.json",
   "render": {
     "manifest": "out/chapter01-v2/p05/manifest.json",
@@ -55,12 +55,12 @@
     {
       "id": "page-P05-01",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=6.9370 file=pages/00-p05-01.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=6.9358 file=pages/00-p05-01.jpg"
     },
     {
       "id": "page-P05-02",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=6.9385 file=pages/01-p05-02.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=6.9360 file=pages/01-p05-02.jpg"
     },
     {
       "id": "page-P05-03",
@@ -80,12 +80,12 @@
     {
       "id": "page-P05-06",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=7.0955 file=pages/05-p05-06.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=7.0951 file=pages/05-p05-06.jpg"
     },
     {
       "id": "page-P05-07",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=6.9470 file=pages/06-p05-07.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=6.9496 file=pages/06-p05-07.jpg"
     },
     {
       "id": "page-P05-08",
@@ -100,7 +100,7 @@
     {
       "id": "page-P05-10",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=7.0277 file=pages/09-p05-10.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=7.0279 file=pages/09-p05-10.jpg"
     },
     {
       "id": "coverage-all",
@@ -204,7 +204,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 6.936996728138183,
+      "entropy": 6.93584717491467,
       "file": "pages/00-p05-01.jpg"
     },
     {
@@ -212,7 +212,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 6.938486838887911,
+      "entropy": 6.935989115270786,
       "file": "pages/01-p05-02.jpg"
     },
     {
@@ -220,7 +220,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 7.489031771096052,
+      "entropy": 7.4889836345246295,
       "file": "pages/02-p05-03.jpg"
     },
     {
@@ -244,7 +244,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 7.095458652591333,
+      "entropy": 7.095136370859109,
       "file": "pages/05-p05-06.jpg"
     },
     {
@@ -252,7 +252,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 6.9470178842329915,
+      "entropy": 6.949573732887075,
       "file": "pages/06-p05-07.jpg"
     },
     {
@@ -276,7 +276,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 7.02770183485336,
+      "entropy": 7.02787470151452,
       "file": "pages/09-p05-10.jpg"
     }
   ],
@@ -367,7 +367,7 @@
   "repairTests": {
     "version": 2,
     "base": "out/chapter01-v2/p05",
-    "generatedAt": "2026-12-08T20:53:27.976Z",
+    "generatedAt": "2026-12-08T21:24:13.106Z",
     "constraint": "Keine neue Asset-Generierung. Jede Variante ist eine Kopie des Basis-Renders; --changed rendert nur das Panel mit geändertem Contract-Hash.",
     "tests": [
       {
@@ -404,11 +404,11 @@
           "ok": true
         },
         "passed": true,
-        "ms": 620,
+        "ms": 826,
         "output": "out/chapter01-v2/p05-repair/dialogue-only/out",
         "stdout": [
           "rendered P05-02 860px",
-          "V2 P05-V2: rendered=1 skipped=9 total=10 in 474ms"
+          "V2 P05-V2: rendered=1 skipped=9 total=10 in 662ms"
         ]
       },
       {
@@ -445,11 +445,11 @@
           "ok": true
         },
         "passed": true,
-        "ms": 599,
+        "ms": 749,
         "output": "out/chapter01-v2/p05-repair/position-only/out",
         "stdout": [
           "rendered P05-06 860px",
-          "V2 P05-V2: rendered=1 skipped=9 total=10 in 438ms"
+          "V2 P05-V2: rendered=1 skipped=9 total=10 in 583ms"
         ]
       },
       {
@@ -490,11 +490,11 @@
           "ok": true
         },
         "passed": true,
-        "ms": 599,
+        "ms": 674,
         "output": "out/chapter01-v2/p05-repair/emotion-pose-swap/out",
         "stdout": [
           "rendered P05-07 780px",
-          "V2 P05-V2: rendered=1 skipped=9 total=10 in 442ms"
+          "V2 P05-V2: rendered=1 skipped=9 total=10 in 500ms"
         ]
       }
     ],
