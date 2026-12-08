@@ -189,23 +189,8 @@ Die QA-Berichte sind bewusst im Repo: Sie dokumentieren gefundene Blocker, nicht
 | `assets/fonts/` | Barlow, Barlow Condensed, Bangers, Courier Prime (OFL) |
 | `out/chapter01/` | 53 Seiten, Manifest, PDF, Kontaktbogen |
 | `out/webtoon/` | Kapitel-00-Seiten und Plan |
-| `Prototypen/` | gebaute ZIP-Snapshots der Dossiers, Webtoons und V2-Vertikalschnitte |
 | `docs/` | Banner und Banner-Generator |
 | `index.html` | Galerie |
-
----
-
-## Prototypen & Pakete
-
-Alle gebauten, herunterladbaren Stände liegen gebündelt in [`Prototypen/`](Prototypen/). Die ZIPs sind eigenständige Snapshots mit Quellstand, Render und Belegen — keine Build-Ausgabe des aktuellen `main`.
-
-| Paket | Inhalt | Größe |
-|---|---|---|
-| [agent-factory-v2-intro.zip](Prototypen/agent-factory-v2-intro.zip) | **V2 · Session Zero:** 10 Panels, Layer-Pläne, Re-Compose, QA, PDF und Post-Finish | 58 MB |
-| [agent-factory-v2-p05.zip](Prototypen/agent-factory-v2-p05.zip) | **V2 · P05:** 10 Panels, Layer-Pläne, Re-Compose, QA, PDF und Post-Finish | 57 MB |
-| [agent-factory-manhwa-kit.zip](Prototypen/agent-factory-manhwa-kit.zip) | **Dossier + Webtoon Kit:** vier Dossiers und der Kapitel-00-Webtoon | 9,9 MB |
-| [gekiga-kit.zip](Prototypen/gekiga-kit.zip) | **Gekiga Kit:** sechs Figuren, drei Hintergründe, drei Looks | 44 MB |
-| [agent-factory-dossier-kit.zip](Prototypen/agent-factory-dossier-kit.zip) | **Dossier Kit:** drei Agenten-Dossiers, 1200×1600 | 1,8 MB |
 
 ---
 

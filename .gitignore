@@ -1,6 +1,14 @@
 node_modules/
 .venv/
 .fontcache/
+Prototypen/
+assets/master-crop/
+assets/textures/
+out/chapter01/recompose/
+out/chapter01-v2/p05-repair/
+out/recompose-all/v1/
+out/recompose-all/v2-intro/
+out/recompose-all/v2-p05/
 __pycache__/
 *.pyc
 .env
