@@ -1,7 +1,8 @@
 node_modules/
 .venv/
 .fontcache/
-Prototypen/
+Prototypen/*
+!Prototypen/README.md
 assets/master-crop/
 assets/textures/
 out/chapter01/recompose/
