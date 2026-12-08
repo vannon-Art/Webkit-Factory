@@ -46,6 +46,7 @@
     "chapter01:v2:layer-qa": "node chapter01/v2/layer-qa.mjs --contract chapter01/v2/scene-intro.json --out out/chapter01-v2/intro",
     "chapter01:v2:recompose-all": "node chapter01/v2/recompose-all.mjs",
     "chapter01:v2:final-proof": "node chapter01/v2/final-proof.mjs",
+    "readme:update": "node scripts/update-readme-results.mjs",
     "chapter01:v2:cast-tests": "node chapter01/v2/cast-coupling-tests.mjs",
     "chapter01:v2:contact": "node chapter01/v2/build-contact-sheet.mjs",
     "banners": "node docs/make-banners.mjs",

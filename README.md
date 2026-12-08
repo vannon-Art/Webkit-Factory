@@ -10,11 +10,60 @@
 
 ---
 
+## Neueste Ergebnisse
+
+<!-- LATEST-RESULTS:START -->
+### V2 · Session Zero + P05
+
+_Automatisch aus den aktuellen Proof-Berichten erzeugt. Der Final-Proof aktualisiert diesen Block selbst._
+
+| Gate | Ergebnis | Was es belegt | Beleg |
+|---|---:|---|---|
+| **Final Proof** | **14/14 PASS** | aktueller Gesamtlauf | [Datei](out/final-proof/final-proof-report.json) |
+| **Re-Compose** | **73/73 PASS** | 53 V1 pixelgleich + 20 V2 byte-identisch | [Datei](out/recompose-all/recompose-all-report.json) |
+| **Cast-Basis** | **28/28 PASS** | Cutouts, Anker, Alpha, Szenen-Nutzung | [Datei](out/chapter01-v2/evidence/cast-tests.json) |
+| **P05-QA** | **35/35 PASS** | Regie, Kamera, Text, Reparaturen | [Datei](out/chapter01-v2/p05/qa-report.json) |
+| **Intro-QA** | **47/47 PASS** | vier Figuren, Rollen, Sichtbarkeit | [Datei](out/chapter01-v2/intro/qa-report.json) |
+| **Post-Finish** | **10/10 PASS / 10/10 PASS** | Grade, Unsharp, Vignette, ein Grain | [Datei](out/chapter01-v2/intro/post/report.json) |
+| **Produktions-Assets** | **171 unverändert** | Hash vor/nach dem Proof | [Datei](out/chapter01/asset-hashes-after.json) |
+
+<table>
+  <tr>
+    <th width="50%">Session Zero · Intro · Post-Finish</th>
+    <th width="50%">P05 · Werkstatt · Post-Finish</th>
+  </tr>
+  <tr>
+    <td><a href="out/chapter01-v2/intro/post/intro-post.pdf"><img src="out/chapter01-v2/intro/post/contact-sheet.jpg" alt="Intro contact sheet with ten post-finished pages" width="100%"></a></td>
+    <td><a href="out/chapter01-v2/p05/post/p05-post.pdf"><img src="out/chapter01-v2/p05/post/contact-sheet.jpg" alt="P05 contact sheet with ten post-finished pages" width="100%"></a></td>
+  </tr>
+  <tr>
+    <td><strong>10 Panels</strong> · vier Figuren · <a href="out/chapter01-v2/intro/qa-report.json">47/47 QA</a> · <a href="out/chapter01-v2/intro/post/report.json">Post-Report</a></td>
+    <td><strong>10 Panels</strong> · Werkstatt · <a href="out/chapter01-v2/p05/qa-report.json">35/35 QA</a> · <a href="out/chapter01-v2/p05/post/report.json">Post-Report</a></td>
+  </tr>
+</table>
+
+**Kantenblend-Beleg:** [kontrollierter Vorher/Nachher-Vergleich](out/edge-blend-evidence/controlled-diff-p00-06-crop.jpg) · [Messbericht](out/edge-blend-evidence/edge-blend-p00-06.json). Der Saum wird vor dem einzigen globalen Grain-Pass eingeblendet.
+<!-- LATEST-RESULTS:END -->
+
+## Aufbau in einem Bild
+
+<p align="center">
+  <a href="docs/architecture-v2.svg"><img src="docs/architecture-v2.png" alt="V2 architecture: contract inputs, layer composer, page output, post finish and proof gates" width="100%"></a>
+</p>
+
+Der Graph ist die kurze Wahrheit: **Contract → Layer-Composer → Seite → Finish → Proof**. Die Inputs sind Daten, der Composer ist der einzige Ort, an dem sichtbare Ebenen entstehen, und der Post-Pass schreibt einen separaten `post/`-Baum. Der Proof löscht abgeleitete Evidenz, baut sie neu und hasht alle Produktions-Assets vor und nach dem Lauf.
+
+- **Links:** `scene-intro.json` und `scene-p05.json` liefern Regie, Kamera, Continuity und die Layer-Reihenfolge; `cast.json` und `library.json` liefern Figuren und Assets.
+- **Mitte:** Hintergrund → Cutout mit gefederter Alpha-Kante und Soft-Light-Saum → Effekte → Welt-Layer → Text. Text ist immer der letzte Layer; der Composer hat keine Panel-ID-Sonderfälle.
+- **Rechts:** JPEG, Manifest und Layer-Plan bleiben Quellen; der Finish-Pass legt Grade, Unsharp, Vignette und genau einen Grain-Pass darüber. `--check` vergleicht Quell- und Output-Hashes.
+
+[Architektur als SVG](docs/architecture-v2.svg) · [als PNG](docs/architecture-v2.png)
+
 ## Was hier wirklich passiert
 
 Agent Factory ist keine Sammlung von Einzelbildern und kein Prompt-Ordner. Die Engine liest einen **Story-Contract**, normalisiert ihn, erzeugt einen deterministischen **Plan** und rendert daraus echte Seiten: Panels, Bubbles, Captions, SFX, Game-of-Life-Raster, Terminalfenster, Task-UI und Notizbuch-Seiten.
 
-Kapitel 01 ist der Beweis: **52 Story-Panels plus Cover**, **53 Seiten**, **54.900 px** vertikale Höhe, acht Story-Szenen (der Graph zählt neun inklusive Cover). Das PDF wird aus genau diesen Seiten gebaut. Der Story-Graph wird aus demselben Contract erzeugt.
+Kapitel 01 ist die **V1-Baseline**: **52 Story-Panels plus Cover**, **53 Seiten**, **54.900 px** vertikale Höhe, acht Story-Szenen (der Graph zählt neun inklusive Cover). Das PDF wird aus genau diesen Seiten gebaut. Der aktuelle **V2-Vertikalschnitt** steht oben: **20 Panels** aus Intro und P05, **20/20 byte-identisch** re-composed und **73/73** Seiten im Gesamtbeweis. Der Story-Graph wird aus demselben Contract erzeugt.
 
 <p align="center">
   <img src="docs/banner-engine.jpg" alt="Pipeline: Contract, Plan, Canvas, Output" width="100%">
@@ -81,9 +130,9 @@ Vannon baut ein System, das Aufgaben versteht. Dann beginnt das System, ein Must
 - **Notizbuch:** Papier, Regeln, Handschrift und eine Skizze des Sieben-Zellen-Motivs.
 - **Sieben Zellen:** das zentrale Muster als eigene, prozedurale Panel-Komponente.
 
-## V2 — Vertikalschnitt P05 (10 Panels)
+## V2 — Intro + P05 (20 Panels)
 
-V2 ist kein 53-Seiten-Remake. Es ist die Gegenprobe: **eine Szene, zehn Panels, ein visueller Vertrag pro Panel.** Die V1 bleibt unverändert daneben liegen; V2 zeigt, ob Story, Regie und Composer an der Ursache funktionieren.
+V2 ist kein 53-Seiten-Remake. Es ist die Gegenprobe: **zwei Szenen, je zehn Panels, ein visueller Vertrag pro Panel.** Die V1 bleibt unverändert daneben liegen; V2 zeigt, ob Story, Regie und Composer an der Ursache funktionieren. Das Intro führt alle vier Figuren ein, P05 prüft die Werkstatt als enge Szene mit Kamera, Terminal und Requisiten.
 
 | | |
 |---|---|
@@ -133,7 +182,7 @@ npm run chapter01:v2              # nur geänderte Panels
 npm run chapter01:v2:assets       # Expressions, Hände, Silhouetten, Cast-Library
 npm run chapter01:v2:cast         # Cast-Katalog prüfen + Kontaktbogen
 npm run chapter01:v2:cast:feather # Alpha-Kanten der 12 Cutouts federieren
-npm run chapter01:v2:cast:test    # 26 Cast-/Anker-/Alpha-/Szenen-Checks
+npm run chapter01:v2:cast:test    # 28 Cast-/Anker-/Alpha-/Szenen-Checks
 npm run chapter01:v2:camera-tests # Kamera-Kopplung + Negativfälle
 npm run chapter01:v2:intro        # Session Zero + PDF
 npm run chapter01:v2:intro-qa     # Cast-QA + Negativtest
@@ -181,7 +230,7 @@ Figuren und Welten werden nicht pro Panel neu erfunden. Die freigegebenen Refere
 - **Ausstattung:** schwarze Kopfhörer, braune Techwear
 - **QA:** [Konsistenzbericht 1](chapter01/qa/consistency-report.md) · [Konsistenzbericht 2](chapter01/qa/consistency-report-2.md)
 
-Die QA-Berichte sind bewusst im Repo: Sie dokumentieren gefundene Blocker, nicht nur grüne Häkchen. Die aktuelle Referenzhaltung ist dateibasiert. Eine versionierte Asset-Registry mit Identity-/Appearance-/Composition-Trennung ist der nächste Ausbau, nicht als fertig behauptet.
+Die QA-Berichte sind bewusst im Repo: Sie dokumentieren gefundene Blocker, nicht nur grüne Häkchen. V1 hält seine Referenzen dateibasiert. V2 nutzt bereits die versionierte Asset-Bibliothek in [`assets/chapter01/v2/library.json`](assets/chapter01/v2/library.json) mit Identity-/Appearance-/Composition-Trennung; weitere Expressions und Material-Shader sind Ausbau, nicht als fertig behauptet.
 
 ---
 
@@ -198,8 +247,8 @@ Die QA-Berichte sind bewusst im Repo: Sie dokumentieren gefundene Blocker, nicht
 | `out/chapter01/` | 53 Seiten, Manifest, PDF, Kontaktbogen |
 | `out/webtoon/` | Kapitel-00-Seiten und Plan |
 | `Prototypen/` | lokale Ablage für gebaute ZIP-Ergebnisse; ZIPs bleiben unversioniert |
-| `docs/` | Banner und Banner-Generator |
-| `scripts/` | reproduzierbarer Export der Prototypen-ZIPs |
+| `docs/` | Banner, Architektur-Graph und Banner-Generator |
+| `scripts/` | Prototypen-Export und README-Ergebnis-Updater |
 | `index.html` | Galerie |
 
 ---
@@ -241,6 +290,9 @@ npm run chapter01:post
 
 # README-Banner neu bauen
 node docs/make-banners.mjs
+
+# README-Ergebnisblock aus den aktuellen Berichten neu schreiben
+npm run readme:update
 ```
 
 Die Ausgabe landet unter `out/`. Der Renderer schreibt keine Quellen um; er liest den Contract und erzeugt neue Seiten.
@@ -275,7 +327,7 @@ Die Ausgabe landet unter `out/`. Der Renderer schreibt keine Quellen um; er lies
 
 **V2-Vertikalschnitt plus V1-Abdeckung:** zwanzig V2-Panels (P05 + Intro) mit Regie-Contracts, generalisierten Layern inklusive Text und drei bestandenen Reparaturtests; dazu 53 V1-Seiten als ehrliche `plate`-Pläne mit baked Text-/Overlay-Metadaten. Gesamt: 73/73 Seiten aus serialisierten Plänen, V1 53/53 pixelgleich, V2 20/20 byte-identisch, zwei sichtbare Gruppen-Swaps.
 
-**Nächster Ausbau:** versionierte Asset-Registry, weitere Expressions/Posen als eigene Bibliothek und Material-Shader für Dialogboxen. Das ist der Weg, nicht der aktuelle Ist-Stand. Wer das als fertig verkauft, lügt.
+**Nächster Ausbau:** weitere Expressions/Posen als eigene Bibliothek und Material-Shader für Dialogboxen. Die versionierte V2-Asset-Bibliothek ist bereits da; der Final-Proof hält die neuesten Zahlen im README-Block aktuell. Das ist der Weg, nicht der aktuelle Ist-Stand. Wer das als fertig verkauft, lügt.
 
 ---
 

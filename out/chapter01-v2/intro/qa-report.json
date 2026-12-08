@@ -3,7 +3,7 @@
   "scene": "P00-INTRO-V2",
   "title": "SESSION ZERO",
   "renderer": "2.1.0",
-  "generatedAt": "2026-12-08T21:24:14.649Z",
+  "generatedAt": "2026-12-08T21:50:18.555Z",
   "contract": "chapter01/v2/scene-intro.json",
   "render": {
     "manifest": "out/chapter01-v2/intro/manifest.json",
