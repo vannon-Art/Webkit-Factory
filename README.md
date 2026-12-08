@@ -191,7 +191,20 @@ Die QA-Berichte sind bewusst im Repo: Sie dokumentieren gefundene Blocker, nicht
 | `out/webtoon/` | Kapitel-00-Seiten und Plan |
 | `Prototypen/` | lokale Ablage für gebaute ZIP-Ergebnisse; ZIPs bleiben unversioniert |
 | `docs/` | Banner und Banner-Generator |
+| `scripts/` | reproduzierbarer Export der Prototypen-ZIPs |
 | `index.html` | Galerie |
+
+---
+
+## Prototypen bauen
+
+Der Export schreibt fünf eigenständige ZIP-Snapshots direkt nach [`Prototypen/`](Prototypen/):
+
+```bash
+npm run prototypes:build
+```
+
+Die ZIPs sind lokale Build-Ergebnisse und bleiben unversioniert. Der Ordner ist die Ergebnisablage; die Quellen und Belege liegen im Repository. Vor dem Packen werden vorhandene ZIPs außerhalb von `Prototypen/` entfernt.
 
 ---
 

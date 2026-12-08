@@ -44,7 +44,8 @@
     "chapter01:v2:final-proof": "node chapter01/v2/final-proof.mjs",
     "chapter01:v2:cast-tests": "node chapter01/v2/cast-coupling-tests.mjs",
     "chapter01:v2:contact": "node chapter01/v2/build-contact-sheet.mjs",
-    "banners": "node docs/make-banners.mjs"
+    "banners": "node docs/make-banners.mjs",
+    "prototypes:build": "node scripts/build-prototypes.mjs"
   },
   "keywords": [],
   "author": "Vannon / vannon-Art",
