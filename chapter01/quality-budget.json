@@ -1,6 +1,6 @@
 {
   "format": "agent-factory.quality-budget/1",
-  "note": "Hard caps ratchet the current accepted baseline. Targets mark known debt and do not fail the build.",
+  "note": "Hard caps enforce the accepted baseline. Targets document the intended ceiling; the committed baseline must produce zero warnings.",
   "post": {
     "scenes": {
       "artwork": {
@@ -59,12 +59,15 @@
       "action": {
         "maxPlacements": 7,
         "minUniqueVariants": 3,
-        "maxVariantShare": 0.58,
-        "maxMirroredPlacements": 1,
+        "maxVariantShare": 0.4,
+        "maxMirroredPlacements": 0,
         "variantCaps": {
-          "lillith-challenge": 4,
-          "vannon-stand-wary": 2,
-          "vannon-close-defensive": 1
+          "lillith-challenge": 2,
+          "vannon-stand-wary": 1,
+          "vannon-close-defensive": 1,
+          "lillith-close-amused": 1,
+          "lillith-lean-smirk": 1,
+          "vannon-desk-guarded": 1
         }
       },
       "dialogue": {

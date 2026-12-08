@@ -1,6 +1,6 @@
 {
   "format": "agent-factory.abnahme-proof/1",
-  "generatedAt": "2026-12-08T23:17:45.691Z",
+  "generatedAt": "2026-12-08T23:35:07.529Z",
   "source": "out/abnahme/report.json + page files + contracts",
   "report": "out/abnahme/report.json",
   "status": "PASS",
@@ -47,11 +47,11 @@
     },
     "matte-cutouts": {
       "ok": true,
-      "detail": "4 cutouts"
+      "detail": "6 cutouts"
     },
     "matte-clean": {
       "ok": true,
-      "detail": "bright edge after=0.0008, before=0.2325"
+      "detail": "bright edge after=0.0006, before=0.2386"
     },
     "matte-alpha-unchanged": {
       "ok": true,
@@ -159,11 +159,11 @@
     },
     "quality-usage-caps": {
       "ok": true,
-      "detail": "11 Platzierungen, 4 Varianten"
+      "detail": "11 Platzierungen, 6 Varianten"
     },
     "quality-matte-thresholds": {
       "ok": true,
-      "detail": "0.2325 -> 0.0008"
+      "detail": "0.2386 -> 0.0006"
     }
   },
   "quality": {
@@ -171,14 +171,10 @@
     "metrics": {
       "postPages": 7,
       "usagePlacements": 11,
-      "usageVariants": 4,
-      "matteRatioAfter": 0.0008
+      "usageVariants": 6,
+      "matteRatioAfter": 0.0006
     },
-    "warnings": [
-      "action: topShare 0.5714 over target 0.4 (lillith-challenge)",
-      "action/lillith-challenge: 4 over target 2",
-      "action/vannon-stand-wary: 2 over target 1"
-    ]
+    "warnings": []
   },
   "errors": [],
   "pages": [
@@ -215,14 +211,14 @@
       "file": "pages/01-action-04.jpg",
       "width": 1080,
       "height": 820,
-      "hash": "6916449901c59f8b3dce814372e9fd28a765816b233413b8f120ab035413771a"
+      "hash": "9e6d489a19ec718884d6365aebffb7c0f21ca2a9d658be7b18cbe5f04d31e3b9"
     },
     {
       "id": "ABN-ACT-05",
       "file": "pages/01-action-05.jpg",
       "width": 1080,
       "height": 1100,
-      "hash": "14579c66b754a6c42cf510ab1ea143acc404d4fea96b486b570711dcf0a8a7a2"
+      "hash": "595786683581db2c8e524cd329ec245c2966ef6213584dfb958f982d3127e78a"
     },
     {
       "id": "ABN-DLG-01",

@@ -23,9 +23,9 @@ _Automatisch aus out/abnahme/report.json und out/abnahme/proof.json erzeugt. Ein
 | **Abnahme-Seiten** | **7/7** | fertig, post-finished, hash-geprüft |
 | **Abnahme-Proof** | **40/40 PASS** | unabhängig nach dem Build geprüft |
 | **Post-Finish** | **7/7 PASS** | eine globale Finish-Stage, Quellen unverändert |
-| **Matte-Finish** | **4 Cutouts** | 23.3% → 0.1% heller Saum |
-| **Nutzung** | **11 Platzierungen** | 4 Varianten · Caps im Budget |
-| **Quality-Gate** | **PASS** | 3 offene Ziele |
+| **Matte-Finish** | **6 Cutouts** | 23.9% → 0.1% heller Saum |
+| **Nutzung** | **11 Platzierungen** | 6 Varianten · Caps im Budget |
+| **Quality-Gate** | **PASS** | 0 offene Ziele |
 | **Cast-Matrix** | **4 × 3 = 12** | establishing / action / dialogue |
 | **Artwork** | **1600 × 2200** | High-Definition Key Art |
 | **Action** | **5 Panels** | eine zusammenhängende Szene |
@@ -106,7 +106,7 @@ npm run quality:test
 
 Es gibt in diesem Repository keine GitHub-CI. `npm run abnahme:check` ist das lokale Gate.
 
-Der Gate prüft harte Caps und Zielwerte. Die Zielwerte markieren offene Redundanz, ohne den Build zu blockieren. Details: [Quality Gates](docs/quality-gates.md).
+Der Gate prüft harte Caps und Zielwerte. Für Action liegen Caps und Ziele jetzt auf demselben sauberen Stand: 0 offene Ziele. Eine neue Überschreitung failt den Proof. Details: [Quality Gates](docs/quality-gates.md).
 
 ## Produktion und Archiv
 
@@ -126,6 +126,6 @@ Das Archiv ist kein Müllcontainer mit unklarem Status: Es ist der lesbare alte 
 
 ## Stand
 
-**Fertig:** 7 finale Seiten, 40/40 Proof, 7/7 Post-Finish, Matte-Finish auf 4 Cutouts, feste 4×3-Cast-Matrix, Usage-Tracking mit Caps, ein Ausgabeordner, vollständiges Archiv.
+**Fertig:** 7 finale Seiten, 40/40 Proof, 7/7 Post-Finish, Matte-Finish auf 6 Cutouts, feste 4×3-Cast-Matrix, 6 Action-Varianten, Usage-Tracking mit Caps auf Zielniveau, 0 offene Ziele, ein Ausgabeordner, vollständiges Archiv.
 
 **Nächster Ausbau:** mehr Slots pro Figur nur dann, wenn eine echte Szene den bestehenden Slot nicht darstellen kann. Weitere Bilder werden nicht als Bequemlichkeitsersatz erzeugt.

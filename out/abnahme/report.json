@@ -1,6 +1,6 @@
 {
   "format": "agent-factory.abnahme/1",
-  "generatedAt": "2026-12-08T23:16:57.838Z",
+  "generatedAt": "2026-12-08T23:35:06.040Z",
   "source": "chapter01/v2/scene-abnahme-*.json",
   "status": "PASS",
   "scenes": [
@@ -47,20 +47,23 @@
   "usage": {
     "format": "agent-factory.usage/1",
     "totalPlacements": 11,
-    "uniqueVariants": 4,
-    "mirroredPlacements": 1,
+    "uniqueVariants": 6,
+    "mirroredPlacements": 0,
     "byScene": {
       "action": {
         "placements": 7,
-        "uniqueVariants": 3,
-        "mirroredPlacements": 1,
+        "uniqueVariants": 6,
+        "mirroredPlacements": 0,
         "topVariant": "lillith-challenge",
-        "topUses": 4,
-        "topShare": 0.5714,
+        "topUses": 2,
+        "topShare": 0.2857,
         "variants": {
-          "lillith-challenge": 4,
-          "vannon-stand-wary": 2,
-          "vannon-close-defensive": 1
+          "lillith-challenge": 2,
+          "lillith-close-amused": 1,
+          "lillith-lean-smirk": 1,
+          "vannon-close-defensive": 1,
+          "vannon-desk-guarded": 1,
+          "vannon-stand-wary": 1
         },
         "pages": [
           "ABN-ACT-01",
@@ -104,29 +107,40 @@
     "byVariant": {
       "lillith-challenge": {
         "character": "lillith",
-        "uses": 5,
-        "mirrored": 1,
+        "uses": 3,
+        "mirrored": 0,
         "scenes": {
-          "action": 4,
+          "action": 2,
           "artwork": 1
         },
         "pages": [
           "ABN-ACT-01",
           "ABN-ACT-02",
-          "ABN-ACT-04",
-          "ABN-ACT-05",
           "ABN-ART-01"
         ]
       },
       "lillith-close-amused": {
         "character": "lillith",
-        "uses": 1,
+        "uses": 2,
         "mirrored": 0,
         "scenes": {
+          "action": 1,
           "dialogue": 1
         },
         "pages": [
+          "ABN-ACT-04",
           "ABN-DLG-01"
+        ]
+      },
+      "lillith-lean-smirk": {
+        "character": "lillith",
+        "uses": 1,
+        "mirrored": 0,
+        "scenes": {
+          "action": 1
+        },
+        "pages": [
+          "ABN-ACT-05"
         ]
       },
       "vannon-close-defensive": {
@@ -142,17 +156,27 @@
           "ABN-DLG-01"
         ]
       },
-      "vannon-stand-wary": {
+      "vannon-desk-guarded": {
         "character": "vannon",
-        "uses": 3,
+        "uses": 1,
         "mirrored": 0,
         "scenes": {
-          "action": 2,
+          "action": 1
+        },
+        "pages": [
+          "ABN-ACT-05"
+        ]
+      },
+      "vannon-stand-wary": {
+        "character": "vannon",
+        "uses": 2,
+        "mirrored": 0,
+        "scenes": {
+          "action": 1,
           "artwork": 1
         },
         "pages": [
           "ABN-ACT-01",
-          "ABN-ACT-05",
           "ABN-ART-01"
         ]
       }
@@ -186,9 +210,9 @@
       "ABN-ACT-04": {
         "scene": "action",
         "placements": 1,
-        "mirrored": 1,
+        "mirrored": 0,
         "variants": {
-          "lillith-challenge": 1
+          "lillith-close-amused": 1
         }
       },
       "ABN-ACT-05": {
@@ -196,8 +220,8 @@
         "placements": 2,
         "mirrored": 0,
         "variants": {
-          "lillith-challenge": 1,
-          "vannon-stand-wary": 1
+          "lillith-lean-smirk": 1,
+          "vannon-desk-guarded": 1
         }
       },
       "ABN-ART-01": {
@@ -222,14 +246,14 @@
   },
   "matte": {
     "version": "1.0.0",
-    "cutouts": 4,
-    "bandPixels": 70130,
-    "semiPixels": 47238,
-    "changedPixels": 10941,
-    "brightEdgeBefore": 10981,
+    "cutouts": 6,
+    "bandPixels": 105906,
+    "semiPixels": 69905,
+    "changedPixels": 16640,
+    "brightEdgeBefore": 16680,
     "brightEdgeAfter": 40,
-    "ratioBefore": 0.2325,
-    "ratioAfter": 0.0008,
+    "ratioBefore": 0.2386,
+    "ratioAfter": 0.0006,
     "clean": true,
     "alphaUnchanged": true,
     "items": [
@@ -272,6 +296,25 @@
         "clean": true
       },
       {
+        "source": "assets/chapter01/v2/cast/cutouts/lillith-lean-smirk.png",
+        "version": "1.0.0",
+        "width": 408,
+        "height": 1168,
+        "bandPixels": 13266,
+        "semiPixels": 8546,
+        "brightEdgeBefore": 1751,
+        "brightEdgeAfter": 0,
+        "ratioBefore": 0.2049,
+        "ratioAfter": 0,
+        "changedPixels": 1751,
+        "alphaUnchanged": true,
+        "alphaHashBefore": "5e721676ddf02e7cc51b3745b380601dd8279bd19e8d19bd17d58d170bd44bb2",
+        "alphaHashAfter": "5e721676ddf02e7cc51b3745b380601dd8279bd19e8d19bd17d58d170bd44bb2",
+        "sourceHash": "e915ae87a475d4673041db0cfb460ea352af03a6a07477f10d22cce4a053aa59",
+        "outputHash": "9f9aee6df1ab3853cdd1b38a9993fd743eb47cf0b91af1de061e1a11decbbf24",
+        "clean": true
+      },
+      {
         "source": "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png",
         "version": "1.0.0",
         "width": 890,
@@ -288,6 +331,25 @@
         "alphaHashAfter": "266639b3671d501a4db065482d46ab5c81da019b1b659bd4da120c7d8ed390aa",
         "sourceHash": "9f34a7984593baa7be6b811bbf903f246fb38dbcc02eeaf7f2afe2ad91ced8e1",
         "outputHash": "5f962f474102dd5b1115057c76f74886d33db60516cdb54bcab65b0e431c9d33",
+        "clean": true
+      },
+      {
+        "source": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
+        "version": "1.0.0",
+        "width": 588,
+        "height": 1163,
+        "bandPixels": 22510,
+        "semiPixels": 14121,
+        "brightEdgeBefore": 3948,
+        "brightEdgeAfter": 0,
+        "ratioBefore": 0.2796,
+        "ratioAfter": 0,
+        "changedPixels": 3948,
+        "alphaUnchanged": true,
+        "alphaHashBefore": "09b4555e7b6ce0575740f4451d3f8fbd66482e343d5220275f372e761053d30e",
+        "alphaHashAfter": "09b4555e7b6ce0575740f4451d3f8fbd66482e343d5220275f372e761053d30e",
+        "sourceHash": "23cc210e56e182a12c1b6fd9f329a66a33c7105e06fe4551e650b5814b326b1d",
+        "outputHash": "1aa72996df2d03d2cc936d921056eb7f3b909746e429b532d8ac6817bc90202c",
         "clean": true
       },
       {
@@ -370,12 +432,12 @@
       "scene": "action",
       "width": 1080,
       "height": 820,
-      "hash": "6916449901c59f8b3dce814372e9fd28a765816b233413b8f120ab035413771a",
-      "sourceHash": "c3e97e25793358abca73baffff4fd30a42f1cb7351beb64c82e86a44d1852307",
-      "meanAbsDiff": 6.813,
-      "maxDelta": 65,
-      "changedPixels": 855512,
-      "changedRatio": 0.966
+      "hash": "9e6d489a19ec718884d6365aebffb7c0f21ca2a9d658be7b18cbe5f04d31e3b9",
+      "sourceHash": "0c31e1bbf867ceae3dd21b9e816357a468e7a40dd3b362cbcf572dd2338787dd",
+      "meanAbsDiff": 7.035,
+      "maxDelta": 67,
+      "changedPixels": 866331,
+      "changedRatio": 0.9782
     },
     {
       "id": "ABN-ACT-05",
@@ -383,12 +445,12 @@
       "scene": "action",
       "width": 1080,
       "height": 1100,
-      "hash": "14579c66b754a6c42cf510ab1ea143acc404d4fea96b486b570711dcf0a8a7a2",
-      "sourceHash": "3e46a027e61c28081068d6ae36635c7e86624600948164cb1f80725e7247db03",
-      "meanAbsDiff": 6.934,
-      "maxDelta": 70,
-      "changedPixels": 1146610,
-      "changedRatio": 0.9652
+      "hash": "595786683581db2c8e524cd329ec245c2966ef6213584dfb958f982d3127e78a",
+      "sourceHash": "aae47f230467b1837f5f1e172381e6e7ebc5b033fb5b8738b328c3544880d962",
+      "meanAbsDiff": 7.001,
+      "maxDelta": 67,
+      "changedPixels": 1146356,
+      "changedRatio": 0.9649
     },
     {
       "id": "ABN-DLG-01",
@@ -412,7 +474,7 @@
       "sourceUnchanged": true,
       "dimensionsPreserved": true,
       "allChanged": true,
-      "meanAbsDiff": 6.614,
+      "meanAbsDiff": 6.655,
       "maxDelta": 70
     },
     "checks": {

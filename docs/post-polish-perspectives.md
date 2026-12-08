@@ -21,28 +21,28 @@ All seven pages in `out/abnahme/pages/`, `out/abnahme/contact-sheet.jpg`, the ca
 ## 2. Generative possibilities
 
 - **Do not generate for this polish extension.**
-- Two gaps exist: no physical turn pose for action 4, and no native high-resolution cast or plates.
+- The Action pass removed the need for a physical turn on action 4: the page is now a close reaction. The remaining gap is native high-resolution cast and plates.
 - A new image is justified only by a missing slot or a situation no template can show. Convenience does not qualify.
-- The action 4 mirror is not a new angle. If a turn is required, add a fixed `action-turn` slot to the matrix for **all four characters** (4 × 4 = 16 variants), not a Lillith-only image.
+- The former action 4 mirror is gone. If a physical turn is ever required, add a fixed `action-turn` slot to the matrix for **all four characters** (4 × 4 = 16 variants), not a Lillith-only image.
 - Native HD needs a systematic high-resolution cast and plate pass, not one generated cover.
-- Post-production should first fix the matte fringe, crops, text collisions and mirrored composition.
+- The Action pass fixed the mirrored composition. Crops and text collisions remain.
 - Any generated asset must be checked in as raw + cutout + metadata, and validated by the matrix. No runtime generation.
 
 ## 3. Composition audit
 
-- **High:** Lillith reuses the same `challenge` pose on four pages. Action 2 and action 4 are near-duplicates. Vannon repeats one pose on three pages. The action is a pose loop, not a progression.
-- **High:** Text covers faces or heads. Dialogue narration covers Lillith's upper forehead. Action 5 dialogue boxes cover her boots.
+- **High:** Lillith's `challenge` pose now appears on two action pages, not four. Action 4 is a `close-amused` reaction; action 5 uses `lean-smirk`. Vannon uses `stand-wary`, `close-defensive` and `desk-guarded` on three pages. The old pose loop is gone.
+- **High:** Text still covers faces or heads. Dialogue narration covers Lillith's upper forehead. Action 5 bubbles overlap at the center but no longer cover Lillith's boots.
 - **High:** White matte edges read as stickers.
-- **High:** No transition between alley and workshop. Vannon disappears for three panels.
+- **High:** No transition between alley and workshop. Vannon is off-frame in Action 2 and 4, and returns seated in Action 5.
 - **Medium:** Headroom is inconsistent. Action 3 cuts Vannon's crown and left fist. Action 2 has about 10 px above the hair.
-- **Medium:** Empty lower bands on dialogue and action 5.
+- **Medium:** Empty lower bands remain on the dialogue page.
 - **Medium:** Artwork hand touches a white pipe and merges with the matte edge.
 - **Medium:** Dialogue gaze points at the camera, not at the other character.
 - **Low:** Contact sheet leaves one empty cell; mug does not read as held.
 
 ## 4. Cast consistency audit
 
-- **High:** Lillith's `challenge` pose repeats in artwork, action 1, action 2 and action 4. The mirrored action 4 is the same silhouette.
+- **High:** Lillith's `challenge` pose repeats in artwork, action 1 and action 2. Action 4 is now a `close-amused` reaction; action 5 uses `lean-smirk`. The mirrored action 4 is gone.
 - **High:** Vannon smiles in action 1, action 3 and dialogue. Action 3 says “No smile”; the dialogue text is accusation. The expression does not match.
 - **High:** Every cutout has a pale fringe. Lillith's hair, hand, coat and boots show it strongest.
 - **High:** No reliable ground contact. Boots float, or the floor shadow sits at the cutout-box bottom.
@@ -50,7 +50,7 @@ All seven pages in `out/abnahme/pages/`, `out/abnahme/contact-sheet.jpg`, the ca
 - **Medium:** Lillith identity drift between `close-amused` and `challenge`: jaw, earrings, coat closure.
 - **Medium:** Lillith's hair composites over Vannon's shoulder and reads as if it grows from him.
 - **Medium:** Terminal is a flat rectangle over the workshop window.
-- **Low:** `lillith-lean-smirk` has a malformed visible hand under crossed arms.
+- **Low:** `lillith-lean-smirk` has a malformed visible hand under crossed arms; it is visible in action 5.
 
 ## 5. Finish audit
 
@@ -81,17 +81,17 @@ The white fringe is baked into the RGBA edge and is amplified by sharpening. A p
 - Cache the cleaned canvas and record before/after bright-edge statistics.
 - Add synthetic and real-cutout tests.
 
-### Out of scope
+### Out of scope at the time
 
 - No new images, slots or high-resolution pass.
-- No pose, expression, crop, gaze or composition fix.
+- No pose, expression, crop, gaze or composition fix in the matte extension. A later Action pass changed the Action 4 and 5 placements; see `docs/quality-gates.md`.
 - No contact shadows without a real foot anchor.
 - No global CLAHE, bloom, stronger vignette, extra grain or stronger sharpening.
 
 ### Honest claim limit
 
-After the build, the honest claim is: the bright cutout fringe is reduced and measured. The artwork is still upscaled. The action is still a pose loop. Action 3, the bubble overlap and the text collisions remain. The 40 checks prove file integrity, usage caps, finish thresholds and the matte metric, not beauty.
+After the build, the honest claim is: the bright cutout fringe is reduced and measured. The artwork is still upscaled. The action now uses six variants and no mirror, but Action 3, the bubble overlap and the text collisions remain. The 40 checks prove file integrity, usage caps, finish thresholds and the matte metric, not beauty.
 
 ## Shared conclusion
 
-The dominant fixable defect is the matte fringe. The dominant unfixable defects are pose reuse, expression mismatch and source upscaling. This extension fixes the first defect and does not hide the second group with more grain or vignette.
+The dominant fixable defect is the matte fringe. The remaining dominant defects are expression mismatch, source upscaling and text collisions. The Action pass removes the challenge-pose loop and mirror; it does not hide the remaining defects with more grain or vignette.
