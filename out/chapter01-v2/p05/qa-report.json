@@ -2,7 +2,7 @@
   "version": 2,
   "scene": "P05-V2",
   "renderer": "2.1.0",
-  "generatedAt": "2026-12-08T21:24:13.875Z",
+  "generatedAt": "2026-12-08T21:50:17.809Z",
   "contract": "chapter01/v2/scene-p05.json",
   "render": {
     "manifest": "out/chapter01-v2/p05/manifest.json",
@@ -367,7 +367,7 @@
   "repairTests": {
     "version": 2,
     "base": "out/chapter01-v2/p05",
-    "generatedAt": "2026-12-08T21:24:13.106Z",
+    "generatedAt": "2026-12-08T21:50:16.895Z",
     "constraint": "Keine neue Asset-Generierung. Jede Variante ist eine Kopie des Basis-Renders; --changed rendert nur das Panel mit geändertem Contract-Hash.",
     "tests": [
       {
@@ -404,11 +404,11 @@
           "ok": true
         },
         "passed": true,
-        "ms": 826,
+        "ms": 753,
         "output": "out/chapter01-v2/p05-repair/dialogue-only/out",
         "stdout": [
           "rendered P05-02 860px",
-          "V2 P05-V2: rendered=1 skipped=9 total=10 in 662ms"
+          "V2 P05-V2: rendered=1 skipped=9 total=10 in 571ms"
         ]
       },
       {
@@ -445,11 +445,11 @@
           "ok": true
         },
         "passed": true,
-        "ms": 749,
+        "ms": 680,
         "output": "out/chapter01-v2/p05-repair/position-only/out",
         "stdout": [
           "rendered P05-06 860px",
-          "V2 P05-V2: rendered=1 skipped=9 total=10 in 583ms"
+          "V2 P05-V2: rendered=1 skipped=9 total=10 in 506ms"
         ]
       },
       {
@@ -490,11 +490,11 @@
           "ok": true
         },
         "passed": true,
-        "ms": 674,
+        "ms": 660,
         "output": "out/chapter01-v2/p05-repair/emotion-pose-swap/out",
         "stdout": [
           "rendered P05-07 780px",
-          "V2 P05-V2: rendered=1 skipped=9 total=10 in 500ms"
+          "V2 P05-V2: rendered=1 skipped=9 total=10 in 482ms"
         ]
       }
     ],

@@ -203,4 +203,10 @@ const report = {
 fs.writeFileSync(path.join(PROOF, 'final-proof-report.json'), JSON.stringify(report, null, 2));
 console.log(`FINAL PROOF ${report.status}: ${Object.keys(checks).length - failed.length}/${Object.keys(checks).length} checks`);
 if (failed.length) { console.error(`failed: ${failed.join(', ')}`); process.exit(1); }
+const readmeUpdate = spawnSync(process.execPath, [path.join(ROOT, 'scripts/update-readme-results.mjs')], { cwd: ROOT, encoding: 'utf8' });
+if (readmeUpdate.status !== 0) {
+  console.error(`README update failed: ${(readmeUpdate.stdout || readmeUpdate.stderr || '').trim()}`);
+  process.exit(1);
+}
+console.log((readmeUpdate.stdout || 'README latest-results block updated.').trim());
 process.exit(0);

@@ -1,9 +1,9 @@
 {
-  "version": "1.0.14",
+  "version": "1.0.15",
   "chapter": "KAPITEL 01",
   "title": "EIN MUSTER NAMENS ZUFALL",
   "source": "chapter01/chapter.json",
-  "updatedAt": "2026-12-08T21:24:10.659Z",
+  "updatedAt": "2026-12-08T21:50:14.622Z",
   "updatePolicy": {
     "sourceOfTruth": "chapter01/chapter.json",
     "regenerate": "node chapter01/build-graph.mjs",
