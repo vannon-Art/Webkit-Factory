@@ -22,6 +22,8 @@ const proofStatus = proof?.status || report.status;
 const post = report.post?.summary || {};
 const matte = report.matte || {};
 const cast = report.cast || {};
+const usage = report.usage || {};
+const quality = proof?.quality || {};
 const actionPages = pages.filter((page) => page.id.startsWith('ABN-ACT-')).length;
 const dialogue = report.scenes?.find((scene) => scene.id === 'dialogue');
 
@@ -30,6 +32,8 @@ const rows = [
   ['Abnahme-Proof', `${proofPassed}/${proofTotal} ${proofStatus}`, 'unabhängig nach dem Build geprüft'],
   ['Post-Finish', `${post.changed || 0}/${post.total || 0} PASS`, 'eine globale Finish-Stage, Quellen unverändert'],
   ['Matte-Finish', `${matte.cutouts || 0} Cutouts`, `${((matte.ratioBefore || 0) * 100).toFixed(1)}% → ${((matte.ratioAfter || 0) * 100).toFixed(1)}% heller Saum`],
+  ['Nutzung', `${usage.totalPlacements || 0} Platzierungen`, `${usage.uniqueVariants || 0} Varianten · Caps im Budget`],
+  ['Quality-Gate', quality.ok ? 'PASS' : 'FAIL', `${quality.warnings?.length || 0} offene Ziele`],
   ['Cast-Matrix', `${cast.characters || 0} × ${cast.slots?.length || 0} = ${cast.variants || 0}`, 'establishing / action / dialogue'],
   ['Artwork', '1600 × 2200', 'High-Definition Key Art'],
   ['Action', `${actionPages} Panels`, 'eine zusammenhängende Szene'],

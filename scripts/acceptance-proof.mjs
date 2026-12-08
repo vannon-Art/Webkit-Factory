@@ -9,6 +9,7 @@ import sharp from 'sharp';
 import { ROOT } from '../chapter01/v2/hash.mjs';
 import { validateCastMatrix } from '../chapter01/v2/cast-matrix.mjs';
 import { loadCast } from '../chapter01/v2/cast.mjs';
+import { validateQuality } from '../chapter01/v2/quality-gate.mjs';
 
 const OUT = path.join(ROOT, 'out/abnahme');
 const REPORT = path.join(OUT, 'report.json');
@@ -76,6 +77,12 @@ assert('dialogue-contract', dialogue.panels?.reduce((n, panel) => n + (panel.dia
 const artwork = read(path.join(ROOT, 'chapter01/v2/scene-abnahme-artwork.json'));
 assert('artwork-contract', artwork.width === 1600 && artwork.panels?.[0]?.height === 2200, '1600x2200');
 
+const budget = read(path.join(ROOT, 'chapter01/quality-budget.json'));
+const quality = validateQuality(report, budget);
+for (const [name, check] of Object.entries(quality.checks)) {
+  assert(`quality-${name}`, check.ok, check.detail);
+}
+
 const proof = {
   format: 'agent-factory.abnahme-proof/1',
   generatedAt: new Date().toISOString(),
@@ -83,6 +90,7 @@ const proof = {
   report: path.relative(ROOT, REPORT),
   status: errors.length ? 'FAIL' : 'PASS',
   checks,
+  quality: { ok: quality.ok, metrics: quality.metrics, warnings: quality.warnings },
   errors,
   pages: (report.pages || []).map(({ id, file, width, height, hash }) => ({ id, file, width, height, hash })),
 };

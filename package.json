@@ -1,6 +1,6 @@
 {
   "name": "agent-factory-production",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Agent Factory production cut: contract-driven V2 compositor, fixed cast matrix, post-finish and one acceptance folder.",
   "author": "Vannon / vannon-Art",
   "license": "ISC",
@@ -12,6 +12,7 @@
     "cast:sheet": "node chapter01/v2/build-cast.mjs",
     "post:test": "node --test chapter01/post-production.test.mjs",
     "matte:test": "node --test chapter01/v2/matte-finish.test.mjs",
+    "quality:test": "node --test chapter01/v2/usage.test.mjs chapter01/v2/quality-gate.test.mjs",
     "readme:update": "node scripts/update-readme-results.mjs"
   },
   "keywords": [

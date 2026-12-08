@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadCast } from './cast.mjs';
+import { summarizeUsage } from './usage.mjs';
+
+const cast = loadCast();
+const lillith = 'assets/chapter01/v2/cast/cutouts/lillith-challenge.png';
+const vannonStand = 'assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png';
+const vannonClose = 'assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png';
+
+const cut = (src, mirror = false) => ({ type: 'cutout', src, mirror });
+
+test('usage counts each placement, mirrored use and scene', () => {
+  const usage = summarizeUsage([
+    { scene: 'artwork', page: 'A-01', layers: [cut(lillith), cut(vannonStand)] },
+    { scene: 'action', page: 'B-01', layers: [cut(lillith), cut(vannonStand)] },
+    { scene: 'action', page: 'B-02', layers: [cut(lillith, true)] },
+    { scene: 'action', page: 'B-03', layers: [cut(vannonClose)] },
+  ], cast);
+  assert.equal(usage.totalPlacements, 6);
+  assert.equal(usage.uniqueVariants, 3);
+  assert.equal(usage.mirroredPlacements, 1);
+  assert.equal(usage.byScene.action.placements, 4);
+  assert.equal(usage.byScene.action.mirroredPlacements, 1);
+  assert.equal(usage.byScene.action.topVariant, 'lillith-challenge');
+  assert.equal(usage.byScene.action.topUses, 2);
+  assert.equal(usage.byScene.action.topShare, 0.5);
+  assert.equal(usage.byVariant['lillith-challenge'].mirrored, 1);
+  assert.deepEqual(usage.pages['B-01'].variants, { 'lillith-challenge': 1, 'vannon-stand-wary': 1 });
+});
+
+test('usage rejects an unknown cutout', () => {
+  assert.throws(() => summarizeUsage([
+    { scene: 'action', page: 'X-01', layers: [cut('assets/not-a-cast.png')] },
+  ], cast), /unbekanntes Cast-Cutout/);
+});
