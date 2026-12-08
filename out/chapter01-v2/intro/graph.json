@@ -1,0 +1,1471 @@
+{
+  "version": 2,
+  "scene": "P00-INTRO-V2",
+  "title": "SESSION ZERO",
+  "time": "02:17",
+  "location": "WERKSTATT / SESSION ZERO",
+  "coverage": {
+    "establishing": true,
+    "interaction": true,
+    "reactions": true,
+    "perspective": true,
+    "closeUp": true,
+    "visualAction": true,
+    "peak": true,
+    "rest": true,
+    "transition": true
+  },
+  "metrics": {
+    "panels": 10,
+    "rhythm": {
+      "establishing": 1,
+      "interaction": 2,
+      "reaction": 2,
+      "action": 1,
+      "peak": 1,
+      "rest": 1,
+      "transition": 2
+    },
+    "distances": [
+      "wide",
+      "medium",
+      "medium close-up",
+      "extreme close-up",
+      "medium wide"
+    ],
+    "angles": [
+      "leicht erhöht",
+      "Augenhöhe",
+      "leicht seitlich",
+      "leicht tief",
+      "frontal",
+      "Untersicht"
+    ],
+    "reactions": [
+      "P00-04",
+      "P00-07"
+    ],
+    "rest": [
+      "P00-08"
+    ],
+    "visualAction": [
+      "P00-05"
+    ],
+    "transition": [
+      "P00-09",
+      "P00-10"
+    ],
+    "compositionVariants": 10,
+    "backgrounds": {
+      "assets/chapter01/workshop-vertical.jpg": 1,
+      "assets/chapter01/workshop-wide.jpg": 3,
+      "assets/chapter01/server-room.jpg": 1,
+      "assets/chapter01/backstreet.jpg": 2,
+      "assets/chapter01/city-normal.jpg": 2,
+      "assets/chapter01/stairwell.jpg": 1
+    }
+  },
+  "warnings": [],
+  "nodes": [
+    {
+      "id": "P00-01",
+      "index": 1,
+      "kind": "panel",
+      "purpose": "Intro Establishing: Die Werkstatt um 02:17 ist größer als Vannon. Das Terminal ist bereits an, obwohl niemand eine Sitzung angefordert hat.",
+      "rhythm": "establishing",
+      "emotion": {
+        "from": "erschöpft",
+        "to": "wach",
+        "intensity": 0.3
+      },
+      "camera": {
+        "distance": "wide",
+        "angle": "leicht erhöht",
+        "lens": "24mm",
+        "perspective": "raumfüllend",
+        "focus": "Werkstatt und Terminal"
+      },
+      "composition": {
+        "anchor": "Vannon links, Terminal rechts",
+        "negativeSpace": "oberes Drittel",
+        "eyeline": "Vannon -> Terminal",
+        "rule": "Der Raum bleibt größer als die Figur"
+      },
+      "acting": {
+        "vannon": {
+          "pose": "sit",
+          "gesture": "Hände auf dem Tisch",
+          "gaze": "Monitor",
+          "movement": "keine"
+        },
+        "shinon": {
+          "presence": "terminal",
+          "pulse": "idle"
+        }
+      },
+      "cast": [
+        "vannon"
+      ],
+      "voices": [],
+      "continuity": {
+        "time": "02:17",
+        "location": "Werkstatt",
+        "jacket": "braune Techwear",
+        "headphones": "um den Hals",
+        "props": [
+          "Terminal",
+          "drei Becher"
+        ],
+        "weather": "Regen draußen"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "type": "image",
+          "subtype": null,
+          "intent": "Werkstatt als Enge und Kontext"
+        },
+        {
+          "id": "camera-angle",
+          "type": "camera",
+          "subtype": null,
+          "intent": "Erhöhte Kamera: Bodenfläche und Fluchtlinien liegen sichtbar unter der Figur"
+        },
+        {
+          "id": "vannon",
+          "type": "cutout",
+          "subtype": null,
+          "intent": "Vannon als Figur im Raum, nicht als Porträt"
+        },
+        {
+          "id": "terminal",
+          "type": "terminal",
+          "subtype": null,
+          "intent": "Das Terminal ist die zweite Präsenz im leeren Raum"
+        },
+        {
+          "id": "terminal-glow",
+          "type": "glow",
+          "subtype": null,
+          "intent": "Terminallicht auf dem Tisch"
+        },
+        {
+          "id": "rain",
+          "type": "rain",
+          "subtype": null,
+          "intent": "Regen hinter dem Fenster, kein Dekorationseffekt"
+        },
+        {
+          "id": "vignette",
+          "type": "vignette",
+          "subtype": null,
+          "intent": "Fokus auf Vannon und Terminal"
+        },
+        {
+          "id": "grain",
+          "type": "grain",
+          "subtype": null,
+          "intent": "Materialkorn"
+        },
+        {
+          "id": "text-scene-label",
+          "type": "text",
+          "subtype": "sceneLabel",
+          "intent": "Scene-Label als Text-Layer"
+        },
+        {
+          "id": "text-caption",
+          "type": "text",
+          "subtype": "caption",
+          "intent": "Caption als Text-Layer"
+        }
+      ],
+      "dialogue": [],
+      "caption": "02:17. Die Stadt schläft nicht. Vannon auch nicht.",
+      "transition": {
+        "to": "P00-02",
+        "change": "Vannon öffnet die Sitzung; der erste Agent wird sichtbar."
+      }
+    },
+    {
+      "id": "P00-02",
+      "index": 2,
+      "kind": "panel",
+      "purpose": "Übergabe 1: Shinon erscheint als Orchestratorin. Sie nimmt Vannons vagen Test nicht an, sondern verlangt eine Definition.",
+      "rhythm": "interaction",
+      "emotion": {
+        "from": "wach",
+        "to": "gefordert",
+        "intensity": 0.5
+      },
+      "camera": {
+        "distance": "medium",
+        "angle": "Augenhöhe",
+        "lens": "35mm",
+        "perspective": "Zweierkomposition",
+        "focus": "Vannon links, Shinon rechts"
+      },
+      "composition": {
+        "anchor": "Vannon links, Shinon rechts",
+        "negativeSpace": "Mitte als Konfliktlinie",
+        "eyeline": "Vannon -> Shinon",
+        "rule": "Shinon ist eine Projektion, keine zweite physische Figur"
+      },
+      "acting": {
+        "vannon": {
+          "pose": "sit, left",
+          "gesture": "eine Hand am Trackpad",
+          "gaze": "Shinon",
+          "movement": "leicht nach vorn"
+        },
+        "shinon": {
+          "presence": "hologram, right",
+          "pulse": "speaking"
+        }
+      },
+      "cast": [
+        "vannon",
+        "shinon"
+      ],
+      "voices": [
+        "vannon",
+        "shinon"
+      ],
+      "continuity": {
+        "time": "02:17",
+        "location": "Werkstatt",
+        "jacket": "braune Techwear",
+        "headphones": "um den Hals",
+        "props": [
+          "Terminal",
+          "Trackpad"
+        ],
+        "state": "Vannon sitzt; Shinon ist projiziert"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "type": "image",
+          "subtype": null,
+          "intent": "Werkstatt als Bühne für die erste Übergabe"
+        },
+        {
+          "id": "vannon",
+          "type": "cutout",
+          "subtype": null,
+          "intent": "Vannon als antwortende Figur links"
+        },
+        {
+          "id": "shinon",
+          "type": "cutout",
+          "subtype": null,
+          "intent": "Shinon als projizierte Figur rechts"
+        },
+        {
+          "id": "terminal",
+          "type": "terminal",
+          "subtype": null,
+          "intent": "Shinons Rolle als sichtbare Funktionsbezeichnung"
+        },
+        {
+          "id": "glow",
+          "type": "glow",
+          "subtype": null,
+          "intent": "Hologrammlicht auf Vannons Gesicht"
+        },
+        {
+          "id": "scanlines",
+          "type": "scanlines",
+          "subtype": null,
+          "intent": "Projektionsfläche, keine echte Tür"
+        },
+        {
+          "id": "vignette",
+          "type": "vignette",
+          "subtype": null,
+          "intent": "Zweierkomposition bündeln"
+        },
+        {
+          "id": "grain",
+          "type": "grain",
+          "subtype": null,
+          "intent": "Materialkorn"
+        },
+        {
+          "id": "text-dialogue",
+          "type": "text",
+          "subtype": "dialogue",
+          "intent": "Sprechblasen als Text-Layer"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "vannon",
+          "text": "Nur ein Test. Keine Prophezeiung."
+        },
+        {
+          "speaker": "shinon",
+          "text": "Dann definiere den Test."
+        }
+      ],
+      "caption": null,
+      "transition": {
+        "to": "P00-03",
+        "change": "Shinon tritt zur Seite; das Edit-Terminal übernimmt."
+      }
+    },
+    {
+      "id": "P00-03",
+      "index": 3,
+      "kind": "panel",
+      "purpose": "Übergabe 2: Lhytaria erscheint am Edit-Terminal. Sie macht aus der Aufgabe eine Grenze: besser, nicht nur anders.",
+      "rhythm": "interaction",
+      "emotion": {
+        "from": "gefordert",
+        "to": "wachsam",
+        "intensity": 0.58
+      },
+      "camera": {
+        "distance": "medium",
+        "angle": "leicht seitlich",
+        "lens": "40mm",
+        "perspective": "Lhytaria links, Vannon als Silhouette rechts",
+        "focus": "Lhytarias Hand und Stift"
+      },
+      "composition": {
+        "anchor": "Lhytaria links, Terminal rechts",
+        "negativeSpace": "Vannons Silhouette im Vordergrund",
+        "eyeline": "Lhytaria -> Vannon",
+        "rule": "Die Edit-Expertin bleibt auf Abstand; der Stift ist ihre Waffe"
+      },
+      "acting": {
+        "vannon": {
+          "pose": "stand, foreground right",
+          "gesture": "Hand an der Tischkante",
+          "gaze": "Lhytaria",
+          "movement": "keine"
+        },
+        "shinon": {
+          "presence": "off-frame",
+          "pulse": "listening"
+        },
+        "lhytaria": {
+          "presence": "hologram, left",
+          "pose": "stand",
+          "gesture": "Stift in der Hand",
+          "gaze": "Vannon"
+        }
+      },
+      "cast": [
+        "lhytaria",
+        "vannon"
+      ],
+      "voices": [
+        "lhytaria",
+        "vannon"
+      ],
+      "continuity": {
+        "time": "02:17",
+        "location": "Werkstatt / Edit-Terminal",
+        "jacket": "nicht sichtbar bei Lhytaria",
+        "headphones": "Vannon, um den Hals",
+        "props": [
+          "Stift",
+          "Terminal"
+        ],
+        "state": "Lhytaria projiziert; Vannon steht am Tisch"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "type": "image",
+          "subtype": null,
+          "intent": "Serverraum als kalter Edit-Kontext"
+        },
+        {
+          "id": "lhytaria",
+          "type": "cutout",
+          "subtype": null,
+          "intent": "Lhytaria als Figur am Edit-Terminal"
+        },
+        {
+          "id": "vannon",
+          "type": "silhouette",
+          "subtype": null,
+          "intent": "Vannon als Silhouette im Vordergrund, nicht als zweites Gesicht"
+        },
+        {
+          "id": "terminal",
+          "type": "terminal",
+          "subtype": null,
+          "intent": "Lhytarias Rolle als sichtbare Funktionsbezeichnung"
+        },
+        {
+          "id": "glow",
+          "type": "glow",
+          "subtype": null,
+          "intent": "Edit-Licht auf Lhytaria"
+        },
+        {
+          "id": "camera-angle",
+          "type": "camera",
+          "subtype": null,
+          "intent": "Seitliche Kamera: rechter Foreground-Rahmen vor Vannons Silhouette"
+        },
+        {
+          "id": "scanlines",
+          "type": "scanlines",
+          "subtype": null,
+          "intent": "Projektionsfläche"
+        },
+        {
+          "id": "vignette",
+          "type": "vignette",
+          "subtype": null,
+          "intent": "Lhytaria und Terminal halten"
+        },
+        {
+          "id": "grain",
+          "type": "grain",
+          "subtype": null,
+          "intent": "Materialkorn"
+        },
+        {
+          "id": "text-dialogue",
+          "type": "text",
+          "subtype": "dialogue",
+          "intent": "Sprechblasen als Text-Layer"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "lhytaria",
+          "text": "Wenn ich etwas anfasse, soll es besser sein. Nicht nur anders."
+        },
+        {
+          "speaker": "vannon",
+          "text": "Dann fasse nichts an, was du nicht verstehst."
+        }
+      ],
+      "caption": null,
+      "transition": {
+        "to": "P00-04",
+        "change": "Der Serverraum fällt weg; die Straße und Lillith übernehmen."
+      }
+    },
+    {
+      "id": "P00-04",
+      "index": 4,
+      "kind": "panel",
+      "purpose": "Übergabe 3: Lillith erscheint im Gegenlicht. Sie lobt das Bild und verlangt sofort den Beweis, dass es nicht funktioniert.",
+      "rhythm": "reaction",
+      "emotion": {
+        "from": "neugierig",
+        "to": "geprüft",
+        "intensity": 0.72
+      },
+      "camera": {
+        "distance": "medium close-up",
+        "angle": "leicht tief",
+        "lens": "35mm",
+        "perspective": "Lillith über Vannon",
+        "focus": "Lilliths Augen"
+      },
+      "composition": {
+        "anchor": "Lillith rechts, Vannon klein links",
+        "negativeSpace": "magenta Licht zwischen beiden",
+        "eyeline": "Lillith -> Vannon",
+        "rule": "Lillith nimmt mehr Platz ein als die anderen Agenten"
+      },
+      "acting": {
+        "vannon": {
+          "pose": "sit, left, small",
+          "gesture": "Hand erstarrt über dem Trackpad",
+          "gaze": "Lillith",
+          "movement": "keine"
+        },
+        "shinon": {
+          "presence": "off-frame",
+          "pulse": "silent"
+        },
+        "lillith": {
+          "presence": "hologram, right",
+          "pose": "stand",
+          "gesture": "Hand am Kinn",
+          "gaze": "Vannon"
+        }
+      },
+      "cast": [
+        "lillith",
+        "vannon"
+      ],
+      "voices": [
+        "lillith",
+        "vannon"
+      ],
+      "continuity": {
+        "time": "02:17",
+        "location": "Straße / Fensterreflex",
+        "jacket": "braune Techwear bei Vannon",
+        "headphones": "um den Hals",
+        "props": [
+          "Fenster",
+          "Terminal"
+        ],
+        "state": "Lillith als Gegenlichtprojektion"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "type": "image",
+          "subtype": null,
+          "intent": "Regenstraße als Gegenlicht und Fluchtweg"
+        },
+        {
+          "id": "lillith",
+          "type": "cutout",
+          "subtype": null,
+          "intent": "Lillith als Figur im Gegenlicht"
+        },
+        {
+          "id": "vannon",
+          "type": "cutout",
+          "subtype": null,
+          "intent": "Vannon als kleine Figur links"
+        },
+        {
+          "id": "terminal",
+          "type": "terminal",
+          "subtype": null,
+          "intent": "Lilliths Rolle als sichtbare Funktionsbezeichnung"
+        },
+        {
+          "id": "magenta-glow",
+          "type": "glow",
+          "subtype": null,
+          "intent": "Magenta Gegenlicht, nie Blau"
+        },
+        {
+          "id": "camera-angle",
+          "type": "camera",
+          "subtype": null,
+          "intent": "Leicht tiefe Kamera: Vordergrundkante unten, Lillith ragt über Vannon"
+        },
+        {
+          "id": "rain",
+          "type": "rain",
+          "subtype": null,
+          "intent": "Regen als Straßenrealität"
+        },
+        {
+          "id": "vignette",
+          "type": "vignette",
+          "subtype": null,
+          "intent": "Lilliths Gesicht halten"
+        },
+        {
+          "id": "grain",
+          "type": "grain",
+          "subtype": null,
+          "intent": "Materialkorn"
+        },
+        {
+          "id": "text-dialogue",
+          "type": "text",
+          "subtype": "dialogue",
+          "intent": "Sprechblasen als Text-Layer"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "lillith",
+          "text": "Sieht hervorragend aus. Zeig mir jetzt, warum es nicht funktioniert."
+        },
+        {
+          "speaker": "vannon",
+          "text": "Weil du es anfasst."
+        }
+      ],
+      "caption": null,
+      "transition": {
+        "to": "P00-05",
+        "change": "Alle vier stehen gleichzeitig im Bild; die Behauptung wird zur Besetzung."
+      }
+    },
+    {
+      "id": "P00-05",
+      "index": 5,
+      "kind": "panel",
+      "purpose": "Cast-Panel: Alle vier Figuren stehen gleichzeitig im Bild. Kein neues Argument, nur die sichtbare Behauptung: Diese vier Rollen tragen das Intro.",
+      "rhythm": "action",
+      "emotion": {
+        "from": "geprüft",
+        "to": "angespannt",
+        "intensity": 0.68
+      },
+      "camera": {
+        "distance": "wide",
+        "angle": "frontal",
+        "lens": "28mm",
+        "perspective": "Viererlineup",
+        "focus": "alle vier Gesichter"
+      },
+      "composition": {
+        "anchor": "vier Figuren in vier Spalten",
+        "negativeSpace": "dunkler Himmel oben",
+        "eyeline": "alle -> Vannon",
+        "rule": "Keine Figur verdeckt eine andere; Vannon bleibt der menschliche Anker"
+      },
+      "acting": {
+        "vannon": {
+          "pose": "sit, far left",
+          "gesture": "Hände auf dem Tisch",
+          "gaze": "nach rechts",
+          "movement": "keine"
+        },
+        "shinon": {
+          "presence": "hologram, left center",
+          "pulse": "speaking"
+        },
+        "lhytaria": {
+          "presence": "hologram, right center",
+          "pose": "stand",
+          "gesture": "Stift gesenkt",
+          "gaze": "Vannon"
+        },
+        "lillith": {
+          "presence": "hologram, far right",
+          "pose": "stand",
+          "gesture": "Arme verschränkt",
+          "gaze": "Vannon"
+        }
+      },
+      "cast": [
+        "vannon",
+        "shinon",
+        "lhytaria",
+        "lillith"
+      ],
+      "voices": [
+        "vannon",
+        "shinon"
+      ],
+      "continuity": {
+        "time": "02:17",
+        "location": "Werkstatt / Projektionswand",
+        "jacket": "braune Techwear bei Vannon",
+        "headphones": "um den Hals",
+        "props": [
+          "Terminal",
+          "vier Rollen"
+        ],
+        "state": "alle vier projiziert bzw. anwesend"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "type": "image",
+          "subtype": null,
+          "intent": "Stadt als Projektionsfläche für das Casting"
+        },
+        {
+          "id": "city-darken",
+          "type": "linear",
+          "subtype": null,
+          "intent": "Die Stadt bleibt Hintergrund, nicht Hauptdarsteller"
+        },
+        {
+          "id": "vannon",
+          "type": "cutout",
+          "subtype": null,
+          "intent": "Vannon als menschlicher Anker der Vierergruppe"
+        },
+        {
+          "id": "shinon",
+          "type": "cutout",
+          "subtype": null,
+          "intent": "Shinon als Figur in der Vierergruppe"
+        },
+        {
+          "id": "lhytaria",
+          "type": "cutout",
+          "subtype": null,
+          "intent": "Lhytaria als Figur in der Vierergruppe"
+        },
+        {
+          "id": "lillith",
+          "type": "cutout",
+          "subtype": null,
+          "intent": "Lillith als Figur in der Vierergruppe"
+        },
+        {
+          "id": "terminal",
+          "type": "terminal",
+          "subtype": null,
+          "intent": "Die vier Rollen als sichtbare Besetzung"
+        },
+        {
+          "id": "glow-vannon",
+          "type": "glow",
+          "subtype": null,
+          "intent": "Vannons warmes Licht"
+        },
+        {
+          "id": "glow-shinon",
+          "type": "glow",
+          "subtype": null,
+          "intent": "Shinons kaltes Licht"
+        },
+        {
+          "id": "glow-lhytaria",
+          "type": "glow",
+          "subtype": null,
+          "intent": "Lhytarias Licht"
+        },
+        {
+          "id": "glow-lillith",
+          "type": "glow",
+          "subtype": null,
+          "intent": "Lilliths Magenta"
+        },
+        {
+          "id": "vignette",
+          "type": "vignette",
+          "subtype": null,
+          "intent": "Vierergruppe halten"
+        },
+        {
+          "id": "grain",
+          "type": "grain",
+          "subtype": null,
+          "intent": "Materialkorn"
+        },
+        {
+          "id": "text-caption",
+          "type": "text",
+          "subtype": "caption",
+          "intent": "Caption als Text-Layer"
+        },
+        {
+          "id": "text-dialogue",
+          "type": "text",
+          "subtype": "dialogue",
+          "intent": "Sprechblasen als Text-Layer"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "vannon",
+          "text": "Das ist die Besetzung."
+        },
+        {
+          "speaker": "shinon",
+          "text": "Noch ist es nur eine Behauptung."
+        }
+      ],
+      "caption": "Vier Rollen. Ein System. Noch keine Beweise.",
+      "transition": {
+        "to": "P00-06",
+        "change": "Lillith löst sich aus der Gruppe und geht in den Angriff."
+      }
+    },
+    {
+      "id": "P00-06",
+      "index": 6,
+      "kind": "panel",
+      "purpose": "Höhepunkt: Lillith nennt das Intro beim Namen. Die Untersicht macht sie größer als Vannon und die anderen Agenten.",
+      "rhythm": "peak",
+      "emotion": {
+        "from": "amüsiert",
+        "to": "herausfordernd",
+        "intensity": 0.96
+      },
+      "camera": {
+        "distance": "medium close-up",
+        "angle": "Untersicht",
+        "lens": "28mm",
+        "perspective": "Lillith über dem Tisch",
+        "focus": "Lilliths Augen"
+      },
+      "composition": {
+        "anchor": "Lillith rechts, Vannon klein links unten",
+        "negativeSpace": "Magenta über dem Tisch",
+        "eyeline": "Lillith -> Vannon",
+        "rule": "Lillith dominiert das Bild, aber nicht die Entscheidung"
+      },
+      "acting": {
+        "vannon": {
+          "pose": "sit, far left, off-focus",
+          "gesture": "Hand auf dem Trackpad",
+          "gaze": "zu Lillith",
+          "movement": "keine"
+        },
+        "shinon": {
+          "presence": "off-frame",
+          "pulse": "silent"
+        },
+        "lhytaria": {
+          "presence": "off-frame",
+          "pulse": "silent"
+        },
+        "lillith": {
+          "presence": "close-up, right",
+          "pose": "lean forward",
+          "gesture": "Hand am Kinn",
+          "gaze": "direkt"
+        }
+      },
+      "cast": [
+        "lillith",
+        "vannon"
+      ],
+      "voices": [
+        "lillith",
+        "vannon"
+      ],
+      "continuity": {
+        "time": "02:17",
+        "location": "Werkstatt / Gegenlicht",
+        "jacket": "braune Techwear bei Vannon",
+        "headphones": "um den Hals",
+        "props": [
+          "Terminal",
+          "Stuhl"
+        ],
+        "state": "Lillith lehnt sich vor"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "type": "image",
+          "subtype": null,
+          "intent": "Regenstraße als aufgelöster Hintergrund"
+        },
+        {
+          "id": "vannon",
+          "type": "cutout",
+          "subtype": null,
+          "intent": "Vannon als kleine Figur am unteren Rand"
+        },
+        {
+          "id": "lillith",
+          "type": "cutout",
+          "subtype": null,
+          "intent": "Lillith als Figur im Zentrum des Angriffs"
+        },
+        {
+          "id": "magenta-glow",
+          "type": "glow",
+          "subtype": null,
+          "intent": "Magenta Licht als Druck"
+        },
+        {
+          "id": "camera-angle",
+          "type": "camera",
+          "subtype": null,
+          "intent": "Untersicht: Vordergrundkante unten, Foreground-Rahmen links, Lillith ragt über Vannon"
+        },
+        {
+          "id": "scanlines",
+          "type": "scanlines",
+          "subtype": null,
+          "intent": "Projektionsreflex"
+        },
+        {
+          "id": "vignette",
+          "type": "vignette",
+          "subtype": null,
+          "intent": "Lilliths Gesicht halten"
+        },
+        {
+          "id": "grain",
+          "type": "grain",
+          "subtype": null,
+          "intent": "Materialkorn"
+        },
+        {
+          "id": "text-dialogue",
+          "type": "text",
+          "subtype": "dialogue",
+          "intent": "Sprechblasen als Text-Layer"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "lillith",
+          "text": "Das ist kein Intro. Das ist ein Casting."
+        },
+        {
+          "speaker": "vannon",
+          "text": "Noch. Bis einer von euch etwas kaputt macht."
+        }
+      ],
+      "caption": null,
+      "transition": {
+        "to": "P00-07",
+        "change": "Schnitt auf Vannons Gesicht; die Antwort wird zur Regel."
+      }
+    },
+    {
+      "id": "P00-07",
+      "index": 7,
+      "kind": "panel",
+      "purpose": "Reaktion und Regel: Vannon nimmt Lilliths Angriff an, ohne ihn zu entkräften. Die erste Regel ist kein Spruch, sondern die Bedingung für die nächste Szene.",
+      "rhythm": "reaction",
+      "emotion": {
+        "from": "getroffen",
+        "to": "entschlossen",
+        "intensity": 0.82
+      },
+      "camera": {
+        "distance": "extreme close-up",
+        "angle": "frontal",
+        "lens": "100mm",
+        "perspective": "Augen und Monitorreflex",
+        "focus": "Vannons Augen"
+      },
+      "composition": {
+        "anchor": "Augen im oberen Drittel",
+        "negativeSpace": "untere Hälfte für Reflexe",
+        "eyeline": "direkt",
+        "rule": "Ein Gesicht, keine Ablenkung"
+      },
+      "acting": {
+        "vannon": {
+          "pose": "close-up",
+          "gesture": "Kiefer entspannt sich",
+          "gaze": "direkt",
+          "movement": "minimal"
+        },
+        "shinon": {
+          "presence": "off-frame",
+          "pulse": "listening"
+        },
+        "lhytaria": {
+          "presence": "off-frame",
+          "pulse": "silent"
+        },
+        "lillith": {
+          "presence": "off-frame",
+          "pulse": "silent"
+        }
+      },
+      "cast": [
+        "vannon"
+      ],
+      "voices": [
+        "vannon"
+      ],
+      "continuity": {
+        "time": "02:18",
+        "location": "Werkstatt",
+        "jacket": "nicht sichtbar",
+        "headphones": "nicht sichtbar",
+        "props": [
+          "Monitorreflex"
+        ],
+        "state": "Vannon still"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "type": "image",
+          "subtype": null,
+          "intent": "dunkler Grund, fast abstrakt"
+        },
+        {
+          "id": "vannon",
+          "type": "cutout",
+          "subtype": null,
+          "intent": "Vannon als Gesicht, das die Regel annimmt"
+        },
+        {
+          "id": "split-left",
+          "type": "linear",
+          "subtype": null,
+          "intent": "kaltes Terminallicht links"
+        },
+        {
+          "id": "split-right",
+          "type": "glow",
+          "subtype": null,
+          "intent": "warmes Restlicht rechts"
+        },
+        {
+          "id": "scanlines",
+          "type": "scanlines",
+          "subtype": null,
+          "intent": "Reflexion auf der Haut"
+        },
+        {
+          "id": "vignette",
+          "type": "vignette",
+          "subtype": null,
+          "intent": "Gesicht halten"
+        },
+        {
+          "id": "grain",
+          "type": "grain",
+          "subtype": null,
+          "intent": "Materialkorn"
+        },
+        {
+          "id": "text-dialogue",
+          "type": "text",
+          "subtype": "dialogue",
+          "intent": "Sprechblasen als Text-Layer"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "vannon",
+          "text": "Nichts gilt, bis es getestet ist."
+        }
+      ],
+      "caption": null,
+      "transition": {
+        "to": "P00-08",
+        "change": "Schnitt auf den leeren Tisch; die Regel bekommt Raum."
+      }
+    },
+    {
+      "id": "P00-08",
+      "index": 8,
+      "kind": "panel",
+      "purpose": "Ruhepunkt: Vier Stimmen, ein leerer Stuhl. Die Sitzung wartet, bevor das Kapitel beginnt. Kein Gesicht, keine Sprechblase.",
+      "rhythm": "rest",
+      "emotion": {
+        "from": "entschlossen",
+        "to": "still",
+        "intensity": 0.36
+      },
+      "camera": {
+        "distance": "wide",
+        "angle": "frontal",
+        "lens": "35mm",
+        "perspective": "Raum als Stillleben",
+        "focus": "leerer Stuhl und Terminal"
+      },
+      "composition": {
+        "anchor": "leerer Stuhl im Zentrum",
+        "negativeSpace": "oberes Drittel",
+        "eyeline": "keine",
+        "rule": "Der Ruhepunkt ist ein bewusst leeres Bild"
+      },
+      "acting": {
+        "vannon": {
+          "pose": "off-frame",
+          "gesture": "keine",
+          "gaze": "nicht im Bild",
+          "movement": "keine"
+        },
+        "shinon": {
+          "presence": "terminal",
+          "pulse": "waiting"
+        },
+        "lhytaria": {
+          "presence": "terminal",
+          "pulse": "waiting"
+        },
+        "lillith": {
+          "presence": "terminal",
+          "pulse": "waiting"
+        }
+      },
+      "cast": [],
+      "voices": [],
+      "continuity": {
+        "time": "02:18",
+        "location": "Werkstatt",
+        "jacket": "nicht sichtbar",
+        "headphones": "nicht sichtbar",
+        "props": [
+          "zwei Monitore",
+          "drei Becher",
+          "Stuhl",
+          "Terminal"
+        ],
+        "state": "Vannon außerhalb des Bildes"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "type": "image",
+          "subtype": null,
+          "intent": "Werkstatt als leerer Gegenschnitt"
+        },
+        {
+          "id": "terminal",
+          "type": "terminal",
+          "subtype": null,
+          "intent": "Vier Stimmen bleiben als Text im leeren Raum"
+        },
+        {
+          "id": "glow-vannon",
+          "type": "glow",
+          "subtype": null,
+          "intent": "Vannons Licht"
+        },
+        {
+          "id": "glow-shinon",
+          "type": "glow",
+          "subtype": null,
+          "intent": "Shinons Licht"
+        },
+        {
+          "id": "glow-lhytaria",
+          "type": "glow",
+          "subtype": null,
+          "intent": "Lhytarias Licht"
+        },
+        {
+          "id": "glow-lillith",
+          "type": "glow",
+          "subtype": null,
+          "intent": "Lilliths Licht"
+        },
+        {
+          "id": "rain",
+          "type": "rain",
+          "subtype": null,
+          "intent": "Regen als Zeitfluss"
+        },
+        {
+          "id": "vignette",
+          "type": "vignette",
+          "subtype": null,
+          "intent": "Leere betonen"
+        },
+        {
+          "id": "grain",
+          "type": "grain",
+          "subtype": null,
+          "intent": "Materialkorn"
+        },
+        {
+          "id": "text-caption",
+          "type": "text",
+          "subtype": "caption",
+          "intent": "Caption als Text-Layer"
+        }
+      ],
+      "dialogue": [],
+      "caption": "Die erste Regel: Vier Stimmen. Ein leerer Stuhl. Die Sitzung wartet.",
+      "transition": {
+        "to": "P00-09",
+        "change": "Vannon steht auf; die Werkstatt wird zur Schwelle."
+      }
+    },
+    {
+      "id": "P00-09",
+      "index": 9,
+      "kind": "panel",
+      "purpose": "Übergang: Vannon verlässt die Werkstatt. Die vier Rollen bleiben zurück; das Kapitel beginnt außerhalb der Sitzung.",
+      "rhythm": "transition",
+      "emotion": {
+        "from": "still",
+        "to": "wachsam",
+        "intensity": 0.48
+      },
+      "camera": {
+        "distance": "medium wide",
+        "angle": "leicht tief",
+        "lens": "35mm",
+        "perspective": "Türrahmen als Übergang",
+        "focus": "Vannon und Treppe"
+      },
+      "composition": {
+        "anchor": "Vannon links, Treppe rechts",
+        "negativeSpace": "oberes Drittel",
+        "eyeline": "Vannon -> Treppe",
+        "rule": "Der Ausgang ist sichtbar, die Antwort nicht"
+      },
+      "acting": {
+        "vannon": {
+          "pose": "standing, going",
+          "gesture": "eine Hand an der Tür",
+          "gaze": "zur Treppe",
+          "movement": "aus dem Raum"
+        },
+        "shinon": {
+          "presence": "off-frame terminal",
+          "pulse": "idle"
+        },
+        "lhytaria": {
+          "presence": "off-frame terminal",
+          "pulse": "idle"
+        },
+        "lillith": {
+          "presence": "off-frame terminal",
+          "pulse": "idle"
+        }
+      },
+      "cast": [
+        "vannon"
+      ],
+      "voices": [],
+      "continuity": {
+        "time": "02:18",
+        "location": "Werkstatt / Tür",
+        "jacket": "braune Techwear",
+        "headphones": "um den Hals",
+        "props": [
+          "Tür",
+          "Treppe"
+        ],
+        "state": "Vannon steht auf"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "type": "image",
+          "subtype": null,
+          "intent": "Treppenhaus als nächste Welt"
+        },
+        {
+          "id": "vannon",
+          "type": "cutout",
+          "subtype": null,
+          "intent": "Vannon als Übergangsfigur"
+        },
+        {
+          "id": "door-light",
+          "type": "linear",
+          "subtype": null,
+          "intent": "Türlicht als Richtung"
+        },
+        {
+          "id": "camera-angle",
+          "type": "camera",
+          "subtype": null,
+          "intent": "Leicht tiefe Kamera: Treppenkante als Vordergrund, Fluchtlinien nach oben"
+        },
+        {
+          "id": "vignette",
+          "type": "vignette",
+          "subtype": null,
+          "intent": "Übergang rahmen"
+        },
+        {
+          "id": "grain",
+          "type": "grain",
+          "subtype": null,
+          "intent": "Materialkorn"
+        },
+        {
+          "id": "text-scene-label",
+          "type": "text",
+          "subtype": "sceneLabel",
+          "intent": "Scene-Label als Text-Layer"
+        },
+        {
+          "id": "text-caption",
+          "type": "text",
+          "subtype": "caption",
+          "intent": "Caption als Text-Layer"
+        }
+      ],
+      "dialogue": [],
+      "caption": "02:18. Die Sitzung bleibt zurück. Die erste Übergabe beginnt.",
+      "transition": {
+        "to": "P00-10",
+        "change": "Die Treppe übernimmt; der Titel des Kapitels wird sichtbar."
+      }
+    },
+    {
+      "id": "P00-10",
+      "index": 10,
+      "kind": "panel",
+      "purpose": "Intro-Abschluss: Das Kapitel bekommt seinen Titel und alle vier Namen. Die Szene endet nicht mit einem Erklärbild, sondern mit der Tür in Kapitel 01.",
+      "rhythm": "transition",
+      "emotion": {
+        "from": "wachsam",
+        "to": "bereit",
+        "intensity": 0.52
+      },
+      "camera": {
+        "distance": "wide",
+        "angle": "frontal",
+        "lens": "35mm",
+        "perspective": "Titelkarte",
+        "focus": "Kapiteltitel"
+      },
+      "composition": {
+        "anchor": "Titel zentriert, Stadt dahinter",
+        "negativeSpace": "oberes und unteres Drittel",
+        "eyeline": "keine",
+        "rule": "Die Titelkarte ist ein Versprechen, keine Zusammenfassung"
+      },
+      "acting": {
+        "vannon": {
+          "pose": "off-frame",
+          "gesture": "keine",
+          "gaze": "nicht im Bild",
+          "movement": "keine"
+        },
+        "shinon": {
+          "presence": "terminal",
+          "pulse": "idle"
+        },
+        "lhytaria": {
+          "presence": "terminal",
+          "pulse": "idle"
+        },
+        "lillith": {
+          "presence": "terminal",
+          "pulse": "idle"
+        }
+      },
+      "cast": [],
+      "voices": [],
+      "continuity": {
+        "time": "02:18",
+        "location": "New Paradigm City",
+        "jacket": "nicht sichtbar",
+        "headphones": "nicht sichtbar",
+        "props": [
+          "Titelkarte"
+        ],
+        "state": "Kapitel beginnt"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "type": "image",
+          "subtype": null,
+          "intent": "Stadt als Titelgrund"
+        },
+        {
+          "id": "city-darken",
+          "type": "linear",
+          "subtype": null,
+          "intent": "Titel lesbar halten"
+        },
+        {
+          "id": "terminal",
+          "type": "terminal",
+          "subtype": null,
+          "intent": "Kapiteltitel und alle vier Namen"
+        },
+        {
+          "id": "cast-names",
+          "type": "terminal",
+          "subtype": null,
+          "intent": "Alle vier Namen bleiben auf der Titelkarte sichtbar"
+        },
+        {
+          "id": "glow",
+          "type": "glow",
+          "subtype": null,
+          "intent": "kaltes Titel Licht"
+        },
+        {
+          "id": "rain",
+          "type": "rain",
+          "subtype": null,
+          "intent": "Regen als Weltkontinuität"
+        },
+        {
+          "id": "vignette",
+          "type": "vignette",
+          "subtype": null,
+          "intent": "Titelkarte rahmen"
+        },
+        {
+          "id": "grain",
+          "type": "grain",
+          "subtype": null,
+          "intent": "Materialkorn"
+        }
+      ],
+      "dialogue": [],
+      "caption": null,
+      "transition": {
+        "to": "P01-01",
+        "change": "Die Titelkarte übergibt an Kapitel 01; die Werkstatt bleibt als Nachbild."
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "P00-01->P00-02",
+      "from": "P00-01",
+      "to": "P00-02",
+      "kind": "transition",
+      "label": "Vannon öffnet die Sitzung; der erste Agent wird sichtbar.",
+      "cause": "Intro Establishing: Die Werkstatt um 02:17 ist größer als Vannon. Das Terminal ist bereits an, obwohl niemand eine Sitzung angefordert hat."
+    },
+    {
+      "id": "P00-02->P00-03",
+      "from": "P00-02",
+      "to": "P00-03",
+      "kind": "transition",
+      "label": "Shinon tritt zur Seite; das Edit-Terminal übernimmt.",
+      "cause": "Übergabe 1: Shinon erscheint als Orchestratorin. Sie nimmt Vannons vagen Test nicht an, sondern verlangt eine Definition."
+    },
+    {
+      "id": "P00-03->P00-04",
+      "from": "P00-03",
+      "to": "P00-04",
+      "kind": "transition",
+      "label": "Der Serverraum fällt weg; die Straße und Lillith übernehmen.",
+      "cause": "Übergabe 2: Lhytaria erscheint am Edit-Terminal. Sie macht aus der Aufgabe eine Grenze: besser, nicht nur anders."
+    },
+    {
+      "id": "P00-04->P00-05",
+      "from": "P00-04",
+      "to": "P00-05",
+      "kind": "transition",
+      "label": "Alle vier stehen gleichzeitig im Bild; die Behauptung wird zur Besetzung.",
+      "cause": "Übergabe 3: Lillith erscheint im Gegenlicht. Sie lobt das Bild und verlangt sofort den Beweis, dass es nicht funktioniert."
+    },
+    {
+      "id": "P00-05->P00-06",
+      "from": "P00-05",
+      "to": "P00-06",
+      "kind": "transition",
+      "label": "Lillith löst sich aus der Gruppe und geht in den Angriff.",
+      "cause": "Cast-Panel: Alle vier Figuren stehen gleichzeitig im Bild. Kein neues Argument, nur die sichtbare Behauptung: Diese vier Rollen tragen das Intro."
+    },
+    {
+      "id": "P00-06->P00-07",
+      "from": "P00-06",
+      "to": "P00-07",
+      "kind": "transition",
+      "label": "Schnitt auf Vannons Gesicht; die Antwort wird zur Regel.",
+      "cause": "Höhepunkt: Lillith nennt das Intro beim Namen. Die Untersicht macht sie größer als Vannon und die anderen Agenten."
+    },
+    {
+      "id": "P00-07->P00-08",
+      "from": "P00-07",
+      "to": "P00-08",
+      "kind": "transition",
+      "label": "Schnitt auf den leeren Tisch; die Regel bekommt Raum.",
+      "cause": "Reaktion und Regel: Vannon nimmt Lilliths Angriff an, ohne ihn zu entkräften. Die erste Regel ist kein Spruch, sondern die Bedingung für die nächste Szene."
+    },
+    {
+      "id": "P00-08->P00-09",
+      "from": "P00-08",
+      "to": "P00-09",
+      "kind": "transition",
+      "label": "Vannon steht auf; die Werkstatt wird zur Schwelle.",
+      "cause": "Ruhepunkt: Vier Stimmen, ein leerer Stuhl. Die Sitzung wartet, bevor das Kapitel beginnt. Kein Gesicht, keine Sprechblase."
+    },
+    {
+      "id": "P00-09->P00-10",
+      "from": "P00-09",
+      "to": "P00-10",
+      "kind": "transition",
+      "label": "Die Treppe übernimmt; der Titel des Kapitels wird sichtbar.",
+      "cause": "Übergang: Vannon verlässt die Werkstatt. Die vier Rollen bleiben zurück; das Kapitel beginnt außerhalb der Sitzung."
+    },
+    {
+      "id": "P00-10->P01-01",
+      "from": "P00-10",
+      "to": "P01-01",
+      "kind": "transition",
+      "label": "Die Titelkarte übergibt an Kapitel 01; die Werkstatt bleibt als Nachbild.",
+      "cause": "Intro-Abschluss: Das Kapitel bekommt seinen Titel und alle vier Namen. Die Szene endet nicht mit einem Erklärbild, sondern mit der Tür in Kapitel 01."
+    }
+  ]
+}

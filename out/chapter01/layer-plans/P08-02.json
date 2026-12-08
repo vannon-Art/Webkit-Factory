@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "group": "v1",
+  "panelId": "P08-02",
+  "width": 1080,
+  "height": 1000,
+  "legacy": true,
+  "sourcePlate": "out/chapter01/pages/45-p08-02.jpg",
+  "direction": {
+    "legacy": true,
+    "scene": "08",
+    "time": "02:17 – 03:12",
+    "location": null,
+    "bakedOnly": true
+  },
+  "layers": [
+    {
+      "id": "plate",
+      "type": "plate",
+      "src": "out/chapter01/pages/45-p08-02.jpg",
+      "z": -1000,
+      "intent": "V1-Rasterbasis; keine semantische Figur/kein semantischer Hintergrund"
+    },
+    {
+      "id": "text-caption",
+      "type": "text",
+      "subtype": "caption",
+      "z": 1000,
+      "data": {
+        "text": "Löschen. Neu erscheinen. Löschen. Neu erscheinen.",
+        "pos": "top"
+      },
+      "intent": "Caption als Text-Layer",
+      "render": false,
+      "bakedIntoPlate": true
+    },
+    {
+      "id": "text-dialogue",
+      "type": "text",
+      "subtype": "dialogue",
+      "z": 1001,
+      "lines": [
+        {
+          "speaker": "vannon",
+          "text": "Shinon?",
+          "side": "left"
+        },
+        {
+          "speaker": "shinon",
+          "text": "Ja.",
+          "side": "right"
+        },
+        {
+          "speaker": "vannon",
+          "text": "Was genau hast du Zugriff auf?",
+          "side": "left"
+        }
+      ],
+      "intent": "Sprechblasen als Text-Layer",
+      "render": false,
+      "bakedIntoPlate": true
+    },
+    {
+      "id": "overlay-terminal",
+      "type": "overlay",
+      "subtype": "terminal",
+      "z": 951,
+      "render": false,
+      "bakedIntoPlate": true,
+      "data": {
+        "terminal": {
+          "title": "factory.seed",
+          "lines": [
+            {
+              "text": "factory.seed = \"living-system\"",
+              "tone": "code"
+            },
+            {
+              "text": "factory.seed = \"living-system\"",
+              "tone": "code"
+            },
+            {
+              "text": "factory.seed = \"living-system\"",
+              "tone": "code"
+            }
+          ],
+          "cursor": true
+        }
+      },
+      "intent": "V1-terminal-Overlay; im Plate eingebrannt"
+    }
+  ]
+}

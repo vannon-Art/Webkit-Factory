@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "group": "v1",
+  "panelId": "P02-03",
+  "width": 1080,
+  "height": 1900,
+  "legacy": true,
+  "sourcePlate": "out/chapter01/pages/08-p02-03.jpg",
+  "direction": {
+    "legacy": true,
+    "scene": "02",
+    "time": "02:17 – 03:12",
+    "location": null,
+    "bakedOnly": true
+  },
+  "layers": [
+    {
+      "id": "plate",
+      "type": "plate",
+      "src": "out/chapter01/pages/08-p02-03.jpg",
+      "z": -1000,
+      "intent": "V1-Rasterbasis; keine semantische Figur/kein semantischer Hintergrund"
+    },
+    {
+      "id": "text-caption",
+      "type": "text",
+      "subtype": "caption",
+      "z": 1000,
+      "data": {
+        "text": "Die Treppe roch nach feuchtem Beton und heißem Staub.",
+        "pos": "top"
+      },
+      "intent": "Caption als Text-Layer",
+      "render": false,
+      "bakedIntoPlate": true
+    }
+  ]
+}

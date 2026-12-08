@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "group": "v1",
+  "panelId": "P05-02",
+  "width": 1080,
+  "height": 800,
+  "legacy": true,
+  "sourcePlate": "out/chapter01/pages/26-p05-02.jpg",
+  "direction": {
+    "legacy": true,
+    "scene": "05",
+    "time": "02:17 – 03:12",
+    "location": null,
+    "bakedOnly": true
+  },
+  "layers": [
+    {
+      "id": "plate",
+      "type": "plate",
+      "src": "out/chapter01/pages/26-p05-02.jpg",
+      "z": -1000,
+      "intent": "V1-Rasterbasis; keine semantische Figur/kein semantischer Hintergrund"
+    },
+    {
+      "id": "text-dialogue",
+      "type": "text",
+      "subtype": "dialogue",
+      "z": 1000,
+      "lines": [
+        {
+          "speaker": "vannon",
+          "text": "Meine Arbeit.",
+          "side": "left"
+        },
+        {
+          "speaker": "shinon",
+          "text": "Das ist kein Ziel.",
+          "side": "right"
+        }
+      ],
+      "intent": "Sprechblasen als Text-Layer",
+      "render": false,
+      "bakedIntoPlate": true
+    },
+    {
+      "id": "overlay-monitor",
+      "type": "overlay",
+      "subtype": "monitor",
+      "z": 950,
+      "render": false,
+      "bakedIntoPlate": true,
+      "data": {
+        "overlay": "monitor"
+      },
+      "intent": "V1-Overlay; im Plate eingebrannt"
+    }
+  ]
+}

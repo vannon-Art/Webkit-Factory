@@ -1,0 +1,92 @@
+{
+  "note": "Abgeleitete Acting-Layer und freigegebene Cast-Cutouts. Keine neue Bildgenerierung; jede Datei nennt ihre Quelle.",
+  "derived": [
+    {
+      "file": "assets/chapter01/v2/vannon-desk-cutout.png",
+      "derivedFrom": "assets/chapter01/vannon-desk-2.jpg",
+      "method": "u2netp background removal, alpha trim",
+      "use": "Werkstatt-Posen und Close-ups"
+    },
+    {
+      "file": "assets/chapter01/v2/vannon-street-cutout.png",
+      "derivedFrom": "assets/chapter01/vannon-street-2.jpg",
+      "method": "u2netp background removal, alpha trim",
+      "use": "Übergang und Ausschnitt für die nächste Szene"
+    },
+    {
+      "file": "assets/chapter01/v2/vannon-desk-bust.png",
+      "derivedFrom": "assets/chapter01/v2/vannon-desk-cutout.png",
+      "method": "crop to head/chest, alpha trim",
+      "use": "Werkstatt-Reaktionen und Close-ups ohne Desk-Duplikat"
+    },
+    {
+      "file": "assets/chapter01/v2/vannon-street-bust.png",
+      "derivedFrom": "assets/chapter01/v2/vannon-street-cutout.png",
+      "method": "crop to head/chest, alpha trim",
+      "use": "emotionaler Höhepunkt und Übergang"
+    },
+    {
+      "file": "assets/chapter01/v2/vannon-face-smirk.png",
+      "derivedFrom": "assets/chapter01/v2/vannon-desk-bust.png",
+      "method": "crop to face, alpha trim",
+      "use": "Expression Smirk, Bibliothek"
+    },
+    {
+      "file": "assets/chapter01/v2/vannon-face-downcast.png",
+      "derivedFrom": "assets/chapter01/v2/vannon-street-bust.png",
+      "method": "crop to face, alpha trim",
+      "use": "Expression Downcast, P05-07"
+    },
+    {
+      "file": "assets/chapter01/v2/vannon-face-grin.png",
+      "derivedFrom": "assets/cutouts-webtoon/vannon.png",
+      "method": "crop to face, alpha trim",
+      "use": "Expression Grin, Bibliothek"
+    },
+    {
+      "file": "assets/chapter01/v2/vannon-hands-desk.png",
+      "derivedFrom": "assets/chapter01/v2/vannon-desk-cutout.png",
+      "method": "crop to hands, alpha trim, edge feather",
+      "use": "Hands-on-Desk, P05-02"
+    },
+    {
+      "file": "assets/chapter01/v2/vannon-desk-silhouette.png",
+      "derivedFrom": "assets/chapter01/v2/vannon-desk-cutout.png",
+      "method": "alpha silhouette fill",
+      "use": "Silhouette, P05-09"
+    },
+    {
+      "file": "assets/chapter01/v2/vannon-street-silhouette.png",
+      "derivedFrom": "assets/chapter01/v2/vannon-street-cutout.png",
+      "method": "alpha silhouette fill",
+      "use": "Silhouette, Bibliothek"
+    }
+  ],
+  "castSources": [
+    {
+      "id": "shinon-cutout",
+      "file": "assets/cutouts-webtoon/shinon.png",
+      "source": "assets/portraits/shinon.jpg",
+      "use": "P00-02, P00-05"
+    },
+    {
+      "id": "lhytaria-cutout",
+      "file": "assets/cutouts-webtoon/lhytaria.png",
+      "source": "assets/portraits/lhytaria.jpg",
+      "use": "P00-03, P00-05"
+    },
+    {
+      "id": "lillith-cutout",
+      "file": "assets/cutouts-webtoon/lillith.png",
+      "source": "assets/portraits/lillith.jpg",
+      "use": "P00-04, P00-05, P00-06"
+    }
+  ],
+  "referenceLock": {
+    "hair": "dunkelbraun, unordentlich",
+    "eyes": "Amber",
+    "face": "Stoppeln",
+    "headphones": "schwarz, um den Hals",
+    "jacket": "braune Techwear"
+  }
+}

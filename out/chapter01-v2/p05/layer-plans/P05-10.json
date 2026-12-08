@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "group": "v2",
+  "legacy": false,
+  "scene": "P05-V2",
+  "panelId": "P05-10",
+  "width": 1080,
+  "height": 1180,
+  "direction": {
+    "emotion": {
+      "from": "neugierig",
+      "to": "wachsam",
+      "intensity": 0.5
+    },
+    "acting": {
+      "vannon": {
+        "pose": "standing, going",
+        "gesture": "eine Hand an der Tür",
+        "gaze": "zur Treppe",
+        "movement": "aus dem Raum"
+      },
+      "shinon": {
+        "presence": "off-frame terminal",
+        "pulse": "idle"
+      }
+    },
+    "camera": {
+      "distance": "medium wide",
+      "angle": "leicht tief",
+      "lens": "35mm",
+      "perspective": "Türrahmen als Übergang",
+      "focus": "Vannon und Treppe"
+    },
+    "composition": {
+      "anchor": "Vannon links, Treppe rechts",
+      "negativeSpace": "oberes Drittel",
+      "eyeline": "Vannon -> Treppe",
+      "rule": "Der Ausgang ist sichtbar, die Antwort nicht"
+    },
+    "continuity": {
+      "time": "03:05",
+      "location": "Werkstatt / Tür",
+      "jacket": "braune Techwear",
+      "headphones": "um den Hals",
+      "props": [
+        "Tür",
+        "Treppe"
+      ],
+      "state": "Vannon steht auf"
+    },
+    "assets": {
+      "background": "assets/chapter01/stairwell.jpg",
+      "characters": [
+        "assets/chapter01/v2/vannon-street-bust.png"
+      ],
+      "props": [
+        "Tür"
+      ]
+    },
+    "cast": [
+      "assets/chapter01/v2/vannon-street-bust.png"
+    ],
+    "transition": {
+      "to": "P06-01",
+      "change": "Die Treppe übernimmt; die Werkstatt bleibt als Nachbild."
+    }
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "type": "image",
+      "src": "assets/chapter01/stairwell.jpg",
+      "focus": [
+        0.5,
+        0.48
+      ],
+      "zoom": 1.1,
+      "intent": "Treppenhaus als nächste Welt"
+    },
+    {
+      "id": "vannon",
+      "type": "cutout",
+      "src": "assets/chapter01/v2/vannon-street-bust.png",
+      "rect": {
+        "x": 0.01,
+        "y": 0.3,
+        "w": 0.42,
+        "h": 0.62
+      },
+      "anchor": "bottom",
+      "tint": "#38bdf8",
+      "tintAlpha": 0.08,
+      "opacity": 0.9,
+      "intent": "Vannon als Übergangsfigur"
+    },
+    {
+      "id": "door-light",
+      "type": "linear",
+      "x0": 0.8,
+      "y0": 0,
+      "x1": 0.2,
+      "y1": 1,
+      "stops": [
+        {
+          "at": 0,
+          "color": "#ff9d2e",
+          "alpha": 0.12
+        },
+        {
+          "at": 1,
+          "color": "#05080f",
+          "alpha": 0.56
+        }
+      ],
+      "intent": "Türlicht als Richtung"
+    },
+    {
+      "id": "glow",
+      "type": "glow",
+      "x": 0.18,
+      "y": 0.55,
+      "radius": 0.32,
+      "color": "#38bdf8",
+      "alpha": 0.12,
+      "intent": "Terminal leuchtet hinter ihm"
+    },
+    {
+      "id": "camera-angle",
+      "type": "camera",
+      "angle": "leicht tief",
+      "mode": "low",
+      "strength": 0.45,
+      "band": 0.12,
+      "color": "#02070d",
+      "lineColor": "#38bdf8",
+      "foreground": true,
+      "intent": "Leicht tiefe Kamera: Treppenkante als Vordergrund, Fluchtlinien nach oben"
+    },
+    {
+      "id": "vignette",
+      "type": "vignette",
+      "strength": 0.46,
+      "intent": "Übergang rahmen"
+    },
+    {
+      "id": "grain",
+      "type": "grain",
+      "strength": 0.15,
+      "seed": "P05-10",
+      "intent": "Materialkorn"
+    },
+    {
+      "id": "text-scene-label",
+      "type": "text",
+      "subtype": "sceneLabel",
+      "z": 1000,
+      "data": {
+        "id": "05",
+        "time": "03:05",
+        "location": "WERKSTATT / TÜR"
+      },
+      "intent": "Scene-Label als Text-Layer",
+      "render": true,
+      "bakedIntoPlate": false
+    },
+    {
+      "id": "text-caption",
+      "type": "text",
+      "subtype": "caption",
+      "z": 1001,
+      "data": {
+        "text": "03:05. Der Name kommt später.",
+        "pos": "top"
+      },
+      "intent": "Caption als Text-Layer",
+      "render": true,
+      "bakedIntoPlate": false
+    }
+  ]
+}

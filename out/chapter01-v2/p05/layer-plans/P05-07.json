@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "group": "v2",
+  "legacy": false,
+  "scene": "P05-V2",
+  "panelId": "P05-07",
+  "width": 1080,
+  "height": 780,
+  "direction": {
+    "emotion": {
+      "from": "skeptisch",
+      "to": "erkannt",
+      "intensity": 0.95
+    },
+    "acting": {
+      "vannon": {
+        "pose": "extreme close-up",
+        "gesture": "keine",
+        "gaze": "durch das Terminal hindurch",
+        "movement": "Stillstand"
+      },
+      "shinon": {
+        "presence": "off-frame",
+        "pulse": "silent"
+      }
+    },
+    "camera": {
+      "distance": "extreme close-up",
+      "angle": "frontal",
+      "lens": "100mm",
+      "perspective": "Augen und Monitorreflex",
+      "focus": "Amber-Augen"
+    },
+    "composition": {
+      "anchor": "Augen im oberen Drittel",
+      "negativeSpace": "untere Hälfte für Reflexe",
+      "eyeline": "direkt",
+      "rule": "Ein Gesicht, keine Ablenkung"
+    },
+    "continuity": {
+      "time": "03:02",
+      "location": "Werkstatt",
+      "jacket": "nicht sichtbar",
+      "headphones": "nicht sichtbar",
+      "props": [
+        "Monitorreflex"
+      ],
+      "state": "Vannon still"
+    },
+    "assets": {
+      "background": "assets/chapter01/workshop-wide.jpg",
+      "characters": [
+        "assets/chapter01/v2/vannon-face-downcast.png"
+      ],
+      "props": [
+        "Monitorreflex"
+      ]
+    },
+    "cast": [
+      "assets/chapter01/v2/vannon-face-downcast.png"
+    ],
+    "transition": {
+      "to": "P05-08",
+      "change": "Schnitt auf den leeren Raum; der Höhepunkt bekommt Luft."
+    }
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "type": "image",
+      "src": "assets/chapter01/workshop-wide.jpg",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "zoom": 1.7,
+      "intent": "dunkler Grund, fast abstrakt"
+    },
+    {
+      "id": "vannon",
+      "type": "cutout",
+      "src": "assets/chapter01/v2/vannon-face-downcast.png",
+      "rect": {
+        "x": 0.06,
+        "y": -0.02,
+        "w": 0.9,
+        "h": 1.02
+      },
+      "anchor": "center",
+      "tint": "#38bdf8",
+      "tintAlpha": 0.1,
+      "intent": "Gesicht als alleinige Information"
+    },
+    {
+      "id": "split-left",
+      "type": "linear",
+      "x0": 0,
+      "y0": 0,
+      "x1": 0.6,
+      "y1": 1,
+      "stops": [
+        {
+          "at": 0,
+          "color": "#38bdf8",
+          "alpha": 0.16
+        },
+        {
+          "at": 1,
+          "color": "#05080f",
+          "alpha": 0.52
+        }
+      ],
+      "intent": "kaltes Terminallicht links"
+    },
+    {
+      "id": "split-right",
+      "type": "glow",
+      "x": 0.9,
+      "y": 0.3,
+      "radius": 0.3,
+      "color": "#ff9d2e",
+      "alpha": 0.2,
+      "intent": "warmes Restlicht rechts"
+    },
+    {
+      "id": "scanlines",
+      "type": "scanlines",
+      "step": 9,
+      "alpha": 0.035,
+      "color": "#38bdf8",
+      "intent": "Reflexion auf der Haut"
+    },
+    {
+      "id": "vignette",
+      "type": "vignette",
+      "strength": 0.3,
+      "intent": "Gesicht halten"
+    },
+    {
+      "id": "grain",
+      "type": "grain",
+      "strength": 0.12,
+      "seed": "P05-07",
+      "intent": "Materialkorn"
+    },
+    {
+      "id": "text-caption",
+      "type": "text",
+      "subtype": "caption",
+      "z": 1000,
+      "data": {
+        "text": "Die Frage ist keine Frage.",
+        "pos": "bottom"
+      },
+      "intent": "Caption als Text-Layer",
+      "render": true,
+      "bakedIntoPlate": false
+    }
+  ]
+}

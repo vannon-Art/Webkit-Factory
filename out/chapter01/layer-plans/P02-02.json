@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "group": "v1",
+  "panelId": "P02-02",
+  "width": 1080,
+  "height": 850,
+  "legacy": true,
+  "sourcePlate": "out/chapter01/pages/07-p02-02.jpg",
+  "direction": {
+    "legacy": true,
+    "scene": "02",
+    "time": "02:17 – 03:12",
+    "location": null,
+    "bakedOnly": true
+  },
+  "layers": [
+    {
+      "id": "plate",
+      "type": "plate",
+      "src": "out/chapter01/pages/07-p02-02.jpg",
+      "z": -1000,
+      "intent": "V1-Rasterbasis; keine semantische Figur/kein semantischer Hintergrund"
+    },
+    {
+      "id": "text-caption",
+      "type": "text",
+      "subtype": "caption",
+      "z": 1000,
+      "data": {
+        "text": "REPAIR. Seit Jahren dasselbe Flackern.",
+        "pos": "top"
+      },
+      "intent": "Caption als Text-Layer",
+      "render": false,
+      "bakedIntoPlate": true
+    },
+    {
+      "id": "text-sfx-1",
+      "type": "text",
+      "subtype": "sfx",
+      "z": 1001,
+      "sfx": [
+        {
+          "text": "SUMM.",
+          "x": 0.24,
+          "y": 0.18,
+          "size": 48,
+          "rotate": -3,
+          "color": "#ff3d5a"
+        }
+      ],
+      "intent": "SFX als Text-Layer",
+      "render": false,
+      "bakedIntoPlate": true
+    },
+    {
+      "id": "overlay-sign",
+      "type": "overlay",
+      "subtype": "sign",
+      "z": 950,
+      "render": false,
+      "bakedIntoPlate": true,
+      "data": {
+        "overlay": "sign"
+      },
+      "intent": "V1-Overlay; im Plate eingebrannt"
+    }
+  ]
+}

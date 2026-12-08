@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "group": "v1",
+  "panelId": "P07-04",
+  "width": 1080,
+  "height": 750,
+  "legacy": true,
+  "sourcePlate": "out/chapter01/pages/41-p07-04.jpg",
+  "direction": {
+    "legacy": true,
+    "scene": "07",
+    "time": "02:17 – 03:12",
+    "location": null,
+    "bakedOnly": true
+  },
+  "layers": [
+    {
+      "id": "plate",
+      "type": "plate",
+      "src": "out/chapter01/pages/41-p07-04.jpg",
+      "z": -1000,
+      "intent": "V1-Rasterbasis; keine semantische Figur/kein semantischer Hintergrund"
+    },
+    {
+      "id": "text-caption",
+      "type": "text",
+      "subtype": "caption",
+      "z": 1000,
+      "data": {
+        "text": "Eine Zelle stirbt. Drei neue entstehen. Eine stabile Struktur bricht auseinander.",
+        "pos": "top"
+      },
+      "intent": "Caption als Text-Layer",
+      "render": false,
+      "bakedIntoPlate": true
+    },
+    {
+      "id": "overlay-game",
+      "type": "overlay",
+      "subtype": "game",
+      "z": 951,
+      "render": false,
+      "bakedIntoPlate": true,
+      "data": {
+        "game": {
+          "step": 80,
+          "seed": "glider",
+          "label": "LIVE / GENERATION 080"
+        }
+      },
+      "intent": "V1-game-Overlay; im Plate eingebrannt"
+    }
+  ]
+}

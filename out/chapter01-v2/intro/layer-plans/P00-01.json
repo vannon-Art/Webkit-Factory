@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "group": "v2",
+  "legacy": false,
+  "scene": "P00-INTRO-V2",
+  "panelId": "P00-01",
+  "width": 1080,
+  "height": 1180,
+  "direction": {
+    "emotion": {
+      "from": "erschöpft",
+      "to": "wach",
+      "intensity": 0.3
+    },
+    "acting": {
+      "vannon": {
+        "pose": "sit",
+        "gesture": "Hände auf dem Tisch",
+        "gaze": "Monitor",
+        "movement": "keine"
+      },
+      "shinon": {
+        "presence": "terminal",
+        "pulse": "idle"
+      }
+    },
+    "camera": {
+      "distance": "wide",
+      "angle": "leicht erhöht",
+      "lens": "24mm",
+      "perspective": "raumfüllend",
+      "focus": "Werkstatt und Terminal"
+    },
+    "composition": {
+      "anchor": "Vannon links, Terminal rechts",
+      "negativeSpace": "oberes Drittel",
+      "eyeline": "Vannon -> Terminal",
+      "rule": "Der Raum bleibt größer als die Figur"
+    },
+    "continuity": {
+      "time": "02:17",
+      "location": "Werkstatt",
+      "jacket": "braune Techwear",
+      "headphones": "um den Hals",
+      "props": [
+        "Terminal",
+        "drei Becher"
+      ],
+      "weather": "Regen draußen"
+    },
+    "assets": {
+      "background": "assets/chapter01/workshop-vertical.jpg",
+      "characters": [
+        "assets/chapter01/v2/vannon-desk-bust.png"
+      ],
+      "props": [
+        "Terminal"
+      ]
+    },
+    "cast": [
+      "assets/chapter01/v2/vannon-desk-bust.png"
+    ],
+    "transition": {
+      "to": "P00-02",
+      "change": "Vannon öffnet die Sitzung; der erste Agent wird sichtbar."
+    }
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "type": "image",
+      "src": "assets/chapter01/workshop-vertical.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "zoom": 1.04,
+      "intent": "Werkstatt als Enge und Kontext"
+    },
+    {
+      "id": "camera-angle",
+      "type": "camera",
+      "angle": "leicht erhöht",
+      "mode": "high",
+      "strength": 0.5,
+      "color": "#02070d",
+      "lineColor": "#38bdf8",
+      "vanishY": 0.44,
+      "intent": "Erhöhte Kamera: Bodenfläche und Fluchtlinien liegen sichtbar unter der Figur"
+    },
+    {
+      "id": "vannon",
+      "type": "cutout",
+      "src": "assets/chapter01/v2/vannon-desk-bust.png",
+      "rect": {
+        "x": 0.02,
+        "y": 0.38,
+        "w": 0.3,
+        "h": 0.5
+      },
+      "anchor": "bottom",
+      "opacity": 0.98,
+      "tint": "#ff9d2e",
+      "tintAlpha": 0.04,
+      "intent": "Vannon als Figur im Raum, nicht als Porträt"
+    },
+    {
+      "id": "terminal",
+      "type": "terminal",
+      "rect": {
+        "x": 0.58,
+        "y": 0.2,
+        "w": 0.38,
+        "h": 0.38
+      },
+      "title": "SESSION 000 / READ-ONLY",
+      "lines": [
+        "cast: 4 / 4",
+        "status: unangefordert"
+      ],
+      "color": "#38bdf8",
+      "cursor": true,
+      "intent": "Das Terminal ist die zweite Präsenz im leeren Raum"
+    },
+    {
+      "id": "terminal-glow",
+      "type": "glow",
+      "x": 0.76,
+      "y": 0.45,
+      "radius": 0.4,
+      "color": "#38bdf8",
+      "alpha": 0.16,
+      "intent": "Terminallicht auf dem Tisch"
+    },
+    {
+      "id": "rain",
+      "type": "rain",
+      "strength": 0.28,
+      "seed": "P00-01",
+      "intent": "Regen hinter dem Fenster, kein Dekorationseffekt"
+    },
+    {
+      "id": "vignette",
+      "type": "vignette",
+      "strength": 0.44,
+      "intent": "Fokus auf Vannon und Terminal"
+    },
+    {
+      "id": "grain",
+      "type": "grain",
+      "strength": 0.15,
+      "seed": "P00-01",
+      "intent": "Materialkorn"
+    },
+    {
+      "id": "text-scene-label",
+      "type": "text",
+      "subtype": "sceneLabel",
+      "z": 1000,
+      "data": {
+        "id": "00",
+        "time": "02:17",
+        "location": "WERKSTATT / SESSION ZERO"
+      },
+      "intent": "Scene-Label als Text-Layer",
+      "render": true,
+      "bakedIntoPlate": false
+    },
+    {
+      "id": "text-caption",
+      "type": "text",
+      "subtype": "caption",
+      "z": 1001,
+      "data": {
+        "text": "02:17. Die Stadt schläft nicht. Vannon auch nicht.",
+        "pos": "top"
+      },
+      "intent": "Caption als Text-Layer",
+      "render": true,
+      "bakedIntoPlate": false
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "group": "v1",
+  "panelId": "P08-01",
+  "width": 1080,
+  "height": 900,
+  "legacy": true,
+  "sourcePlate": "out/chapter01/pages/44-p08-01.jpg",
+  "direction": {
+    "legacy": true,
+    "scene": "08",
+    "time": "03:12",
+    "location": "UNTERGESCHOSS",
+    "bakedOnly": true
+  },
+  "layers": [
+    {
+      "id": "plate",
+      "type": "plate",
+      "src": "out/chapter01/pages/44-p08-01.jpg",
+      "z": -1000,
+      "intent": "V1-Rasterbasis; keine semantische Figur/kein semantischer Hintergrund"
+    },
+    {
+      "id": "text-scene-label",
+      "type": "text",
+      "subtype": "sceneLabel",
+      "z": 1000,
+      "data": {
+        "id": "08",
+        "time": "03:12",
+        "location": "UNTERGESCHOSS"
+      },
+      "intent": "Scene-Label als Text-Layer",
+      "render": false,
+      "bakedIntoPlate": true
+    },
+    {
+      "id": "text-caption",
+      "type": "text",
+      "subtype": "caption",
+      "z": 1001,
+      "data": {
+        "text": "Konfigurationsdatei.",
+        "pos": "top"
+      },
+      "intent": "Caption als Text-Layer",
+      "render": false,
+      "bakedIntoPlate": true
+    },
+    {
+      "id": "text-dialogue",
+      "type": "text",
+      "subtype": "dialogue",
+      "z": 1002,
+      "lines": [
+        {
+          "speaker": "vannon",
+          "text": "Hast du das geschrieben?",
+          "side": "left"
+        },
+        {
+          "speaker": "shinon",
+          "text": "Nein.",
+          "side": "right"
+        },
+        {
+          "speaker": "vannon",
+          "text": "Dann war ich das.",
+          "side": "left"
+        },
+        {
+          "speaker": "shinon",
+          "text": "Möglich.",
+          "side": "right"
+        }
+      ],
+      "intent": "Sprechblasen als Text-Layer",
+      "render": false,
+      "bakedIntoPlate": true
+    },
+    {
+      "id": "overlay-terminal",
+      "type": "overlay",
+      "subtype": "terminal",
+      "z": 951,
+      "render": false,
+      "bakedIntoPlate": true,
+      "data": {
+        "terminal": {
+          "title": "factory.seed",
+          "lines": [
+            {
+              "text": "factory.seed = \"living-system\"",
+              "tone": "code"
+            }
+          ],
+          "cursor": true
+        }
+      },
+      "intent": "V1-terminal-Overlay; im Plate eingebrannt"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "group": "v2",
+  "legacy": false,
+  "scene": "P00-INTRO-V2",
+  "panelId": "P00-06",
+  "width": 1080,
+  "height": 880,
+  "direction": {
+    "emotion": {
+      "from": "amüsiert",
+      "to": "herausfordernd",
+      "intensity": 0.96
+    },
+    "acting": {
+      "vannon": {
+        "pose": "sit, far left, off-focus",
+        "gesture": "Hand auf dem Trackpad",
+        "gaze": "zu Lillith",
+        "movement": "keine"
+      },
+      "shinon": {
+        "presence": "off-frame",
+        "pulse": "silent"
+      },
+      "lhytaria": {
+        "presence": "off-frame",
+        "pulse": "silent"
+      },
+      "lillith": {
+        "presence": "close-up, right",
+        "pose": "lean forward",
+        "gesture": "Hand am Kinn",
+        "gaze": "direkt"
+      }
+    },
+    "camera": {
+      "distance": "medium close-up",
+      "angle": "Untersicht",
+      "lens": "28mm",
+      "perspective": "Lillith über dem Tisch",
+      "focus": "Lilliths Augen"
+    },
+    "composition": {
+      "anchor": "Lillith rechts, Vannon klein links unten",
+      "negativeSpace": "Magenta über dem Tisch",
+      "eyeline": "Lillith -> Vannon",
+      "rule": "Lillith dominiert das Bild, aber nicht die Entscheidung"
+    },
+    "continuity": {
+      "time": "02:17",
+      "location": "Werkstatt / Gegenlicht",
+      "jacket": "braune Techwear bei Vannon",
+      "headphones": "um den Hals",
+      "props": [
+        "Terminal",
+        "Stuhl"
+      ],
+      "state": "Lillith lehnt sich vor"
+    },
+    "assets": {
+      "background": "assets/chapter01/backstreet.jpg",
+      "characters": [
+        "assets/cutouts-webtoon/lillith.png",
+        "assets/chapter01/v2/vannon-desk-bust.png"
+      ],
+      "props": [
+        "Terminal"
+      ]
+    },
+    "cast": [
+      "assets/cutouts-webtoon/lillith.png",
+      "assets/chapter01/v2/vannon-desk-bust.png"
+    ],
+    "transition": {
+      "to": "P00-07",
+      "change": "Schnitt auf Vannons Gesicht; die Antwort wird zur Regel."
+    }
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "type": "image",
+      "src": "assets/chapter01/backstreet.jpg",
+      "focus": [
+        0.5,
+        0.38
+      ],
+      "zoom": 1.45,
+      "intent": "Regenstraße als aufgelöster Hintergrund"
+    },
+    {
+      "id": "vannon",
+      "type": "cutout",
+      "src": "assets/chapter01/v2/vannon-desk-bust.png",
+      "rect": {
+        "x": -0.08,
+        "y": 0.46,
+        "w": 0.28,
+        "h": 0.5
+      },
+      "anchor": "bottom",
+      "opacity": 0.82,
+      "intent": "Vannon als kleine Figur am unteren Rand"
+    },
+    {
+      "id": "lillith",
+      "type": "cutout",
+      "src": "assets/cutouts-webtoon/lillith.png",
+      "rect": {
+        "x": 0.18,
+        "y": -0.08,
+        "w": 0.86,
+        "h": 1.12
+      },
+      "anchor": "center",
+      "opacity": 1,
+      "tint": "#e879f9",
+      "tintAlpha": 0.12,
+      "intent": "Lillith als Figur im Zentrum des Angriffs"
+    },
+    {
+      "id": "magenta-glow",
+      "type": "glow",
+      "x": 0.62,
+      "y": 0.34,
+      "radius": 0.48,
+      "color": "#e879f9",
+      "alpha": 0.24,
+      "intent": "Magenta Licht als Druck"
+    },
+    {
+      "id": "camera-angle",
+      "type": "camera",
+      "angle": "Untersicht",
+      "mode": "low",
+      "strength": 1,
+      "band": 0.28,
+      "color": "#02070d",
+      "lineColor": "#e879f9",
+      "foreground": true,
+      "pillar": true,
+      "pillarSide": "left",
+      "pillarWidth": 0.08,
+      "pillarTop": 0.48,
+      "intent": "Untersicht: Vordergrundkante unten, Foreground-Rahmen links, Lillith ragt über Vannon"
+    },
+    {
+      "id": "scanlines",
+      "type": "scanlines",
+      "step": 7,
+      "alpha": 0.04,
+      "color": "#e879f9",
+      "intent": "Projektionsreflex"
+    },
+    {
+      "id": "vignette",
+      "type": "vignette",
+      "strength": 0.4,
+      "intent": "Lilliths Gesicht halten"
+    },
+    {
+      "id": "grain",
+      "type": "grain",
+      "strength": 0.16,
+      "seed": "P00-06",
+      "intent": "Materialkorn"
+    },
+    {
+      "id": "text-dialogue",
+      "type": "text",
+      "subtype": "dialogue",
+      "z": 1000,
+      "lines": [
+        {
+          "speaker": "lillith",
+          "text": "Das ist kein Intro. Das ist ein Casting.",
+          "side": "right"
+        },
+        {
+          "speaker": "vannon",
+          "text": "Noch. Bis einer von euch etwas kaputt macht.",
+          "side": "left"
+        }
+      ],
+      "intent": "Sprechblasen als Text-Layer",
+      "render": true,
+      "bakedIntoPlate": false
+    }
+  ]
+}

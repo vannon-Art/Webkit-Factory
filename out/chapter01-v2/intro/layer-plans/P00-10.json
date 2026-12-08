@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "group": "v2",
+  "legacy": false,
+  "scene": "P00-INTRO-V2",
+  "panelId": "P00-10",
+  "width": 1080,
+  "height": 1080,
+  "direction": {
+    "emotion": {
+      "from": "wachsam",
+      "to": "bereit",
+      "intensity": 0.52
+    },
+    "acting": {
+      "vannon": {
+        "pose": "off-frame",
+        "gesture": "keine",
+        "gaze": "nicht im Bild",
+        "movement": "keine"
+      },
+      "shinon": {
+        "presence": "terminal",
+        "pulse": "idle"
+      },
+      "lhytaria": {
+        "presence": "terminal",
+        "pulse": "idle"
+      },
+      "lillith": {
+        "presence": "terminal",
+        "pulse": "idle"
+      }
+    },
+    "camera": {
+      "distance": "wide",
+      "angle": "frontal",
+      "lens": "35mm",
+      "perspective": "Titelkarte",
+      "focus": "Kapiteltitel"
+    },
+    "composition": {
+      "anchor": "Titel zentriert, Stadt dahinter",
+      "negativeSpace": "oberes und unteres Drittel",
+      "eyeline": "keine",
+      "rule": "Die Titelkarte ist ein Versprechen, keine Zusammenfassung"
+    },
+    "continuity": {
+      "time": "02:18",
+      "location": "New Paradigm City",
+      "jacket": "nicht sichtbar",
+      "headphones": "nicht sichtbar",
+      "props": [
+        "Titelkarte"
+      ],
+      "state": "Kapitel beginnt"
+    },
+    "assets": {
+      "background": "assets/chapter01/city-normal.jpg",
+      "characters": [],
+      "props": [
+        "Titelkarte"
+      ]
+    },
+    "cast": [],
+    "transition": {
+      "to": "P01-01",
+      "change": "Die Titelkarte übergibt an Kapitel 01; die Werkstatt bleibt als Nachbild."
+    }
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "type": "image",
+      "src": "assets/chapter01/city-normal.jpg",
+      "focus": [
+        0.5,
+        0.35
+      ],
+      "zoom": 1.05,
+      "intent": "Stadt als Titelgrund"
+    },
+    {
+      "id": "city-darken",
+      "type": "linear",
+      "x0": 0,
+      "y0": 0,
+      "x1": 0,
+      "y1": 1,
+      "stops": [
+        {
+          "at": 0,
+          "color": "#05080f",
+          "alpha": 0.25
+        },
+        {
+          "at": 1,
+          "color": "#05080f",
+          "alpha": 0.8
+        }
+      ],
+      "intent": "Titel lesbar halten"
+    },
+    {
+      "id": "terminal",
+      "type": "terminal",
+      "rect": {
+        "x": 0.06,
+        "y": 0.16,
+        "w": 0.88,
+        "h": 0.46
+      },
+      "title": "KAPITEL 01",
+      "big": "EIN MUSTER NAMENS ZUFALL",
+      "sub": "DIE ERSTE ÜBERGABE",
+      "lines": [
+        "VANNON / SHINON / LHYTARIA / LILLITH",
+        "NICHTS GILT, BIS ES GETESTET IST."
+      ],
+      "color": "#f4efe3",
+      "cursor": false,
+      "intent": "Kapiteltitel und alle vier Namen"
+    },
+    {
+      "id": "cast-names",
+      "type": "terminal",
+      "rect": {
+        "x": 0.06,
+        "y": 0.68,
+        "w": 0.88,
+        "h": 0.1
+      },
+      "title": "CAST / VANNON · SHINON · LHYTARIA · LILLITH",
+      "lines": [
+        "NICHTS GILT, BIS ES GETESTET IST."
+      ],
+      "color": "#f4efe3",
+      "cursor": false,
+      "compact": true,
+      "intent": "Alle vier Namen bleiben auf der Titelkarte sichtbar"
+    },
+    {
+      "id": "glow",
+      "type": "glow",
+      "x": 0.5,
+      "y": 0.38,
+      "radius": 0.46,
+      "color": "#38bdf8",
+      "alpha": 0.14,
+      "intent": "kaltes Titel Licht"
+    },
+    {
+      "id": "rain",
+      "type": "rain",
+      "strength": 0.2,
+      "seed": "P00-10",
+      "intent": "Regen als Weltkontinuität"
+    },
+    {
+      "id": "vignette",
+      "type": "vignette",
+      "strength": 0.5,
+      "intent": "Titelkarte rahmen"
+    },
+    {
+      "id": "grain",
+      "type": "grain",
+      "strength": 0.15,
+      "seed": "P00-10",
+      "intent": "Materialkorn"
+    }
+  ]
+}
