@@ -2,7 +2,7 @@
 // images: seeded line work and a cutout-masked rim light stay deterministic
 // on CPU and can be re-composed from the serialized layer plan.
 import { createCanvas } from '@napi-rs/canvas';
-import { mulberry32, hashString } from '../../webtoon/shuffle.mjs';
+import { mulberry32, hashString } from './random.mjs';
 import { loadCast, findVariant } from './cast.mjs';
 
 export const EFFECT_MODES = new Set(['speedlines', 'wind', 'bulb', 'rim']);

@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { PDFDocument } from 'pdf-lib';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
-import { hashString, mulberry32 } from '../webtoon/shuffle.mjs';
+import { hashString, mulberry32 } from './v2/random.mjs';
 
 export const ROOT = path.resolve(import.meta.dirname, '..');
 export const POST_VERSION = '1.0.0';

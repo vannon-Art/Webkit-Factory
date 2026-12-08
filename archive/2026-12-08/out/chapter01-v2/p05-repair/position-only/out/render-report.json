@@ -1,0 +1,94 @@
+{
+  "renderer": "2.1.0",
+  "contract": "out/chapter01-v2/p05-repair/position-only/scene.json",
+  "out": "out/chapter01-v2/p05-repair/position-only/out",
+  "changed": true,
+  "only": [],
+  "force": false,
+  "rendered": [
+    {
+      "id": "P05-06",
+      "file": "pages/05-p05-06.jpg",
+      "height": 860,
+      "ms": 504
+    }
+  ],
+  "skipped": [
+    "P05-01",
+    "P05-02",
+    "P05-03",
+    "P05-04",
+    "P05-05",
+    "P05-07",
+    "P05-08",
+    "P05-09",
+    "P05-10"
+  ],
+  "ms": 506,
+  "validation": {
+    "ok": true,
+    "warnings": [],
+    "metrics": {
+      "panels": 10,
+      "rhythm": {
+        "establishing": 1,
+        "interaction": 2,
+        "reaction": 2,
+        "rest": 2,
+        "action": 1,
+        "peak": 1,
+        "transition": 1
+      },
+      "distances": [
+        "wide",
+        "medium",
+        "close-up",
+        "medium wide",
+        "insert",
+        "medium close-up",
+        "extreme close-up",
+        "over-the-shoulder"
+      ],
+      "angles": [
+        "leicht erhöht",
+        "Augenhöhe",
+        "leicht seitlich",
+        "frontal",
+        "Untersicht",
+        "leicht tief"
+      ],
+      "reactions": [
+        "P05-03",
+        "P05-06"
+      ],
+      "rest": [
+        "P05-04",
+        "P05-08"
+      ],
+      "visualAction": [
+        "P05-05"
+      ],
+      "transition": [
+        "P05-10"
+      ],
+      "compositionVariants": 10,
+      "backgrounds": {
+        "assets/chapter01/workshop-vertical.jpg": 5,
+        "assets/chapter01/workshop-wide.jpg": 4,
+        "assets/chapter01/stairwell.jpg": 1
+      }
+    },
+    "coverage": {
+      "establishing": true,
+      "interaction": true,
+      "reactions": true,
+      "perspective": true,
+      "closeUp": true,
+      "visualAction": true,
+      "peak": true,
+      "rest": true,
+      "transition": true
+    }
+  },
+  "pdf": null
+}

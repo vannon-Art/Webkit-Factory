@@ -1,0 +1,177 @@
+{
+  "format": "agent-factory.abnahme/1",
+  "generatedAt": "2026-12-08T22:22:37.850Z",
+  "source": "chapter01/v2/scene-abnahme-*.json",
+  "status": "PASS",
+  "scenes": [
+    {
+      "id": "artwork",
+      "contract": "chapter01/v2/scene-abnahme-artwork.json",
+      "title": "Die Stadt schläft nicht",
+      "width": 1600,
+      "panels": 1,
+      "dialogueLines": 0
+    },
+    {
+      "id": "action",
+      "contract": "chapter01/v2/scene-abnahme-action.json",
+      "title": "Fünf Panel, ein Bruch",
+      "width": 1080,
+      "panels": 5,
+      "dialogueLines": 2
+    },
+    {
+      "id": "dialogue",
+      "contract": "chapter01/v2/scene-abnahme-dialogue.json",
+      "title": "Das ist nicht dasselbe",
+      "width": 1080,
+      "panels": 1,
+      "dialogueLines": 4
+    }
+  ],
+  "cast": {
+    "characters": 4,
+    "variants": 12,
+    "perCharacter": {
+      "vannon": 3,
+      "shinon": 3,
+      "lhytaria": 3,
+      "lillith": 3
+    },
+    "slots": [
+      "establishing",
+      "action",
+      "dialogue"
+    ]
+  },
+  "pages": [
+    {
+      "id": "ABN-ART-01",
+      "file": "pages/00-artwork-hd.jpg",
+      "width": 1600,
+      "height": 2200,
+      "hash": "6f9b8d0bc495b2852f94f4023194cb94b4227d0e6dc0c1f29c4e226951fc7dc0",
+      "sourceHash": "e45a4bdd12d42761d01eb2f706331672b39ba5720bd0164d6c77c4586d15aab9",
+      "meanAbsDiff": 6.439,
+      "maxDelta": 58,
+      "changedPixels": 3442386
+    },
+    {
+      "id": "ABN-ACT-01",
+      "file": "pages/01-action-01.jpg",
+      "width": 1080,
+      "height": 1000,
+      "hash": "6de7e1ac025f9316a6037aed7dadc0ba218a7c366b0500a17320406f6a610561",
+      "sourceHash": "e0de82140eb659653754273018e912f840e9ea846cb5b187addca93d6011ea54",
+      "meanAbsDiff": 7.019,
+      "maxDelta": 64,
+      "changedPixels": 1041924
+    },
+    {
+      "id": "ABN-ACT-02",
+      "file": "pages/01-action-02.jpg",
+      "width": 1080,
+      "height": 800,
+      "hash": "d12c20adff4d269a6a1a9efc571ed588562d2adacbffcbc8c15a3a6fae02186b",
+      "sourceHash": "623acf4986363114b346b5490645a1c8ffb4d17fb92e958eedf661cc9dddab40",
+      "meanAbsDiff": 6.76,
+      "maxDelta": 66,
+      "changedPixels": 831639
+    },
+    {
+      "id": "ABN-ACT-03",
+      "file": "pages/01-action-03.jpg",
+      "width": 1080,
+      "height": 760,
+      "hash": "ee5b13477c78526f773e1c89c33fa06c09a75035a20e6a9998c26ad35d485a54",
+      "sourceHash": "3a94aee7a33df2c11f62a1ffeb9c699ba6abf4845d7be326e8b1b9dc3b17b26e",
+      "meanAbsDiff": 6.178,
+      "maxDelta": 56,
+      "changedPixels": 780021
+    },
+    {
+      "id": "ABN-ACT-04",
+      "file": "pages/01-action-04.jpg",
+      "width": 1080,
+      "height": 820,
+      "hash": "453eb7322276f1ed58a7af946c576bf4ea7b75c1bb60e0175c3fd342c6ee0e70",
+      "sourceHash": "1c294b9222a332e5e16c399ba61ba6ac86853cf0f4dfa3051e24f0aa243fdd82",
+      "meanAbsDiff": 6.871,
+      "maxDelta": 65,
+      "changedPixels": 856053
+    },
+    {
+      "id": "ABN-ACT-05",
+      "file": "pages/01-action-05.jpg",
+      "width": 1080,
+      "height": 1100,
+      "hash": "e131a2465b6bf2705962ba8e84a4c36ed5842d4d803c1ff4b956ea41a14a0257",
+      "sourceHash": "d949020457c0e9c13d92e5e84dbb7d729c2f3396cbbcdd916939393a7e088b8f",
+      "meanAbsDiff": 6.962,
+      "maxDelta": 69,
+      "changedPixels": 1146435
+    },
+    {
+      "id": "ABN-DLG-01",
+      "file": "pages/06-dialogue.jpg",
+      "width": 1080,
+      "height": 1600,
+      "hash": "4fb8d42d80f58b161788645f2fa3ce02ead4caff7e4ec696981200266af98736",
+      "sourceHash": "ffa2c39c5e7049d58011cf8868a44c0644265bf142be5f2c3878ccbe55afb96d",
+      "meanAbsDiff": 6.302,
+      "maxDelta": 65,
+      "changedPixels": 1640426
+    }
+  ],
+  "post": {
+    "summary": {
+      "total": 7,
+      "changed": 7,
+      "unchanged": 0,
+      "sourceUnchanged": true,
+      "dimensionsPreserved": true,
+      "allChanged": true,
+      "meanAbsDiff": 6.647,
+      "maxDelta": 69
+    },
+    "checks": {
+      "sourceManifestHash": true,
+      "pageCount": true,
+      "sourceUnchanged": true,
+      "dimensionsPreserved": true,
+      "allChanged": true
+    },
+    "settings": {
+      "grade": {
+        "contrast": 1.035,
+        "saturation": 1.06,
+        "brightness": 1.01,
+        "blackLift": -2
+      },
+      "sharpen": {
+        "sigma": 0.65,
+        "m1": 0.5,
+        "m2": 1.6
+      },
+      "vignette": 0.12,
+      "grain": 0.035,
+      "jpeg": {
+        "quality": 94,
+        "chromaSubsampling": "4:4:4"
+      }
+    },
+    "settingsHash": "14bc6c56edc7f0cda3f67b03a2295f0c1234f384712d1a4f2eafcf61bdb4c97a"
+  },
+  "pdf": "out/abnahme/abnahme.pdf",
+  "contactSheet": "out/abnahme/contact-sheet.jpg",
+  "checks": {
+    "pageCount": true,
+    "artworkIsHd": true,
+    "actionHasFivePanels": true,
+    "dialogueHasFourLines": true,
+    "matrixComplete": true,
+    "postSourceUnchanged": true,
+    "postDimensionsPreserved": true,
+    "postChanged": true
+  }
+}

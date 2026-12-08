@@ -94,11 +94,14 @@ export async function validateCast(cast, { file = CAST_PATH } = {}) {
       variantCount += 1;
       if (!variant.id || seenVariants.has(variant.id)) errors.push(`Cast: Variante ohne eindeutige id: ${variant.id}`);
       seenVariants.add(variant.id);
-      for (const key of ['pose', 'emotion', 'framing', 'file', 'raw', 'source']) {
+      for (const key of ['pose', 'emotion', 'framing', 'slot', 'file', 'raw', 'source']) {
         if (!variant[key]) errors.push(`${variant.id}: ${key} fehlt`);
       }
       if (variant.framing && !['full', 'close'].includes(variant.framing)) {
         errors.push(`${variant.id}: framing=${variant.framing}`);
+      }
+      if (variant.slot && !['establishing', 'action', 'dialogue'].includes(variant.slot)) {
+        errors.push(`${variant.id}: slot=${variant.slot}`);
       }
       for (const anchorName of ANCHOR_NAMES) {
         const point = variant.anchors?.[anchorName];

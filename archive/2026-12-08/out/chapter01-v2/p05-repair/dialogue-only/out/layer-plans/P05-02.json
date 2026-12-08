@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "group": "v2",
+  "legacy": false,
+  "scene": "P05-V2",
+  "panelId": "P05-02",
+  "width": 1080,
+  "height": 860,
+  "direction": {
+    "emotion": {
+      "from": "wach",
+      "to": "verteidigend",
+      "intensity": 0.55
+    },
+    "acting": {
+      "vannon": {
+        "pose": "sit, left",
+        "gesture": "eine Hand am Trackpad",
+        "gaze": "Terminal",
+        "movement": "leicht nach vorn"
+      },
+      "shinon": {
+        "presence": "terminal",
+        "pulse": "speaking"
+      }
+    },
+    "camera": {
+      "distance": "medium",
+      "angle": "Augenhöhe",
+      "lens": "35mm",
+      "perspective": "Zweierkomposition",
+      "focus": "Vannon links, Terminal rechts"
+    },
+    "composition": {
+      "anchor": "Vannon links, Terminal rechts",
+      "negativeSpace": "Mitte als Konfliktlinie",
+      "eyeline": "Vannon -> Terminal",
+      "rule": "Keine Überlappung der Gesichter"
+    },
+    "continuity": {
+      "time": "03:00",
+      "location": "Werkstatt",
+      "jacket": "braune Techwear",
+      "headphones": "um den Hals",
+      "props": [
+        "Terminal",
+        "Trackpad"
+      ],
+      "state": "Vannon sitzt noch"
+    },
+    "assets": {
+      "background": "assets/chapter01/workshop-vertical.jpg",
+      "characters": [
+        "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
+        "assets/chapter01/v2/vannon-hands-desk.png"
+      ],
+      "props": [
+        "Terminal"
+      ]
+    },
+    "cast": [
+      "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
+      "assets/chapter01/v2/vannon-hands-desk.png"
+    ],
+    "transition": {
+      "to": "P05-03",
+      "change": "Shinon fordert eine Eingrenzung; Schnitt auf Vannons Reaktion."
+    }
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "type": "image",
+      "src": "assets/chapter01/workshop-vertical.jpg",
+      "focus": [
+        0.52,
+        0.4
+      ],
+      "zoom": 1.14,
+      "intent": "Werkstatt als Bühne, aber nicht als Hauptdarsteller"
+    },
+    {
+      "id": "vannon",
+      "type": "cutout",
+      "src": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
+      "rect": {
+        "x": -0.02,
+        "y": 0.1,
+        "w": 0.55,
+        "h": 0.9
+      },
+      "anchor": "bottom",
+      "opacity": 1,
+      "intent": "Vannon als antwortende Figur"
+    },
+    {
+      "id": "hands",
+      "type": "cutout",
+      "src": "assets/chapter01/v2/vannon-hands-desk.png",
+      "rect": {
+        "x": -0.02,
+        "y": 0.72,
+        "w": 0.42,
+        "h": 0.28
+      },
+      "anchor": "bottom",
+      "opacity": 0.96,
+      "shadow": false,
+      "floorShadow": false,
+      "intent": "Vannons Hände auf dem Tisch: separate Pose, kein neu generiertes Bild"
+    },
+    {
+      "id": "terminal",
+      "type": "terminal",
+      "rect": {
+        "x": 0.56,
+        "y": 0.16,
+        "w": 0.4,
+        "h": 0.62
+      },
+      "title": "SHINON / LISTENING",
+      "lines": [
+        "input: unbestimmt",
+        "ziel: fehlt",
+        "status: offen"
+      ],
+      "color": "#38bdf8",
+      "cursor": true,
+      "intent": "Shinon als räumliche Präsenz"
+    },
+    {
+      "id": "monitor-glow",
+      "type": "glow",
+      "x": 0.76,
+      "y": 0.46,
+      "radius": 0.34,
+      "color": "#38bdf8",
+      "alpha": 0.2,
+      "intent": "Lichtquelle auf Vannons Gesicht"
+    },
+    {
+      "id": "vignette",
+      "type": "vignette",
+      "strength": 0.4,
+      "intent": "Zweierkomposition bündeln"
+    },
+    {
+      "id": "grain",
+      "type": "grain",
+      "strength": 0.14,
+      "seed": "P05-02",
+      "intent": "Materialkorn"
+    },
+    {
+      "id": "text-dialogue",
+      "type": "text",
+      "subtype": "dialogue",
+      "z": 1000,
+      "lines": [
+        {
+          "speaker": "vannon",
+          "text": "Meine Arbeit.",
+          "side": "left"
+        },
+        {
+          "speaker": "shinon",
+          "text": "Das ist kein Ziel.",
+          "side": "right"
+        }
+      ],
+      "intent": "Sprechblasen als Text-Layer",
+      "render": true,
+      "bakedIntoPlate": false
+    }
+  ]
+}

@@ -8,6 +8,16 @@
     "cutout": "rembg 2.0.89 / u2netp, alpha trim, 1.1px alpha feather, 12px transparent pad",
     "date": "2026-12-08"
   },
+  "matrix": {
+    "version": 1,
+    "slots": [
+      "establishing",
+      "action",
+      "dialogue"
+    ],
+    "requiredPerCharacter": 3,
+    "rule": "Jede Figur hat genau eine Variante pro Slot. Slot, Pose, Emotion, Framing und Anker sind Pflichtfelder."
+  },
   "referenceLock": {
     "vannon": {
       "identity": "junger Entwickler, 27",
@@ -51,6 +61,7 @@
           "pose": "sit-guarded",
           "emotion": "tired-guarded",
           "framing": "full",
+          "slot": "establishing",
           "tags": [
             "establishing",
             "seated",
@@ -80,6 +91,7 @@
           "pose": "stand-wary",
           "emotion": "wary",
           "framing": "full",
+          "slot": "action",
           "tags": [
             "transition",
             "standing",
@@ -109,6 +121,7 @@
           "pose": "close-defensive",
           "emotion": "defensive",
           "framing": "close",
+          "slot": "dialogue",
           "tags": [
             "reaction",
             "close-up",
@@ -146,6 +159,7 @@
           "pose": "stand-neutral",
           "emotion": "calm",
           "framing": "full",
+          "slot": "establishing",
           "tags": [
             "interaction",
             "standing",
@@ -175,6 +189,7 @@
           "pose": "command",
           "emotion": "commanding",
           "framing": "full",
+          "slot": "action",
           "tags": [
             "interaction",
             "command",
@@ -204,6 +219,7 @@
           "pose": "close",
           "emotion": "concerned",
           "framing": "close",
+          "slot": "dialogue",
           "tags": [
             "reaction",
             "close-up",
@@ -241,6 +257,7 @@
           "pose": "edit-focused",
           "emotion": "focused",
           "framing": "full",
+          "slot": "establishing",
           "tags": [
             "interaction",
             "stylus",
@@ -270,6 +287,7 @@
           "pose": "arms-crossed",
           "emotion": "critical",
           "framing": "full",
+          "slot": "action",
           "tags": [
             "group",
             "standing",
@@ -299,6 +317,7 @@
           "pose": "close",
           "emotion": "skeptical",
           "framing": "close",
+          "slot": "dialogue",
           "tags": [
             "reaction",
             "close-up",
@@ -336,6 +355,7 @@
           "pose": "lean",
           "emotion": "smug",
           "framing": "full",
+          "slot": "establishing",
           "tags": [
             "group",
             "lean",
@@ -365,6 +385,7 @@
           "pose": "challenge",
           "emotion": "aggressive",
           "framing": "full",
+          "slot": "action",
           "tags": [
             "interaction",
             "challenge",
@@ -394,6 +415,7 @@
           "pose": "close",
           "emotion": "amused",
           "framing": "close",
+          "slot": "dialogue",
           "tags": [
             "reaction",
             "close-up",

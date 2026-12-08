@@ -1,0 +1,33 @@
+flowchart TD
+  classDef establish fill:#10243a,stroke:#38bdf8,color:#eaf6ff
+  classDef reaction fill:#2a1620,stroke:#ff9d2e,color:#fff3e6
+  classDef peak fill:#3a1020,stroke:#ff3d5a,color:#ffe8ed
+  classDef rest fill:#17201b,stroke:#7bd88f,color:#effff3
+  classDef action fill:#16222f,stroke:#8b5cf6,color:#f4efff
+  P05_01["P05-01<br/>establishing · erschöpft → wach<br/>wide · leicht erhöht"]
+  class P05_01 establish
+  P05_02["P05-02<br/>interaction · wach → verteidigend<br/>medium · Augenhöhe"]
+  P05_03["P05-03<br/>reaction · verteidigend → irritiert<br/>close-up · leicht seitlich"]
+  class P05_03 reaction
+  P05_04["P05-04<br/>rest · irritiert → entschlossen<br/>medium wide · frontal"]
+  class P05_04 rest
+  P05_05["P05-05<br/>action · entschlossen → konzentriert<br/>insert · frontal"]
+  class P05_05 action
+  P05_06["P05-06<br/>reaction · konzentriert → skeptisch<br/>medium close-up · Untersicht"]
+  class P05_06 reaction
+  P05_07["P05-07<br/>peak · skeptisch → erkannt<br/>extreme close-up · frontal"]
+  class P05_07 peak
+  P05_08["P05-08<br/>rest · erkannt → still<br/>wide · frontal"]
+  class P05_08 rest
+  P05_09["P05-09<br/>interaction · still → neugierig<br/>over-the-shoulder · leicht seitlich"]
+  P05_10["P05-10<br/>transition · neugierig → wachsam<br/>medium wide · leicht tief"]
+  P05_01 -->|"Schnitt von der Totale in die Interaktion; Shinon übernimmt den ersten Satz."| P05_02
+  P05_02 -->|"Shinon fordert eine Eingrenzung; Schnitt auf Vannons Reaktion."| P05_03
+  P05_03 -->|"Vannon lehnt sich zurück; der Stuhl bleibt leer im Bild."| P05_04
+  P05_04 -->|"Die Antwort wird zum Systemdiagramm; Vannon bleibt außerhalb des Bildes."| P05_05
+  P05_05 -->|"Zurück zu Vannons Reaktion; die Kamera geht in die Untersicht."| P05_06
+  P05_06 -->|"Schnitt auf die Augen; die Frage wird zum emotionalen Höhepunkt."| P05_07
+  P05_07 -->|"Schnitt auf den leeren Raum; der Höhepunkt bekommt Luft."| P05_08
+  P05_08 -->|"Vannon stellt die Namensfrage; die Kamera geht über die Schulter."| P05_09
+  P05_09 -->|"Schnitt auf die Tür; die Antwort bleibt als Nachhall."| P05_10
+  P05_10 -.->|"Die Treppe übernimmt; die Werkstatt bleibt als Nachbild. → P06-01"| END["P06-01"]

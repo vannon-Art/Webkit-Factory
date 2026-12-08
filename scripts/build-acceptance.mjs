@@ -1,0 +1,212 @@
+// Build the single acceptance deliverable from three data contracts.
+// Raw pages are rendered into a temporary tree, the shared post-production
+// finish runs once, and only the finished pages/report/pdf remain in out/abnahme.
+import fs from 'node:fs';
+import path from 'node:path';
+import sharp from 'sharp';
+import { createCanvas, loadImage, GlobalFonts } from '@napi-rs/canvas';
+import { ROOT } from '../chapter01/v2/hash.mjs';
+import { composePanel } from '../chapter01/v2/composer.mjs';
+import { processTarget } from '../chapter01/post-production.mjs';
+import { validateCastMatrix } from '../chapter01/v2/cast-matrix.mjs';
+import { loadCast } from '../chapter01/v2/cast.mjs';
+
+const OUT = path.join(ROOT, 'out/abnahme');
+const BUILD = path.join(OUT, '.build');
+const PAGES = path.join(OUT, 'pages');
+
+const SCENES = [
+  {
+    id: 'artwork',
+    contract: 'chapter01/v2/scene-abnahme-artwork.json',
+    prefix: '00-artwork',
+  },
+  {
+    id: 'action',
+    contract: 'chapter01/v2/scene-abnahme-action.json',
+    prefix: '01-action',
+  },
+  {
+    id: 'dialogue',
+    contract: 'chapter01/v2/scene-abnahme-dialogue.json',
+    prefix: '06-dialogue',
+  },
+];
+
+if (process.argv.includes('--check')) {
+  console.error('build-acceptance: use acceptance-proof.mjs --check');
+  process.exit(1);
+}
+
+const cast = loadCast();
+const matrix = await validateCastMatrix(cast);
+if (!matrix.ok) {
+  for (const error of matrix.errors) console.error(`FAIL ${error}`);
+  process.exit(1);
+}
+
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(PAGES, { recursive: true });
+fs.mkdirSync(path.join(BUILD, 'pages'), { recursive: true });
+
+const pages = [];
+const sceneReports = [];
+for (const sceneSpec of SCENES) {
+  const contract = JSON.parse(fs.readFileSync(path.join(ROOT, sceneSpec.contract), 'utf8'));
+  if (!contract.panels?.length) throw new Error(`${sceneSpec.id}: keine Panels`);
+  const expected = sceneSpec.id === 'action' ? 5 : 1;
+  if (contract.panels.length !== expected) {
+    throw new Error(`${sceneSpec.id}: ${contract.panels.length} panels, erwartet ${expected}`);
+  }
+  for (const [index, panel] of contract.panels.entries()) {
+    const width = contract.width || 1080;
+    const canvas = await composePanel(panel, { width });
+    const png = canvas.toBuffer('image/png');
+    const fileName = sceneSpec.id === 'action'
+      ? `${sceneSpec.prefix}-${String(index + 1).padStart(2, '0')}.jpg`
+      : `${sceneSpec.prefix}${sceneSpec.id === 'dialogue' ? '' : '-hd'}.jpg`;
+    const target = path.join(BUILD, 'pages', fileName);
+    const jpeg = await sharp(png).jpeg({ quality: 96, chromaSubsampling: '4:4:4', mozjpeg: true }).toBuffer();
+    fs.writeFileSync(target, jpeg);
+    pages.push({
+      id: panel.id,
+      file: `pages/${fileName}`,
+      index: pages.length + 1,
+      width,
+      height: panel.height,
+      scene: sceneSpec.id,
+      purpose: panel.purpose,
+      rhythm: panel.rhythm,
+      emotion: panel.emotion,
+      camera: panel.camera,
+      composition: panel.composition,
+    });
+    console.log(`rendered ${panel.id} ${width}x${panel.height}`);
+  }
+  sceneReports.push({
+    id: sceneSpec.id,
+    contract: sceneSpec.contract,
+    title: contract.title,
+    width: contract.width,
+    panels: contract.panels.length,
+    dialogueLines: contract.panels.reduce((n, panel) => n + (panel.dialogue?.length || 0), 0),
+  });
+}
+
+const manifest = {
+  version: 2,
+  scene: 'ABNAHME',
+  chapter: 'ABNAHME',
+  title: 'Abnahme 01',
+  time: '03:12–03:16',
+  location: 'Treppenhaus / Hinterhof / Werkstatt',
+  width: null,
+  pageCount: pages.length,
+  pages,
+};
+fs.writeFileSync(path.join(BUILD, 'manifest.json'), JSON.stringify(manifest, null, 2));
+
+const post = await processTarget(BUILD, { pdf: true, contact: true, log: console.log });
+for (const file of fs.readdirSync(path.join(BUILD, 'post', 'pages'))) {
+  fs.copyFileSync(path.join(BUILD, 'post', 'pages', file), path.join(PAGES, file));
+}
+const postFiles = fs.readdirSync(path.join(BUILD, 'post'));
+const pdfName = postFiles.find((file) => file.endsWith('.pdf'));
+if (!pdfName) throw new Error('build-acceptance: Post-PDF fehlt');
+fs.copyFileSync(path.join(BUILD, 'post', pdfName), path.join(OUT, 'abnahme.pdf'));
+
+async function buildFinalContactSheet(finalPages) {
+  GlobalFonts.registerFromPath(path.join(ROOT, 'assets/fonts/Barlow-Regular.ttf'), 'Barlow');
+  GlobalFonts.registerFromPath(path.join(ROOT, 'assets/fonts/Barlow-SemiBold.ttf'), 'BarlowSemi');
+  GlobalFonts.registerFromPath(path.join(ROOT, 'assets/fonts/CourierPrime.ttf'), 'Mono');
+  const cols = 4;
+  const cellW = 320;
+  const cellH = 440;
+  const gap = 24;
+  const header = 90;
+  const width = gap + cols * (cellW + gap);
+  const height = header + 2 * (cellH + gap) + gap;
+  const canvas = createCanvas(width, height);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#05080f';
+  ctx.fillRect(0, 0, width, height);
+  ctx.fillStyle = '#f4efe3';
+  ctx.font = '26px BarlowSemi';
+  ctx.fillText('ABNAHME 01 / 7 FINISHED PAGES', gap, 38);
+  ctx.fillStyle = '#7dd3fc';
+  ctx.font = '12px Mono';
+  ctx.fillText('POST-FINISH · 1600×2200 KEY ART · 5-PANEL ACTION · DIALOGUE', gap, 60);
+  ctx.fillStyle = '#ff9d2e';
+  ctx.fillRect(gap, 72, 64, 3);
+  for (const [index, page] of finalPages.entries()) {
+    const col = index % cols;
+    const row = Math.floor(index / cols);
+    const x = gap + col * (cellW + gap);
+    const y = header + row * (cellH + gap);
+    ctx.fillStyle = '#0b1624';
+    ctx.fillRect(x, y, cellW, cellH);
+    ctx.strokeStyle = 'rgba(56,189,248,0.22)';
+    ctx.strokeRect(x + 0.5, y + 0.5, cellW - 1, cellH - 1);
+    const img = await loadImage(path.join(OUT, page.file));
+    const boxW = cellW - 24;
+    const boxH = cellH - 70;
+    const scale = Math.min(boxW / img.width, boxH / img.height);
+    const dw = img.width * scale;
+    const dh = img.height * scale;
+    ctx.drawImage(img, x + 12 + (boxW - dw) / 2, y + 12 + (boxH - dh) / 2, dw, dh);
+    ctx.fillStyle = '#7dd3fc';
+    ctx.font = '12px Mono';
+    ctx.fillText(page.id, x + 12, y + cellH - 38);
+    ctx.fillStyle = 'rgba(244,239,227,0.7)';
+    ctx.font = '11px Mono';
+    ctx.fillText(`${page.width}×${page.height} · ${page.meanAbsDiff ? `Δ${page.meanAbsDiff}` : 'post-finish'}`, x + 12, y + cellH - 20);
+  }
+  fs.writeFileSync(path.join(OUT, 'contact-sheet.jpg'), canvas.toBuffer('image/jpeg', 90));
+}
+
+const finalPages = post.report.pages.map((page) => ({
+  id: page.id,
+  file: `pages/${path.basename(page.output)}`,
+  width: page.width,
+  height: page.height,
+  hash: page.outputHash,
+  sourceHash: page.sourceHash,
+  meanAbsDiff: page.meanAbsDiff,
+  maxDelta: page.maxDelta,
+  changedPixels: page.changedPixels,
+}));
+
+await buildFinalContactSheet(finalPages);
+
+const report = {
+  format: 'agent-factory.abnahme/1',
+  generatedAt: new Date().toISOString(),
+  source: 'chapter01/v2/scene-abnahme-*.json',
+  status: 'PASS',
+  scenes: sceneReports,
+  cast: matrix.metrics,
+  pages: finalPages,
+  post: {
+    summary: post.report.summary,
+    checks: post.report.checks,
+    settings: post.report.settings,
+    settingsHash: post.report.settingsHash,
+  },
+  pdf: 'out/abnahme/abnahme.pdf',
+  contactSheet: 'out/abnahme/contact-sheet.jpg',
+  checks: {
+    pageCount: finalPages.length === 7,
+    artworkIsHd: finalPages[0]?.width === 1600 && finalPages[0]?.height === 2200,
+    actionHasFivePanels: finalPages.filter((page) => page.id.startsWith('ABN-ACT-')).length === 5,
+    dialogueHasFourLines: (sceneReports.find((scene) => scene.id === 'dialogue')?.dialogueLines || 0) === 4,
+    matrixComplete: matrix.ok,
+    postSourceUnchanged: post.report.checks.sourceUnchanged,
+    postDimensionsPreserved: post.report.checks.dimensionsPreserved,
+    postChanged: post.report.checks.allChanged,
+  },
+};
+fs.rmSync(BUILD, { recursive: true, force: true });
+fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify(report, null, 2));
+console.log(`ABNAHME: ${finalPages.length} pages -> ${path.relative(ROOT, OUT)}`);
+console.log(`matrix: ${matrix.metrics.characters} characters / ${matrix.metrics.variants} variants`);
+console.log(`pdf: ${report.pdf}`);

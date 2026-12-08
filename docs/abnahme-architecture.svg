@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 780" width="1600" height="780" role="img" aria-labelledby="title desc">
+  <title id="title">Agent Factory Abnahme 01 production graph</title>
+  <desc id="desc">Three scene contracts and the fixed cast matrix feed the layer composer. The composer writes raw pages. The finish pass grades, sharpens, vignettes and adds one grain pass. The only output folder is out/abnahme, with seven pages, a PDF, a contact sheet and a proof. Old results and legacy code are in archive.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050a12"/>
+      <stop offset="0.58" stop-color="#081321"/>
+      <stop offset="1" stop-color="#0d1929"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#7dd3fc" stroke-opacity="0.05"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="780" fill="url(#bg)"/>
+  <rect width="1600" height="780" fill="url(#grid)"/>
+  <rect width="1600" height="4" fill="url(#cyan)"/>
+  <g font-family="Barlow, Arial, sans-serif" fill="#e5eef8">
+    <text x="48" y="58" font-size="13" letter-spacing="4" fill="#38bdf8" font-weight="700">AGENT FACTORY / ABNAHME 01</text>
+    <text x="48" y="98" font-size="34" font-weight="700">One folder. Seven finished pages. One proof.</text>
+    <text x="48" y="126" font-size="14" fill="#8fa6bd">Production cut: contracts and cast matrix in, post-finished pages out. Old results stay readable in archive.</text>
+  </g>
+
+  <g font-family="Barlow, Arial, sans-serif">
+    <text x="48" y="176" font-size="12" letter-spacing="2" fill="#7dd3fc" font-weight="700">01 / CONTRACTS</text>
+    <rect x="48" y="194" width="292" height="250" rx="14" fill="#0a1726" stroke="#1e3a5f"/>
+    <text x="70" y="224" font-size="18" font-weight="700">Scene data</text>
+    <rect x="70" y="242" width="248" height="52" rx="7" fill="#0d2135" stroke="#1e4b6d"/>
+    <text x="84" y="263" font-size="13" font-weight="700" fill="#bae6fd">ARTWORK</text>
+    <text x="84" y="282" font-size="11" fill="#8fa6bd">1600 × 2200 · one key-art page</text>
+    <rect x="70" y="304" width="248" height="52" rx="7" fill="#0d2135" stroke="#1e4b6d"/>
+    <text x="84" y="325" font-size="13" font-weight="700" fill="#bae6fd">ACTION</text>
+    <text x="84" y="344" font-size="11" fill="#8fa6bd">five panels · one sequence</text>
+    <rect x="70" y="366" width="248" height="52" rx="7" fill="#0d2135" stroke="#1e4b6d"/>
+    <text x="84" y="387" font-size="13" font-weight="700" fill="#bae6fd">DIALOGUE</text>
+    <text x="84" y="406" font-size="11" fill="#8fa6bd">four lines · emotional friction</text>
+
+    <text x="372" y="176" font-size="12" letter-spacing="2" fill="#fbbf24" font-weight="700">02 / CAST MATRIX</text>
+    <rect x="372" y="194" width="240" height="250" rx="14" fill="#1d160b" stroke="#b45309"/>
+    <text x="392" y="224" font-size="18" font-weight="700">4 characters × 3 slots</text>
+    <text x="392" y="248" font-size="12" fill="#f5c77a">establishing</text>
+    <text x="392" y="270" font-size="12" fill="#f5c77a">action</text>
+    <text x="392" y="292" font-size="12" fill="#f5c77a">dialogue</text>
+    <rect x="392" y="314" width="200" height="1" fill="#7c4a17"/>
+    <text x="392" y="340" font-size="12" fill="#d6b98a">Vannon</text>
+    <text x="392" y="362" font-size="12" fill="#d6b98a">Shinon</text>
+    <text x="392" y="384" font-size="12" fill="#d6b98a">Lhytaria</text>
+    <text x="392" y="406" font-size="12" fill="#d6b98a">Lillith</text>
+    <text x="392" y="430" font-size="10" fill="#a98458">one variant per slot · anchors · alpha</text>
+
+    <text x="644" y="176" font-size="12" letter-spacing="2" fill="#7dd3fc" font-weight="700">03 / LAYER COMPOSER</text>
+    <rect x="644" y="194" width="390" height="250" rx="14" fill="#081525" stroke="#1e4b6d"/>
+    <rect x="666" y="216" width="346" height="36" rx="6" fill="#0d2135" stroke="#1e4b6d"/>
+    <text x="680" y="239" font-size="13" fill="#bae6fd">background plate</text>
+    <rect x="666" y="260" width="346" height="36" rx="6" fill="#2a1b0a" stroke="#b45309"/>
+    <text x="680" y="283" font-size="13" fill="#fbbf24">cutout + alpha feather + edge blend</text>
+    <rect x="666" y="304" width="346" height="36" rx="6" fill="#0d2135" stroke="#1e4b6d"/>
+    <text x="680" y="327" font-size="13" fill="#bae6fd">procedural speedlines / rim / rain</text>
+    <rect x="666" y="348" width="346" height="36" rx="6" fill="#0d2135" stroke="#1e4b6d"/>
+    <text x="680" y="371" font-size="13" fill="#bae6fd">terminal / camera / props</text>
+    <rect x="666" y="392" width="346" height="36" rx="6" fill="#0d2135" stroke="#1e4b6d"/>
+    <text x="680" y="415" font-size="13" fill="#f8fafc">text last: dialogue / caption / SFX</text>
+
+    <text x="1058" y="176" font-size="12" letter-spacing="2" fill="#7dd3fc" font-weight="700">04 / FINISH + PROOF</text>
+    <rect x="1058" y="194" width="242" height="250" rx="14" fill="#0a1726" stroke="#1e3a5f"/>
+    <text x="1078" y="224" font-size="18" font-weight="700">Post finish</text>
+    <text x="1078" y="252" font-size="12" fill="#8fa6bd">grade / sharpen</text>
+    <text x="1078" y="274" font-size="12" fill="#8fa6bd">vignette</text>
+    <text x="1078" y="300" font-size="13" fill="#fbbf24" font-weight="700">one grain pass</text>
+    <text x="1078" y="330" font-size="12" fill="#8fa6bd">source hashes stay fixed</text>
+    <text x="1078" y="352" font-size="12" fill="#8fa6bd">dimensions preserved</text>
+    <text x="1078" y="384" font-size="12" fill="#86efac" font-weight="700">32/32 proof</text>
+    <text x="1078" y="406" font-size="12" fill="#86efac">7/7 post pass</text>
+
+    <rect x="1340" y="194" width="212" height="250" rx="14" fill="#07121f" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="1360" y="224" font-size="18" font-weight="700">out/abnahme</text>
+    <text x="1360" y="252" font-size="12" fill="#7dd3fc">7 finished JPEGs</text>
+    <text x="1360" y="274" font-size="12" fill="#7dd3fc">abnahme.pdf</text>
+    <text x="1360" y="296" font-size="12" fill="#7dd3fc">contact-sheet.jpg</text>
+    <text x="1360" y="318" font-size="12" fill="#7dd3fc">report.json</text>
+    <text x="1360" y="340" font-size="12" fill="#7dd3fc">proof.json</text>
+    <text x="1360" y="374" font-size="11" fill="#8fa6bd">the only output folder</text>
+
+    <rect x="48" y="486" width="1504" height="74" rx="12" fill="#07121f" stroke="#1e3a5f"/>
+    <text x="70" y="514" font-size="12" letter-spacing="2" fill="#7dd3fc" font-weight="700">ARCHIVE / NOT DELETED</text>
+    <text x="70" y="540" font-size="13" fill="#8fa6bd">archive/2026-12-08/ keeps the previous pages, old PDFs, reports and prototype code. The production tree keeps only code, docs and the acceptance folder.</text>
+
+    <rect x="48" y="586" width="1504" height="128" rx="12" fill="#081525" stroke="#1e4b6d"/>
+    <text x="70" y="616" font-size="12" letter-spacing="2" fill="#7dd3fc" font-weight="700">IMAGE RULE</text>
+    <text x="70" y="644" font-size="17" font-weight="700">No new image for convenience. Extend the fixed matrix first.</text>
+    <text x="70" y="672" font-size="13" fill="#8fa6bd">The three pages use the existing 12 cast variants: establishing, action and dialogue for every character. New render, same base.</text>
+    <text x="70" y="696" font-size="13" fill="#8fa6bd">A new image is allowed only when no slot exists or no template can show the situation.</text>
+  </g>
+
+  <path d="M340 320H368" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M612 320H640" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M1034 320H1054" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M1300 320H1336" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

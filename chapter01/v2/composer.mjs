@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { mulberry32, hashString } from '../../webtoon/shuffle.mjs';
+import { mulberry32, hashString } from './random.mjs';
 import { drawEffect, effectSource, cutoutBox } from './effects.mjs';
 import { edgeBlendConfig, buildEdgeTexture } from './edge-blend.mjs';
 
@@ -903,9 +903,57 @@ function drawSfx(ctx, sfx, W, H) {
   }
 }
 
+function drawCoverText(ctx, layer, W, H) {
+  const text = String(layer.data?.text || '').trim();
+  if (!text) return;
+  const scale = W / 1080;
+  ctx.save();
+  ctx.textAlign = 'left';
+  ctx.shadowColor = 'rgba(0,0,0,0.72)';
+  ctx.shadowBlur = 22 * scale;
+  ctx.shadowOffsetY = 5 * scale;
+  if (layer.subtype === 'cover-kicker') {
+    const x = W * 0.055;
+    const y = H * 0.058;
+    ctx.fillStyle = PALETTE.shinon;
+    ctx.fillRect(x, y - 15 * scale, 56 * scale, 3 * scale);
+    ctx.font = `${Math.round(17 * scale)}px BarlowSemi`;
+    ctx.fillStyle = PALETTE.shinon;
+    ctx.fillText(text.toUpperCase(), x, y);
+  } else if (layer.subtype === 'cover-title') {
+    const size = Math.round(78 * scale);
+    ctx.font = `${size}px BarlowCond`;
+    ctx.fillStyle = '#f4efe3';
+    const maxW = W * 0.88;
+    const lines = wrap(ctx, text, maxW);
+    lines.slice(0, 3).forEach((line, i) => ctx.fillText(line, W * 0.055, H * 0.12 + i * size * 1.03));
+  } else if (layer.subtype === 'cover-subtitle') {
+    ctx.font = `${Math.round(25 * scale)}px Barlow`;
+    ctx.fillStyle = 'rgba(244,239,227,0.86)';
+    const lines = wrap(ctx, text, W * 0.62);
+    lines.slice(0, 2).forEach((line, i) => ctx.fillText(line, W * 0.055, H * 0.905 + i * 34 * scale));
+  } else if (layer.subtype === 'cover-tagline') {
+    ctx.font = `${Math.round(19 * scale)}px BarlowItalic`;
+    ctx.fillStyle = PALETTE.vannon;
+    ctx.fillText(text, W * 0.055, H * 0.315);
+  } else if (layer.subtype === 'cover-credits') {
+    ctx.font = `${Math.round(13 * scale)}px Mono`;
+    ctx.fillStyle = 'rgba(244,239,227,0.6)';
+    ctx.fillText(text.toUpperCase(), W * 0.055, H * 0.955);
+    ctx.fillStyle = PALETTE.shinon;
+    ctx.fillRect(W * 0.055, H * 0.965, 34 * scale, 2 * scale);
+  }
+  ctx.restore();
+}
+
 function drawTextLayer(ctx, layer, W, H) {
   switch (layer.subtype) {
     case 'sceneLabel': drawSceneLabel(ctx, layer.data, W); break;
+    case 'cover-kicker':
+    case 'cover-title':
+    case 'cover-subtitle':
+    case 'cover-tagline':
+    case 'cover-credits': drawCoverText(ctx, layer, W, H); break;
     case 'caption': drawCaption(ctx, layer.data, W, H); break;
     case 'dialogue': drawDialogue(ctx, layer.lines, W, H); break;
     case 'sfx': drawSfx(ctx, layer.sfx, W, H); break;

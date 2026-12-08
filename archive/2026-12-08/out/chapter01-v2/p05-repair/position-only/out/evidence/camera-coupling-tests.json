@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2026-12-08T11:06:35.306Z",
+  "baseCoupling": [
+    {
+      "panel": "P05-01",
+      "contractAngle": "leicht erhöht",
+      "layerId": "camera-angle",
+      "layerAngle": "leicht erhöht",
+      "mode": "high",
+      "foreground": null,
+      "band": null,
+      "strength": 0.55
+    },
+    {
+      "panel": "P05-03",
+      "contractAngle": "leicht seitlich",
+      "layerId": "camera-angle",
+      "layerAngle": "leicht seitlich",
+      "mode": "side",
+      "foreground": true,
+      "band": null,
+      "strength": 0.6
+    },
+    {
+      "panel": "P05-06",
+      "contractAngle": "Untersicht",
+      "layerId": "camera-angle",
+      "layerAngle": "Untersicht",
+      "mode": "low",
+      "foreground": true,
+      "band": 0.32,
+      "strength": 1
+    },
+    {
+      "panel": "P05-09",
+      "contractAngle": "leicht seitlich",
+      "layerId": "camera-angle",
+      "layerAngle": "leicht seitlich",
+      "mode": "side",
+      "foreground": true,
+      "band": null,
+      "strength": 0.55
+    },
+    {
+      "panel": "P05-10",
+      "contractAngle": "leicht tief",
+      "layerId": "camera-angle",
+      "layerAngle": "leicht tief",
+      "mode": "low",
+      "foreground": true,
+      "band": 0.12,
+      "strength": 0.45
+    }
+  ],
+  "tests": [
+    {
+      "name": "base-has-five-coupled-angles",
+      "pass": true,
+      "detail": "5 nicht-neutrale Winkel, 0 fehlend"
+    },
+    {
+      "name": "negative-missing-p05-06-fails",
+      "pass": true,
+      "detail": "P05-06:Untersicht"
+    },
+    {
+      "name": "negative-wrong-angle-fails",
+      "pass": true,
+      "detail": "P05-06:Untersicht"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3
+  }
+}

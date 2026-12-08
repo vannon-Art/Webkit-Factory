@@ -1,0 +1,198 @@
+{
+  "format": "agent-factory.scene/2",
+  "id": "ABN-ART",
+  "chapter": "ABNAHME",
+  "scene": "A0",
+  "title": "Die Stadt schläft nicht",
+  "time": "03:14",
+  "location": "Treppenhaus",
+  "width": 1600,
+  "referenceLock": {
+    "vannon": "Brown Jacket, Amber Eyes, Headphones",
+    "lillith": "Magenta Hair, Violet Coat Lining, Silver Chain"
+  },
+  "panels": [
+    {
+      "id": "ABN-ART-01",
+      "height": 2200,
+      "purpose": "High-definition artwork: Vannon and Lillith share a stairwell after the rain. The image is a finished key-art page, not a character-sheet crop.",
+      "rhythm": "establishing",
+      "emotion": {
+        "from": "wary",
+        "to": "committed",
+        "intensity": 0.82
+      },
+      "acting": {
+        "vannon": {
+          "pose": "stand-wary",
+          "gesture": "shoulder forward, hand loose",
+          "gaze": "up the stairs",
+          "movement": "still"
+        },
+        "lillith": {
+          "pose": "challenge",
+          "gesture": "coat flare, open stance",
+          "gaze": "back at Vannon",
+          "movement": "held"
+        }
+      },
+      "camera": {
+        "distance": "wide",
+        "angle": "Untersicht",
+        "lens": "24mm",
+        "perspective": "stairs rise behind the figures",
+        "focus": "Lillith and the exit"
+      },
+      "composition": {
+        "anchor": "Lillith right, Vannon lower left",
+        "negativeSpace": "top third for the title",
+        "eyeline": "Vannon -> Lillith -> exit",
+        "rule": "The exit is brighter than both faces"
+      },
+      "continuity": {
+        "time": "03:14",
+        "location": "Treppenhaus",
+        "jacket": "braune Techwear",
+        "headphones": "um den Hals",
+        "props": ["Regen", "Stufen", "Fluchtlicht"],
+        "weather": "Regen hat aufgehört"
+      },
+      "assets": {
+        "background": "assets/chapter01/stairwell.jpg",
+        "characters": [
+          "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+          "assets/chapter01/v2/cast/cutouts/lillith-challenge.png"
+        ]
+      },
+      "kicker": "ABNAHME 01 / HIGH-DEFINITION ARTWORK",
+      "title": "DIE STADT SCHLÄFT NICHT",
+      "subtitle": "Vannon und Lillith / Treppenhaus, 03:14",
+      "credits": "AGENT FACTORY · V2 PRODUCTION · 1600 × 2200",
+      "layers": [
+        {
+          "id": "bg",
+          "type": "image",
+          "src": "assets/chapter01/stairwell.jpg",
+          "rect": { "x": 0, "y": 0, "w": 1, "h": 1 },
+          "focus": [0.5, 0.58],
+          "zoom": 1.04,
+          "z": -100,
+          "intent": "The stairwell is a real location, not a texture behind a portrait."
+        },
+        {
+          "id": "camera",
+          "type": "camera",
+          "mode": "low",
+          "angle": "Untersicht",
+          "strength": 0.28,
+          "band": 0.1,
+          "color": "#02070d",
+          "lineColor": "#38bdf8",
+          "vanishY": 0.33,
+          "z": -80,
+          "intent": "Low camera: the stairs and the exit sit above the figures."
+        },
+        {
+          "id": "exit-glow",
+          "type": "glow",
+          "x": 0.74,
+          "y": 0.23,
+          "radius": 0.42,
+          "color": "#f59e0b",
+          "alpha": 0.22,
+          "z": -60,
+          "intent": "Warm escape light behind Lillith."
+        },
+        {
+          "id": "pressure",
+          "type": "effect",
+          "effect": "speedlines",
+          "seed": "ABN-ART-01",
+          "center": [0.52, 0.34],
+          "count": 30,
+          "inner": 0.12,
+          "outer": 0.9,
+          "color": "#7dd3fc",
+          "alpha": 0.12,
+          "width": 1.8,
+          "z": -20,
+          "intent": "Quiet directional pressure, not action debris."
+        },
+        {
+          "id": "vannon",
+          "type": "cutout",
+          "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+          "rect": { "x": 0.015, "y": 0.38, "w": 0.34, "h": 0.5 },
+          "anchor": "bottom",
+          "opacity": 0.98,
+          "tint": "#ff9d2e",
+          "tintAlpha": 0.04,
+          "edgeBlend": { "mode": "multiply", "strength": 0.72 },
+          "z": 10,
+          "intent": "Vannon is the lower anchor; he does not own the frame."
+        },
+        {
+          "id": "lillith",
+          "type": "cutout",
+          "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+          "rect": { "x": 0.28, "y": 0.16, "w": 0.67, "h": 0.78 },
+          "anchor": "bottom",
+          "opacity": 1,
+          "tint": "#e879f9",
+          "tintAlpha": 0.035,
+          "edgeBlend": { "mode": "multiply", "strength": 0.78 },
+          "z": 12,
+          "intent": "Lillith owns the height and the coat flare."
+        },
+        {
+          "id": "lillith-rim",
+          "type": "effect",
+          "effect": "rim",
+          "character": "lillith",
+          "variant": "lillith-challenge",
+          "rect": { "x": 0.28, "y": 0.16, "w": 0.67, "h": 0.78 },
+          "anchor": "bottom",
+          "side": "right",
+          "color": "#fbbf24",
+          "strength": 0.45,
+          "opacity": 0.55,
+          "blend": "screen",
+          "z": 14,
+          "intent": "The exit light catches the coat edge."
+        },
+        {
+          "id": "rain",
+          "type": "rain",
+          "strength": 0.18,
+          "seed": "ABN-ART-01",
+          "z": 20,
+          "intent": "Residual rain after the storm."
+        },
+        {
+          "id": "scanlines",
+          "type": "scanlines",
+          "step": 8,
+          "alpha": 0.028,
+          "color": "#38bdf8",
+          "z": 30,
+          "intent": "A thin screen memory, not a filter."
+        },
+        {
+          "id": "vignette",
+          "type": "vignette",
+          "strength": 0.36,
+          "z": 40,
+          "intent": "Hold the faces and the exit."
+        },
+        {
+          "id": "grain",
+          "type": "grain",
+          "strength": 0.12,
+          "seed": "ABN-ART-01",
+          "z": 50,
+          "intent": "Material grain before the finish pass."
+        }
+      ]
+    }
+  ]
+}

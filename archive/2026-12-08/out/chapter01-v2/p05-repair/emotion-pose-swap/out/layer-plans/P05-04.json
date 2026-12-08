@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "group": "v2",
+  "legacy": false,
+  "scene": "P05-V2",
+  "panelId": "P05-04",
+  "width": 1080,
+  "height": 760,
+  "direction": {
+    "emotion": {
+      "from": "irritiert",
+      "to": "entschlossen",
+      "intensity": 0.45
+    },
+    "acting": {
+      "vannon": {
+        "pose": "lean back, off-frame",
+        "gesture": "keine sichtbare",
+        "gaze": "nicht im Bild",
+        "movement": "zurückgelehnt"
+      },
+      "shinon": {
+        "presence": "terminal",
+        "pulse": "waiting"
+      }
+    },
+    "camera": {
+      "distance": "medium wide",
+      "angle": "frontal",
+      "lens": "40mm",
+      "perspective": "leerer Stuhl als Zentrum",
+      "focus": "Werkstatt"
+    },
+    "composition": {
+      "anchor": "leerer Stuhl im Zentrum",
+      "negativeSpace": "oberes Drittel",
+      "eyeline": "keine",
+      "rule": "Der Ruhepunkt ist ein bewusst leeres Bild"
+    },
+    "continuity": {
+      "time": "03:00",
+      "location": "Werkstatt",
+      "jacket": "nicht sichtbar",
+      "headphones": "nicht sichtbar",
+      "props": [
+        "zwei Monitore",
+        "drei Becher",
+        "Stuhl"
+      ],
+      "state": "Vannon außerhalb des Bildes"
+    },
+    "assets": {
+      "background": "assets/chapter01/workshop-vertical.jpg",
+      "characters": [],
+      "props": [
+        "Terminal",
+        "Stuhl"
+      ]
+    },
+    "cast": [],
+    "transition": {
+      "to": "P05-05",
+      "change": "Die Antwort wird zum Systemdiagramm; Vannon bleibt außerhalb des Bildes."
+    }
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "type": "image",
+      "src": "assets/chapter01/workshop-vertical.jpg",
+      "focus": [
+        0.54,
+        0.54
+      ],
+      "zoom": 1.08,
+      "intent": "Raum als leerer Gegenschnitt"
+    },
+    {
+      "id": "terminal",
+      "type": "terminal",
+      "rect": {
+        "x": 0.1,
+        "y": 0.24,
+        "w": 0.8,
+        "h": 0.34
+      },
+      "title": "SESSION 001 / PAUSE",
+      "lines": [
+        "VANNON: Okay.",
+        "SHINON: Definiere das System."
+      ],
+      "color": "#38bdf8",
+      "cursor": true,
+      "intent": "Die Entscheidung bleibt als Text im Raum"
+    },
+    {
+      "id": "glow",
+      "type": "glow",
+      "x": 0.5,
+      "y": 0.45,
+      "radius": 0.4,
+      "color": "#38bdf8",
+      "alpha": 0.13,
+      "intent": "Terminallicht auf dem leeren Stuhl"
+    },
+    {
+      "id": "rain",
+      "type": "rain",
+      "strength": 0.24,
+      "seed": "P05-04",
+      "intent": "Regen als Zeitfluss"
+    },
+    {
+      "id": "vignette",
+      "type": "vignette",
+      "strength": 0.46,
+      "intent": "Leere betonen"
+    },
+    {
+      "id": "grain",
+      "type": "grain",
+      "strength": 0.14,
+      "seed": "P05-04",
+      "intent": "Materialkorn"
+    },
+    {
+      "id": "text-caption",
+      "type": "text",
+      "subtype": "caption",
+      "z": 1000,
+      "data": {
+        "text": "Er lehnt sich zurück. Die Frage bleibt im Raum.",
+        "pos": "top"
+      },
+      "intent": "Caption als Text-Layer",
+      "render": true,
+      "bakedIntoPlate": false
+    }
+  ]
+}
