@@ -189,6 +189,7 @@ Die QA-Berichte sind bewusst im Repo: Sie dokumentieren gefundene Blocker, nicht
 | `assets/fonts/` | Barlow, Barlow Condensed, Bangers, Courier Prime (OFL) |
 | `out/chapter01/` | 53 Seiten, Manifest, PDF, Kontaktbogen |
 | `out/webtoon/` | Kapitel-00-Seiten und Plan |
+| `Prototypen/` | lokale Ablage für gebaute ZIP-Ergebnisse; ZIPs bleiben unversioniert |
 | `docs/` | Banner und Banner-Generator |
 | `index.html` | Galerie |
 
