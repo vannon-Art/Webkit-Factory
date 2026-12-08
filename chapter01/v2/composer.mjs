@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import { mulberry32, hashString } from './random.mjs';
 import { drawEffect, effectSource, cutoutBox } from './effects.mjs';
 import { edgeBlendConfig, buildEdgeTexture } from './edge-blend.mjs';
+import { finishCutout } from './matte-finish.mjs';
 
 const require = createRequire(import.meta.url);
 const { createCanvas, GlobalFonts, loadImage } = require('@napi-rs/canvas');
@@ -97,10 +98,26 @@ function coverDraw(ctx, img, x, y, w, h, focus = [0.5, 0.5], zoom = 1) {
 }
 
 const imageCache = new Map();
-export async function image(rel) {
-  if (imageCache.has(rel)) return imageCache.get(rel);
-  const img = await loadImage(path.join(ROOT, rel));
-  imageCache.set(rel, img);
+const matteStats = new Map();
+const matteKey = (rel) => `matte:${rel}`;
+
+export function getMatteStats() {
+  return [...matteStats.values()].sort((a, b) => a.source.localeCompare(b.source));
+}
+
+export async function image(rel, { matte = false } = {}) {
+  const key = matte ? matteKey(rel) : rel;
+  if (imageCache.has(key)) return imageCache.get(key);
+  let img;
+  if (matte) {
+    const source = await fs.promises.readFile(path.join(ROOT, rel));
+    const finished = await finishCutout(source);
+    matteStats.set(rel, { source: rel, ...finished.stats });
+    img = await loadImage(finished.buffer);
+  } else {
+    img = await loadImage(path.join(ROOT, rel));
+  }
+  imageCache.set(key, img);
   return img;
 }
 
@@ -138,7 +155,9 @@ function drawCutoutGeometry(ctx, img, layer, { dw, dh, cx, cy }) {
 }
 
 function drawCutoutLayer(ctx, layer, W, H) {
-  const img = imageCache.get(layer.src);
+  const img = layer.matteFinish === false
+    ? imageCache.get(layer.src)
+    : imageCache.get(matteKey(layer.src)) || imageCache.get(layer.src);
   if (!img) return;
   const geometry = cutoutBox(img, layer, W, H);
   const { bx, by, boxW, boxH, dw, dh, cx, cy } = geometry;
@@ -720,7 +739,11 @@ const layerList = (panelOrLayers) => Array.isArray(panelOrLayers) ? panelOrLayer
 
 export async function preloadLayers(panelOrLayers) {
   for (const layer of layerList(panelOrLayers)) {
-    if ((layer.type === 'plate' || layer.type === 'image' || layer.type === 'cutout' || layer.type === 'silhouette') && layer.src) await image(layer.src);
+    if ((layer.type === 'cutout' || layer.type === 'silhouette') && layer.src) {
+      await image(layer.src, { matte: layer.matteFinish !== false });
+    } else if ((layer.type === 'plate' || layer.type === 'image') && layer.src) {
+      await image(layer.src);
+    }
     if (layer.type === 'effect') {
       const src = effectSource(layer);
       if (src) await image(src);

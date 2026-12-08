@@ -38,6 +38,14 @@ assert('post-source-unchanged', report.post?.checks?.sourceUnchanged === true, '
 assert('post-dimensions', report.post?.checks?.dimensionsPreserved === true, 'post dimensions');
 assert('post-changed', report.post?.checks?.allChanged === true, 'post pixels');
 assert('post-page-count', report.post?.summary?.total === 7, `${report.post?.summary?.total || 0}/7`);
+const matte = report.matte || {};
+assert('matte-cutouts', matte.cutouts >= 4, `${matte.cutouts || 0} cutouts`);
+assert('matte-clean', matte.clean === true && matte.ratioAfter < 0.01, `bright edge after=${matte.ratioAfter}, before=${matte.ratioBefore}`);
+assert('matte-alpha-unchanged', matte.alphaUnchanged === true, 'alpha hash');
+assert('matte-source-hashes', (matte.items || []).every((item) => {
+  const file = path.join(ROOT, item.source);
+  return fs.existsSync(file) && sha(file) === item.sourceHash;
+}), 'source files');
 
 for (const page of report.pages || []) {
   const file = path.join(OUT, page.file);

@@ -21,8 +21,9 @@ _Automatisch aus out/abnahme/report.json und out/abnahme/proof.json erzeugt. Ein
 | Ergebnis | Wert | Beleg |
 |---|---:|---|
 | **Abnahme-Seiten** | **7/7** | fertig, post-finished, hash-geprüft |
-| **Abnahme-Proof** | **32/32 PASS** | unabhängig nach dem Build geprüft |
+| **Abnahme-Proof** | **36/36 PASS** | unabhängig nach dem Build geprüft |
 | **Post-Finish** | **7/7 PASS** | eine globale Finish-Stage, Quellen unverändert |
+| **Matte-Finish** | **4 Cutouts** | 23.3% → 0.1% heller Saum |
 | **Cast-Matrix** | **4 × 3 = 12** | establishing / action / dialogue |
 | **Artwork** | **1600 × 2200** | High-Definition Key Art |
 | **Action** | **5 Panels** | eine zusammenhängende Szene |
@@ -44,8 +45,9 @@ Der Produktionsgraph ist absichtlich klein:
 1. **Contracts** — drei Szenen: Key Art, fünf Action-Panels, ein Dialog.
 2. **Cast-Matrix** — vier Figuren, je drei feste Slots: `establishing`, `action`, `dialogue`.
 3. **Layer-Composer** — Hintergrund, Cutout mit Alpha/Soft-Light-Saum, prozedurale Effekte, Terminal/Kamera/Props, Text als letzter Layer.
-4. **Post-Finish** — Grade, Unsharp, Vignette und genau ein Grain-Pass. Die Quellen bleiben unverändert.
-5. **Proof** — 32 unabhängige Checks auf Dateien, Hashes, Dimensionen, Verträge und Cast-Matrix.
+4. **Matte-Finish** — entfernt den hellen, halbtransparenten Cutout-Saum vor dem Compositing. Alpha-Bytes und Silhouette bleiben unverändert.
+5. **Post-Finish** — Grade, Unsharp, Vignette und genau ein Grain-Pass. Die Quellen bleiben unverändert.
+6. **Proof** — 36 unabhängige Checks auf Dateien, Hashes, Dimensionen, Verträge, Cast-Matrix und Matte-Metrik.
 
 ## Die drei Abnahme-Stücke
 
@@ -56,7 +58,7 @@ Der Produktionsgraph ist absichtlich klein:
 | **Dialog mit emotionaler Reibung** | vier Zeilen, zwei Gesichter, ein geteilter Frame | [06-dialogue.jpg](out/abnahme/pages/06-dialogue.jpg) |
 | **Abnahme-PDF** | alle sieben Seiten in Reihenfolge | [abnahme.pdf](out/abnahme/abnahme.pdf) |
 | **Kontaktbogen** | sieben finale Seiten, keine Vorher/Nachher-Kacheln | [contact-sheet.jpg](out/abnahme/contact-sheet.jpg) |
-| **Proof** | 32/32 Checks | [proof.json](out/abnahme/proof.json) |
+| **Proof** | 36/36 Checks | [proof.json](out/abnahme/proof.json) |
 
 ## Cast-Matrix statt Einzelbild-Chaos
 
@@ -70,6 +72,8 @@ Jede Figur hat genau drei Varianten. Das ist kein „genug für alle Geschichten
 | **Lillith** | `lillith-lean-smirk` | `lillith-challenge` | `lillith-close-amused` |
 
 Jede Variante trägt dieselben Pflichtfelder: `slot`, `pose`, `emotion`, `framing`, `anchors`, `file`, `raw`, `source`. `cast-matrix.mjs` prüft die Vollständigkeit; `build-cast.mjs` baut den Kontaktbogen. Die drei neuen Seiten nutzen **nur diese zwölf Varianten**.
+
+**Matte-Finish:** `matte-finish.mjs` reinigt den 4-px-Rand um transparente Pixel vor dem Zeichnen. Der Report misst den hellen Saum vorher und nachher und prüft, dass Alpha und Quellen unverändert bleiben. Der opake weiße Strich in der Quellzeichnung bleibt: Das ist Line-Art, kein Alpha-Saum.
 
 **Bildregel:** Kein neues Bild, nur weil es einfacher wäre. Ein neues Bild ist erlaubt, wenn kein Slot existiert oder kein Template die Situation darstellen kann. Genau deshalb wurde für diese Abnahme **kein neues Bild generiert**.
 
@@ -91,8 +95,9 @@ npm run abnahme:check
 # README-Block aus dem aktuellen Proof neu schreiben
 npm run readme:update
 
-# Generische Post-Production-Tests
+# Generische Post-Production- und Matte-Tests
 npm run post:test
+npm run matte:test
 ```
 
 Es gibt in diesem Repository keine GitHub-CI. `npm run abnahme:check` ist das lokale Gate.
@@ -115,6 +120,6 @@ Das Archiv ist kein Müllcontainer mit unklarem Status: Es ist der lesbare alte 
 
 ## Stand
 
-**Fertig:** 7 finale Seiten, 32/32 Proof, 7/7 Post-Finish, feste 4×3-Cast-Matrix, ein Ausgabeordner, vollständiges Archiv.
+**Fertig:** 7 finale Seiten, 36/36 Proof, 7/7 Post-Finish, Matte-Finish auf 4 Cutouts, feste 4×3-Cast-Matrix, ein Ausgabeordner, vollständiges Archiv.
 
 **Nächster Ausbau:** mehr Slots pro Figur nur dann, wenn eine echte Szene den bestehenden Slot nicht darstellen kann. Weitere Bilder werden nicht als Bequemlichkeitsersatz erzeugt.

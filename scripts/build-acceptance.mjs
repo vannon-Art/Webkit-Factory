@@ -6,7 +6,8 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { createCanvas, loadImage, GlobalFonts } from '@napi-rs/canvas';
 import { ROOT } from '../chapter01/v2/hash.mjs';
-import { composePanel } from '../chapter01/v2/composer.mjs';
+import { composePanel, getMatteStats } from '../chapter01/v2/composer.mjs';
+import { MATTE_VERSION } from '../chapter01/v2/matte-finish.mjs';
 import { processTarget } from '../chapter01/post-production.mjs';
 import { validateCastMatrix } from '../chapter01/v2/cast-matrix.mjs';
 import { loadCast } from '../chapter01/v2/cast.mjs';
@@ -178,6 +179,25 @@ const finalPages = post.report.pages.map((page) => ({
 
 await buildFinalContactSheet(finalPages);
 
+const matteItems = getMatteStats();
+const matteTotals = matteItems.reduce((sum, item) => ({
+  bandPixels: sum.bandPixels + item.bandPixels,
+  semiPixels: sum.semiPixels + item.semiPixels,
+  changedPixels: sum.changedPixels + item.changedPixels,
+  brightEdgeBefore: sum.brightEdgeBefore + item.brightEdgeBefore,
+  brightEdgeAfter: sum.brightEdgeAfter + item.brightEdgeAfter,
+}), { bandPixels: 0, semiPixels: 0, changedPixels: 0, brightEdgeBefore: 0, brightEdgeAfter: 0 });
+const matte = {
+  version: MATTE_VERSION,
+  cutouts: matteItems.length,
+  ...matteTotals,
+  ratioBefore: matteTotals.semiPixels ? Math.round((matteTotals.brightEdgeBefore / matteTotals.semiPixels) * 10000) / 10000 : 0,
+  ratioAfter: matteTotals.semiPixels ? Math.round((matteTotals.brightEdgeAfter / matteTotals.semiPixels) * 10000) / 10000 : 0,
+  clean: matteItems.length > 0 && matteItems.every((item) => item.clean),
+  alphaUnchanged: matteItems.every((item) => item.alphaUnchanged),
+  items: matteItems,
+};
+
 const report = {
   format: 'agent-factory.abnahme/1',
   generatedAt: new Date().toISOString(),
@@ -185,6 +205,7 @@ const report = {
   status: 'PASS',
   scenes: sceneReports,
   cast: matrix.metrics,
+  matte,
   pages: finalPages,
   post: {
     summary: post.report.summary,
@@ -203,6 +224,7 @@ const report = {
     postSourceUnchanged: post.report.checks.sourceUnchanged,
     postDimensionsPreserved: post.report.checks.dimensionsPreserved,
     postChanged: post.report.checks.allChanged,
+    matteClean: matte.clean,
   },
 };
 fs.rmSync(BUILD, { recursive: true, force: true });

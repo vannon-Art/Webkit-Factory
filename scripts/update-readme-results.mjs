@@ -20,6 +20,7 @@ const proofPassed = proof ? Object.values(proof.checks || {}).filter(Boolean).le
 const pages = report.pages || [];
 const proofStatus = proof?.status || report.status;
 const post = report.post?.summary || {};
+const matte = report.matte || {};
 const cast = report.cast || {};
 const actionPages = pages.filter((page) => page.id.startsWith('ABN-ACT-')).length;
 const dialogue = report.scenes?.find((scene) => scene.id === 'dialogue');
@@ -28,6 +29,7 @@ const rows = [
   ['Abnahme-Seiten', `${pages.length}/7`, 'fertig, post-finished, hash-geprüft'],
   ['Abnahme-Proof', `${proofPassed}/${proofTotal} ${proofStatus}`, 'unabhängig nach dem Build geprüft'],
   ['Post-Finish', `${post.changed || 0}/${post.total || 0} PASS`, 'eine globale Finish-Stage, Quellen unverändert'],
+  ['Matte-Finish', `${matte.cutouts || 0} Cutouts`, `${((matte.ratioBefore || 0) * 100).toFixed(1)}% → ${((matte.ratioAfter || 0) * 100).toFixed(1)}% heller Saum`],
   ['Cast-Matrix', `${cast.characters || 0} × ${cast.slots?.length || 0} = ${cast.variants || 0}`, 'establishing / action / dialogue'],
   ['Artwork', '1600 × 2200', 'High-Definition Key Art'],
   ['Action', `${actionPages} Panels`, 'eine zusammenhängende Szene'],
