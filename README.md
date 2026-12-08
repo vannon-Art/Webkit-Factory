@@ -28,8 +28,23 @@ Kapitel 01 ist der Beweis: **52 Story-Panels plus Cover**, **53 Seiten**, **54.9
 | **02 · Plan** | Layout, Panelzahl, Effekte und Bubbles werden mit Seed und Begründung geplant. | `webtoon/shuffle.mjs`, `out/webtoon/plan.json` |
 | **03 · Canvas** | Der Renderer komponiert Seiten. Prozedurale Inhalte werden gezeichnet, nicht als Bild generiert. | `webtoon/render.mjs`, `chapter01/render.mjs` |
 | **04 · Output** | JPEG-Seiten, Manifest, PDF und Story-Graph werden geschrieben. | `out/**`, `chapter01/make-pdf.mjs` |
+| **05 · Post** | Ein separater Finish-Pass legt Color Grade, Unsharp, Vignette und deterministisches Korn über die fertigen Seiten; Quellen bleiben unverändert. | `chapter01/post-production.mjs` |
 
 Der Renderer kennt **keine Modell-Calls**. Wenn ein Asset fehlt, fällt er nicht heimlich auf ein neues Bild zurück. Er rendert den Contract, den er bekommt.
+
+## Post-Production Polish
+
+Die Finish-Stage liest ein vorhandenes Render-Manifest und schreibt einen eigenen `post/`-Baum. Sie rendert nicht neu, ändert keine Quellseiten und ist über den Quell-Hash plus Seeded Grain deterministisch.
+
+```bash
+npm run chapter01:post        # 53 V1-Seiten + PDF + Vergleichsbogen
+npm run chapter01:post:check  # Hash-/Dimensions-/Quellen-Gate
+npm run chapter01:post:test   # deterministische Modultests
+```
+
+Ausgabe: `out/chapter01/post/pages/`, `post/manifest.json`, `post/report.json`, `post/contact-sheet.jpg` und `post/chapter01-post.pdf`. Die Stage ist generisch: `node chapter01/post-production.mjs --out out/chapter01-v2/p05 --pdf --contact` funktioniert auf jedem Verzeichnis mit `manifest.json`.
+
+Der Bericht enthält pro Seite Quell-/Output-Hash, Dimensionen, `meanAbsDiff`, `maxDelta`, geänderte Pixel und die verwendeten Einstellungen. `--check` schlägt fehl, wenn eine Quelle, ein Output oder eine Dimension nicht mehr zum Bericht passt.
 
 ---
 
@@ -118,6 +133,9 @@ node chapter01/make-pdf.mjs
 # Storyboard + Mermaid + Graph aktualisieren
 node chapter01/build-graph.mjs
 
+# Post-Production-Finish aus den fertigen Seiten
+npm run chapter01:post
+
 # README-Banner neu bauen
 node docs/make-banners.mjs
 ```
@@ -148,6 +166,7 @@ Die Ausgabe landet unter `out/`. Der Renderer schreibt keine Quellen um; er lies
 
 - Kapitel 00: 9 Seiten, 1080 × 11.360 px, JSON/YAML/XML byte-identisch.
 - Kapitel 01: 52 Panels, 53 Seiten, PDF, Manifest.
+- Post-Production-Finish aus dem Render-Manifest, mit Quell-/Output-Hashes und `--check`-Gate.
 - Storyboard als CSV, Mermaid-Graph und `graph.json`.
 - Konsistenz-QA für Figuren, Welt und Style.
 

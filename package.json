@@ -16,6 +16,10 @@
     "chapter01": "node chapter01/render.mjs",
     "chapter01:pdf": "node chapter01/make-pdf.mjs",
     "chapter01:graph": "node chapter01/build-graph.mjs",
+    "chapter01:post": "node chapter01/post-production.mjs --out out/chapter01 --pdf --contact",
+    "chapter01:post:all": "node chapter01/post-production.mjs --all --pdf --contact",
+    "chapter01:post:check": "node chapter01/post-production.mjs --out out/chapter01 --check",
+    "chapter01:post:test": "node --test chapter01/post-production.test.mjs",
     "banners": "node docs/make-banners.mjs"
   },
   "keywords": [],
