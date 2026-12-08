@@ -28,7 +28,7 @@ Szene: P05-V2 · 03:00 · WERKSTATT · 10 Panels
 
 ## Layer
 
-- Gesamt: 80 Layer
+- Gesamt: 83 Layer
 - Text-Layer: 11
 - Panels mit Text-Layern: 9/10
 - Panel-Sonderlogik im Composer: keine (Layer-Compiler + generischer Dispatch)

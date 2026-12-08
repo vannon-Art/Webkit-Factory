@@ -6,6 +6,7 @@ import { PDFDocument, PDFName, PDFDict, PDFRawStream } from 'pdf-lib';
 import { loadScene, validateScene, ROOT } from './validate.mjs';
 import { RENDERER_VERSION, panelFingerprint, sceneFingerprint } from './hash.mjs';
 import { loadLibrary, validateLibrary, LIBRARY_PATH } from './library.mjs';
+import { loadCast, castFileMap } from './cast.mjs';
 import { cameraCoupling as buildCameraCoupling, missingCameraLayers as findMissingCameraLayers } from './camera.mjs';
 
 const args = process.argv.slice(2);
@@ -71,12 +72,12 @@ add('background-variety', Object.keys(validation.metrics.backgrounds).length >= 
 const actingByPanel = (id) => scene.panels.find((p) => p.id === id)?.acting || {};
 add('acting-cast-specific', Boolean(actingByPanel('P00-03')?.lhytaria) && Boolean(actingByPanel('P00-04')?.lillith) && Boolean(actingByPanel('P00-06')?.lillith) && Boolean(actingByPanel('P00-07')?.vannon), 'Lhytaria/P00-03, Lillith/P00-04+P00-06, Vannon/P00-07');
 
-const castFiles = {
-  vannon: ['assets/chapter01/v2/vannon-desk-bust.png', 'assets/chapter01/v2/vannon-street-bust.png', 'assets/chapter01/v2/vannon-face-smirk.png', 'assets/chapter01/v2/vannon-desk-silhouette.png'],
-  shinon: ['assets/cutouts-webtoon/shinon.png'],
-  lhytaria: ['assets/cutouts-webtoon/lhytaria.png'],
-  lillith: ['assets/cutouts-webtoon/lillith.png'],
-};
+const castFiles = castFileMap(loadCast());
+// Legacy Vannon expression/silhouette layers remain valid cast references.
+castFiles.vannon.push(
+  'assets/chapter01/v2/vannon-face-smirk.png',
+  'assets/chapter01/v2/vannon-desk-silhouette.png',
+);
 const expectedCast = scene.castOrder || Object.keys(castFiles);
 const castCoverage = (target) => {
   const present = new Set();
@@ -107,7 +108,7 @@ add('all-cast-speaks', expectedCast.every((id) => speakers.has(id)), `speakers=$
 add('cast-order', expectedCast.length === 4 && expectedCast.join(',') === 'vannon,shinon,lhytaria,lillith', expectedCast.join(','));
 
 const negative = JSON.parse(JSON.stringify(scene));
-for (const p of negative.panels) p.layers = (p.layers || []).filter((l) => l.src !== 'assets/cutouts-webtoon/lillith.png');
+for (const p of negative.panels) p.layers = (p.layers || []).filter((l) => !l.src || !/lillith/i.test(l.src));
 const negativeCoverage = castCoverage(negative);
 add('cast-negative-test', negativeCoverage.missing.includes('lillith'), `ohne Lillith-Cutouts fehlt: ${negativeCoverage.missing.join(', ')}`);
 

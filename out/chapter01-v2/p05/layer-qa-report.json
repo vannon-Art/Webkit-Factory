@@ -27,7 +27,7 @@
     {
       "id": "known-layer-types",
       "pass": true,
-      "detail": "Typen: image, camera, cutout, glow, rain, vignette, grain, text, terminal, linear, scanlines, diagram, prop, silhouette"
+      "detail": "Typen: image, camera, cutout, glow, rain, vignette, grain, text, terminal, effect, linear, scanlines, diagram, prop, silhouette"
     },
     {
       "id": "text-overlays-as-layers",

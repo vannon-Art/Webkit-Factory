@@ -57,16 +57,16 @@
     "assets": {
       "background": "assets/chapter01/backstreet.jpg",
       "characters": [
-        "assets/cutouts-webtoon/lillith.png",
-        "assets/chapter01/v2/vannon-desk-bust.png"
+        "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+        "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png"
       ],
       "props": [
         "Terminal"
       ]
     },
     "cast": [
-      "assets/cutouts-webtoon/lillith.png",
-      "assets/chapter01/v2/vannon-desk-bust.png"
+      "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+      "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png"
     ],
     "transition": {
       "to": "P00-05",
@@ -88,7 +88,7 @@
     {
       "id": "lillith",
       "type": "cutout",
-      "src": "assets/cutouts-webtoon/lillith.png",
+      "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
       "rect": {
         "x": 0.4,
         "y": 0,
@@ -104,7 +104,7 @@
     {
       "id": "vannon",
       "type": "cutout",
-      "src": "assets/chapter01/v2/vannon-desk-bust.png",
+      "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
       "rect": {
         "x": -0.04,
         "y": 0.36,

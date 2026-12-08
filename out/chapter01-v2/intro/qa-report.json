@@ -3,7 +3,7 @@
   "scene": "P00-INTRO-V2",
   "title": "SESSION ZERO",
   "renderer": "2.1.0",
-  "generatedAt": "2026-12-08T19:10:34.941Z",
+  "generatedAt": "2026-12-08T20:53:29.284Z",
   "contract": "chapter01/v2/scene-intro.json",
   "render": {
     "manifest": "out/chapter01-v2/intro/manifest.json",
@@ -41,7 +41,7 @@
     {
       "id": "scene-fingerprint-current",
       "ok": true,
-      "detail": "state=b44bb27bed2fce9f35e8df91522149cdbc62482bdbd3ccc7e3b5c2a161289c28 current=b44bb27bed2fce9f35e8df91522149cdbc62482bdbd3ccc7e3b5c2a161289c28"
+      "detail": "state=c74b1aa88516d7722b5e5bc58dcdeb9b1581a97711eb55ac812137c69905686f current=c74b1aa88516d7722b5e5bc58dcdeb9b1581a97711eb55ac812137c69905686f"
     },
     {
       "id": "renderer-version-current",
@@ -61,32 +61,32 @@
     {
       "id": "page-P00-01",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=6.4965 file=pages/00-p00-01.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=6.5372 file=pages/00-p00-01.jpg"
     },
     {
       "id": "page-P00-02",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=7.5604 file=pages/01-p00-02.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=7.3010 file=pages/01-p00-02.jpg"
     },
     {
       "id": "page-P00-03",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=7.1969 file=pages/02-p00-03.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=7.0751 file=pages/02-p00-03.jpg"
     },
     {
       "id": "page-P00-04",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=7.4659 file=pages/03-p00-04.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=7.4152 file=pages/03-p00-04.jpg"
     },
     {
       "id": "page-P00-05",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=7.2676 file=pages/04-p00-05.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=6.9866 file=pages/04-p00-05.jpg"
     },
     {
       "id": "page-P00-06",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=7.4601 file=pages/05-p00-06.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=7.6454 file=pages/05-p00-06.jpg"
     },
     {
       "id": "page-P00-07",
@@ -101,7 +101,7 @@
     {
       "id": "page-P00-09",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=7.1439 file=pages/08-p00-09.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=7.0493 file=pages/08-p00-09.jpg"
     },
     {
       "id": "page-P00-10",
@@ -246,7 +246,7 @@
     {
       "id": "asset-library-valid",
       "ok": true,
-      "detail": "21 Assets / {\"cutout\":7,\"expression\":3,\"hands\":1,\"silhouette\":2,\"prop\":2,\"background\":6}"
+      "detail": "33 Assets / {\"cutout\":19,\"expression\":3,\"hands\":1,\"silhouette\":2,\"prop\":2,\"background\":6}"
     },
     {
       "id": "cast-assets-registered",
@@ -265,7 +265,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 6.496478930990634,
+      "entropy": 6.537227105405691,
       "file": "pages/00-p00-01.jpg"
     },
     {
@@ -273,7 +273,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 7.560436221770942,
+      "entropy": 7.300980944186449,
       "file": "pages/01-p00-02.jpg"
     },
     {
@@ -281,7 +281,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 7.196927955083083,
+      "entropy": 7.075087009754498,
       "file": "pages/02-p00-03.jpg"
     },
     {
@@ -289,7 +289,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 7.465855648304569,
+      "entropy": 7.415186939382693,
       "file": "pages/03-p00-04.jpg"
     },
     {
@@ -297,7 +297,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 7.267615379067138,
+      "entropy": 6.986593245761469,
       "file": "pages/04-p00-05.jpg"
     },
     {
@@ -305,7 +305,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 7.460075137729291,
+      "entropy": 7.645389064331539,
       "file": "pages/05-p00-06.jpg"
     },
     {
@@ -329,7 +329,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 7.143884053341026,
+      "entropy": 7.049315890464641,
       "file": "pages/08-p00-09.jpg"
     },
     {
@@ -394,7 +394,7 @@
       "acting": "vannon:sit, far left, off-focus / shinon:off-frame / lhytaria:off-frame / lillith:lean forward",
       "camera": "medium close-up / Untersicht / 28mm",
       "composition": "Lillith rechts, Vannon klein links unten",
-      "layers": "bg:image, vannon:cutout, lillith:cutout, magenta-glow:glow, camera-angle:camera, scanlines:scanlines, vignette:vignette, grain:grain"
+      "layers": "bg:image, vannon:cutout, lillith:cutout, lillith-rim:effect, magenta-glow:glow, camera-angle:camera, scanlines:scanlines, vignette:vignette, grain:grain"
     },
     {
       "panel": "P00-07",
@@ -552,9 +552,9 @@
   "library": {
     "path": "assets/chapter01/v2/library.json",
     "metrics": {
-      "assets": 21,
+      "assets": 33,
       "kinds": {
-        "cutout": 7,
+        "cutout": 19,
         "expression": 3,
         "hands": 1,
         "silhouette": 2,
@@ -567,7 +567,7 @@
         "silhouette",
         "expression"
       ],
-      "registeredSceneFiles": 13,
+      "registeredSceneFiles": 17,
       "library": "assets/chapter01/v2/library.json"
     },
     "warnings": [

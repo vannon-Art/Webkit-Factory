@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadScene, validateScene, ROOT } from './validate.mjs';
 import { compilePanelLayers } from './composer.mjs';
+import { loadCast, castFileMap } from './cast.mjs';
 
 const args = process.argv.slice(2);
 const argValue = (name, fallback) => {
@@ -22,12 +23,13 @@ if (!validation.ok) {
 
 const q = (v) => `"${String(v ?? '').replaceAll('"', '""').replaceAll(/\r?\n/g, ' ')}"`;
 const panelById = new Map(scene.panels.map((p) => [p.id, p]));
-const castFiles = {
-  vannon: ['assets/chapter01/v2/vannon-desk-bust.png', 'assets/chapter01/v2/vannon-street-bust.png', 'assets/chapter01/v2/vannon-face-smirk.png', 'assets/chapter01/v2/vannon-face-downcast.png', 'assets/chapter01/v2/vannon-desk-silhouette.png'],
-  shinon: ['assets/cutouts-webtoon/shinon.png'],
-  lhytaria: ['assets/cutouts-webtoon/lhytaria.png'],
-  lillith: ['assets/cutouts-webtoon/lillith.png'],
-};
+const castFiles = castFileMap(loadCast());
+// Legacy Vannon expression/silhouette layers remain valid cast references.
+castFiles.vannon.push(
+  'assets/chapter01/v2/vannon-face-smirk.png',
+  'assets/chapter01/v2/vannon-face-downcast.png',
+  'assets/chapter01/v2/vannon-desk-silhouette.png',
+);
 const castOf = (p) => {
   const ids = new Set();
   for (const file of p.assets?.characters || []) {

@@ -51,16 +51,16 @@
     "assets": {
       "background": "assets/chapter01/workshop-wide.jpg",
       "characters": [
-        "assets/chapter01/v2/vannon-desk-bust.png",
-        "assets/cutouts-webtoon/shinon.png"
+        "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
+        "assets/chapter01/v2/cast/cutouts/shinon-command.png"
       ],
       "props": [
         "Terminal"
       ]
     },
     "cast": [
-      "assets/chapter01/v2/vannon-desk-bust.png",
-      "assets/cutouts-webtoon/shinon.png"
+      "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
+      "assets/chapter01/v2/cast/cutouts/shinon-command.png"
     ],
     "transition": {
       "to": "P00-03",
@@ -82,7 +82,7 @@
     {
       "id": "vannon",
       "type": "cutout",
-      "src": "assets/chapter01/v2/vannon-desk-bust.png",
+      "src": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
       "rect": {
         "x": -0.02,
         "y": 0.12,
@@ -96,7 +96,7 @@
     {
       "id": "shinon",
       "type": "cutout",
-      "src": "assets/cutouts-webtoon/shinon.png",
+      "src": "assets/chapter01/v2/cast/cutouts/shinon-command.png",
       "rect": {
         "x": 0.52,
         "y": 0.04,

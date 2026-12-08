@@ -3,7 +3,7 @@
   "contract": "chapter01/v2/scene-p05.json",
   "scene": "P05-V2",
   "title": "DIE DEFINITION",
-  "generatedAt": "2026-12-08T19:10:04.674Z",
+  "generatedAt": "2026-12-08T20:52:59.399Z",
   "panels": [
     {
       "panel": "P05-01",
@@ -12,9 +12,9 @@
       "reference": "out/chapter01-v2/p05/pages/00-p05-01.jpg",
       "liveLayers": 9,
       "textLayers": 2,
-      "planHash": "a74b7adfab0e633e90b10003a70a63be016173002459114aa8753caad09baf05",
-      "outputHash": "98cb0bf349390a789817ad1b30768c3b349dfcb1202711c25b2e45cd132d8e11",
-      "referenceHash": "98cb0bf349390a789817ad1b30768c3b349dfcb1202711c25b2e45cd132d8e11",
+      "planHash": "6170d7414e72434d1249c1c4dedc6419471dbe22d474ec07f842b59a5d554601",
+      "outputHash": "73ea3340cf5eaa762e0ee29ac880dbb77795ecd444fc7d99a57b0dabbca7edb3",
+      "referenceHash": "73ea3340cf5eaa762e0ee29ac880dbb77795ecd444fc7d99a57b0dabbca7edb3",
       "identical": true
     },
     {
@@ -24,9 +24,9 @@
       "reference": "out/chapter01-v2/p05/pages/01-p05-02.jpg",
       "liveLayers": 8,
       "textLayers": 1,
-      "planHash": "372c0a5e0f805f23457eb2947aa6e679d7c2ca45600adf3d09cc10ecdc791272",
-      "outputHash": "597ef68cdc91692f4037c712818e59858fb33fbcf22f52838ed474e9709d1779",
-      "referenceHash": "597ef68cdc91692f4037c712818e59858fb33fbcf22f52838ed474e9709d1779",
+      "planHash": "f3499eaa9f57412f17f8ac7d767d718b2ff554aa3f3e222a191eed28825616de",
+      "outputHash": "ad15802a90ed484ce2cf3d99c1ac7e185cae539d50b322840a3c095dcfa62800",
+      "referenceHash": "ad15802a90ed484ce2cf3d99c1ac7e185cae539d50b322840a3c095dcfa62800",
       "identical": true
     },
     {
@@ -34,11 +34,11 @@
       "plan": "out/chapter01-v2/p05/layer-plans/P05-03.json",
       "output": "out/chapter01-v2/p05/recompose/pages/02-p05-03.jpg",
       "reference": "out/chapter01-v2/p05/pages/02-p05-03.jpg",
-      "liveLayers": 8,
+      "liveLayers": 10,
       "textLayers": 1,
-      "planHash": "597315473d23f3d4509b269823a87c8c8bdbb03e89d9f7b9d7d3e996d90dce41",
-      "outputHash": "eea6f173f8404bc9a29292a31d77edf25e2a657b6e0a04278ad2c7f932899eb8",
-      "referenceHash": "eea6f173f8404bc9a29292a31d77edf25e2a657b6e0a04278ad2c7f932899eb8",
+      "planHash": "e5af6fec75b75b0823fb2744769673ca743e351b061ddce8e239f2d37935e941",
+      "outputHash": "014d7de93f91326ddc478362bb712562254bc60df1ee59fc8bd3bc4689237fe2",
+      "referenceHash": "014d7de93f91326ddc478362bb712562254bc60df1ee59fc8bd3bc4689237fe2",
       "identical": true
     },
     {
@@ -72,9 +72,9 @@
       "reference": "out/chapter01-v2/p05/pages/05-p05-06.jpg",
       "liveLayers": 8,
       "textLayers": 1,
-      "planHash": "51b48eb37212672e3d694ac4b4451445cf35a737fc53de1f0c1274b5f1594949",
-      "outputHash": "5edd7e12a8c5c341ea824368a181d4e8c1e6755ee9969b98e2ffb3d8d427ab4d",
-      "referenceHash": "5edd7e12a8c5c341ea824368a181d4e8c1e6755ee9969b98e2ffb3d8d427ab4d",
+      "planHash": "bdbdc7ef52cf45adfefc3fdfc76d8d884b2c890633f2b0bd70e20e9af15eebad",
+      "outputHash": "d7c18c8da82a3959a8591058822813d5f6b6734b3589c6ed90b88cfda9f69d18",
+      "referenceHash": "d7c18c8da82a3959a8591058822813d5f6b6734b3589c6ed90b88cfda9f69d18",
       "identical": true
     },
     {
@@ -118,11 +118,11 @@
       "plan": "out/chapter01-v2/p05/layer-plans/P05-10.json",
       "output": "out/chapter01-v2/p05/recompose/pages/09-p05-10.jpg",
       "reference": "out/chapter01-v2/p05/pages/09-p05-10.jpg",
-      "liveLayers": 9,
+      "liveLayers": 10,
       "textLayers": 2,
-      "planHash": "919bb06daca5d2d0868754fccdecd900e36002b3d7b9c9a8973c26621d217ee0",
-      "outputHash": "aaaee4ed0053652be11d8ea2d99e745a95e4755c538bc3488458a2aa28bb6993",
-      "referenceHash": "aaaee4ed0053652be11d8ea2d99e745a95e4755c538bc3488458a2aa28bb6993",
+      "planHash": "8d1846b53d38e79f1c32e9f2ec2fd09ce1602f1ebda891f1170f070e63aa7827",
+      "outputHash": "4c23458245db25d825b394b687f36358dc0b639c20deff5f2113d12ca3af90ce",
+      "referenceHash": "4c23458245db25d825b394b687f36358dc0b639c20deff5f2113d12ca3af90ce",
       "identical": true
     }
   ],

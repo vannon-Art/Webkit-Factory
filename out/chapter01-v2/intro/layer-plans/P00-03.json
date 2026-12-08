@@ -57,7 +57,7 @@
     "assets": {
       "background": "assets/chapter01/server-room.jpg",
       "characters": [
-        "assets/cutouts-webtoon/lhytaria.png",
+        "assets/chapter01/v2/cast/cutouts/lhytaria-edit-focused.png",
         "assets/chapter01/v2/vannon-desk-silhouette.png"
       ],
       "props": [
@@ -66,7 +66,7 @@
       ]
     },
     "cast": [
-      "assets/cutouts-webtoon/lhytaria.png",
+      "assets/chapter01/v2/cast/cutouts/lhytaria-edit-focused.png",
       "assets/chapter01/v2/vannon-desk-silhouette.png"
     ],
     "transition": {
@@ -89,7 +89,7 @@
     {
       "id": "lhytaria",
       "type": "cutout",
-      "src": "assets/cutouts-webtoon/lhytaria.png",
+      "src": "assets/chapter01/v2/cast/cutouts/lhytaria-edit-focused.png",
       "rect": {
         "x": -0.04,
         "y": 0.02,

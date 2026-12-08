@@ -57,6 +57,7 @@ for (const f of [
   'out/chapter01-v2/intro/storyboard.csv', 'out/chapter01-v2/intro/graph.json', 'out/chapter01-v2/intro/connections.mmd', 'out/chapter01-v2/intro/coverage.md',
   'out/chapter01-v2/p05/storyboard.csv', 'out/chapter01-v2/p05/graph.json', 'out/chapter01-v2/p05/connections.mmd', 'out/chapter01-v2/p05/coverage.md',
   'out/chapter01-v2/intro/evidence/cast-coupling-tests.json',
+  'out/chapter01-v2/evidence/cast-tests.json',
 ]) fs.rmSync(path.join(ROOT, f), { force: true });
 
 const digest = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
@@ -118,6 +119,7 @@ const after = hashManifest('after-final-proof');
 fs.writeFileSync(path.join(OUT, 'chapter01/asset-hashes-after.json'), JSON.stringify(after, null, 2));
 run('v1-layer-qa', 'chapter01/v2/layer-qa-v1.mjs');
 run('v2-repair-tests', 'chapter01/v2/repair-tests.mjs');
+run('v2-cast-tests', 'chapter01/v2/cast-tests.mjs');
 run('v2-p05-qa', 'chapter01/v2/qa.mjs', ['--contract', paths.v2[1].contract, '--out', path.relative(ROOT, paths.v2[1].dir)]);
 run('v2-intro-qa', 'chapter01/v2/qa-intro.mjs', ['--contract', paths.v2[0].contract, '--out', path.relative(ROOT, paths.v2[0].dir)]);
 run('v2-cast-negative', 'chapter01/v2/cast-coupling-tests.mjs');
@@ -158,6 +160,7 @@ const introQa = readJson('out/chapter01-v2/intro/qa-report.json');
 const p05Qa = readJson('out/chapter01-v2/p05/qa-report.json');
 const repair = readJson('out/chapter01-v2/p05/repair/repair-tests.json');
 const cast = readJson('out/chapter01-v2/intro/evidence/cast-coupling-tests.json');
+const castTests = readJson('out/chapter01-v2/evidence/cast-tests.json');
 const v1Graph = readJson('chapter01/graph.json');
 const v1Storyboard = fs.readFileSync(path.join(ROOT, 'chapter01/storyboard.csv'), 'utf8');
 const v1Coverage = fs.readFileSync(path.join(ROOT, 'out/chapter01/coverage.md'), 'utf8');
@@ -173,8 +176,9 @@ const checks = {
   v1Pixel53: all.groups.find((g) => g.group === 'v1')?.summary.passed === 53 && v1Rec.summary.differentPixels === 0,
   v2Hash20: all.groups.filter((g) => g.group !== 'v1').every((g) => g.summary.passed === 20 / 2) && paths.v2.every((v) => readJson(path.relative(ROOT, path.join(v.dir, 'recompose-report.json'))).summary.identical === 10),
   swaps: v1Swap.summary.passed === 1 && v2Swap.intro.summary.passed === 2,
-  assetsUnchanged: assetsOk && before.count === 145,
+  assetsUnchanged: assetsOk && before.count === 171,
   qaGreen: v1Qa.summary.passed === 13 && Object.values(v2LayerQa).every((r) => r.summary.passed === 13) && String(introQa.status).toLowerCase() === 'pass' && introQa.checks.length === 47 && introQa.checks.every((c) => c.ok) && String(p05Qa.status).toLowerCase() === 'pass' && p05Qa.checks.length === 35 && p05Qa.checks.every((c) => c.ok) && repair.summary.failed === 0 && cast.summary.failed === 0,
+  castVariants: castTests.status === 'PASS' && castTests.summary.failed === 0 && castTests.summary.total >= 20,
   v1Coverage: v1Graph.layerCoverage.plans === 53 && v1Graph.layerCoverage.plateLayers === 53 && v1Storyboard.includes('"plate_layer"') && v1Coverage.includes('plate-Layer'),
   v2Coverage: Object.values(v2Coverage).every((t) => /Text-Layer/.test(t)),
 };
@@ -187,7 +191,7 @@ const report = {
   plans: { v1: v1Stats, v2: v2Stats, total: v1Stats.plans + v2Stats.reduce((n, s) => n + s.plans, 0) },
   recompose: { all: all.summary, v1: v1Rec.summary, v2: Object.fromEntries(paths.v2.map((v) => [v.group, readJson(path.relative(ROOT, path.join(v.dir, 'recompose-report.json'))).summary])) },
   swaps: { v1: v1Swap.summary, v2: Object.fromEntries(Object.entries(v2Swap).map(([k, v]) => [k, v.summary])) },
-  qa: { v1: v1Qa.summary, v2: Object.fromEntries(Object.entries(v2LayerQa).map(([k, v]) => [k, v.summary])), intro: introQa.summary, p05: p05Qa.summary, repair: repair.summary, cast: cast.summary },
+  qa: { v1: v1Qa.summary, v2: Object.fromEntries(Object.entries(v2LayerQa).map(([k, v]) => [k, v.summary])), intro: introQa.summary, p05: p05Qa.summary, repair: repair.summary, cast: cast.summary, castVariants: castTests.summary },
   composerInspection: { path: 'chapter01/v2/composer.mjs', patterns: Object.keys(forbidden), matches: composerMatches },
   layers: { v1: v1Stats, v2: v2Stats },
   assets: { before: { count: before.count, hash: before.hash }, after: { count: after.count, hash: after.hash }, unchanged: assetsOk },

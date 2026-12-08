@@ -10,7 +10,7 @@ const OUT = path.join(ROOT, 'Prototypen');
 const STAGING = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-factory-prototypes-'));
 
 const common = ['LICENSE.md', 'package.json', 'package-lock.json'];
-const v2Include = [
+const v2Shared = [
   ...common,
   'chapter01/chapter.json',
   'chapter01/build-graph.mjs',
@@ -23,8 +23,18 @@ const v2Include = [
   'webtoon/layouts.mjs',
   'webtoon/shuffle.mjs',
   'assets',
-  'out/chapter01',
-  'out/chapter01-v2',
+  // Keep the V1 master and auditable summaries, but not its 90+ MiB
+  // recompose/post trees in every V2 package. Those are V1 evidence,
+  // not inputs for the V2 prototype.
+  'out/chapter01/agent-factory-kapitel-01.pdf',
+  'out/chapter01/contact-sheet.jpg',
+  'out/chapter01/coverage.md',
+  'out/chapter01/layer-plans',
+  'out/chapter01/recompose-report.json',
+  'out/chapter01/layer-qa-report.json',
+  'out/chapter01/layer-swap-report.json',
+  'out/chapter01/asset-hashes-before.json',
+  'out/chapter01/asset-hashes-after.json',
   'out/final-proof',
   'out/recompose-all/recompose-all-report.json',
 ];
@@ -34,15 +44,15 @@ const packages = [
     name: 'agent-factory-v2-intro',
     title: 'Agent Factory V2 — Session Zero',
     description: 'V2-Vertikalschnitt mit Intro-Render, Layer-Plänen, Re-Compose, QA, PDF und Post-Finish.',
-    include: v2Include,
-    exclude: ['out/chapter01-v2/p05-repair'],
+    include: [...v2Shared, 'out/chapter01-v2/evidence', 'out/chapter01-v2/intro'],
+    exclude: [],
   },
   {
     name: 'agent-factory-v2-p05',
     title: 'Agent Factory V2 — P05',
     description: 'V2-Vertikalschnitt P05 mit Render, Layer-Plänen, Re-Compose, QA, PDF und Post-Finish.',
-    include: v2Include,
-    exclude: ['out/chapter01-v2/p05-repair'],
+    include: [...v2Shared, 'out/chapter01-v2/evidence', 'out/chapter01-v2/p05'],
+    exclude: [],
   },
   {
     name: 'agent-factory-manhwa-kit',

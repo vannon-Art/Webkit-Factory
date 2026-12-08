@@ -61,16 +61,16 @@
     "assets": {
       "background": "assets/chapter01/backstreet.jpg",
       "characters": [
-        "assets/cutouts-webtoon/lillith.png",
-        "assets/chapter01/v2/vannon-desk-bust.png"
+        "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+        "assets/chapter01/v2/cast/cutouts/lillith-close-amused.png"
       ],
       "props": [
         "Terminal"
       ]
     },
     "cast": [
-      "assets/cutouts-webtoon/lillith.png",
-      "assets/chapter01/v2/vannon-desk-bust.png"
+      "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+      "assets/chapter01/v2/cast/cutouts/lillith-close-amused.png"
     ],
     "transition": {
       "to": "P00-07",
@@ -92,7 +92,7 @@
     {
       "id": "vannon",
       "type": "cutout",
-      "src": "assets/chapter01/v2/vannon-desk-bust.png",
+      "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
       "rect": {
         "x": -0.08,
         "y": 0.46,
@@ -106,7 +106,7 @@
     {
       "id": "lillith",
       "type": "cutout",
-      "src": "assets/cutouts-webtoon/lillith.png",
+      "src": "assets/chapter01/v2/cast/cutouts/lillith-close-amused.png",
       "rect": {
         "x": 0.18,
         "y": -0.08,
@@ -118,6 +118,26 @@
       "tint": "#e879f9",
       "tintAlpha": 0.12,
       "intent": "Lillith als Figur im Zentrum des Angriffs"
+    },
+    {
+      "id": "lillith-rim",
+      "type": "effect",
+      "effect": "rim",
+      "character": "lillith",
+      "variant": "lillith-close-amused",
+      "rect": {
+        "x": 0.18,
+        "y": -0.08,
+        "w": 0.86,
+        "h": 1.12
+      },
+      "anchor": "center",
+      "side": "right",
+      "color": "#e879f9",
+      "strength": 0.5,
+      "opacity": 0.6,
+      "blend": "screen",
+      "intent": "Magenta-Rim aus dem Lillith-Anker: Trennung von Hintergrund ohne flächigen Magenta-Schleier"
     },
     {
       "id": "magenta-glow",

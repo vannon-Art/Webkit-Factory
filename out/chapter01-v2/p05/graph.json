@@ -363,10 +363,22 @@
           "intent": "unscharfer Raum als Tiefe"
         },
         {
+          "id": "pressure-lines",
+          "type": "effect",
+          "subtype": null,
+          "intent": "Radiale Drucklinien hinter Vannon: die Nahaufnahme bekommt eine gerichtete, aber keine dekorative Energie"
+        },
+        {
           "id": "vannon",
           "type": "cutout",
           "subtype": null,
           "intent": "Vannon als Gesicht, das die Frage nicht sofort beantwortet"
+        },
+        {
+          "id": "vannon-rim",
+          "type": "effect",
+          "subtype": null,
+          "intent": "Mechanisches Rim-Licht aus dem Cast-Anker, auf der Gesichtsmaske statt als Schleier über dem Panel"
         },
         {
           "id": "keylight",
@@ -1128,6 +1140,12 @@
           "type": "image",
           "subtype": null,
           "intent": "Treppenhaus als nächste Welt"
+        },
+        {
+          "id": "stair-wind",
+          "type": "effect",
+          "subtype": null,
+          "intent": "Windlinien im Treppenhaus als Richtung, nicht als Bildfilter"
         },
         {
           "id": "vannon",

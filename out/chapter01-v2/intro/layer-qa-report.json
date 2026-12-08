@@ -27,7 +27,7 @@
     {
       "id": "known-layer-types",
       "pass": true,
-      "detail": "Typen: image, camera, cutout, terminal, glow, rain, vignette, grain, text, scanlines, silhouette, linear"
+      "detail": "Typen: image, camera, cutout, terminal, glow, rain, vignette, grain, text, scanlines, silhouette, linear, effect"
     },
     {
       "id": "text-overlays-as-layers",
@@ -57,7 +57,7 @@
     {
       "id": "swap-visible",
       "pass": true,
-      "detail": "2/2 sichtbar, Pixelquote expression-swap=51.6%, background-swap=33.2%"
+      "detail": "2/2 sichtbar, Pixelquote expression-swap=51.6%, background-swap=40.5%"
     },
     {
       "id": "no-panel-id-special-cases",

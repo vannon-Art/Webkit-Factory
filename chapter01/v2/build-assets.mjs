@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { ROOT } from './hash.mjs';
+import { loadCast, castAssets } from './cast.mjs';
 
 const dir = path.join(ROOT, 'assets/chapter01/v2');
 fs.mkdirSync(dir, { recursive: true });
@@ -61,7 +62,7 @@ await silhouette('assets/chapter01/v2/vannon-street-cutout.png', 'vannon-street-
 
 const library = {
   format: 'agent-factory.webtoon.asset-library/2',
-  note: 'Abgeleitete Assets und freigegebene Cast-Cutouts. Keine neue Bildgenerierung; jede Datei nennt ihre Quelle.',
+  note: 'Abgeleitete Assets, freigegebene Cast-Cutouts und die wiederverwendbare Cast-Basis. Jede Datei nennt ihre Quelle.',
   referenceLock: {
     hair: 'dunkelbraun, unordentlich',
     eyes: 'Amber',
@@ -93,5 +94,40 @@ const library = {
     { id: 'bg-city-normal', kind: 'background', file: 'assets/chapter01/city-normal.jpg', source: 'assets/chapter01/city-normal.jpg', use: ['P00-05', 'P00-10'] },
   ],
 };
+
+// The cast catalog is the reusable basis. Keep its variants in the same
+// library so scene validation, QA and future scenes share one registry.
+const cast = loadCast();
+library.cast = {
+  format: cast.format,
+  catalog: 'assets/chapter01/v2/cast/cast.json',
+  characters: cast.characters.map((character) => ({
+    id: character.id,
+    name: character.name,
+    role: character.role,
+    variants: character.variants.map((variant) => variant.id),
+  })),
+  referenceLock: cast.referenceLock,
+  generation: cast.generation,
+};
+for (const asset of castAssets(cast)) library.assets.push(asset);
+
+// Derive usage from the actual scene layers instead of maintaining a second,
+// stale hand-written list. This keeps the cast registry honest for new scenes.
+const usage = new Map();
+for (const sceneName of ['scene-intro.json', 'scene-p05.json']) {
+  const scene = JSON.parse(fs.readFileSync(path.join(ROOT, 'chapter01/v2', sceneName), 'utf8'));
+  for (const panel of scene.panels || []) {
+    for (const layer of panel.layers || []) {
+      if (!layer.src) continue;
+      if (!usage.has(layer.src)) usage.set(layer.src, new Set());
+      usage.get(layer.src).add(panel.id);
+    }
+  }
+}
+for (const asset of library.assets) {
+  if (asset.file) asset.use = [...(usage.get(asset.file) || [])].sort();
+}
+
 fs.writeFileSync(path.join(dir, 'library.json'), JSON.stringify(library, null, 2));
 console.log('library.json written');

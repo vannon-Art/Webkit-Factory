@@ -2,11 +2,11 @@
   "format": "agent-factory.post-production/1",
   "stage": "post-production",
   "version": "1.0.0",
-  "generatedAt": "2026-12-08T19:10:46.578Z",
+  "generatedAt": "2026-12-08T20:52:28.918Z",
   "source": {
     "out": "out/chapter01-v2/p05",
     "manifest": "out/chapter01-v2/p05/manifest.json",
-    "manifestHash": "ff925537f0dfcaaf73b1dc9873ffe16e7e25bd2be509ce3bc36ae36ea74982e1",
+    "manifestHash": "1f130c5458e97c6f540b091b6f53246239b945e415fefcf54ae858bed294b97b",
     "pageCount": 10
   },
   "settings": {
@@ -35,8 +35,8 @@
     "sourceUnchanged": true,
     "dimensionsPreserved": true,
     "allChanged": true,
-    "meanAbsDiff": 6.744,
-    "maxDelta": 65
+    "meanAbsDiff": 6.729,
+    "maxDelta": 63
   },
   "pages": [
     {
@@ -44,51 +44,51 @@
       "index": 1,
       "source": "pages/00-p05-01.jpg",
       "output": "pages/00-p05-01.jpg",
-      "sourceHash": "98cb0bf349390a789817ad1b30768c3b349dfcb1202711c25b2e45cd132d8e11",
-      "outputHash": "4553d9e7031f7554b967adae282840f2cc25149d55a8c73814b0b63941750278",
+      "sourceHash": "73ea3340cf5eaa762e0ee29ac880dbb77795ecd444fc7d99a57b0dabbca7edb3",
+      "outputHash": "5d28878078eff8bb058401720c8003efdfc8a11a21a766421d871e8442ed65eb",
       "width": 1080,
       "height": 1180,
       "sourceWidth": 1080,
       "sourceHeight": 1180,
-      "bytes": 431812,
-      "meanAbsDiff": 6.673,
-      "maxDelta": 58,
-      "changedPixels": 1255204,
-      "changedRatio": 0.9849
+      "bytes": 438596,
+      "meanAbsDiff": 6.842,
+      "maxDelta": 61,
+      "changedPixels": 1252289,
+      "changedRatio": 0.9826
     },
     {
       "id": "P05-02",
       "index": 2,
       "source": "pages/01-p05-02.jpg",
       "output": "pages/01-p05-02.jpg",
-      "sourceHash": "597ef68cdc91692f4037c712818e59858fb33fbcf22f52838ed474e9709d1779",
-      "outputHash": "390fbf97dc79fb0bf5d0045b734c4d3556ac40df892c72098508807527d76ede",
+      "sourceHash": "ad15802a90ed484ce2cf3d99c1ac7e185cae539d50b322840a3c095dcfa62800",
+      "outputHash": "bd8c0b2b0b0ecd0de29ea0c63e9c901576ec716ba9c092f70d98ff4ac9b49914",
       "width": 1080,
       "height": 860,
       "sourceWidth": 1080,
       "sourceHeight": 860,
-      "bytes": 288723,
-      "meanAbsDiff": 6.763,
-      "maxDelta": 65,
-      "changedPixels": 903807,
-      "changedRatio": 0.9731
+      "bytes": 293588,
+      "meanAbsDiff": 6.864,
+      "maxDelta": 63,
+      "changedPixels": 901196,
+      "changedRatio": 0.9703
     },
     {
       "id": "P05-03",
       "index": 3,
       "source": "pages/02-p05-03.jpg",
       "output": "pages/02-p05-03.jpg",
-      "sourceHash": "eea6f173f8404bc9a29292a31d77edf25e2a657b6e0a04278ad2c7f932899eb8",
-      "outputHash": "a57ce4e02c6060033681c3226c245c35171702dcc521b5e18bbd676b229274f4",
+      "sourceHash": "014d7de93f91326ddc478362bb712562254bc60df1ee59fc8bd3bc4689237fe2",
+      "outputHash": "c3ec381b95abdb45e493cb92137f20bb747e92bfba3e433e5a1349cfa72e9b2c",
       "width": 1080,
       "height": 900,
       "sourceWidth": 1080,
       "sourceHeight": 900,
-      "bytes": 277343,
-      "meanAbsDiff": 6.639,
-      "maxDelta": 60,
-      "changedPixels": 940022,
-      "changedRatio": 0.9671
+      "bytes": 274054,
+      "meanAbsDiff": 6.166,
+      "maxDelta": 61,
+      "changedPixels": 877682,
+      "changedRatio": 0.903
     },
     {
       "id": "P05-04",
@@ -129,17 +129,17 @@
       "index": 6,
       "source": "pages/05-p05-06.jpg",
       "output": "pages/05-p05-06.jpg",
-      "sourceHash": "5edd7e12a8c5c341ea824368a181d4e8c1e6755ee9969b98e2ffb3d8d427ab4d",
-      "outputHash": "69dc3e56bd93b09f226d9e5dc63adaec84328f1d2ca9387811c81a9310078edb",
+      "sourceHash": "d7c18c8da82a3959a8591058822813d5f6b6734b3589c6ed90b88cfda9f69d18",
+      "outputHash": "dda7d23a1c58793ccbd36d5281359502215c02070bac68deaf8ceabd65b34d75",
       "width": 1080,
       "height": 860,
       "sourceWidth": 1080,
       "sourceHeight": 860,
-      "bytes": 279269,
-      "meanAbsDiff": 6.394,
-      "maxDelta": 63,
-      "changedPixels": 907685,
-      "changedRatio": 0.9773
+      "bytes": 286137,
+      "meanAbsDiff": 6.438,
+      "maxDelta": 62,
+      "changedPixels": 906564,
+      "changedRatio": 0.9761
     },
     {
       "id": "P05-07",
@@ -197,17 +197,17 @@
       "index": 10,
       "source": "pages/09-p05-10.jpg",
       "output": "pages/09-p05-10.jpg",
-      "sourceHash": "aaaee4ed0053652be11d8ea2d99e745a95e4755c538bc3488458a2aa28bb6993",
-      "outputHash": "69b36950d64cef29afa938ed1c87f82687ee95003404408cdd9d937bfda0e5ca",
+      "sourceHash": "4c23458245db25d825b394b687f36358dc0b639c20deff5f2113d12ca3af90ce",
+      "outputHash": "d5de73023453547154e8f93f16e399e2e8a4aa96d30091bdf83b78ad9bf5af76",
       "width": 1080,
       "height": 1180,
       "sourceWidth": 1080,
       "sourceHeight": 1180,
-      "bytes": 363549,
-      "meanAbsDiff": 6.601,
-      "maxDelta": 60,
-      "changedPixels": 1259274,
-      "changedRatio": 0.9881
+      "bytes": 335557,
+      "meanAbsDiff": 6.603,
+      "maxDelta": 62,
+      "changedPixels": 1261229,
+      "changedRatio": 0.9897
     }
   ],
   "settingsHash": "14bc6c56edc7f0cda3f67b03a2295f0c1234f384712d1a4f2eafcf61bdb4c97a",
@@ -220,5 +220,5 @@
     "dimensionsPreserved": true,
     "allChanged": true
   },
-  "ms": 5502
+  "ms": 5693
 }

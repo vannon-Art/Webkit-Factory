@@ -51,7 +51,7 @@
     "assets": {
       "background": "assets/chapter01/workshop-vertical.jpg",
       "characters": [
-        "assets/chapter01/v2/vannon-desk-bust.png",
+        "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
         "assets/chapter01/v2/vannon-hands-desk.png"
       ],
       "props": [
@@ -59,7 +59,7 @@
       ]
     },
     "cast": [
-      "assets/chapter01/v2/vannon-desk-bust.png",
+      "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
       "assets/chapter01/v2/vannon-hands-desk.png"
     ],
     "transition": {
@@ -82,7 +82,7 @@
     {
       "id": "vannon",
       "type": "cutout",
-      "src": "assets/chapter01/v2/vannon-desk-bust.png",
+      "src": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
       "rect": {
         "x": -0.02,
         "y": 0.1,

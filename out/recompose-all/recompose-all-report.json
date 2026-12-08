@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T19:10:31.228Z",
+  "generatedAt": "2026-12-08T20:53:25.526Z",
   "source": "serialized Layer-Pläne on disk; recompose receives no scene/panel object",
   "groups": [
     {
@@ -785,7 +785,7 @@
           "plan": "out/chapter01-v2/intro/layer-plans/P00-06.json",
           "output": "out/recompose-all/v2-intro/05-p00-06.jpg",
           "reference": "out/chapter01-v2/intro/pages/05-p00-06.jpg",
-          "layers": 9,
+          "layers": 10,
           "format": "jpeg",
           "bytesEqual": true,
           "pixelEqual": null,
@@ -888,7 +888,7 @@
           "plan": "out/chapter01-v2/p05/layer-plans/P05-03.json",
           "output": "out/recompose-all/v2-p05/02-p05-03.jpg",
           "reference": "out/chapter01-v2/p05/pages/02-p05-03.jpg",
-          "layers": 8,
+          "layers": 10,
           "format": "jpeg",
           "bytesEqual": true,
           "pixelEqual": null,
@@ -979,7 +979,7 @@
           "plan": "out/chapter01-v2/p05/layer-plans/P05-10.json",
           "output": "out/recompose-all/v2-p05/09-p05-10.jpg",
           "reference": "out/chapter01-v2/p05/pages/09-p05-10.jpg",
-          "layers": 9,
+          "layers": 10,
           "format": "jpeg",
           "bytesEqual": true,
           "pixelEqual": null,

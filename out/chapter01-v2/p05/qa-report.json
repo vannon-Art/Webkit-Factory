@@ -2,7 +2,7 @@
   "version": 2,
   "scene": "P05-V2",
   "renderer": "2.1.0",
-  "generatedAt": "2026-12-08T19:10:34.253Z",
+  "generatedAt": "2026-12-08T20:53:28.636Z",
   "contract": "chapter01/v2/scene-p05.json",
   "render": {
     "manifest": "out/chapter01-v2/p05/manifest.json",
@@ -55,17 +55,17 @@
     {
       "id": "page-P05-01",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=6.9071 file=pages/00-p05-01.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=6.9370 file=pages/00-p05-01.jpg"
     },
     {
       "id": "page-P05-02",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=6.7173 file=pages/01-p05-02.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=6.9385 file=pages/01-p05-02.jpg"
     },
     {
       "id": "page-P05-03",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=7.2299 file=pages/02-p05-03.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=7.4890 file=pages/02-p05-03.jpg"
     },
     {
       "id": "page-P05-04",
@@ -80,7 +80,7 @@
     {
       "id": "page-P05-06",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=7.0338 file=pages/05-p05-06.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=7.0955 file=pages/05-p05-06.jpg"
     },
     {
       "id": "page-P05-07",
@@ -100,7 +100,7 @@
     {
       "id": "page-P05-10",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=7.1196 file=pages/09-p05-10.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=7.0277 file=pages/09-p05-10.jpg"
     },
     {
       "id": "coverage-all",
@@ -185,7 +185,7 @@
     {
       "id": "asset-library-valid",
       "ok": true,
-      "detail": "21 Assets / {\"cutout\":7,\"expression\":3,\"hands\":1,\"silhouette\":2,\"prop\":2,\"background\":6}"
+      "detail": "33 Assets / {\"cutout\":19,\"expression\":3,\"hands\":1,\"silhouette\":2,\"prop\":2,\"background\":6}"
     },
     {
       "id": "asset-library-used",
@@ -204,7 +204,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 6.9071409230382415,
+      "entropy": 6.936996728138183,
       "file": "pages/00-p05-01.jpg"
     },
     {
@@ -212,7 +212,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 6.717332544998499,
+      "entropy": 6.938486838887911,
       "file": "pages/01-p05-02.jpg"
     },
     {
@@ -220,7 +220,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 7.229852164367912,
+      "entropy": 7.489031771096052,
       "file": "pages/02-p05-03.jpg"
     },
     {
@@ -244,7 +244,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 7.0337628913111985,
+      "entropy": 7.095458652591333,
       "file": "pages/05-p05-06.jpg"
     },
     {
@@ -276,7 +276,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 7.119599358078631,
+      "entropy": 7.02770183485336,
       "file": "pages/09-p05-10.jpg"
     }
   ],
@@ -367,7 +367,7 @@
   "repairTests": {
     "version": 2,
     "base": "out/chapter01-v2/p05",
-    "generatedAt": "2026-12-08T19:10:33.639Z",
+    "generatedAt": "2026-12-08T20:53:27.976Z",
     "constraint": "Keine neue Asset-Generierung. Jede Variante ist eine Kopie des Basis-Renders; --changed rendert nur das Panel mit geändertem Contract-Hash.",
     "tests": [
       {
@@ -404,11 +404,11 @@
           "ok": true
         },
         "passed": true,
-        "ms": 654,
+        "ms": 620,
         "output": "out/chapter01-v2/p05-repair/dialogue-only/out",
         "stdout": [
           "rendered P05-02 860px",
-          "V2 P05-V2: rendered=1 skipped=9 total=10 in 481ms"
+          "V2 P05-V2: rendered=1 skipped=9 total=10 in 474ms"
         ]
       },
       {
@@ -445,11 +445,11 @@
           "ok": true
         },
         "passed": true,
-        "ms": 595,
+        "ms": 599,
         "output": "out/chapter01-v2/p05-repair/position-only/out",
         "stdout": [
           "rendered P05-06 860px",
-          "V2 P05-V2: rendered=1 skipped=9 total=10 in 433ms"
+          "V2 P05-V2: rendered=1 skipped=9 total=10 in 438ms"
         ]
       },
       {
@@ -490,11 +490,11 @@
           "ok": true
         },
         "passed": true,
-        "ms": 658,
+        "ms": 599,
         "output": "out/chapter01-v2/p05-repair/emotion-pose-swap/out",
         "stdout": [
           "rendered P05-07 780px",
-          "V2 P05-V2: rendered=1 skipped=9 total=10 in 477ms"
+          "V2 P05-V2: rendered=1 skipped=9 total=10 in 442ms"
         ]
       }
     ],
@@ -641,9 +641,9 @@
   "library": {
     "path": "assets/chapter01/v2/library.json",
     "metrics": {
-      "assets": 21,
+      "assets": 33,
       "kinds": {
-        "cutout": 7,
+        "cutout": 19,
         "expression": 3,
         "hands": 1,
         "silhouette": 2,
@@ -658,7 +658,7 @@
         "prop",
         "silhouette"
       ],
-      "registeredSceneFiles": 8,
+      "registeredSceneFiles": 9,
       "library": "assets/chapter01/v2/library.json"
     },
     "warnings": [],

@@ -1,0 +1,421 @@
+{
+  "format": "agent-factory.cast/1",
+  "note": "Wiederverwendbare Charakter-Basis: pro Figur drei Varianten (Establishing, Interaktion, Close-up). Die JPGs sind generierte Rohassets; die PNGs sind daraus reproduzierbar freigestellt.",
+  "generation": {
+    "tool": "generate_image",
+    "style": "manhwa/anime, cel-shaded",
+    "aspectRatio": "3:4",
+    "cutout": "rembg 2.0.89 / u2netp, alpha trim, 1.1px alpha feather, 12px transparent pad",
+    "date": "2026-12-08"
+  },
+  "referenceLock": {
+    "vannon": {
+      "identity": "junger Entwickler, 27",
+      "hair": "dunkelbraun, unordentlich",
+      "eyes": "Amber",
+      "face": "leichte Stoppeln",
+      "headphones": "schwarze Over-Ears um den Hals",
+      "outfit": "braune Techwear-Jacke, dunkle Hose, schwarze Boots"
+    },
+    "shinon": {
+      "identity": "Orchestratorin",
+      "hair": "silberweiß, hoher Dutt mit losen Seitensträhnen",
+      "eyes": "klares Blau",
+      "outfit": "schwarzer hochgeschlossener Tactical-Anzug mit Cyan-Kanten"
+    },
+    "lhytaria": {
+      "identity": "Edit-Expertin",
+      "hair": "dunkles Marineblau mit violetten Highlights, lang",
+      "eyes": "Violett",
+      "outfit": "schwarzer Editor-Anzug, silberne Verschlüsse, fingerlose Handschuhe"
+    },
+    "lillith": {
+      "identity": "Adversarial Reviewer",
+      "hair": "langes Magenta-Violett",
+      "eyes": "Violett",
+      "outfit": "schwarzer asymmetrischer Mantel mit violettem Futter und Silberkette"
+    }
+  },
+  "characters": [
+    {
+      "id": "vannon",
+      "name": "Vannon",
+      "role": "Entwickler / Perspektivfigur",
+      "reference": "assets/chapter01/vannon-desk-2.jpg",
+      "variants": [
+        {
+          "id": "vannon-desk-guarded",
+          "file": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
+          "raw": "assets/chapter01/v2/cast/raw/vannon-desk-guarded.jpg",
+          "source": "assets/chapter01/vannon-desk-2.jpg",
+          "pose": "sit-guarded",
+          "emotion": "tired-guarded",
+          "framing": "full",
+          "tags": [
+            "establishing",
+            "seated",
+            "workshop",
+            "defensive"
+          ],
+          "anchors": {
+            "face": [
+              0.5,
+              0.16
+            ],
+            "leftShoulder": [
+              0.32,
+              0.31
+            ],
+            "rightShoulder": [
+              0.68,
+              0.31
+            ]
+          }
+        },
+        {
+          "id": "vannon-stand-wary",
+          "file": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+          "raw": "assets/chapter01/v2/cast/raw/vannon-stand-wary.jpg",
+          "source": "assets/chapter01/vannon-desk-2.jpg",
+          "pose": "stand-wary",
+          "emotion": "wary",
+          "framing": "full",
+          "tags": [
+            "transition",
+            "standing",
+            "stairwell",
+            "alert"
+          ],
+          "anchors": {
+            "face": [
+              0.5,
+              0.13
+            ],
+            "leftShoulder": [
+              0.35,
+              0.27
+            ],
+            "rightShoulder": [
+              0.65,
+              0.27
+            ]
+          }
+        },
+        {
+          "id": "vannon-close-defensive",
+          "file": "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png",
+          "raw": "assets/chapter01/v2/cast/raw/vannon-close-defensive.jpg",
+          "source": "assets/chapter01/vannon-desk-2.jpg",
+          "pose": "close-defensive",
+          "emotion": "defensive",
+          "framing": "close",
+          "tags": [
+            "reaction",
+            "close-up",
+            "conflict",
+            "guarded"
+          ],
+          "anchors": {
+            "face": [
+              0.53,
+              0.33
+            ],
+            "leftShoulder": [
+              0.27,
+              0.56
+            ],
+            "rightShoulder": [
+              0.73,
+              0.56
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "shinon",
+      "name": "Shinon",
+      "role": "Orchestratorin",
+      "reference": "assets/portraits/shinon.jpg",
+      "variants": [
+        {
+          "id": "shinon-terminal-neutral",
+          "file": "assets/chapter01/v2/cast/cutouts/shinon-terminal-neutral.png",
+          "raw": "assets/chapter01/v2/cast/raw/shinon-terminal-neutral.jpg",
+          "source": "assets/portraits/shinon.jpg",
+          "pose": "stand-neutral",
+          "emotion": "calm",
+          "framing": "full",
+          "tags": [
+            "interaction",
+            "standing",
+            "orchestrator",
+            "neutral"
+          ],
+          "anchors": {
+            "face": [
+              0.5,
+              0.14
+            ],
+            "leftShoulder": [
+              0.36,
+              0.28
+            ],
+            "rightShoulder": [
+              0.64,
+              0.28
+            ]
+          }
+        },
+        {
+          "id": "shinon-command",
+          "file": "assets/chapter01/v2/cast/cutouts/shinon-command.png",
+          "raw": "assets/chapter01/v2/cast/raw/shinon-command.jpg",
+          "source": "assets/portraits/shinon.jpg",
+          "pose": "command",
+          "emotion": "commanding",
+          "framing": "full",
+          "tags": [
+            "interaction",
+            "command",
+            "hand-gesture",
+            "control"
+          ],
+          "anchors": {
+            "face": [
+              0.5,
+              0.14
+            ],
+            "leftShoulder": [
+              0.34,
+              0.28
+            ],
+            "rightShoulder": [
+              0.66,
+              0.28
+            ]
+          }
+        },
+        {
+          "id": "shinon-close-concerned",
+          "file": "assets/chapter01/v2/cast/cutouts/shinon-close-concerned.png",
+          "raw": "assets/chapter01/v2/cast/raw/shinon-close-concerned.jpg",
+          "source": "assets/portraits/shinon.jpg",
+          "pose": "close",
+          "emotion": "concerned",
+          "framing": "close",
+          "tags": [
+            "reaction",
+            "close-up",
+            "concern",
+            "restraint"
+          ],
+          "anchors": {
+            "face": [
+              0.5,
+              0.33
+            ],
+            "leftShoulder": [
+              0.3,
+              0.57
+            ],
+            "rightShoulder": [
+              0.7,
+              0.57
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lhytaria",
+      "name": "Lhytaria",
+      "role": "Edit-Expertin",
+      "reference": "assets/portraits/lhytaria.jpg",
+      "variants": [
+        {
+          "id": "lhytaria-edit-focused",
+          "file": "assets/chapter01/v2/cast/cutouts/lhytaria-edit-focused.png",
+          "raw": "assets/chapter01/v2/cast/raw/lhytaria-edit-focused.jpg",
+          "source": "assets/portraits/lhytaria.jpg",
+          "pose": "edit-focused",
+          "emotion": "focused",
+          "framing": "full",
+          "tags": [
+            "interaction",
+            "stylus",
+            "editor",
+            "focused"
+          ],
+          "anchors": {
+            "face": [
+              0.5,
+              0.14
+            ],
+            "leftShoulder": [
+              0.34,
+              0.29
+            ],
+            "rightShoulder": [
+              0.66,
+              0.29
+            ]
+          }
+        },
+        {
+          "id": "lhytaria-arms-crossed",
+          "file": "assets/chapter01/v2/cast/cutouts/lhytaria-arms-crossed.png",
+          "raw": "assets/chapter01/v2/cast/raw/lhytaria-arms-crossed.jpg",
+          "source": "assets/portraits/lhytaria.jpg",
+          "pose": "arms-crossed",
+          "emotion": "critical",
+          "framing": "full",
+          "tags": [
+            "group",
+            "standing",
+            "critical",
+            "editor"
+          ],
+          "anchors": {
+            "face": [
+              0.5,
+              0.14
+            ],
+            "leftShoulder": [
+              0.35,
+              0.29
+            ],
+            "rightShoulder": [
+              0.65,
+              0.29
+            ]
+          }
+        },
+        {
+          "id": "lhytaria-close-skeptical",
+          "file": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
+          "raw": "assets/chapter01/v2/cast/raw/lhytaria-close-skeptical.jpg",
+          "source": "assets/portraits/lhytaria.jpg",
+          "pose": "close",
+          "emotion": "skeptical",
+          "framing": "close",
+          "tags": [
+            "reaction",
+            "close-up",
+            "skeptical",
+            "editor"
+          ],
+          "anchors": {
+            "face": [
+              0.5,
+              0.33
+            ],
+            "leftShoulder": [
+              0.3,
+              0.57
+            ],
+            "rightShoulder": [
+              0.7,
+              0.57
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lillith",
+      "name": "Lillith",
+      "role": "Adversarial Reviewer",
+      "reference": "assets/portraits/lillith.jpg",
+      "variants": [
+        {
+          "id": "lillith-lean-smirk",
+          "file": "assets/chapter01/v2/cast/cutouts/lillith-lean-smirk.png",
+          "raw": "assets/chapter01/v2/cast/raw/lillith-lean-smirk.jpg",
+          "source": "assets/portraits/lillith.jpg",
+          "pose": "lean",
+          "emotion": "smug",
+          "framing": "full",
+          "tags": [
+            "group",
+            "lean",
+            "smug",
+            "adversarial"
+          ],
+          "anchors": {
+            "face": [
+              0.5,
+              0.14
+            ],
+            "leftShoulder": [
+              0.35,
+              0.3
+            ],
+            "rightShoulder": [
+              0.65,
+              0.3
+            ]
+          }
+        },
+        {
+          "id": "lillith-challenge",
+          "file": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+          "raw": "assets/chapter01/v2/cast/raw/lillith-challenge.jpg",
+          "source": "assets/portraits/lillith.jpg",
+          "pose": "challenge",
+          "emotion": "aggressive",
+          "framing": "full",
+          "tags": [
+            "interaction",
+            "challenge",
+            "coat-flare",
+            "aggressive"
+          ],
+          "anchors": {
+            "face": [
+              0.5,
+              0.16
+            ],
+            "leftShoulder": [
+              0.31,
+              0.33
+            ],
+            "rightShoulder": [
+              0.69,
+              0.33
+            ]
+          }
+        },
+        {
+          "id": "lillith-close-amused",
+          "file": "assets/chapter01/v2/cast/cutouts/lillith-close-amused.png",
+          "raw": "assets/chapter01/v2/cast/raw/lillith-close-amused.jpg",
+          "source": "assets/portraits/lillith.jpg",
+          "pose": "close",
+          "emotion": "amused",
+          "framing": "close",
+          "tags": [
+            "reaction",
+            "close-up",
+            "amused",
+            "predatory"
+          ],
+          "anchors": {
+            "face": [
+              0.5,
+              0.34
+            ],
+            "leftShoulder": [
+              0.29,
+              0.58
+            ],
+            "rightShoulder": [
+              0.71,
+              0.58
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

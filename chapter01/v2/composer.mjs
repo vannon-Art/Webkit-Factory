@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { mulberry32, hashString } from '../../webtoon/shuffle.mjs';
+import { drawEffect, effectSource, cutoutBox } from './effects.mjs';
 
 const require = createRequire(import.meta.url);
 const { createCanvas, GlobalFonts, loadImage } = require('@napi-rs/canvas');
@@ -129,20 +130,7 @@ function drawImageLayer(ctx, layer, W, H) {
 function drawCutoutLayer(ctx, layer, W, H) {
   const img = imageCache.get(layer.src);
   if (!img) return;
-  const r = layer.rect || { x: 0.1, y: 0.1, w: 0.4, h: 0.7 };
-  const boxW = r.w * W;
-  const boxH = r.h * H;
-  const ir = img.width / img.height;
-  const br = boxW / boxH;
-  let dw, dh;
-  if (ir > br) { dh = boxH; dw = dh * ir; } else { dw = boxW; dh = dw / ir; }
-  const bx = r.x * W;
-  const by = r.y * H;
-  const anchor = layer.anchor || 'bottom';
-  const dx = bx + (boxW - dw) / 2;
-  const dy = anchor === 'bottom' ? by + boxH - dh : by + (boxH - dh) / 2;
-  const cx = dx + dw / 2;
-  const cy = dy + dh / 2;
+  const { bx, by, boxW, boxH, dw, dh, cx, cy } = cutoutBox(img, layer, W, H);
 
   let source = img;
   if (layer.tint) {
@@ -695,6 +683,10 @@ const layerList = (panelOrLayers) => Array.isArray(panelOrLayers) ? panelOrLayer
 export async function preloadLayers(panelOrLayers) {
   for (const layer of layerList(panelOrLayers)) {
     if ((layer.type === 'plate' || layer.type === 'image' || layer.type === 'cutout' || layer.type === 'silhouette') && layer.src) await image(layer.src);
+    if (layer.type === 'effect') {
+      const src = effectSource(layer);
+      if (src) await image(src);
+    }
   }
 }
 
@@ -722,6 +714,7 @@ export function applyLayers(ctx, panelOrLayers, W, H) {
       case 'scanlines': drawScanlines(ctx, layer, W, H); break;
       case 'vignette': drawVignette(ctx, layer, W, H); break;
       case 'grain': drawGrain(ctx, layer, W, H); break;
+      case 'effect': drawEffect(ctx, layer, W, H, imageCache.get(effectSource(layer))); break;
       case 'text': drawTextLayer(ctx, layer, W, H); break;
       case 'overlay': throw new Error('Overlay-Layer ist nur als baked Metadata erlaubt');
       default: throw new Error(`Unbekannter Layer-Typ: ${layer.type}`);
