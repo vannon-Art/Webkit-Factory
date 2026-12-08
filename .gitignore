@@ -1,0 +1,15 @@
+node_modules/
+.venv/
+.fontcache/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+out/server.pid
+.wrangler/
+.next/
+dist/
+build/

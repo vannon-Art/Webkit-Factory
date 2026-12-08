@@ -1,0 +1,22 @@
+{
+  "contracts": [
+    "webtoon/story.json",
+    "webtoon/story.yaml",
+    "webtoon/story.xml"
+  ],
+  "identical": true,
+  "pageCount": 9,
+  "totalHeight": 11360,
+  "width": 1080,
+  "pages": {
+    "00-cover.jpg": "e7daf6f6105dcd99213ac5cd3b63efff04437831d8cb665daa9f244a98e70dbf",
+    "01-cast.jpg": "2a408ce45df9269135980e6d6c41c417624f2deb322737e151e36fcd97c8af8f",
+    "02-experiment.jpg": "fe6e56405b54939c5d331623cf3110c23c514555d7844f991fc03c4034185102",
+    "03-orchestrate.jpg": "13d1d07af1b7470d17040611f19f64ee94db43d1a8deade8a4689c1ef03d7cf1",
+    "04-edit.jpg": "1214c868f1ab70a5a14df3d11867c4a2a4085c1739dc752f72b157e47372cdb9",
+    "05-regression.jpg": "954c5cbfa0c46ac83f0e50b782be091e7b26b3d66b9fc7ce3d42d986fe0b85a9",
+    "06-lillith.jpg": "f985960df104111e4eaa56b9ba7f7014013d324e52a88cafe457be7a207fd073",
+    "07-beweis.jpg": "e78ade8e24f71dc3b8b9ccc4c42e1a0bb3687fe846d7ebc4472d6b182d5ac9b6",
+    "08-next.jpg": "38ccfdaeaab80be2c48a490f043bfe06beb15cc0fcc96dbe0de73ede37be6703"
+  }
+}

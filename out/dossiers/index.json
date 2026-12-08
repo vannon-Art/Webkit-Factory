@@ -1,0 +1,41 @@
+{
+  "count": 4,
+  "items": [
+    {
+      "id": "shinon",
+      "dossier": "01",
+      "page": "02 / 06",
+      "name": "SHINON",
+      "subtitle": "DIE ORCHESTRATORIN",
+      "accent": "#38bdf8",
+      "file": "01-shinon.jpg"
+    },
+    {
+      "id": "vannon",
+      "dossier": "02",
+      "page": "03 / 06",
+      "name": "VANNON",
+      "subtitle": "DER SOLO-DEVELOPER",
+      "accent": "#ff9d2e",
+      "file": "02-vannon.jpg"
+    },
+    {
+      "id": "lhytaria",
+      "dossier": "03",
+      "page": "04 / 06",
+      "name": "LHYTARIA",
+      "subtitle": "DIE EDIT-EXPERTIN",
+      "accent": "#c7d2fe",
+      "file": "03-lhytaria.jpg"
+    },
+    {
+      "id": "lillith",
+      "dossier": "04",
+      "page": "05 / 06",
+      "name": "LILLITH",
+      "subtitle": "THE EVIL REIN / ADVERSARIAL REVIEW",
+      "accent": "#e879f9",
+      "file": "04-lillith.jpg"
+    }
+  ]
+}

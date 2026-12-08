@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Factory — Kapitel 00: Die erste Regel</title>
+<style>
+  @font-face { font-family:'Barlow'; src:url('../assets/fonts/Barlow-Regular.ttf') format('truetype'); font-weight:400; font-display:swap; }
+  @font-face { font-family:'Barlow'; src:url('../assets/fonts/Barlow-Medium.ttf') format('truetype'); font-weight:500; font-display:swap; }
+  @font-face { font-family:'Barlow'; src:url('../assets/fonts/Barlow-SemiBold.ttf') format('truetype'); font-weight:600; font-display:swap; }
+  @font-face { font-family:'BarlowCond'; src:url('../assets/fonts/BarlowCondensed-ExtraBold.ttf') format('truetype'); font-weight:800; font-display:swap; }
+  @font-face { font-family:'Bangers'; src:url('../assets/fonts/Bangers-Regular.ttf') format('truetype'); font-weight:400; font-display:swap; }
+  :root { --bg:#05080f; --ink:#f5f1e6; --body:#c9d4e2; --muted:#8494a8; --line:#1a283a; --accent:#ff9d2e; --panel:#0a1220; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; padding-top:55px; background:var(--bg); color:var(--ink); font-family:'Barlow',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  .progressbar { position:fixed; top:0; left:0; height:3px; width:0; background:linear-gradient(90deg,#38bdf8,#e879f9,#ff9d2e); z-index:40; transition:width .08s linear; }
+  .topbar { position:fixed; top:3px; left:0; right:0; z-index:30; display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:10px 18px; background:rgba(4,8,15,.78); backdrop-filter:blur(14px); border-bottom:1px solid rgba(255,255,255,.08); }
+  .topbar .brand { display:flex; align-items:center; gap:10px; min-width:0; }
+  .topbar b { font-family:'BarlowCond',Impact,sans-serif; font-weight:800; font-size:20px; letter-spacing:.04em; white-space:nowrap; }
+  .topbar .chapter { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .topbar .right { display:flex; align-items:center; gap:14px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); white-space:nowrap; }
+  .topbar a { color:var(--body); text-decoration:none; border-bottom:1px solid rgba(255,255,255,.2); }
+  .topbar a:hover { color:var(--accent); border-color:var(--accent); }
+  .counter b { color:var(--ink); font-weight:600; }
+  .strip { width:min(760px,100%); margin:0 auto; background:#080b12; box-shadow:0 0 90px rgba(0,0,0,.7); }
+  .strip img { display:block; width:100%; height:auto; background:#080b12; }
+  .loadstate { width:min(760px,100%); margin:80px auto; padding:24px; color:var(--muted); font-size:15px; text-align:center; }
+  .loadstate code { color:var(--body); }
+  .after { width:min(1080px,100%); margin:0 auto; padding:54px 20px 90px; }
+  .after-head { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:22px; }
+  .after-head h2 { font-family:'BarlowCond',Impact,sans-serif; font-size:clamp(32px,4vw,52px); margin:0; font-weight:800; }
+  .after-head span { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); }
+  .lead { color:var(--body); font-size:16px; line-height:1.6; max-width:720px; margin:0 0 24px; }
+  .lead code { color:var(--ink); }
+  .plan { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .plan-card { border:1px solid var(--line); border-left:3px solid var(--c); background:var(--panel); border-radius:8px; padding:15px 16px 14px; }
+  .plan-card .meta { display:flex; justify-content:space-between; gap:10px; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .plan-card .meta b { color:var(--c); font-weight:600; }
+  .plan-card h3 { font-size:17px; margin:6px 0 4px; font-weight:600; color:var(--ink); }
+  .plan-card p { margin:0; font-size:13px; line-height:1.5; color:var(--muted); }
+  .plan-card .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+  .chip { font-size:9px; letter-spacing:.1em; text-transform:uppercase; border:1px solid rgba(255,255,255,.14); border-radius:999px; padding:3px 7px; color:var(--body); }
+  .plan-card .reason { margin-top:9px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; line-height:1.5; color:#8fa8c2; }
+  .tools { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+  .btn { display:inline-block; padding:11px 15px; border:1px solid var(--line); border-radius:6px; color:var(--ink); text-decoration:none; font-size:12px; letter-spacing:.12em; text-transform:uppercase; }
+  .btn:hover { border-color:var(--accent); color:var(--accent); }
+  .btn.primary { background:var(--accent); color:#0a0f16; border-color:var(--accent); font-weight:600; }
+  .btn.primary:hover { background:#ffb45f; color:#0a0f16; }
+  pre { background:#070d17; border:1px solid var(--line); border-radius:8px; padding:16px 18px; overflow:auto; color:var(--body); font-size:12px; line-height:1.7; }
+  footer { width:min(1080px,100%); margin:0 auto; padding:0 20px 70px; color:var(--muted); font-size:11px; }
+  footer a { color:var(--body); text-decoration:none; border-bottom:1px solid #2a3b52; }
+  @media (max-width:760px) {
+    .topbar { padding:8px 12px; gap:8px; }
+    .topbar b { font-size:15px; }
+    .topbar .chapter { font-size:9px; }
+    .topbar .hide-mobile { display:none; }
+    .plan { grid-template-columns:1fr; }
+    .after { padding:38px 14px 70px; }
+  }
+</style>
+</head>
+<body>
+<div class="progressbar" id="progress"></div>
+<header class="topbar">
+  <div class="brand">
+    <b>AGENT FACTORY</b>
+    <span class="chapter">Kapitel 00 / Die erste Regel</span>
+  </div>
+  <div class="right">
+    <span class="counter"><b id="pageNow">01</b> / <span id="pageTotal">09</span></span>
+    <span id="percent">0%</span>
+    <a href="#plan" class="hide-mobile">Shuffler</a>
+    <a href="../index.html">Dossiers</a>
+  </div>
+</header>
+
+<main>
+  <div class="strip" id="strip"><div class="loadstate" id="loadstate">Lade Kapitel …</div></div>
+
+  <section class="after" id="plan">
+    <div class="after-head"><h2>Art-Shuffler-Protokoll</h2><span>Warum diese Seite so aussieht</span></div>
+    <p class="lead">Layout, Panelzahl, Effekte und Sprechblasen werden nicht pro Seite von Hand gesetzt. Der Contract liefert <code>kind</code>, <code>emotion</code> und <code>intensity</code>; der Shuffler wählt daraus eine Inszenierung. Derselbe Seed erzeugt reproduzierbar dieselben Seiten. Jede Entscheidung steht unten mit Begründung.</p>
+    <div class="plan" id="planGrid"></div>
+
+    <div class="tools">
+      <a class="btn primary" href="../out/webtoon/pages/00-cover.jpg" target="_blank" rel="noopener">Cover in voller Auflösung</a>
+      <a class="btn" href="../out/webtoon/plan.json" target="_blank" rel="noopener">plan.json</a>
+      <a class="btn" href="../out/webtoon/manifest.json" target="_blank" rel="noopener">manifest.json</a>
+      <a class="btn" href="../README.md">README</a>
+    </div>
+
+    <pre>node webtoon/render.mjs webtoon/story.json
+node webtoon/render.mjs webtoon/story.yaml --out out/webtoon/yaml
+node webtoon/render.mjs webtoon/story.xml  --out out/webtoon/xml
+node webtoon/verify-contracts.mjs</pre>
+  </section>
+</main>
+
+<footer>
+  <span>Agent Factory · Kapitel 00 · Full Color · vertikaler Scroll · gerendert aus JSON/YAML/XML mit Canvas + sharp.</span>
+</footer>
+
+<script>
+const strip = document.getElementById('strip');
+const state = document.getElementById('loadstate');
+const topNow = document.getElementById('pageNow');
+const topTotal = document.getElementById('pageTotal');
+const percent = document.getElementById('percent');
+const progress = document.getElementById('progress');
+let pages = [];
+let tops = [];
+let totalHeight = 1;
+
+function pad(n) { return String(n).padStart(2, '0'); }
+
+fetch('../out/webtoon/manifest.json').then((r) => {
+  if (!r.ok) throw new Error('manifest ' + r.status);
+  return r.json();
+}).then((manifest) => {
+  state.remove();
+  const imgs = manifest.pages.map((p, i) => {
+    const img = document.createElement('img');
+    img.src = '../out/webtoon/' + p.file;
+    img.alt = `${manifest.series} — ${manifest.chapter}, Seite ${i + 1}: ${p.kind}`;
+    img.loading = i < 2 ? 'eager' : 'lazy';
+    img.decoding = 'async';
+    img.width = p.width;
+    img.height = p.height;
+    strip.appendChild(img);
+    return img;
+  });
+  pages = manifest.pages;
+  totalHeight = manifest.pages.reduce((s, p) => s + p.height, 0);
+  topTotal.textContent = pad(manifest.pages.length);
+  document.title = `${manifest.series} — ${manifest.chapter}: ${manifest.title}`;
+  requestAnimationFrame(() => {
+    tops = imgs.map((img) => img.offsetTop);
+    update();
+  });
+  window.addEventListener('resize', () => { tops = imgs.map((img) => img.offsetTop); update(); });
+}).catch((err) => {
+  state.innerHTML = `Kapitel konnte nicht geladen werden (<code>${String(err.message)}</code>). Über <code>node kit/serve.mjs</code> öffnen, nicht als Datei.`;
+});
+
+fetch('../out/webtoon/plan.json').then((r) => r.json()).then((plan) => {
+  const grid = document.getElementById('planGrid');
+  grid.innerHTML = plan.pages.map((p, i) => {
+    const chips = p.effects.map((e) => `<span class="chip">${e.type}</span>`).join('');
+    return `<article class="plan-card" style="--c:${p.color}">
+      <div class="meta"><span>Seite ${pad(i + 1)} · ${p.kind}</span><b>${p.layoutId}</b></div>
+      <h3>${p.emotion} · ${Math.round(p.intensity * 100)}%</h3>
+      <p>${p.panels.length} Panel${p.panels.length === 1 ? '' : 's'} · ${p.height} px · ${p.bubbles.length} Bubble${p.bubbles.length === 1 ? '' : 's'} · ${p.sfx.length} SFX</p>
+      <div class="chips">${chips}</div>
+      <div class="reason">${p.reason.replaceAll('·', '<br>·')}</div>
+    </article>`;
+  }).join('');
+}).catch(() => {
+  document.getElementById('planGrid').innerHTML = '<p class="lead">plan.json nicht geladen. Erst <code>node webtoon/render.mjs</code> ausführen.</p>';
+});
+
+function update() {
+  const y = window.scrollY;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+  percent.textContent = Math.round(p * 100) + '%';
+  progress.style.width = (p * 100) + '%';
+  if (!tops.length) return;
+  let idx = 0;
+  for (let i = 0; i < tops.length; i++) {
+    if (tops[i] <= y + window.innerHeight * 0.35) idx = i;
+  }
+  topNow.textContent = pad(idx + 1);
+}
+
+window.addEventListener('scroll', update, { passive: true });
+window.addEventListener('load', update);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+    e.preventDefault();
+    window.scrollBy({ top: window.innerHeight * 0.9, behavior: 'smooth' });
+  } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+    e.preventDefault();
+    window.scrollBy({ top: -window.innerHeight * 0.9, behavior: 'smooth' });
+  } else if (e.key === 'Home') {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else if (e.key === 'End') {
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+  }
+});
+</script>
+</body>
+</html>

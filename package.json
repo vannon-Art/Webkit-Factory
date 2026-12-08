@@ -1,0 +1,33 @@
+{
+  "name": "agent-factory-dossier-kit",
+  "version": "1.0.0",
+  "description": "Agent Factory: vertikale Webtoon-Engine mit Contract-Renderer, 52-Panel-Kapitel 01, PDF und Story-Graph.",
+  "main": "index.js",
+  "scripts": {
+    "prep": "node kit/prep.mjs",
+    "build": "node kit/build.mjs",
+    "serve": "node kit/serve.mjs",
+    "dossier": "node dossier/render.mjs",
+    "webtoon": "node webtoon/render.mjs webtoon/story.json",
+    "webtoon:yaml": "node webtoon/render.mjs webtoon/story.yaml --out out/webtoon/yaml",
+    "webtoon:xml": "node webtoon/render.mjs webtoon/story.xml --out out/webtoon/xml",
+    "formats": "node webtoon/make-formats.mjs",
+    "verify": "node webtoon/verify-contracts.mjs",
+    "chapter01": "node chapter01/render.mjs",
+    "chapter01:pdf": "node chapter01/make-pdf.mjs",
+    "chapter01:graph": "node chapter01/build-graph.mjs",
+    "banners": "node docs/make-banners.mjs"
+  },
+  "keywords": [],
+  "author": "Vannon / vannon-Art",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "fast-xml-parser": "^5.12.1",
+    "opentype.js": "^2.0.0",
+    "pdf-lib": "^1.17.1",
+    "sharp": "^0.35.6",
+    "yaml": "^2.9.1"
+  }
+}

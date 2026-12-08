@@ -1,0 +1,27 @@
+{
+  "tool": "Freebuff generate_image",
+  "date": "2026-12-08",
+  "style": "Anime key visual, cinematic rim light, dark background, painterly, 3:4, no text",
+  "portraits": [
+    {
+      "id": "vannon",
+      "file": "assets/portraits/vannon.jpg",
+      "prompt": "Close-up anime key visual portrait of a young man with messy dark brown hair, sharp amber eyes, light stubble, confident grin, black over-ear headphones around his neck, dark techwear jacket. Dramatic orange sunset rim light from the right, dark city bokeh background, cinematic lighting, high detail, painterly anime style, three-quarter view, head and shoulders, portrait orientation. No text, no logo, no frame, no watermark."
+    },
+    {
+      "id": "shinon",
+      "file": "assets/portraits/shinon.jpg",
+      "prompt": "Close-up anime key visual portrait of a young woman with silver-white hair in a loose updo with blue hair clips, sharp ice-blue eyes, black high-collar techwear, translucent cyan holographic interface panels floating beside her. Cool blue rim light, dark navy background, cinematic lighting, high detail, painterly anime style, three-quarter view, head and shoulders, portrait orientation. No text, no logo, no frame, no watermark."
+    },
+    {
+      "id": "lhytaria",
+      "file": "assets/portraits/lhytaria.jpg",
+      "prompt": "Close-up anime key visual portrait of a young woman with long dark hair and a blue hairpin, sharp blue eyes, black techwear, holding a stylus near her face, focused expression. Lavender and cool blue rim light, dark background, cinematic lighting, high detail, painterly anime style, three-quarter view, head and shoulders, portrait orientation. No text, no logo, no frame, no watermark."
+    },
+    {
+      "id": "lillith",
+      "file": "assets/portraits/lillith.jpg",
+      "prompt": "Close-up cinematic portrait for a modern Korean action-fantasy webtoon, full-color manhwa art. A confident, provocative young woman with long dark purple hair, glowing magenta eyes, black choker and silver earrings, black high-collar outfit, resting her chin on one hand with a sharp knowing smirk. Deep magenta rim light, dark violet background with subtle neon grid, dramatic shadows, detailed lips and eyes, three-quarter view, head and shoulders, ultra-detailed digital painting. No text, no logo, no watermark, no frame."
+    }
+  ]
+}

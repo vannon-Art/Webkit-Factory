@@ -1,0 +1,1305 @@
+{
+  "version": 1,
+  "generator": "agent-factory-art-shuffler",
+  "meta": {
+    "series": "AGENT FACTORY",
+    "chapter": "KAPITEL 00",
+    "title": "DIE ERSTE REGEL",
+    "tagline": "LESS PROPHECY. MORE PROOF.",
+    "location": "NEW PARADIGM CITY • JAHR 0",
+    "width": 1080,
+    "seed": "agent-factory-00",
+    "credits": "STORY / ART DIRECTION: VANNON · AGENTS: SHINON, LHYTARIA, LILLITH",
+    "palette": {
+      "bg": "#05080f",
+      "panel": "#0a1220",
+      "paper": "#f4efe3",
+      "ink": "#070b12",
+      "muted": "#9fb0c8",
+      "vannon": "#ff9d2e",
+      "shinon": "#38bdf8",
+      "lhytaria": "#c7d2fe",
+      "lillith": "#e879f9",
+      "danger": "#ff3d5a"
+    }
+  },
+  "cast": {
+    "vannon": {
+      "id": "vannon",
+      "name": "VANNON",
+      "role": "DER SOLO-DEVELOPER",
+      "color": "#ff9d2e",
+      "cutout": "assets/cutouts-webtoon/vannon.png"
+    },
+    "shinon": {
+      "id": "shinon",
+      "name": "SHINON",
+      "role": "DIE ORCHESTRATORIN",
+      "color": "#38bdf8",
+      "cutout": "assets/cutouts-webtoon/shinon.png"
+    },
+    "lhytaria": {
+      "id": "lhytaria",
+      "name": "LHYTARIA",
+      "role": "DIE EDIT-EXPERTIN",
+      "color": "#c7d2fe",
+      "cutout": "assets/cutouts-webtoon/lhytaria.png"
+    },
+    "lillith": {
+      "id": "lillith",
+      "name": "LILLITH",
+      "role": "ADVERSARIAL REVIEW",
+      "color": "#e879f9",
+      "cutout": "assets/cutouts-webtoon/lillith.png"
+    }
+  },
+  "pageCount": 9,
+  "totalHeight": 11360,
+  "pages": [
+    {
+      "index": 0,
+      "beatId": "00-cover",
+      "kind": "cover",
+      "emotion": "awe",
+      "intensity": 0.55,
+      "layout": "cover",
+      "layoutId": "cover:poster",
+      "variant": "poster",
+      "reason": "cover + awe 0.55 → cover/poster · kind cover → poster (Titel unten, Figur frei) · fx: aura, lightleak, particles, vignette, grain",
+      "height": 1600,
+      "width": 1080,
+      "color": "#ff9d2e",
+      "panels": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1600,
+          "art": "assets/webtoon/cover.jpg",
+          "focus": [
+            0.5,
+            0.3
+          ],
+          "clip": "round",
+          "r": 0,
+          "zoom": 1.03,
+          "tone": "poster",
+          "label": null
+        }
+      ],
+      "cutouts": [],
+      "bubbleSlots": [],
+      "bubbles": [],
+      "caption": {
+        "text": "NEW PARADIGM CITY • JAHR 0",
+        "zone": null
+      },
+      "narration": [],
+      "sfx": [],
+      "effects": [
+        {
+          "type": "aura",
+          "color": "#ff9d2e",
+          "x": 0.5,
+          "y": 0.22499999999999998,
+          "radius": 0.62,
+          "strength": 0.42
+        },
+        {
+          "type": "lightleak",
+          "color": "#ff9d2e",
+          "angle": -28,
+          "strength": 0.4
+        },
+        {
+          "type": "particles",
+          "color": "#ff9d2e",
+          "count": 63,
+          "seed": 648196343,
+          "strength": 0.72
+        },
+        {
+          "type": "vignette",
+          "strength": 0.48
+        },
+        {
+          "type": "grain",
+          "strength": 0.24,
+          "seed": 385255157
+        }
+      ],
+      "zones": {
+        "kicker": {
+          "x": 54,
+          "y": 58,
+          "w": 600
+        },
+        "corner": {
+          "x": 760,
+          "y": 58,
+          "w": 270
+        },
+        "title": {
+          "x": 50,
+          "y": 1120,
+          "w": 980
+        },
+        "chapter": {
+          "x": 54,
+          "y": 1446,
+          "w": 700
+        },
+        "tagline": {
+          "x": 54,
+          "y": 1492,
+          "w": 800
+        },
+        "credits": {
+          "x": 54,
+          "y": 1550,
+          "w": 900
+        }
+      },
+      "text": {
+        "kicker": "AGENT FACTORY / MANHWA",
+        "title": [
+          "AGENT",
+          "FACTORY"
+        ],
+        "subtitle": "KAPITEL 00",
+        "chapter": "DIE ERSTE REGEL",
+        "tagline": "LESS PROPHECY. MORE PROOF.",
+        "credits": "STORY / ART DIRECTION: VANNON",
+        "body": "",
+        "next": "",
+        "caption": "NEW PARADIGM CITY • JAHR 0",
+        "cast": [
+          "vannon",
+          "shinon",
+          "lhytaria",
+          "lillith"
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "beatId": "01-cast",
+      "kind": "cast",
+      "emotion": "awe",
+      "intensity": 0.35,
+      "layout": "cast",
+      "layoutId": "cast:lineup",
+      "variant": "lineup",
+      "reason": "cast + awe 0.35 → cast/lineup · kind cast → lineup (freigestellte Figuren, Akzentlicht pro Rolle) · fx: vignette, grain",
+      "height": 1120,
+      "width": 1080,
+      "color": "#ff9d2e",
+      "panels": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1120,
+          "art": "assets/webtoon/city.jpg",
+          "focus": [
+            0.5,
+            0.4
+          ],
+          "clip": "round",
+          "r": 0,
+          "zoom": 1.16,
+          "tone": "dark",
+          "label": null
+        }
+      ],
+      "cutouts": [
+        {
+          "x": 36,
+          "y": 290,
+          "w": 240,
+          "h": 340,
+          "labelY": 690,
+          "index": 1,
+          "art": "assets/cutouts-webtoon/vannon.png",
+          "color": "#ff9d2e",
+          "name": "VANNON",
+          "role": "DER SOLO-DEVELOPER"
+        },
+        {
+          "x": 292,
+          "y": 290,
+          "w": 240,
+          "h": 340,
+          "labelY": 690,
+          "index": 2,
+          "art": "assets/cutouts-webtoon/shinon.png",
+          "color": "#38bdf8",
+          "name": "SHINON",
+          "role": "DIE ORCHESTRATORIN"
+        },
+        {
+          "x": 548,
+          "y": 290,
+          "w": 240,
+          "h": 340,
+          "labelY": 690,
+          "index": 3,
+          "art": "assets/cutouts-webtoon/lhytaria.png",
+          "color": "#c7d2fe",
+          "name": "LHYTARIA",
+          "role": "DIE EDIT-EXPERTIN"
+        },
+        {
+          "x": 804,
+          "y": 290,
+          "w": 240,
+          "h": 340,
+          "labelY": 690,
+          "index": 4,
+          "art": "assets/cutouts-webtoon/lillith.png",
+          "color": "#e879f9",
+          "name": "LILLITH",
+          "role": "ADVERSARIAL REVIEW"
+        }
+      ],
+      "bubbleSlots": [],
+      "bubbles": [],
+      "caption": {
+        "text": "DOSSIER 01–04 / NEW PARADIGM CITY",
+        "zone": {
+          "x": 36,
+          "y": 1040,
+          "w": 500
+        }
+      },
+      "narration": [
+        {
+          "text": "Ein System ist nur so gut wie die Rollen, die es tragen.",
+          "style": "paper",
+          "x": 0.06,
+          "y": 0.78,
+          "w": null
+        }
+      ],
+      "sfx": [],
+      "effects": [
+        {
+          "type": "vignette",
+          "strength": 0.48
+        },
+        {
+          "type": "grain",
+          "strength": 0.24,
+          "seed": 319282036
+        }
+      ],
+      "zones": {
+        "kicker": {
+          "x": 54,
+          "y": 82,
+          "w": 800
+        },
+        "title": {
+          "x": 50,
+          "y": 112,
+          "w": 980
+        },
+        "subtitle": {
+          "x": 54,
+          "y": 232,
+          "w": 900
+        },
+        "rule": {
+          "x": 54,
+          "y": 258,
+          "w": 300
+        }
+      },
+      "text": {
+        "kicker": "AGENT FACTORY / DRAMATIS PERSONAE",
+        "title": [
+          "DIE BESETZUNG"
+        ],
+        "subtitle": "VIER ROLLEN. EIN SYSTEM.",
+        "chapter": "",
+        "tagline": "",
+        "credits": "",
+        "body": "",
+        "next": "",
+        "caption": "DOSSIER 01–04 / NEW PARADIGM CITY",
+        "cast": [
+          "vannon",
+          "shinon",
+          "lhytaria",
+          "lillith"
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "beatId": "01-experiment",
+      "kind": "establish",
+      "emotion": "calm",
+      "intensity": 0.28,
+      "layout": "establish",
+      "layoutId": "establish:wide",
+      "variant": "wide",
+      "reason": "establish + calm 0.28 → establish/wide · intensity 0.28 < 0.45 → wide (ruhender Einstieg) · fx: dust, vignette, grain",
+      "height": 1080,
+      "width": 1080,
+      "color": "#ff9d2e",
+      "panels": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1080,
+          "art": "assets/webtoon/city.jpg",
+          "focus": [
+            0.5,
+            0.55
+          ],
+          "clip": "round",
+          "r": 0,
+          "zoom": 1.02,
+          "tone": "normal",
+          "label": null
+        }
+      ],
+      "cutouts": [],
+      "bubbleSlots": [],
+      "bubbles": [],
+      "caption": {
+        "text": "NEW PARADIGM CITY. EIN JAHR NACH DEM ERSTEN BUILD.",
+        "zone": {
+          "x": 36,
+          "y": 900,
+          "w": 520
+        }
+      },
+      "narration": [
+        {
+          "text": "Es begann mit einem kleinen Experiment.",
+          "style": "paper",
+          "x": 0.06,
+          "y": 0.58,
+          "w": null
+        },
+        {
+          "text": "Ein System. Ein paar Regeln. Was könnte schiefgehen?",
+          "style": "voice",
+          "x": 0.5,
+          "y": 0.7,
+          "w": null
+        }
+      ],
+      "sfx": [
+        {
+          "text": "KLICK",
+          "x": 0.79,
+          "y": 0.4,
+          "size": 88,
+          "rotate": -7,
+          "color": "#38bdf8"
+        }
+      ],
+      "effects": [
+        {
+          "type": "dust",
+          "color": "#cfe3ff",
+          "count": 28,
+          "seed": 793336320,
+          "strength": 0.35
+        },
+        {
+          "type": "vignette",
+          "strength": 0.34
+        },
+        {
+          "type": "grain",
+          "strength": 0.16,
+          "seed": 585185265
+        }
+      ],
+      "zones": null,
+      "text": {
+        "kicker": "",
+        "title": [],
+        "subtitle": "",
+        "chapter": "",
+        "tagline": "",
+        "credits": "",
+        "body": "",
+        "next": "",
+        "caption": "NEW PARADIGM CITY. EIN JAHR NACH DEM ERSTEN BUILD.",
+        "cast": []
+      }
+    },
+    {
+      "index": 3,
+      "beatId": "02-orchestrate",
+      "kind": "dialogue",
+      "emotion": "tension",
+      "intensity": 0.42,
+      "layout": "dialogue",
+      "layoutId": "dialogue:stacked",
+      "variant": "stacked",
+      "reason": "dialogue + tension 0.42 → dialogue/stacked · intensity 0.42 < 0.55 → stacked (lesbarer Dialog) · fx: vignette, grain",
+      "height": 1180,
+      "width": 1080,
+      "color": "#ff9d2e",
+      "panels": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 760,
+          "h": 650,
+          "art": "assets/webtoon/shinon-command.jpg",
+          "focus": [
+            0.46,
+            0.3
+          ],
+          "clip": "round",
+          "r": 0,
+          "zoom": 1,
+          "tone": "normal",
+          "label": null
+        },
+        {
+          "x": 320,
+          "y": 660,
+          "w": 760,
+          "h": 500,
+          "art": "assets/webtoon/shinon-command.jpg",
+          "focus": [
+            0.7,
+            0.44
+          ],
+          "clip": "round",
+          "r": 16,
+          "zoom": 1,
+          "tone": "normal",
+          "label": null
+        }
+      ],
+      "cutouts": [],
+      "bubbleSlots": [
+        {
+          "x": 40,
+          "y": 440,
+          "w": 420,
+          "anchor": {
+            "x": 280,
+            "y": 600
+          },
+          "side": "left"
+        },
+        {
+          "x": 600,
+          "y": 960,
+          "w": 420,
+          "anchor": {
+            "x": 850,
+            "y": 880
+          },
+          "side": "right"
+        }
+      ],
+      "bubbles": [
+        {
+          "x": 40,
+          "y": 440,
+          "w": 420,
+          "anchor": {
+            "x": 280,
+            "y": 600
+          },
+          "side": "left",
+          "line": {
+            "speaker": "vannon",
+            "text": "Du willst, dass ich das orchestriere?",
+            "side": "left",
+            "style": "speech"
+          }
+        },
+        {
+          "x": 600,
+          "y": 960,
+          "w": 420,
+          "anchor": {
+            "x": 850,
+            "y": 880
+          },
+          "side": "right",
+          "line": {
+            "speaker": "shinon",
+            "text": "Ich will, dass es funktioniert. Der Rest ist deine Entscheidung.",
+            "side": "right",
+            "style": "speech"
+          }
+        }
+      ],
+      "caption": {
+        "text": "SHINON / COMMAND LAYER",
+        "zone": {
+          "x": 800,
+          "y": 40,
+          "w": 240
+        }
+      },
+      "narration": [
+        {
+          "text": "Die erste Übergabe war kein Befehl. Sie war ein Test.",
+          "style": "dark",
+          "x": 0.06,
+          "y": 0.78,
+          "w": null
+        }
+      ],
+      "sfx": [
+        {
+          "text": "PING",
+          "x": 0.82,
+          "y": 0.2,
+          "size": 62,
+          "rotate": 7,
+          "color": "#38bdf8"
+        }
+      ],
+      "effects": [
+        {
+          "type": "vignette",
+          "strength": 0.48
+        },
+        {
+          "type": "grain",
+          "strength": 0.24,
+          "seed": 577818644
+        }
+      ],
+      "zones": null,
+      "text": {
+        "kicker": "",
+        "title": [],
+        "subtitle": "",
+        "chapter": "",
+        "tagline": "",
+        "credits": "",
+        "body": "",
+        "next": "",
+        "caption": "SHINON / COMMAND LAYER",
+        "cast": []
+      }
+    },
+    {
+      "index": 4,
+      "beatId": "03-edit",
+      "kind": "reveal",
+      "emotion": "focus",
+      "intensity": 0.64,
+      "layout": "reveal",
+      "layoutId": "reveal:full",
+      "variant": "full",
+      "reason": "reveal + focus 0.64 → reveal/full · intensity 0.64 < 0.75 → full (Reveal ohne Rahmen) · fx: aura, lightleak, particles, vignette, grain",
+      "height": 1500,
+      "width": 1080,
+      "color": "#c7d2fe",
+      "panels": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1040,
+          "art": "assets/webtoon/lhytaria-edit.jpg",
+          "focus": [
+            0.48,
+            0.3
+          ],
+          "clip": "slant-b",
+          "r": 0,
+          "zoom": 1.04,
+          "tone": "normal",
+          "label": null
+        }
+      ],
+      "cutouts": [],
+      "bubbleSlots": [
+        {
+          "x": 60,
+          "y": 750,
+          "w": 460,
+          "anchor": {
+            "x": 360,
+            "y": 700
+          },
+          "side": "left"
+        }
+      ],
+      "bubbles": [
+        {
+          "x": 60,
+          "y": 750,
+          "w": 460,
+          "anchor": {
+            "x": 360,
+            "y": 700
+          },
+          "side": "left",
+          "line": {
+            "speaker": "lhytaria",
+            "text": "Wenn ich etwas anfasse, soll es hinterher besser sein. Nicht nur anders.",
+            "side": "left",
+            "style": "speech"
+          }
+        }
+      ],
+      "caption": null,
+      "narration": [
+        {
+          "text": "Sie fasst nur an, was sie versteht. Und sie versteht mehr, als du zeigst.",
+          "style": "paper",
+          "x": 0.06,
+          "y": 0.9,
+          "w": null
+        }
+      ],
+      "sfx": [
+        {
+          "text": "SNAP",
+          "x": 0.8,
+          "y": 0.18,
+          "size": 84,
+          "rotate": -9,
+          "color": "#c7d2fe"
+        }
+      ],
+      "effects": [
+        {
+          "type": "aura",
+          "color": "#c7d2fe",
+          "x": 0.48,
+          "y": 0.22499999999999998,
+          "radius": 0.62,
+          "strength": 0.58
+        },
+        {
+          "type": "lightleak",
+          "color": "#c7d2fe",
+          "angle": -28,
+          "strength": 0.4
+        },
+        {
+          "type": "particles",
+          "color": "#c7d2fe",
+          "count": 68,
+          "seed": 330315384,
+          "strength": 0.756
+        },
+        {
+          "type": "vignette",
+          "strength": 0.48
+        },
+        {
+          "type": "grain",
+          "strength": 0.24,
+          "seed": 901363676
+        }
+      ],
+      "zones": {
+        "kicker": {
+          "x": 60,
+          "y": 1050,
+          "w": 800
+        },
+        "title": {
+          "x": 56,
+          "y": 1090,
+          "w": 960
+        },
+        "subtitle": {
+          "x": 60,
+          "y": 1210,
+          "w": 900
+        }
+      },
+      "text": {
+        "kicker": "LHYTARIA / EDIT LAYER",
+        "title": [
+          "DIE ERSTE ÄNDERUNG"
+        ],
+        "subtitle": "IST NIE DIE LETZTE.",
+        "chapter": "",
+        "tagline": "",
+        "credits": "",
+        "body": "",
+        "next": "",
+        "caption": "",
+        "cast": []
+      }
+    },
+    {
+      "index": 5,
+      "beatId": "04-regression",
+      "kind": "action",
+      "emotion": "rage",
+      "intensity": 0.88,
+      "layout": "action",
+      "layoutId": "action:strike",
+      "variant": "strike",
+      "reason": "action + rage 0.88 → action/strike · intensity 0.88 ≥ 0.80 → strike (Vollbreite + zwei Trefferachsen) · fx: speedlines, particles, vignette, grain",
+      "height": 1500,
+      "width": 1080,
+      "color": "#ff9d2e",
+      "panels": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 820,
+          "art": "assets/webtoon/vannon-action.jpg",
+          "focus": [
+            0.42,
+            0.38
+          ],
+          "clip": "round",
+          "r": 0,
+          "zoom": 1.03,
+          "tone": "normal",
+          "label": null
+        },
+        {
+          "x": 0,
+          "y": 832,
+          "w": 520,
+          "h": 420,
+          "art": "assets/webtoon/beast.jpg",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "clip": "slant-tr",
+          "r": 0,
+          "zoom": 1,
+          "tone": "normal",
+          "label": null
+        },
+        {
+          "x": 548,
+          "y": 832,
+          "w": 532,
+          "h": 420,
+          "art": "assets/webtoon/vannon-action.jpg",
+          "focus": [
+            0.4,
+            0.35
+          ],
+          "clip": "slant-tl",
+          "r": 0,
+          "zoom": 1,
+          "tone": "normal",
+          "label": null
+        },
+        {
+          "x": 0,
+          "y": 1264,
+          "w": 1080,
+          "h": 236,
+          "art": "assets/webtoon/beast.jpg",
+          "focus": [
+            0.5,
+            0.9
+          ],
+          "clip": "round",
+          "r": 0,
+          "zoom": 1.5,
+          "tone": "dark",
+          "label": null
+        }
+      ],
+      "cutouts": [],
+      "bubbleSlots": [
+        {
+          "x": 60,
+          "y": 600,
+          "w": 430,
+          "anchor": {
+            "x": 300,
+            "y": 760
+          },
+          "side": "right"
+        }
+      ],
+      "bubbles": [
+        {
+          "x": 60,
+          "y": 600,
+          "w": 430,
+          "anchor": {
+            "x": 300,
+            "y": 760
+          },
+          "side": "right",
+          "line": {
+            "speaker": "vannon",
+            "text": "Okay. Das ist mehr als eine kleine Änderung.",
+            "side": "right",
+            "style": "shout"
+          }
+        }
+      ],
+      "caption": {
+        "text": "REGRESSION / UNBEKANNTE QUELLE",
+        "zone": {
+          "x": 600,
+          "y": 40,
+          "w": 440
+        }
+      },
+      "narration": [
+        {
+          "text": "Dann kam die Regression.",
+          "style": "dark",
+          "x": 0.06,
+          "y": 0.06,
+          "w": null
+        }
+      ],
+      "sfx": [
+        {
+          "text": "KRACH",
+          "x": 0.2,
+          "y": 0.18,
+          "size": 126,
+          "rotate": -8,
+          "color": "#ff9d2e"
+        },
+        {
+          "text": "BRZZT",
+          "x": 0.72,
+          "y": 0.46,
+          "size": 76,
+          "rotate": 9,
+          "color": "#ff3d5a"
+        }
+      ],
+      "effects": [
+        {
+          "type": "speedlines",
+          "color": "#ff9d2e",
+          "strength": 0.82,
+          "origin": [
+            0.44,
+            0.36
+          ]
+        },
+        {
+          "type": "particles",
+          "color": "#ff9d2e",
+          "count": 83,
+          "seed": 670179914,
+          "strength": 0.8520000000000001
+        },
+        {
+          "type": "vignette",
+          "strength": 0.48
+        },
+        {
+          "type": "grain",
+          "strength": 0.24,
+          "seed": 767102300
+        }
+      ],
+      "zones": null,
+      "text": {
+        "kicker": "",
+        "title": [],
+        "subtitle": "",
+        "chapter": "",
+        "tagline": "",
+        "credits": "",
+        "body": "",
+        "next": "",
+        "caption": "REGRESSION / UNBEKANNTE QUELLE",
+        "cast": []
+      }
+    },
+    {
+      "index": 6,
+      "beatId": "05-lillith",
+      "kind": "impact",
+      "emotion": "dread",
+      "intensity": 0.96,
+      "layout": "impact",
+      "layoutId": "impact:glitch",
+      "variant": "glitch",
+      "reason": "impact + dread 0.96 → impact/glitch · intensity 0.96 ≥ 0.90 → glitch (Bildbruch als Einschlag) · fx: aura, speedlines, particles, glitch, vignette, grain",
+      "height": 1280,
+      "width": 1080,
+      "color": "#e879f9",
+      "panels": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1280,
+          "art": "assets/webtoon/lillith.jpg",
+          "focus": [
+            0.5,
+            0.28
+          ],
+          "clip": "round",
+          "r": 0,
+          "zoom": 1.06,
+          "tone": "impact",
+          "label": null
+        }
+      ],
+      "cutouts": [],
+      "bubbleSlots": [],
+      "bubbles": [],
+      "caption": {
+        "text": "SIEHT HERVORRAGEND AUS.",
+        "zone": {
+          "x": 36,
+          "y": 40,
+          "w": 430
+        }
+      },
+      "narration": [
+        {
+          "text": "Zeig mir jetzt, warum es nicht funktioniert.",
+          "style": "paper",
+          "x": 0.08,
+          "y": 0.93,
+          "w": null
+        }
+      ],
+      "sfx": [
+        {
+          "text": "PRÜFUNG",
+          "x": 0.48,
+          "y": 0.12,
+          "size": 108,
+          "rotate": -4,
+          "color": "#e879f9"
+        }
+      ],
+      "effects": [
+        {
+          "type": "aura",
+          "color": "#e879f9",
+          "x": 0.5,
+          "y": 0.21000000000000002,
+          "radius": 0.62,
+          "strength": 0.58
+        },
+        {
+          "type": "speedlines",
+          "color": "#e879f9",
+          "strength": 0.82,
+          "origin": [
+            0.54,
+            0.36
+          ]
+        },
+        {
+          "type": "particles",
+          "color": "#e879f9",
+          "count": 88,
+          "seed": 379800268,
+          "strength": 0.884
+        },
+        {
+          "type": "glitch",
+          "strength": 0.55,
+          "seed": 785926867
+        },
+        {
+          "type": "vignette",
+          "strength": 0.48
+        },
+        {
+          "type": "grain",
+          "strength": 0.24,
+          "seed": 369997051
+        }
+      ],
+      "zones": {
+        "kicker": {
+          "x": 54,
+          "y": 930,
+          "w": 900
+        },
+        "title": {
+          "x": 50,
+          "y": 960,
+          "w": 980
+        },
+        "subtitle": {
+          "x": 54,
+          "y": 1120,
+          "w": 900
+        }
+      },
+      "text": {
+        "kicker": "DOSSIER 04 / ADVERSARIAL REVIEW",
+        "title": [
+          "LILLITH"
+        ],
+        "subtitle": "THE EVIL REIN",
+        "chapter": "",
+        "tagline": "",
+        "credits": "",
+        "body": "",
+        "next": "",
+        "caption": "SIEHT HERVORRAGEND AUS.",
+        "cast": []
+      }
+    },
+    {
+      "index": 7,
+      "beatId": "06-beweis",
+      "kind": "aftermath",
+      "emotion": "resolve",
+      "intensity": 0.4,
+      "layout": "aftermath",
+      "layoutId": "aftermath:quiet",
+      "variant": "quiet",
+      "reason": "aftermath + resolve 0.40 → aftermath/quiet · intensity 0.40 < 0.60 → quiet (leiser Auslauf) · fx: lightleak, dust, vignette, grain",
+      "height": 1100,
+      "width": 1080,
+      "color": "#38bdf8",
+      "panels": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 760,
+          "art": "assets/webtoon/team.jpg",
+          "focus": [
+            0.5,
+            0.42
+          ],
+          "clip": "round",
+          "r": 0,
+          "zoom": 1.02,
+          "tone": "normal",
+          "label": null
+        },
+        {
+          "x": 0,
+          "y": 770,
+          "w": 1080,
+          "h": 330,
+          "art": "assets/webtoon/team.jpg",
+          "focus": [
+            0.5,
+            0.62
+          ],
+          "clip": "round",
+          "r": 0,
+          "zoom": 1.1,
+          "tone": "dark",
+          "label": null
+        }
+      ],
+      "cutouts": [],
+      "bubbleSlots": [
+        {
+          "x": 610,
+          "y": 790,
+          "w": 420,
+          "anchor": {
+            "x": 850,
+            "y": 900
+          },
+          "side": "right"
+        }
+      ],
+      "bubbles": [
+        {
+          "x": 610,
+          "y": 790,
+          "w": 420,
+          "anchor": {
+            "x": 850,
+            "y": 900
+          },
+          "side": "right",
+          "line": {
+            "speaker": "shinon",
+            "text": "Weniger Prophezeiung. Mehr Beweis.",
+            "side": "right",
+            "style": "speech"
+          }
+        }
+      ],
+      "caption": {
+        "text": "DIE ERSTE REGEL",
+        "zone": {
+          "x": 36,
+          "y": 800,
+          "w": 500
+        }
+      },
+      "narration": [
+        {
+          "text": "Wenige Regeln. Unerwartete Muster.",
+          "style": "paper",
+          "x": 0.06,
+          "y": 0.81,
+          "w": null
+        },
+        {
+          "text": "Nichts gilt, bis es getestet ist.",
+          "style": "dark",
+          "x": 0.55,
+          "y": 0.93,
+          "w": null
+        }
+      ],
+      "sfx": [
+        {
+          "text": "KLAR",
+          "x": 0.18,
+          "y": 0.52,
+          "size": 76,
+          "rotate": 5,
+          "color": "#38bdf8"
+        }
+      ],
+      "effects": [
+        {
+          "type": "lightleak",
+          "color": "#38bdf8",
+          "angle": -28,
+          "strength": 0.22
+        },
+        {
+          "type": "dust",
+          "color": "#cfe3ff",
+          "count": 28,
+          "seed": 691032025,
+          "strength": 0.35
+        },
+        {
+          "type": "vignette",
+          "strength": 0.34
+        },
+        {
+          "type": "grain",
+          "strength": 0.16,
+          "seed": 722228838
+        }
+      ],
+      "zones": null,
+      "text": {
+        "kicker": "",
+        "title": [],
+        "subtitle": "",
+        "chapter": "",
+        "tagline": "",
+        "credits": "",
+        "body": "",
+        "next": "",
+        "caption": "DIE ERSTE REGEL",
+        "cast": []
+      }
+    },
+    {
+      "index": 8,
+      "beatId": "07-next",
+      "kind": "end",
+      "emotion": "anticipation",
+      "intensity": 0.5,
+      "layout": "end",
+      "layoutId": "end:card",
+      "variant": "card",
+      "reason": "end + anticipation 0.50 → end/card · kind end → card (abschließende Regel) · fx: vignette, grain",
+      "height": 1000,
+      "width": 1080,
+      "color": "#ff9d2e",
+      "panels": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 1000,
+          "art": "assets/webtoon/city.jpg",
+          "focus": [
+            0.5,
+            0.6
+          ],
+          "clip": "round",
+          "r": 0,
+          "zoom": 1.04,
+          "tone": "end",
+          "label": null
+        }
+      ],
+      "cutouts": [],
+      "bubbleSlots": [],
+      "bubbles": [],
+      "caption": {
+        "text": "NEW PARADIGM CITY • JAHR 0",
+        "zone": null
+      },
+      "narration": [],
+      "sfx": [],
+      "effects": [
+        {
+          "type": "vignette",
+          "strength": 0.48
+        },
+        {
+          "type": "grain",
+          "strength": 0.24,
+          "seed": 910149607
+        }
+      ],
+      "zones": {
+        "kicker": {
+          "x": 70,
+          "y": 240,
+          "w": 760
+        },
+        "title": {
+          "x": 64,
+          "y": 292,
+          "w": 960
+        },
+        "subtitle": {
+          "x": 70,
+          "y": 430,
+          "w": 900
+        },
+        "text": {
+          "x": 70,
+          "y": 500,
+          "w": 780
+        },
+        "next": {
+          "x": 70,
+          "y": 720,
+          "w": 900
+        }
+      },
+      "text": {
+        "kicker": "KAPITEL 00 / ENDE",
+        "title": [
+          "DIE ERSTE REGEL"
+        ],
+        "subtitle": "NICHTS GILT, BIS ES GETESTET IST.",
+        "chapter": "",
+        "tagline": "",
+        "credits": "",
+        "body": "Die Factory hat einen Fehler gefunden. Sie hat ihn nicht versteckt. Sie hat ihn benannt.",
+        "next": "KAPITEL 01 — DER SECHSTE AGENT",
+        "caption": "NEW PARADIGM CITY • JAHR 0",
+        "cast": []
+      }
+    }
+  ],
+  "format": "json",
+  "source": "webtoon/story.json"
+}
