@@ -173,7 +173,7 @@ const checks = {
   v1Pixel53: all.groups.find((g) => g.group === 'v1')?.summary.passed === 53 && v1Rec.summary.differentPixels === 0,
   v2Hash20: all.groups.filter((g) => g.group !== 'v1').every((g) => g.summary.passed === 20 / 2) && paths.v2.every((v) => readJson(path.relative(ROOT, path.join(v.dir, 'recompose-report.json'))).summary.identical === 10),
   swaps: v1Swap.summary.passed === 1 && v2Swap.intro.summary.passed === 2,
-  assetsUnchanged: assetsOk && before.count === 156,
+  assetsUnchanged: assetsOk && before.count === 145,
   qaGreen: v1Qa.summary.passed === 13 && Object.values(v2LayerQa).every((r) => r.summary.passed === 13) && String(introQa.status).toLowerCase() === 'pass' && introQa.checks.length === 47 && introQa.checks.every((c) => c.ok) && String(p05Qa.status).toLowerCase() === 'pass' && p05Qa.checks.length === 35 && p05Qa.checks.every((c) => c.ok) && repair.summary.failed === 0 && cast.summary.failed === 0,
   v1Coverage: v1Graph.layerCoverage.plans === 53 && v1Graph.layerCoverage.plateLayers === 53 && v1Storyboard.includes('"plate_layer"') && v1Coverage.includes('plate-Layer'),
   v2Coverage: Object.values(v2Coverage).every((t) => /Text-Layer/.test(t)),

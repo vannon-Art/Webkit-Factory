@@ -1,13 +1,13 @@
 {
   "label": "before-final-proof",
-  "generatedAt": "2026-12-08T19:09:34.216Z",
+  "generatedAt": "2026-12-08T19:30:27.415Z",
   "roots": [
     "assets",
     "out/chapter01/pages",
     "out/chapter01-v2/intro/pages",
     "out/chapter01-v2/p05/pages"
   ],
-  "count": 156,
+  "count": 145,
   "files": [
     {
       "path": "assets/background-crop/bg-alley.png",
@@ -114,16 +114,8 @@
       "hash": "3b57107ff61f68fd26b499d1620d32a9dc273d2154ef17322e2a912f558a1ed7"
     },
     {
-      "path": "assets/chapter01/vannon-desk.jpg",
-      "hash": "d49bd45126aff094204526a7221691a1893550f6c7721b3897e4c39bb3e0b8bc"
-    },
-    {
       "path": "assets/chapter01/vannon-street-2.jpg",
       "hash": "95c2181ad7c74b610c0a2457bc2d6330a80870cd65ffbdd475349035fe3c6057"
-    },
-    {
-      "path": "assets/chapter01/vannon-street.jpg",
-      "hash": "3bea1864300697c8f957aafda21cac77966eec78225334771f1f40203612d701"
     },
     {
       "path": "assets/chapter01/workshop-vertical.jpg",
@@ -222,30 +214,6 @@
       "hash": "3624eddd4c8f8a908130a417ae7cd089c9da69899c4e0ca1a5217d0a6fae16fd"
     },
     {
-      "path": "assets/master-crop/char-01.png",
-      "hash": "bfc133c72becfff7b3555f11c17b7d9f075ef58d5381b42461dddc5de125488d"
-    },
-    {
-      "path": "assets/master-crop/char-02.png",
-      "hash": "182ad074c4b7d9f11527f09bef639a201c31f8cd34ec336a874fb30f2ee190cc"
-    },
-    {
-      "path": "assets/master-crop/char-03.png",
-      "hash": "38a4b84f30f846ede528702d45ef3354cf0178635911af269d651f34fb57a755"
-    },
-    {
-      "path": "assets/master-crop/char-04.png",
-      "hash": "6a39ab0693deeecc2d175ea00630b2d58eddf7bd601ee0e0669659501d5f7176"
-    },
-    {
-      "path": "assets/master-crop/char-05.png",
-      "hash": "0a433e374dbdae08258205b4f37bdf9c7a3bc8a4b986a4992b222a2dc2ec2b3c"
-    },
-    {
-      "path": "assets/master-crop/char-06.png",
-      "hash": "85ad6750eb761c5a5435bd238d555b5146d5a2461a068d14af2ccdb0f78cb1cf"
-    },
-    {
       "path": "assets/masters/char-01.jpg",
       "hash": "e40b6cd5940db7d2af27590f6c27c92fa89fdda5c32188804cb669387b0dd648"
     },
@@ -292,18 +260,6 @@
     {
       "path": "assets/sources.json",
       "hash": "58354f616ab5cd178b3dde502213b064be6e999b1f119709526925d24ba6b793"
-    },
-    {
-      "path": "assets/textures/halftone.png",
-      "hash": "8bded78ec37c0eed924f63a1de8d1c11e5758c79aa9b3241ced984370b6edc4f"
-    },
-    {
-      "path": "assets/textures/paper.png",
-      "hash": "8d3beb631cc34a9762020024173eea124205b1c1351ef7dd004e68e352772cb1"
-    },
-    {
-      "path": "assets/textures/speedlines.png",
-      "hash": "9d3bd9aea2973b9bc1ee3c244dc58b86fcdf31c8015511711a74f6f5c9b3b5d5"
     },
     {
       "path": "assets/webtoon/beast.jpg",
@@ -634,5 +590,5 @@
       "hash": "aaaee4ed0053652be11d8ea2d99e745a95e4755c538bc3488458a2aa28bb6993"
     }
   ],
-  "hash": "74a3274ad841d431005d18d778144f87391959b4d8cd75f2b036be3c02c379bd"
+  "hash": "10dcab122f883e6c31a7b278ff8636c4687922bfe8229405c6ccf56277d5880a"
 }

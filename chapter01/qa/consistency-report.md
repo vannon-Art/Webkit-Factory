@@ -1,5 +1,7 @@
 # Konsistenz- & Style-Audit — Kapitel 01
 
+> **Archivhinweis:** Dieser Audit dokumentiert den damaligen Stand. Die alten Referenzen `vannon-desk.jpg` und `vannon-street.jpg` wurden inzwischen entfernt; aktuell gelten `vannon-desk-2.jpg` und `vannon-street-2.jpg`.
+
 **Scope:** `chapter01/chapter.json` (53 Panels: 1 Cover + 52 Story-Panels), neun neue Assets in `assets/chapter01/`, Referenzen aus Kapitel 00 (`assets/webtoon/`) und die Dossiers (`dossier/agents.json`).
 
 **Urteil:** **Nicht release-ready.** Die Welt und der Großteil der Assets sitzen, aber es gibt drei harte Continuity-Blocker und mehrere Kompositionsrisiken, die beim Rendern sichtbar werden. Die größten Probleme sind nicht „KI sieht anders aus“, sondern falsche Requisiten und ein Asset, das eine Figur aus Kapitel 00 mitschleppt.
