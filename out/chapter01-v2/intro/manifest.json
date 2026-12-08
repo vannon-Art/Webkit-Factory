@@ -7,9 +7,20 @@
   "location": "WERKSTATT / SESSION ZERO",
   "width": 1080,
   "pageCount": 10,
-  "renderedCount": 0,
-  "skippedCount": 10,
-  "selected": [],
+  "renderedCount": 10,
+  "skippedCount": 0,
+  "selected": [
+    "P00-01",
+    "P00-02",
+    "P00-03",
+    "P00-04",
+    "P00-05",
+    "P00-06",
+    "P00-07",
+    "P00-08",
+    "P00-09",
+    "P00-10"
+  ],
   "validation": {
     "panels": 10,
     "rhythm": {
@@ -102,7 +113,7 @@
         "to": "P00-02",
         "change": "Vannon öffnet die Sitzung; der erste Agent wird sichtbar."
       },
-      "hash": "38e128176815a1fccc85bc1fb74389024244cee5499b46b0c638a91703a2c331"
+      "hash": "394a5b3f7bcaf21e1eac81facb2e7a7477969fae48648b6c9ea9fc1b29f9c471"
     },
     {
       "file": "pages/01-p00-02.jpg",
@@ -134,7 +145,7 @@
         "to": "P00-03",
         "change": "Shinon tritt zur Seite; das Edit-Terminal übernimmt."
       },
-      "hash": "9cffec687019e5ba810a0216a054cc1a50af192a545e99b6b911da8bb1020ccb"
+      "hash": "edda7d7b3a739c8a08f7e860340e0a0e7bfb493411b7333e50980b1100b69b18"
     },
     {
       "file": "pages/02-p00-03.jpg",
@@ -166,7 +177,7 @@
         "to": "P00-04",
         "change": "Der Serverraum fällt weg; die Straße und Lillith übernehmen."
       },
-      "hash": "dada919d5b267c15bf088cfb287b73068c2d3298556fccb118413db5cb66cec2"
+      "hash": "7d5bd26e6050e4503b184337666fd3a5f3b3b5d16b456a1b6dfae885c3b3b6bb"
     },
     {
       "file": "pages/03-p00-04.jpg",
@@ -198,7 +209,7 @@
         "to": "P00-05",
         "change": "Alle vier stehen gleichzeitig im Bild; die Behauptung wird zur Besetzung."
       },
-      "hash": "73cc979b328ec2ee157aff9f3c4c42e37aa98f5421f7b3389e28caf72593bb20"
+      "hash": "994275e9ccbe1398df7ec82680a39e71d1eb0f608ff4e3196a5d163f64934c6b"
     },
     {
       "file": "pages/04-p00-05.jpg",
@@ -230,7 +241,7 @@
         "to": "P00-06",
         "change": "Lillith löst sich aus der Gruppe und geht in den Angriff."
       },
-      "hash": "fe037871c79feb593715510ab461a6b7436cfb255849e61d89d101f6983b6f6a"
+      "hash": "547f84893246ab951b52ec1efce5f6681a717559842b4ab8580a03a647662ffe"
     },
     {
       "file": "pages/05-p00-06.jpg",
@@ -262,7 +273,7 @@
         "to": "P00-07",
         "change": "Schnitt auf Vannons Gesicht; die Antwort wird zur Regel."
       },
-      "hash": "d9dc887c5edaa4bb41cfdc29363201ff32acff8de87314e43deee134511f8be1"
+      "hash": "8776e4a8e8e7733b5bd6b27ac8778c47075ab66927bf02fe59c378fcb1f5b83d"
     },
     {
       "file": "pages/06-p00-07.jpg",
@@ -294,7 +305,7 @@
         "to": "P00-08",
         "change": "Schnitt auf den leeren Tisch; die Regel bekommt Raum."
       },
-      "hash": "73c60586cedd188c663e4845be418c6ce3504b80e82fea8b14c58f08388d3480"
+      "hash": "c46b9c1d3c697db6905b23f0f33af3ed12fd0ddd4649c78af97017e4dd47ed6e"
     },
     {
       "file": "pages/07-p00-08.jpg",
@@ -326,7 +337,7 @@
         "to": "P00-09",
         "change": "Vannon steht auf; die Werkstatt wird zur Schwelle."
       },
-      "hash": "fff355395f787bc6b27e17a5116cf4119d7476474340f264f2cafeb02b027020"
+      "hash": "3b3bdd4c0e3d438e886b38b88cb5a4137a1d5707c30c704ac14239e2ebfa4b71"
     },
     {
       "file": "pages/08-p00-09.jpg",
@@ -358,7 +369,7 @@
         "to": "P00-10",
         "change": "Die Treppe übernimmt; der Titel des Kapitels wird sichtbar."
       },
-      "hash": "9b62b77772c2cacf26a14843590dd0b459108dec33c46e1a5066fffb06d6afb0"
+      "hash": "3267111ca1051dc9524a42f37ba8de68847bb71d770defdb6eae799f88fece84"
     },
     {
       "file": "pages/09-p00-10.jpg",
@@ -390,7 +401,7 @@
         "to": "P01-01",
         "change": "Die Titelkarte übergibt an Kapitel 01; die Werkstatt bleibt als Nachbild."
       },
-      "hash": "78e32d268342c734bb1548bb4996888af00585d0c00a75ff3115bdab130b4579"
+      "hash": "cc81a4703927b6edae225fdf561e4accd326e8e7fa44d1c01c086b7c1b1b52ed"
     }
   ]
 }

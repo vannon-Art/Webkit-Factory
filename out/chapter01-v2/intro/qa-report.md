@@ -51,19 +51,19 @@ Die Kamera-Spalte ist der Contract; die sichtbare Perspektive wird zus√§tzlich √
 | contract-valid | PASS | Regiecontract ohne Fehler |
 | render-manifest-present | PASS | out/chapter01-v2/intro/manifest.json |
 | render-state-present | PASS | out/chapter01-v2/intro/state.json |
-| scene-fingerprint-current | PASS | state=b44bb27bed2fce9f35e8df91522149cdbc62482bdbd3ccc7e3b5c2a161289c28 current=b44bb27bed2fce9f35e8df91522149cdbc62482bdbd3ccc7e3b5c2a161289c28 |
+| scene-fingerprint-current | PASS | state=c74b1aa88516d7722b5e5bc58dcdeb9b1581a97711eb55ac812137c69905686f current=c74b1aa88516d7722b5e5bc58dcdeb9b1581a97711eb55ac812137c69905686f |
 | renderer-version-current | PASS | state=2.1.0 current=2.1.0 |
 | page-count | PASS | manifest=10/10 |
 | manifest-scene | PASS | manifest=P00-INTRO-V2 contract=P00-INTRO-V2 |
-| page-P00-01 | PASS | exists=true dimensions=true fresh=true entropy=6.4965 file=pages/00-p00-01.jpg |
-| page-P00-02 | PASS | exists=true dimensions=true fresh=true entropy=7.5604 file=pages/01-p00-02.jpg |
-| page-P00-03 | PASS | exists=true dimensions=true fresh=true entropy=7.1969 file=pages/02-p00-03.jpg |
-| page-P00-04 | PASS | exists=true dimensions=true fresh=true entropy=7.4659 file=pages/03-p00-04.jpg |
-| page-P00-05 | PASS | exists=true dimensions=true fresh=true entropy=7.2676 file=pages/04-p00-05.jpg |
-| page-P00-06 | PASS | exists=true dimensions=true fresh=true entropy=7.4601 file=pages/05-p00-06.jpg |
+| page-P00-01 | PASS | exists=true dimensions=true fresh=true entropy=6.5401 file=pages/00-p00-01.jpg |
+| page-P00-02 | PASS | exists=true dimensions=true fresh=true entropy=7.3107 file=pages/01-p00-02.jpg |
+| page-P00-03 | PASS | exists=true dimensions=true fresh=true entropy=7.0810 file=pages/02-p00-03.jpg |
+| page-P00-04 | PASS | exists=true dimensions=true fresh=true entropy=7.4209 file=pages/03-p00-04.jpg |
+| page-P00-05 | PASS | exists=true dimensions=true fresh=true entropy=6.9964 file=pages/04-p00-05.jpg |
+| page-P00-06 | PASS | exists=true dimensions=true fresh=true entropy=7.5721 file=pages/05-p00-06.jpg |
 | page-P00-07 | PASS | exists=true dimensions=true fresh=true entropy=7.0131 file=pages/06-p00-07.jpg |
 | page-P00-08 | PASS | exists=true dimensions=true fresh=true entropy=6.7178 file=pages/07-p00-08.jpg |
-| page-P00-09 | PASS | exists=true dimensions=true fresh=true entropy=7.1439 file=pages/08-p00-09.jpg |
+| page-P00-09 | PASS | exists=true dimensions=true fresh=true entropy=7.0508 file=pages/08-p00-09.jpg |
 | page-P00-10 | PASS | exists=true dimensions=true fresh=true entropy=6.3825 file=pages/09-p00-10.jpg |
 | coverage-all | PASS | {"establishing":true,"interaction":true,"reactions":true,"perspective":true,"closeUp":true,"visualAction":true,"peak":true,"rest":true,"transition":true} |
 | coverage-reactions | PASS | P00-04, P00-07 |
@@ -92,7 +92,7 @@ Die Kamera-Spalte ist der Contract; die sichtbare Perspektive wird zus√§tzlich √
 | pdf-embedded-pages | PASS | 10/10 JPEG-XObjects, 10/10 byte-identisch zu den Seiten |
 | camera-angle-composition | PASS | 5 nicht-neutrale Winkel mit passendem camera-Layer |
 | low-angle-visible | PASS | {"panel":"P00-04","contractAngle":"leicht tief","layerId":"camera-angle","layerAngle":"leicht tief","mode":"low","foreground":true,"band":0.16,"strength":0.6,"page":"pages/03-p00-04.jpg"} |
-| asset-library-valid | PASS | 21 Assets / {"cutout":7,"expression":3,"hands":1,"silhouette":2,"prop":2,"background":6} |
+| asset-library-valid | PASS | 33 Assets / {"cutout":19,"expression":3,"hands":1,"silhouette":2,"prop":2,"background":6} |
 | cast-assets-registered | PASS | vannon:true shinon:true lhytaria:true lillith:true |
 | asset-library-used | PASS | verwendet: background, cutout, silhouette, expression |
 

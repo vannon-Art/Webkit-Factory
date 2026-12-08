@@ -50,12 +50,12 @@
     "assets": {
       "background": "assets/chapter01/workshop-wide.jpg",
       "characters": [
-        "assets/chapter01/v2/vannon-desk-bust.png"
+        "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png"
       ],
       "props": []
     },
     "cast": [
-      "assets/chapter01/v2/vannon-desk-bust.png"
+      "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png"
     ],
     "transition": {
       "to": "P05-04",
@@ -77,7 +77,7 @@
     {
       "id": "vannon",
       "type": "cutout",
-      "src": "assets/chapter01/v2/vannon-desk-bust.png",
+      "src": "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png",
       "rect": {
         "x": -0.08,
         "y": -0.1,

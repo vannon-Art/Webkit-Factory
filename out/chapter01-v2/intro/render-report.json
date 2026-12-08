@@ -2,23 +2,73 @@
   "renderer": "2.1.0",
   "contract": "chapter01/v2/scene-intro.json",
   "out": "out/chapter01-v2/intro",
-  "changed": true,
+  "changed": false,
   "only": [],
-  "force": false,
-  "rendered": [],
-  "skipped": [
-    "P00-01",
-    "P00-02",
-    "P00-03",
-    "P00-04",
-    "P00-05",
-    "P00-06",
-    "P00-07",
-    "P00-08",
-    "P00-09",
-    "P00-10"
+  "force": true,
+  "rendered": [
+    {
+      "id": "P00-01",
+      "file": "pages/00-p00-01.jpg",
+      "height": 1180,
+      "ms": 708
+    },
+    {
+      "id": "P00-02",
+      "file": "pages/01-p00-02.jpg",
+      "height": 900,
+      "ms": 1267
+    },
+    {
+      "id": "P00-03",
+      "file": "pages/02-p00-03.jpg",
+      "height": 920,
+      "ms": 1774
+    },
+    {
+      "id": "P00-04",
+      "file": "pages/03-p00-04.jpg",
+      "height": 880,
+      "ms": 2289
+    },
+    {
+      "id": "P00-05",
+      "file": "pages/04-p00-05.jpg",
+      "height": 960,
+      "ms": 2993
+    },
+    {
+      "id": "P00-06",
+      "file": "pages/05-p00-06.jpg",
+      "height": 880,
+      "ms": 3491
+    },
+    {
+      "id": "P00-07",
+      "file": "pages/06-p00-07.jpg",
+      "height": 820,
+      "ms": 3918
+    },
+    {
+      "id": "P00-08",
+      "file": "pages/07-p00-08.jpg",
+      "height": 760,
+      "ms": 4348
+    },
+    {
+      "id": "P00-09",
+      "file": "pages/08-p00-09.jpg",
+      "height": 1080,
+      "ms": 4953
+    },
+    {
+      "id": "P00-10",
+      "file": "pages/09-p00-10.jpg",
+      "height": 1080,
+      "ms": 5629
+    }
   ],
-  "ms": 0,
+  "skipped": [],
+  "ms": 5671,
   "validation": {
     "ok": true,
     "warnings": [],
@@ -84,5 +134,5 @@
       "transition": true
     }
   },
-  "pdf": null
+  "pdf": "out/chapter01-v2/intro/agent-factory-v2-intro.pdf"
 }

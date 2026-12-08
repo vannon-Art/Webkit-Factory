@@ -63,20 +63,20 @@
     "assets": {
       "background": "assets/chapter01/city-normal.jpg",
       "characters": [
-        "assets/chapter01/v2/vannon-desk-bust.png",
-        "assets/cutouts-webtoon/shinon.png",
-        "assets/cutouts-webtoon/lhytaria.png",
-        "assets/cutouts-webtoon/lillith.png"
+        "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
+        "assets/chapter01/v2/cast/cutouts/shinon-terminal-neutral.png",
+        "assets/chapter01/v2/cast/cutouts/lhytaria-arms-crossed.png",
+        "assets/chapter01/v2/cast/cutouts/lillith-lean-smirk.png"
       ],
       "props": [
         "Terminal"
       ]
     },
     "cast": [
-      "assets/chapter01/v2/vannon-desk-bust.png",
-      "assets/cutouts-webtoon/shinon.png",
-      "assets/cutouts-webtoon/lhytaria.png",
-      "assets/cutouts-webtoon/lillith.png"
+      "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
+      "assets/chapter01/v2/cast/cutouts/shinon-terminal-neutral.png",
+      "assets/chapter01/v2/cast/cutouts/lhytaria-arms-crossed.png",
+      "assets/chapter01/v2/cast/cutouts/lillith-lean-smirk.png"
     ],
     "transition": {
       "to": "P00-06",
@@ -119,7 +119,7 @@
     {
       "id": "vannon",
       "type": "cutout",
-      "src": "assets/chapter01/v2/vannon-desk-bust.png",
+      "src": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
       "rect": {
         "x": 0.01,
         "y": 0.28,
@@ -133,7 +133,7 @@
     {
       "id": "shinon",
       "type": "cutout",
-      "src": "assets/cutouts-webtoon/shinon.png",
+      "src": "assets/chapter01/v2/cast/cutouts/shinon-terminal-neutral.png",
       "rect": {
         "x": 0.25,
         "y": 0.23,
@@ -149,7 +149,7 @@
     {
       "id": "lhytaria",
       "type": "cutout",
-      "src": "assets/cutouts-webtoon/lhytaria.png",
+      "src": "assets/chapter01/v2/cast/cutouts/lhytaria-arms-crossed.png",
       "rect": {
         "x": 0.49,
         "y": 0.23,
@@ -165,7 +165,7 @@
     {
       "id": "lillith",
       "type": "cutout",
-      "src": "assets/cutouts-webtoon/lillith.png",
+      "src": "assets/chapter01/v2/cast/cutouts/lillith-lean-smirk.png",
       "rect": {
         "x": 0.73,
         "y": 0.23,

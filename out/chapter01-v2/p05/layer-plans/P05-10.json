@@ -51,14 +51,14 @@
     "assets": {
       "background": "assets/chapter01/stairwell.jpg",
       "characters": [
-        "assets/chapter01/v2/vannon-street-bust.png"
+        "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png"
       ],
       "props": [
         "Tür"
       ]
     },
     "cast": [
-      "assets/chapter01/v2/vannon-street-bust.png"
+      "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png"
     ],
     "transition": {
       "to": "P06-01",
@@ -80,7 +80,7 @@
     {
       "id": "vannon",
       "type": "cutout",
-      "src": "assets/chapter01/v2/vannon-street-bust.png",
+      "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
       "rect": {
         "x": 0.01,
         "y": 0.3,

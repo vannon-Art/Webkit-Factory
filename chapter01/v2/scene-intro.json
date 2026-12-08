@@ -18,7 +18,7 @@
       "sources": [
         "assets/chapter01/vannon-desk-2.jpg",
         "assets/chapter01/vannon-street-2.jpg",
-        "assets/chapter01/v2/vannon-desk-bust.png"
+        "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png"
       ]
     },
     "shinon": {
@@ -111,7 +111,7 @@
       "assets": {
         "background": "assets/chapter01/workshop-vertical.jpg",
         "characters": [
-          "assets/chapter01/v2/vannon-desk-bust.png"
+          "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png"
         ],
         "props": [
           "Terminal"
@@ -148,7 +148,7 @@
         {
           "id": "vannon",
           "type": "cutout",
-          "src": "assets/chapter01/v2/vannon-desk-bust.png",
+          "src": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
           "rect": {
             "x": 0.02,
             "y": 0.38,
@@ -268,8 +268,8 @@
       "assets": {
         "background": "assets/chapter01/workshop-wide.jpg",
         "characters": [
-          "assets/chapter01/v2/vannon-desk-bust.png",
-          "assets/cutouts-webtoon/shinon.png"
+          "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
+          "assets/chapter01/v2/cast/cutouts/shinon-command.png"
         ],
         "props": [
           "Terminal"
@@ -290,7 +290,7 @@
         {
           "id": "vannon",
           "type": "cutout",
-          "src": "assets/chapter01/v2/vannon-desk-bust.png",
+          "src": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
           "rect": {
             "x": -0.02,
             "y": 0.12,
@@ -304,7 +304,7 @@
         {
           "id": "shinon",
           "type": "cutout",
-          "src": "assets/cutouts-webtoon/shinon.png",
+          "src": "assets/chapter01/v2/cast/cutouts/shinon-command.png",
           "rect": {
             "x": 0.52,
             "y": 0.04,
@@ -444,7 +444,7 @@
       "assets": {
         "background": "assets/chapter01/server-room.jpg",
         "characters": [
-          "assets/cutouts-webtoon/lhytaria.png",
+          "assets/chapter01/v2/cast/cutouts/lhytaria-edit-focused.png",
           "assets/chapter01/v2/vannon-desk-silhouette.png"
         ],
         "props": [
@@ -467,7 +467,7 @@
         {
           "id": "lhytaria",
           "type": "cutout",
-          "src": "assets/cutouts-webtoon/lhytaria.png",
+          "src": "assets/chapter01/v2/cast/cutouts/lhytaria-edit-focused.png",
           "rect": {
             "x": -0.04,
             "y": 0.02,
@@ -636,8 +636,8 @@
       "assets": {
         "background": "assets/chapter01/backstreet.jpg",
         "characters": [
-          "assets/cutouts-webtoon/lillith.png",
-          "assets/chapter01/v2/vannon-desk-bust.png"
+          "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+          "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png"
         ],
         "props": [
           "Terminal"
@@ -658,10 +658,10 @@
         {
           "id": "lillith",
           "type": "cutout",
-          "src": "assets/cutouts-webtoon/lillith.png",
+          "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
           "rect": {
             "x": 0.4,
-            "y": 0.0,
+            "y": 0,
             "w": 0.58,
             "h": 0.98
           },
@@ -674,7 +674,7 @@
         {
           "id": "vannon",
           "type": "cutout",
-          "src": "assets/chapter01/v2/vannon-desk-bust.png",
+          "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
           "rect": {
             "x": -0.04,
             "y": 0.36,
@@ -829,10 +829,10 @@
       "assets": {
         "background": "assets/chapter01/city-normal.jpg",
         "characters": [
-          "assets/chapter01/v2/vannon-desk-bust.png",
-          "assets/cutouts-webtoon/shinon.png",
-          "assets/cutouts-webtoon/lhytaria.png",
-          "assets/cutouts-webtoon/lillith.png"
+          "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
+          "assets/chapter01/v2/cast/cutouts/shinon-terminal-neutral.png",
+          "assets/chapter01/v2/cast/cutouts/lhytaria-arms-crossed.png",
+          "assets/chapter01/v2/cast/cutouts/lillith-lean-smirk.png"
         ],
         "props": [
           "Terminal"
@@ -874,7 +874,7 @@
         {
           "id": "vannon",
           "type": "cutout",
-          "src": "assets/chapter01/v2/vannon-desk-bust.png",
+          "src": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
           "rect": {
             "x": 0.01,
             "y": 0.28,
@@ -888,7 +888,7 @@
         {
           "id": "shinon",
           "type": "cutout",
-          "src": "assets/cutouts-webtoon/shinon.png",
+          "src": "assets/chapter01/v2/cast/cutouts/shinon-terminal-neutral.png",
           "rect": {
             "x": 0.25,
             "y": 0.23,
@@ -904,7 +904,7 @@
         {
           "id": "lhytaria",
           "type": "cutout",
-          "src": "assets/cutouts-webtoon/lhytaria.png",
+          "src": "assets/chapter01/v2/cast/cutouts/lhytaria-arms-crossed.png",
           "rect": {
             "x": 0.49,
             "y": 0.23,
@@ -920,7 +920,7 @@
         {
           "id": "lillith",
           "type": "cutout",
-          "src": "assets/cutouts-webtoon/lillith.png",
+          "src": "assets/chapter01/v2/cast/cutouts/lillith-lean-smirk.png",
           "rect": {
             "x": 0.73,
             "y": 0.23,
@@ -1085,8 +1085,8 @@
       "assets": {
         "background": "assets/chapter01/backstreet.jpg",
         "characters": [
-          "assets/cutouts-webtoon/lillith.png",
-          "assets/chapter01/v2/vannon-desk-bust.png"
+          "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+          "assets/chapter01/v2/cast/cutouts/lillith-close-amused.png"
         ],
         "props": [
           "Terminal"
@@ -1107,7 +1107,7 @@
         {
           "id": "vannon",
           "type": "cutout",
-          "src": "assets/chapter01/v2/vannon-desk-bust.png",
+          "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
           "rect": {
             "x": -0.08,
             "y": 0.46,
@@ -1121,7 +1121,7 @@
         {
           "id": "lillith",
           "type": "cutout",
-          "src": "assets/cutouts-webtoon/lillith.png",
+          "src": "assets/chapter01/v2/cast/cutouts/lillith-close-amused.png",
           "rect": {
             "x": 0.18,
             "y": -0.08,
@@ -1583,7 +1583,7 @@
       "assets": {
         "background": "assets/chapter01/stairwell.jpg",
         "characters": [
-          "assets/chapter01/v2/vannon-street-bust.png"
+          "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png"
         ],
         "props": [
           "Tür"
@@ -1609,7 +1609,7 @@
         {
           "id": "vannon",
           "type": "cutout",
-          "src": "assets/chapter01/v2/vannon-street-bust.png",
+          "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
           "rect": {
             "x": 0.01,
             "y": 0.3,

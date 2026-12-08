@@ -1,18 +1,20 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadScene, ROOT } from './validate.mjs';
+import { loadCast, castFileMap } from './cast.mjs';
 
 const contractPath = path.resolve(ROOT, 'chapter01/v2/scene-intro.json');
 const outDir = path.resolve(ROOT, 'out/chapter01-v2/intro');
 const evidenceDir = path.join(outDir, 'evidence');
 fs.mkdirSync(evidenceDir, { recursive: true });
 
-const castFiles = {
-  vannon: ['assets/chapter01/v2/vannon-desk-bust.png', 'assets/chapter01/v2/vannon-street-bust.png', 'assets/chapter01/v2/vannon-face-smirk.png', 'assets/chapter01/v2/vannon-face-downcast.png', 'assets/chapter01/v2/vannon-desk-silhouette.png'],
-  shinon: ['assets/cutouts-webtoon/shinon.png'],
-  lhytaria: ['assets/cutouts-webtoon/lhytaria.png'],
-  lillith: ['assets/cutouts-webtoon/lillith.png'],
-};
+const castFiles = castFileMap(loadCast());
+// Legacy Vannon expression/silhouette layers remain valid cast references.
+castFiles.vannon.push(
+  'assets/chapter01/v2/vannon-face-smirk.png',
+  'assets/chapter01/v2/vannon-face-downcast.png',
+  'assets/chapter01/v2/vannon-desk-silhouette.png',
+);
 const expected = ['vannon', 'shinon', 'lhytaria', 'lillith'];
 
 function coverage(scene) {
@@ -39,8 +41,8 @@ const scene = loadScene(contractPath);
 const base = coverage(scene);
 const negative = JSON.parse(JSON.stringify(scene));
 for (const p of negative.panels) {
-  p.layers = (p.layers || []).filter((l) => l.src !== 'assets/cutouts-webtoon/lillith.png');
-  p.assets = { ...(p.assets || {}), characters: (p.assets?.characters || []).filter((f) => f !== 'assets/cutouts-webtoon/lillith.png') };
+  p.layers = (p.layers || []).filter((l) => !l.src || !/lillith/i.test(l.src));
+  p.assets = { ...(p.assets || {}), characters: (p.assets?.characters || []).filter((f) => !/lillith/i.test(f)) };
   if (p.acting) delete p.acting.lillith;
   if (p.dialogue) p.dialogue = p.dialogue.filter((d) => d.speaker !== 'lillith');
 }

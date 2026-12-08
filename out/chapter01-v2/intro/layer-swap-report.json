@@ -52,11 +52,11 @@
       "changed": true,
       "width": 1080,
       "height": 880,
-      "differentPixels": 315508,
+      "differentPixels": 384379,
       "totalPixels": 950400,
-      "ratio": 0.3319739057239057,
-      "meanDelta": 20.805810185185184,
-      "maxDelta": 235,
+      "ratio": 0.4044391835016835,
+      "meanDelta": 25.382655723905724,
+      "maxDelta": 242,
       "passed": true
     }
   ],

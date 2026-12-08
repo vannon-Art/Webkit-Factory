@@ -1,0 +1,155 @@
+{
+  "format": "agent-factory.cast-tests/1",
+  "generatedAt": "2026-12-08T20:37:30.223Z",
+  "cast": {
+    "characters": 4,
+    "variants": 12,
+    "perCharacter": {
+      "vannon": 3,
+      "shinon": 3,
+      "lhytaria": 3,
+      "lillith": 3
+    },
+    "catalog": "assets/chapter01/v2/cast/cast.json"
+  },
+  "usage": {
+    "intro": {
+      "distinctVariants": 9,
+      "characters": [
+        "vannon",
+        "shinon",
+        "lhytaria",
+        "lillith"
+      ]
+    },
+    "p05": {
+      "distinctVariants": 3,
+      "characters": [
+        "vannon"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "catalog-valid",
+      "ok": true,
+      "detail": "4 Figuren / 12 Varianten"
+    },
+    {
+      "id": "catalog-four-characters",
+      "ok": true,
+      "detail": "{\"vannon\":3,\"shinon\":3,\"lhytaria\":3,\"lillith\":3}"
+    },
+    {
+      "id": "catalog-twelve-variants",
+      "ok": true,
+      "detail": "12"
+    },
+    {
+      "id": "catalog-reference-lock",
+      "ok": true,
+      "detail": "vannon,shinon,lhytaria,lillith"
+    },
+    {
+      "id": "library-cast-ids",
+      "ok": true,
+      "detail": "12 cast ids in library"
+    },
+    {
+      "id": "library-cast-count",
+      "ok": true,
+      "detail": "12"
+    },
+    {
+      "id": "resolver-vannon",
+      "ok": true,
+      "detail": "vannon-close-defensive / vannon-close-defensive"
+    },
+    {
+      "id": "resolver-shinon",
+      "ok": true,
+      "detail": "shinon-command / shinon-command"
+    },
+    {
+      "id": "resolver-lhytaria",
+      "ok": true,
+      "detail": "lhytaria-arms-crossed / lhytaria-arms-crossed"
+    },
+    {
+      "id": "resolver-lillith",
+      "ok": true,
+      "detail": "lillith-close-amused / lillith-close-amused"
+    },
+    {
+      "id": "resolver-missing-returns-null",
+      "ok": true,
+      "detail": "missing variant"
+    },
+    {
+      "id": "resolver-require-throws",
+      "ok": true,
+      "detail": "requireVariant must fail closed"
+    },
+    {
+      "id": "intro-uses-cast",
+      "ok": true,
+      "detail": "9 distinct cast variants"
+    },
+    {
+      "id": "intro-has-vannon",
+      "ok": true,
+      "detail": "vannon"
+    },
+    {
+      "id": "intro-has-shinon",
+      "ok": true,
+      "detail": "shinon"
+    },
+    {
+      "id": "intro-has-lhytaria",
+      "ok": true,
+      "detail": "lhytaria"
+    },
+    {
+      "id": "intro-has-lillith",
+      "ok": true,
+      "detail": "lillith"
+    },
+    {
+      "id": "p05-uses-cast",
+      "ok": true,
+      "detail": "3 distinct cast variants"
+    },
+    {
+      "id": "p05-has-vannon",
+      "ok": true,
+      "detail": "vannon"
+    },
+    {
+      "id": "intro-cast-variety",
+      "ok": true,
+      "detail": "9 distinct (min 8)"
+    },
+    {
+      "id": "p05-cast-variety",
+      "ok": true,
+      "detail": "3 distinct (min 3)"
+    },
+    {
+      "id": "no-legacy-vannon-bust",
+      "ok": true,
+      "detail": "old repeated desk bust removed from V2 contracts"
+    },
+    {
+      "id": "all-cast-files-referenced-in-library",
+      "ok": true,
+      "detail": "12 cast files"
+    }
+  ],
+  "summary": {
+    "total": 23,
+    "passed": 23,
+    "failed": 0
+  },
+  "status": "PASS"
+}

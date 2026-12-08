@@ -7,9 +7,20 @@
   "location": "WERKSTATT",
   "width": 1080,
   "pageCount": 10,
-  "renderedCount": 0,
-  "skippedCount": 10,
-  "selected": [],
+  "renderedCount": 10,
+  "skippedCount": 0,
+  "selected": [
+    "P05-01",
+    "P05-02",
+    "P05-03",
+    "P05-04",
+    "P05-05",
+    "P05-06",
+    "P05-07",
+    "P05-08",
+    "P05-09",
+    "P05-10"
+  ],
   "validation": {
     "panels": 10,
     "rhythm": {
@@ -102,7 +113,7 @@
         "to": "P05-02",
         "change": "Schnitt von der Totale in die Interaktion; Shinon übernimmt den ersten Satz."
       },
-      "hash": "20fca54e6269c9aeff8141240e2a30741d77b5be87cab38b0d1ad949bfc18943"
+      "hash": "56c20c120e9250fbe1a771fb20ab09c06489b929fd615adf97a74367062c8197"
     },
     {
       "file": "pages/01-p05-02.jpg",
@@ -134,7 +145,7 @@
         "to": "P05-03",
         "change": "Shinon fordert eine Eingrenzung; Schnitt auf Vannons Reaktion."
       },
-      "hash": "d57487748eacfc32a89300c010366cb0fc844b2c7d1b950e5fcc44d33ddcec10"
+      "hash": "cfc77fdee9e5f75c5b342ea19b1db5b5e10996385caab259a8b77e6feac13ae7"
     },
     {
       "file": "pages/02-p05-03.jpg",
@@ -166,7 +177,7 @@
         "to": "P05-04",
         "change": "Vannon lehnt sich zurück; der Stuhl bleibt leer im Bild."
       },
-      "hash": "16369173cb7be85914d5a779361c199ccbf413cfd72a88ce4793c7e614832ea6"
+      "hash": "e298da2dfbd7b803a08009bfef7f33111202ea4f2628f1cdeb18702279a2e736"
     },
     {
       "file": "pages/03-p05-04.jpg",
@@ -262,7 +273,7 @@
         "to": "P05-07",
         "change": "Schnitt auf die Augen; die Frage wird zum emotionalen Höhepunkt."
       },
-      "hash": "3238db236b08e4f470223c2a0584fccfcf4d716d14b309f9a7675ac44ec1e25e"
+      "hash": "41acfb53fb2158e101c3621d6cbc533c4015b6ab15a7d97b2fed50ae5d800f2f"
     },
     {
       "file": "pages/06-p05-07.jpg",
@@ -390,7 +401,7 @@
         "to": "P06-01",
         "change": "Die Treppe übernimmt; die Werkstatt bleibt als Nachbild."
       },
-      "hash": "6102f0d3e1695b489ebe7f578eff7d579abc0c930d727fd1f7859285770a7e5c"
+      "hash": "85b94b1438f606a5befefeaee3ee3497c5148e5bf7ae7a8458134255eae27c6d"
     }
   ]
 }

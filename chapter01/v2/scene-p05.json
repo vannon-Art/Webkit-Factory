@@ -86,7 +86,7 @@
       "assets": {
         "background": "assets/chapter01/workshop-vertical.jpg",
         "characters": [
-          "assets/chapter01/v2/vannon-desk-bust.png"
+          "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png"
         ],
         "props": [
           "Terminal"
@@ -123,7 +123,7 @@
         {
           "id": "vannon",
           "type": "cutout",
-          "src": "assets/chapter01/v2/vannon-desk-bust.png",
+          "src": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
           "rect": {
             "x": 0.02,
             "y": 0.37,
@@ -225,7 +225,7 @@
       "assets": {
         "background": "assets/chapter01/workshop-vertical.jpg",
         "characters": [
-          "assets/chapter01/v2/vannon-desk-bust.png",
+          "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
           "assets/chapter01/v2/vannon-hands-desk.png"
         ],
         "props": [
@@ -247,7 +247,7 @@
         {
           "id": "vannon",
           "type": "cutout",
-          "src": "assets/chapter01/v2/vannon-desk-bust.png",
+          "src": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
           "rect": {
             "x": -0.02,
             "y": 0.1,
@@ -385,7 +385,7 @@
       "assets": {
         "background": "assets/chapter01/workshop-wide.jpg",
         "characters": [
-          "assets/chapter01/v2/vannon-desk-bust.png"
+          "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png"
         ],
         "props": []
       },
@@ -404,7 +404,7 @@
         {
           "id": "vannon",
           "type": "cutout",
-          "src": "assets/chapter01/v2/vannon-desk-bust.png",
+          "src": "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png",
           "rect": {
             "x": -0.08,
             "y": -0.1,
@@ -853,7 +853,7 @@
       "assets": {
         "background": "assets/chapter01/workshop-wide.jpg",
         "characters": [
-          "assets/chapter01/v2/vannon-desk-bust.png"
+          "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png"
         ],
         "props": [
           "Terminal"
@@ -874,7 +874,7 @@
         {
           "id": "vannon",
           "type": "cutout",
-          "src": "assets/chapter01/v2/vannon-desk-bust.png",
+          "src": "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png",
           "rect": {
             "x": 0.2,
             "y": 0.2,
@@ -1465,7 +1465,7 @@
       "assets": {
         "background": "assets/chapter01/stairwell.jpg",
         "characters": [
-          "assets/chapter01/v2/vannon-street-bust.png"
+          "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png"
         ],
         "props": [
           "Tür"
@@ -1491,7 +1491,7 @@
         {
           "id": "vannon",
           "type": "cutout",
-          "src": "assets/chapter01/v2/vannon-street-bust.png",
+          "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
           "rect": {
             "x": 0.01,
             "y": 0.3,

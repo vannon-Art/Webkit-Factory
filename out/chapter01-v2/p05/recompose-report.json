@@ -3,7 +3,7 @@
   "contract": "chapter01/v2/scene-p05.json",
   "scene": "P05-V2",
   "title": "DIE DEFINITION",
-  "generatedAt": "2026-12-08T19:10:04.674Z",
+  "generatedAt": "2026-12-08T20:36:44.283Z",
   "panels": [
     {
       "panel": "P05-01",
@@ -12,9 +12,9 @@
       "reference": "out/chapter01-v2/p05/pages/00-p05-01.jpg",
       "liveLayers": 9,
       "textLayers": 2,
-      "planHash": "a74b7adfab0e633e90b10003a70a63be016173002459114aa8753caad09baf05",
-      "outputHash": "98cb0bf349390a789817ad1b30768c3b349dfcb1202711c25b2e45cd132d8e11",
-      "referenceHash": "98cb0bf349390a789817ad1b30768c3b349dfcb1202711c25b2e45cd132d8e11",
+      "planHash": "6170d7414e72434d1249c1c4dedc6419471dbe22d474ec07f842b59a5d554601",
+      "outputHash": "7f8ac09315c50d0d4bbfb814c6d46b8d788401c2bdc9ae9a099167113099f730",
+      "referenceHash": "7f8ac09315c50d0d4bbfb814c6d46b8d788401c2bdc9ae9a099167113099f730",
       "identical": true
     },
     {
@@ -24,9 +24,9 @@
       "reference": "out/chapter01-v2/p05/pages/01-p05-02.jpg",
       "liveLayers": 8,
       "textLayers": 1,
-      "planHash": "372c0a5e0f805f23457eb2947aa6e679d7c2ca45600adf3d09cc10ecdc791272",
-      "outputHash": "597ef68cdc91692f4037c712818e59858fb33fbcf22f52838ed474e9709d1779",
-      "referenceHash": "597ef68cdc91692f4037c712818e59858fb33fbcf22f52838ed474e9709d1779",
+      "planHash": "f3499eaa9f57412f17f8ac7d767d718b2ff554aa3f3e222a191eed28825616de",
+      "outputHash": "eb401bbdd52ac259e1f874bfbfe183e24bbc8288f0d509a03641d952ee82022f",
+      "referenceHash": "eb401bbdd52ac259e1f874bfbfe183e24bbc8288f0d509a03641d952ee82022f",
       "identical": true
     },
     {
@@ -36,9 +36,9 @@
       "reference": "out/chapter01-v2/p05/pages/02-p05-03.jpg",
       "liveLayers": 8,
       "textLayers": 1,
-      "planHash": "597315473d23f3d4509b269823a87c8c8bdbb03e89d9f7b9d7d3e996d90dce41",
-      "outputHash": "eea6f173f8404bc9a29292a31d77edf25e2a657b6e0a04278ad2c7f932899eb8",
-      "referenceHash": "eea6f173f8404bc9a29292a31d77edf25e2a657b6e0a04278ad2c7f932899eb8",
+      "planHash": "e99ba2b20b0e04d227808aab41aa91b182416d4bdb7f107f547f46a5f8daa0cb",
+      "outputHash": "60cff11151dd391c92e7619a686ea9342abd98e5b83650e2925324942bd1557e",
+      "referenceHash": "60cff11151dd391c92e7619a686ea9342abd98e5b83650e2925324942bd1557e",
       "identical": true
     },
     {
@@ -72,9 +72,9 @@
       "reference": "out/chapter01-v2/p05/pages/05-p05-06.jpg",
       "liveLayers": 8,
       "textLayers": 1,
-      "planHash": "51b48eb37212672e3d694ac4b4451445cf35a737fc53de1f0c1274b5f1594949",
-      "outputHash": "5edd7e12a8c5c341ea824368a181d4e8c1e6755ee9969b98e2ffb3d8d427ab4d",
-      "referenceHash": "5edd7e12a8c5c341ea824368a181d4e8c1e6755ee9969b98e2ffb3d8d427ab4d",
+      "planHash": "bdbdc7ef52cf45adfefc3fdfc76d8d884b2c890633f2b0bd70e20e9af15eebad",
+      "outputHash": "347dc0c08ffceff189b29816b0c1fbbbadc14936287cb4a2824587f9a2888d85",
+      "referenceHash": "347dc0c08ffceff189b29816b0c1fbbbadc14936287cb4a2824587f9a2888d85",
       "identical": true
     },
     {
@@ -120,9 +120,9 @@
       "reference": "out/chapter01-v2/p05/pages/09-p05-10.jpg",
       "liveLayers": 9,
       "textLayers": 2,
-      "planHash": "919bb06daca5d2d0868754fccdecd900e36002b3d7b9c9a8973c26621d217ee0",
-      "outputHash": "aaaee4ed0053652be11d8ea2d99e745a95e4755c538bc3488458a2aa28bb6993",
-      "referenceHash": "aaaee4ed0053652be11d8ea2d99e745a95e4755c538bc3488458a2aa28bb6993",
+      "planHash": "3501fb4ac69e5ecc5a31a978b6ad09a7bc920d20ca3179f77c75452f0ce44128",
+      "outputHash": "0bdd57149560f00cc6947e44593ed31afdcbe1186cbfd540abd9d613e1f6907c",
+      "referenceHash": "0bdd57149560f00cc6947e44593ed31afdcbe1186cbfd540abd9d613e1f6907c",
       "identical": true
     }
   ],

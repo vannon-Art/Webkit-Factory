@@ -1,5 +1,5 @@
 {
-  "note": "Abgeleitete Acting-Layer und freigegebene Cast-Cutouts. Keine neue Bildgenerierung; jede Datei nennt ihre Quelle.",
+  "note": "Abgeleitete Acting-Layer und bestehende Cast-Cutouts; jede Datei nennt ihre Quelle. Die separat generierte Cast-Basis mit 12 Varianten ist in cast/cast.json dokumentiert.",
   "derived": [
     {
       "file": "assets/chapter01/v2/vannon-desk-cutout.png",

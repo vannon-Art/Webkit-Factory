@@ -1,6 +1,6 @@
 {
   "format": "agent-factory.webtoon.asset-library/2",
-  "note": "Abgeleitete Assets und freigegebene Cast-Cutouts. Keine neue Bildgenerierung; jede Datei nennt ihre Quelle.",
+  "note": "Abgeleitete Assets, freigegebene Cast-Cutouts und die wiederverwendbare Cast-Basis. Jede Datei nennt ihre Quelle.",
   "referenceLock": {
     "hair": "dunkelbraun, unordentlich",
     "eyes": "Amber",
@@ -15,9 +15,7 @@
       "pose": "sit",
       "file": "assets/chapter01/v2/vannon-desk-cutout.png",
       "source": "assets/chapter01/vannon-desk-2.jpg",
-      "use": [
-        "library"
-      ]
+      "use": []
     },
     {
       "id": "vannon-street-cutout",
@@ -25,9 +23,7 @@
       "pose": "stand",
       "file": "assets/chapter01/v2/vannon-street-cutout.png",
       "source": "assets/chapter01/vannon-street-2.jpg",
-      "use": [
-        "library"
-      ]
+      "use": []
     },
     {
       "id": "vannon-desk-bust",
@@ -35,12 +31,7 @@
       "pose": "sit",
       "file": "assets/chapter01/v2/vannon-desk-bust.png",
       "source": "assets/chapter01/vannon-desk-2.jpg",
-      "use": [
-        "P05-01",
-        "P05-02",
-        "P05-03",
-        "P05-06"
-      ]
+      "use": []
     },
     {
       "id": "vannon-street-bust",
@@ -48,9 +39,7 @@
       "pose": "stand",
       "file": "assets/chapter01/v2/vannon-street-bust.png",
       "source": "assets/chapter01/vannon-street-2.jpg",
-      "use": [
-        "P05-10"
-      ]
+      "use": []
     },
     {
       "id": "vannon-face-smirk",
@@ -59,7 +48,7 @@
       "file": "assets/chapter01/v2/vannon-face-smirk.png",
       "source": "assets/chapter01/v2/vannon-desk-bust.png",
       "use": [
-        "library"
+        "P00-07"
       ]
     },
     {
@@ -78,9 +67,7 @@
       "expression": "grin",
       "file": "assets/chapter01/v2/vannon-face-grin.png",
       "source": "assets/cutouts-webtoon/vannon.png",
-      "use": [
-        "library"
-      ]
+      "use": []
     },
     {
       "id": "vannon-hands-desk",
@@ -99,8 +86,33 @@
       "file": "assets/chapter01/v2/vannon-desk-silhouette.png",
       "source": "assets/chapter01/v2/vannon-desk-cutout.png",
       "use": [
+        "P00-03",
         "P05-09"
       ]
+    },
+    {
+      "id": "shinon-cutout",
+      "kind": "cutout",
+      "pose": "stand",
+      "file": "assets/cutouts-webtoon/shinon.png",
+      "source": "assets/cutouts-webtoon/shinon.png",
+      "use": []
+    },
+    {
+      "id": "lhytaria-cutout",
+      "kind": "cutout",
+      "pose": "stand",
+      "file": "assets/cutouts-webtoon/lhytaria.png",
+      "source": "assets/cutouts-webtoon/lhytaria.png",
+      "use": []
+    },
+    {
+      "id": "lillith-cutout",
+      "kind": "cutout",
+      "pose": "stand",
+      "file": "assets/cutouts-webtoon/lillith.png",
+      "source": "assets/cutouts-webtoon/lillith.png",
+      "use": []
     },
     {
       "id": "vannon-street-silhouette",
@@ -108,9 +120,7 @@
       "pose": "stand",
       "file": "assets/chapter01/v2/vannon-street-silhouette.png",
       "source": "assets/chapter01/v2/vannon-street-cutout.png",
-      "use": [
-        "library"
-      ]
+      "use": []
     },
     {
       "id": "prop-sticky-note",
@@ -136,6 +146,7 @@
       "file": "assets/chapter01/workshop-vertical.jpg",
       "source": "assets/chapter01/workshop-vertical.jpg",
       "use": [
+        "P00-01",
         "P05-01",
         "P05-02",
         "P05-04",
@@ -149,6 +160,9 @@
       "file": "assets/chapter01/workshop-wide.jpg",
       "source": "assets/chapter01/workshop-wide.jpg",
       "use": [
+        "P00-02",
+        "P00-07",
+        "P00-08",
         "P05-03",
         "P05-06",
         "P05-07",
@@ -161,41 +175,8 @@
       "file": "assets/chapter01/stairwell.jpg",
       "source": "assets/chapter01/stairwell.jpg",
       "use": [
+        "P00-09",
         "P05-10"
-      ]
-    },
-    {
-      "id": "shinon-cutout",
-      "kind": "cutout",
-      "pose": "stand",
-      "file": "assets/cutouts-webtoon/shinon.png",
-      "source": "assets/cutouts-webtoon/shinon.png",
-      "use": [
-        "P00-02",
-        "P00-05"
-      ]
-    },
-    {
-      "id": "lhytaria-cutout",
-      "kind": "cutout",
-      "pose": "stand",
-      "file": "assets/cutouts-webtoon/lhytaria.png",
-      "source": "assets/cutouts-webtoon/lhytaria.png",
-      "use": [
-        "P00-03",
-        "P00-05"
-      ]
-    },
-    {
-      "id": "lillith-cutout",
-      "kind": "cutout",
-      "pose": "stand",
-      "file": "assets/cutouts-webtoon/lillith.png",
-      "source": "assets/cutouts-webtoon/lillith.png",
-      "use": [
-        "P00-04",
-        "P00-05",
-        "P00-06"
       ]
     },
     {
@@ -226,6 +207,283 @@
         "P00-05",
         "P00-10"
       ]
+    },
+    {
+      "id": "vannon-desk-guarded",
+      "kind": "cutout",
+      "cast": true,
+      "character": "vannon",
+      "characterName": "Vannon",
+      "pose": "sit-guarded",
+      "expression": "tired-guarded",
+      "framing": "full",
+      "file": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
+      "source": "assets/chapter01/vannon-desk-2.jpg",
+      "raw": "assets/chapter01/v2/cast/raw/vannon-desk-guarded.jpg",
+      "use": [
+        "P00-01",
+        "P00-02",
+        "P00-05",
+        "P05-01",
+        "P05-02"
+      ]
+    },
+    {
+      "id": "vannon-stand-wary",
+      "kind": "cutout",
+      "cast": true,
+      "character": "vannon",
+      "characterName": "Vannon",
+      "pose": "stand-wary",
+      "expression": "wary",
+      "framing": "full",
+      "file": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+      "source": "assets/chapter01/vannon-desk-2.jpg",
+      "raw": "assets/chapter01/v2/cast/raw/vannon-stand-wary.jpg",
+      "use": [
+        "P00-04",
+        "P00-06",
+        "P00-09",
+        "P05-10"
+      ]
+    },
+    {
+      "id": "vannon-close-defensive",
+      "kind": "cutout",
+      "cast": true,
+      "character": "vannon",
+      "characterName": "Vannon",
+      "pose": "close-defensive",
+      "expression": "defensive",
+      "framing": "close",
+      "file": "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png",
+      "source": "assets/chapter01/vannon-desk-2.jpg",
+      "raw": "assets/chapter01/v2/cast/raw/vannon-close-defensive.jpg",
+      "use": [
+        "P05-03",
+        "P05-06"
+      ]
+    },
+    {
+      "id": "shinon-terminal-neutral",
+      "kind": "cutout",
+      "cast": true,
+      "character": "shinon",
+      "characterName": "Shinon",
+      "pose": "stand-neutral",
+      "expression": "calm",
+      "framing": "full",
+      "file": "assets/chapter01/v2/cast/cutouts/shinon-terminal-neutral.png",
+      "source": "assets/portraits/shinon.jpg",
+      "raw": "assets/chapter01/v2/cast/raw/shinon-terminal-neutral.jpg",
+      "use": [
+        "P00-05"
+      ]
+    },
+    {
+      "id": "shinon-command",
+      "kind": "cutout",
+      "cast": true,
+      "character": "shinon",
+      "characterName": "Shinon",
+      "pose": "command",
+      "expression": "commanding",
+      "framing": "full",
+      "file": "assets/chapter01/v2/cast/cutouts/shinon-command.png",
+      "source": "assets/portraits/shinon.jpg",
+      "raw": "assets/chapter01/v2/cast/raw/shinon-command.jpg",
+      "use": [
+        "P00-02"
+      ]
+    },
+    {
+      "id": "shinon-close-concerned",
+      "kind": "cutout",
+      "cast": true,
+      "character": "shinon",
+      "characterName": "Shinon",
+      "pose": "close",
+      "expression": "concerned",
+      "framing": "close",
+      "file": "assets/chapter01/v2/cast/cutouts/shinon-close-concerned.png",
+      "source": "assets/portraits/shinon.jpg",
+      "raw": "assets/chapter01/v2/cast/raw/shinon-close-concerned.jpg",
+      "use": []
+    },
+    {
+      "id": "lhytaria-edit-focused",
+      "kind": "cutout",
+      "cast": true,
+      "character": "lhytaria",
+      "characterName": "Lhytaria",
+      "pose": "edit-focused",
+      "expression": "focused",
+      "framing": "full",
+      "file": "assets/chapter01/v2/cast/cutouts/lhytaria-edit-focused.png",
+      "source": "assets/portraits/lhytaria.jpg",
+      "raw": "assets/chapter01/v2/cast/raw/lhytaria-edit-focused.jpg",
+      "use": [
+        "P00-03"
+      ]
+    },
+    {
+      "id": "lhytaria-arms-crossed",
+      "kind": "cutout",
+      "cast": true,
+      "character": "lhytaria",
+      "characterName": "Lhytaria",
+      "pose": "arms-crossed",
+      "expression": "critical",
+      "framing": "full",
+      "file": "assets/chapter01/v2/cast/cutouts/lhytaria-arms-crossed.png",
+      "source": "assets/portraits/lhytaria.jpg",
+      "raw": "assets/chapter01/v2/cast/raw/lhytaria-arms-crossed.jpg",
+      "use": [
+        "P00-05"
+      ]
+    },
+    {
+      "id": "lhytaria-close-skeptical",
+      "kind": "cutout",
+      "cast": true,
+      "character": "lhytaria",
+      "characterName": "Lhytaria",
+      "pose": "close",
+      "expression": "skeptical",
+      "framing": "close",
+      "file": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
+      "source": "assets/portraits/lhytaria.jpg",
+      "raw": "assets/chapter01/v2/cast/raw/lhytaria-close-skeptical.jpg",
+      "use": []
+    },
+    {
+      "id": "lillith-lean-smirk",
+      "kind": "cutout",
+      "cast": true,
+      "character": "lillith",
+      "characterName": "Lillith",
+      "pose": "lean",
+      "expression": "smug",
+      "framing": "full",
+      "file": "assets/chapter01/v2/cast/cutouts/lillith-lean-smirk.png",
+      "source": "assets/portraits/lillith.jpg",
+      "raw": "assets/chapter01/v2/cast/raw/lillith-lean-smirk.jpg",
+      "use": [
+        "P00-05"
+      ]
+    },
+    {
+      "id": "lillith-challenge",
+      "kind": "cutout",
+      "cast": true,
+      "character": "lillith",
+      "characterName": "Lillith",
+      "pose": "challenge",
+      "expression": "aggressive",
+      "framing": "full",
+      "file": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+      "source": "assets/portraits/lillith.jpg",
+      "raw": "assets/chapter01/v2/cast/raw/lillith-challenge.jpg",
+      "use": [
+        "P00-04"
+      ]
+    },
+    {
+      "id": "lillith-close-amused",
+      "kind": "cutout",
+      "cast": true,
+      "character": "lillith",
+      "characterName": "Lillith",
+      "pose": "close",
+      "expression": "amused",
+      "framing": "close",
+      "file": "assets/chapter01/v2/cast/cutouts/lillith-close-amused.png",
+      "source": "assets/portraits/lillith.jpg",
+      "raw": "assets/chapter01/v2/cast/raw/lillith-close-amused.jpg",
+      "use": [
+        "P00-06"
+      ]
     }
-  ]
+  ],
+  "cast": {
+    "format": "agent-factory.cast/1",
+    "catalog": "assets/chapter01/v2/cast/cast.json",
+    "characters": [
+      {
+        "id": "vannon",
+        "name": "Vannon",
+        "role": "Entwickler / Perspektivfigur",
+        "variants": [
+          "vannon-desk-guarded",
+          "vannon-stand-wary",
+          "vannon-close-defensive"
+        ]
+      },
+      {
+        "id": "shinon",
+        "name": "Shinon",
+        "role": "Orchestratorin",
+        "variants": [
+          "shinon-terminal-neutral",
+          "shinon-command",
+          "shinon-close-concerned"
+        ]
+      },
+      {
+        "id": "lhytaria",
+        "name": "Lhytaria",
+        "role": "Edit-Expertin",
+        "variants": [
+          "lhytaria-edit-focused",
+          "lhytaria-arms-crossed",
+          "lhytaria-close-skeptical"
+        ]
+      },
+      {
+        "id": "lillith",
+        "name": "Lillith",
+        "role": "Adversarial Reviewer",
+        "variants": [
+          "lillith-lean-smirk",
+          "lillith-challenge",
+          "lillith-close-amused"
+        ]
+      }
+    ],
+    "referenceLock": {
+      "vannon": {
+        "identity": "junger Entwickler, 27",
+        "hair": "dunkelbraun, unordentlich",
+        "eyes": "Amber",
+        "face": "leichte Stoppeln",
+        "headphones": "schwarze Over-Ears um den Hals",
+        "outfit": "braune Techwear-Jacke, dunkle Hose, schwarze Boots"
+      },
+      "shinon": {
+        "identity": "Orchestratorin",
+        "hair": "silberweiß, hoher Dutt mit losen Seitensträhnen",
+        "eyes": "klares Blau",
+        "outfit": "schwarzer hochgeschlossener Tactical-Anzug mit Cyan-Kanten"
+      },
+      "lhytaria": {
+        "identity": "Edit-Expertin",
+        "hair": "dunkles Marineblau mit violetten Highlights, lang",
+        "eyes": "Violett",
+        "outfit": "schwarzer Editor-Anzug, silberne Verschlüsse, fingerlose Handschuhe"
+      },
+      "lillith": {
+        "identity": "Adversarial Reviewer",
+        "hair": "langes Magenta-Violett",
+        "eyes": "Violett",
+        "outfit": "schwarzer asymmetrischer Mantel mit violettem Futter und Silberkette"
+      }
+    },
+    "generation": {
+      "tool": "generate_image",
+      "style": "manhwa/anime, cel-shaded",
+      "aspectRatio": "3:4",
+      "cutout": "rembg 2.0.89 / u2netp, alpha trim, 12px transparent pad",
+      "date": "2026-12-08"
+    }
+  }
 }
