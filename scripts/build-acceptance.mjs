@@ -8,6 +8,7 @@ import { createCanvas, loadImage, GlobalFonts } from '@napi-rs/canvas';
 import { ROOT } from '../chapter01/v2/hash.mjs';
 import { composePanel, getMatteStats } from '../chapter01/v2/composer.mjs';
 import { MATTE_VERSION } from '../chapter01/v2/matte-finish.mjs';
+import { summarizeUsage } from '../chapter01/v2/usage.mjs';
 import { processTarget } from '../chapter01/post-production.mjs';
 import { validateCastMatrix } from '../chapter01/v2/cast-matrix.mjs';
 import { loadCast } from '../chapter01/v2/cast.mjs';
@@ -52,6 +53,7 @@ fs.mkdirSync(path.join(BUILD, 'pages'), { recursive: true });
 
 const pages = [];
 const sceneReports = [];
+const usageEntries = [];
 for (const sceneSpec of SCENES) {
   const contract = JSON.parse(fs.readFileSync(path.join(ROOT, sceneSpec.contract), 'utf8'));
   if (!contract.panels?.length) throw new Error(`${sceneSpec.id}: keine Panels`);
@@ -82,6 +84,7 @@ for (const sceneSpec of SCENES) {
       camera: panel.camera,
       composition: panel.composition,
     });
+    usageEntries.push({ scene: sceneSpec.id, page: panel.id, layers: panel.layers });
     console.log(`rendered ${panel.id} ${width}x${panel.height}`);
   }
   sceneReports.push({
@@ -165,9 +168,12 @@ async function buildFinalContactSheet(finalPages) {
   fs.writeFileSync(path.join(OUT, 'contact-sheet.jpg'), canvas.toBuffer('image/jpeg', 90));
 }
 
+const usage = summarizeUsage(usageEntries, cast);
+const pageScene = new Map(pages.map((page) => [page.id, page.scene]));
 const finalPages = post.report.pages.map((page) => ({
   id: page.id,
   file: `pages/${path.basename(page.output)}`,
+  scene: pageScene.get(page.id) || null,
   width: page.width,
   height: page.height,
   hash: page.outputHash,
@@ -175,6 +181,7 @@ const finalPages = post.report.pages.map((page) => ({
   meanAbsDiff: page.meanAbsDiff,
   maxDelta: page.maxDelta,
   changedPixels: page.changedPixels,
+  changedRatio: page.changedRatio,
 }));
 
 await buildFinalContactSheet(finalPages);
@@ -205,6 +212,7 @@ const report = {
   status: 'PASS',
   scenes: sceneReports,
   cast: matrix.metrics,
+  usage,
   matte,
   pages: finalPages,
   post: {

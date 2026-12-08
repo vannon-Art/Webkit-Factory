@@ -10,7 +10,7 @@ All seven pages in `out/abnahme/pages/`, `out/abnahme/contact-sheet.jpg`, the ca
 
 - The finish point is `applyPolish` in `chapter01/post-production.mjs`: grade, sharpen, vignette, grain, JPEG.
 - A new stage belongs between grade and sharpen. Settings and report data belong in `normalizeSettings` and `processTarget`.
-- Source hashes, output hashes, dimensions, paths, `settingsHash` and the acceptance proof are invariants. The proof had 32 checks at review time and 36 after the matte extension.
+- Source hashes, output hashes, dimensions, paths, `settingsHash` and the acceptance proof are invariants. The proof had 32 checks at review time, 36 after the matte extension and 40 after the quality budget.
 - Recommended: scale-aware sharpen plus a tone audit.
 - Formula: `sigma * (1 + scale * max(0, min(width,height) / referenceMinEdge - 1))`.
 - Proposed values: `referenceMinEdge: 1080`, `scale: 0.45`. At 1080 nothing changes. At 1600 × 2200 sigma rises from 0.65 to about 0.79.
@@ -90,7 +90,7 @@ The white fringe is baked into the RGBA edge and is amplified by sharpening. A p
 
 ### Honest claim limit
 
-After the build, the honest claim is: the bright cutout fringe is reduced and measured. The artwork is still upscaled. The action is still a pose loop. Action 3, the bubble overlap and the text collisions remain. The 36 checks prove file integrity and the matte metric, not beauty.
+After the build, the honest claim is: the bright cutout fringe is reduced and measured. The artwork is still upscaled. The action is still a pose loop. Action 3, the bubble overlap and the text collisions remain. The 40 checks prove file integrity, usage caps, finish thresholds and the matte metric, not beauty.
 
 ## Shared conclusion
 

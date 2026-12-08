@@ -1,6 +1,6 @@
 {
   "format": "agent-factory.abnahme/1",
-  "generatedAt": "2026-12-08T23:04:04.549Z",
+  "generatedAt": "2026-12-08T23:16:57.838Z",
   "source": "chapter01/v2/scene-abnahme-*.json",
   "status": "PASS",
   "scenes": [
@@ -43,6 +43,182 @@
       "action",
       "dialogue"
     ]
+  },
+  "usage": {
+    "format": "agent-factory.usage/1",
+    "totalPlacements": 11,
+    "uniqueVariants": 4,
+    "mirroredPlacements": 1,
+    "byScene": {
+      "action": {
+        "placements": 7,
+        "uniqueVariants": 3,
+        "mirroredPlacements": 1,
+        "topVariant": "lillith-challenge",
+        "topUses": 4,
+        "topShare": 0.5714,
+        "variants": {
+          "lillith-challenge": 4,
+          "vannon-stand-wary": 2,
+          "vannon-close-defensive": 1
+        },
+        "pages": [
+          "ABN-ACT-01",
+          "ABN-ACT-02",
+          "ABN-ACT-03",
+          "ABN-ACT-04",
+          "ABN-ACT-05"
+        ]
+      },
+      "artwork": {
+        "placements": 2,
+        "uniqueVariants": 2,
+        "mirroredPlacements": 0,
+        "topVariant": "lillith-challenge",
+        "topUses": 1,
+        "topShare": 0.5,
+        "variants": {
+          "lillith-challenge": 1,
+          "vannon-stand-wary": 1
+        },
+        "pages": [
+          "ABN-ART-01"
+        ]
+      },
+      "dialogue": {
+        "placements": 2,
+        "uniqueVariants": 2,
+        "mirroredPlacements": 0,
+        "topVariant": "lillith-close-amused",
+        "topUses": 1,
+        "topShare": 0.5,
+        "variants": {
+          "lillith-close-amused": 1,
+          "vannon-close-defensive": 1
+        },
+        "pages": [
+          "ABN-DLG-01"
+        ]
+      }
+    },
+    "byVariant": {
+      "lillith-challenge": {
+        "character": "lillith",
+        "uses": 5,
+        "mirrored": 1,
+        "scenes": {
+          "action": 4,
+          "artwork": 1
+        },
+        "pages": [
+          "ABN-ACT-01",
+          "ABN-ACT-02",
+          "ABN-ACT-04",
+          "ABN-ACT-05",
+          "ABN-ART-01"
+        ]
+      },
+      "lillith-close-amused": {
+        "character": "lillith",
+        "uses": 1,
+        "mirrored": 0,
+        "scenes": {
+          "dialogue": 1
+        },
+        "pages": [
+          "ABN-DLG-01"
+        ]
+      },
+      "vannon-close-defensive": {
+        "character": "vannon",
+        "uses": 2,
+        "mirrored": 0,
+        "scenes": {
+          "action": 1,
+          "dialogue": 1
+        },
+        "pages": [
+          "ABN-ACT-03",
+          "ABN-DLG-01"
+        ]
+      },
+      "vannon-stand-wary": {
+        "character": "vannon",
+        "uses": 3,
+        "mirrored": 0,
+        "scenes": {
+          "action": 2,
+          "artwork": 1
+        },
+        "pages": [
+          "ABN-ACT-01",
+          "ABN-ACT-05",
+          "ABN-ART-01"
+        ]
+      }
+    },
+    "pages": {
+      "ABN-ACT-01": {
+        "scene": "action",
+        "placements": 2,
+        "mirrored": 0,
+        "variants": {
+          "lillith-challenge": 1,
+          "vannon-stand-wary": 1
+        }
+      },
+      "ABN-ACT-02": {
+        "scene": "action",
+        "placements": 1,
+        "mirrored": 0,
+        "variants": {
+          "lillith-challenge": 1
+        }
+      },
+      "ABN-ACT-03": {
+        "scene": "action",
+        "placements": 1,
+        "mirrored": 0,
+        "variants": {
+          "vannon-close-defensive": 1
+        }
+      },
+      "ABN-ACT-04": {
+        "scene": "action",
+        "placements": 1,
+        "mirrored": 1,
+        "variants": {
+          "lillith-challenge": 1
+        }
+      },
+      "ABN-ACT-05": {
+        "scene": "action",
+        "placements": 2,
+        "mirrored": 0,
+        "variants": {
+          "lillith-challenge": 1,
+          "vannon-stand-wary": 1
+        }
+      },
+      "ABN-ART-01": {
+        "scene": "artwork",
+        "placements": 2,
+        "mirrored": 0,
+        "variants": {
+          "lillith-challenge": 1,
+          "vannon-stand-wary": 1
+        }
+      },
+      "ABN-DLG-01": {
+        "scene": "dialogue",
+        "placements": 2,
+        "mirrored": 0,
+        "variants": {
+          "lillith-close-amused": 1,
+          "vannon-close-defensive": 1
+        }
+      }
+    }
   },
   "matte": {
     "version": "1.0.0",
@@ -139,79 +315,93 @@
     {
       "id": "ABN-ART-01",
       "file": "pages/00-artwork-hd.jpg",
+      "scene": "artwork",
       "width": 1600,
       "height": 2200,
       "hash": "07d759d9302a018b028dbefcfc1853f31e2d7928eae591da667a215f283d4023",
       "sourceHash": "bb331833a4cf32db21be9fa3ef5d9c41a7028b15da6862d1bb8acfa22816ad9f",
       "meanAbsDiff": 6.41,
       "maxDelta": 58,
-      "changedPixels": 3442119
+      "changedPixels": 3442119,
+      "changedRatio": 0.9779
     },
     {
       "id": "ABN-ACT-01",
       "file": "pages/01-action-01.jpg",
+      "scene": "action",
       "width": 1080,
       "height": 1000,
       "hash": "ec0241905ea2b00af58a73439885830679566b148b0bde38334b057c3ddb0b8d",
       "sourceHash": "73dee6d5d57a440cb19a2d6a2d7156644601a455133075bc48aaf8d8905797a8",
       "meanAbsDiff": 6.984,
       "maxDelta": 68,
-      "changedPixels": 1041781
+      "changedPixels": 1041781,
+      "changedRatio": 0.9646
     },
     {
       "id": "ABN-ACT-02",
       "file": "pages/01-action-02.jpg",
+      "scene": "action",
       "width": 1080,
       "height": 800,
       "hash": "e06b0f6a9a997a55a1bd0ccfdba54245e1f894e751b60447c10a8e6c464be6a5",
       "sourceHash": "ebe613c9e02d9b5a7a9987173bfd4ca14bec94182afd5ec503df8c8c1c923e29",
       "meanAbsDiff": 6.732,
       "maxDelta": 68,
-      "changedPixels": 831843
+      "changedPixels": 831843,
+      "changedRatio": 0.9628
     },
     {
       "id": "ABN-ACT-03",
       "file": "pages/01-action-03.jpg",
+      "scene": "action",
       "width": 1080,
       "height": 760,
       "hash": "ef7db13ea75c1ede5d5899056d9942cd6ecdef143a44af7f7ec5156ccbfef7c7",
       "sourceHash": "84a51d3a6b89514a456f359b29f34a750d5c6f34c317a2aa1b0496399c631978",
       "meanAbsDiff": 6.166,
       "maxDelta": 55,
-      "changedPixels": 779810
+      "changedPixels": 779810,
+      "changedRatio": 0.9501
     },
     {
       "id": "ABN-ACT-04",
       "file": "pages/01-action-04.jpg",
+      "scene": "action",
       "width": 1080,
       "height": 820,
       "hash": "6916449901c59f8b3dce814372e9fd28a765816b233413b8f120ab035413771a",
       "sourceHash": "c3e97e25793358abca73baffff4fd30a42f1cb7351beb64c82e86a44d1852307",
       "meanAbsDiff": 6.813,
       "maxDelta": 65,
-      "changedPixels": 855512
+      "changedPixels": 855512,
+      "changedRatio": 0.966
     },
     {
       "id": "ABN-ACT-05",
       "file": "pages/01-action-05.jpg",
+      "scene": "action",
       "width": 1080,
       "height": 1100,
       "hash": "14579c66b754a6c42cf510ab1ea143acc404d4fea96b486b570711dcf0a8a7a2",
       "sourceHash": "3e46a027e61c28081068d6ae36635c7e86624600948164cb1f80725e7247db03",
       "meanAbsDiff": 6.934,
       "maxDelta": 70,
-      "changedPixels": 1146610
+      "changedPixels": 1146610,
+      "changedRatio": 0.9652
     },
     {
       "id": "ABN-DLG-01",
       "file": "pages/06-dialogue.jpg",
+      "scene": "dialogue",
       "width": 1080,
       "height": 1600,
       "hash": "e345069f5d597c91972b5866a0a21bcc30d202f2203ea0824b7dfa539d454791",
       "sourceHash": "1e0e9a5748d708eecc2c410b38e85ca2ed3a0c149d093354e43a62bac62d6dcb",
       "meanAbsDiff": 6.257,
       "maxDelta": 70,
-      "changedPixels": 1639956
+      "changedPixels": 1639956,
+      "changedRatio": 0.949
     }
   ],
   "post": {

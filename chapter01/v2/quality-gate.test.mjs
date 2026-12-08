@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { loadCast } from './cast.mjs';
+import { summarizeUsage } from './usage.mjs';
+import { validateQuality } from './quality-gate.mjs';
+
+const ROOT = path.resolve(import.meta.dirname, '../..');
+const budget = JSON.parse(fs.readFileSync(path.join(ROOT, 'chapter01/quality-budget.json'), 'utf8'));
+const cast = loadCast();
+const lillith = 'assets/chapter01/v2/cast/cutouts/lillith-challenge.png';
+const lillithClose = 'assets/chapter01/v2/cast/cutouts/lillith-close-amused.png';
+const vannonStand = 'assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png';
+const vannonClose = 'assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png';
+const cut = (src) => ({ type: 'cutout', src });
+
+function fixture() {
+  const entries = [
+    { scene: 'artwork', page: 'ABN-ART-01', layers: [cut(lillith), cut(vannonStand)] },
+    { scene: 'action', page: 'ABN-ACT-01', layers: [cut(lillith), cut(vannonStand)] },
+    { scene: 'action', page: 'ABN-ACT-02', layers: [cut(lillith)] },
+    { scene: 'action', page: 'ABN-ACT-03', layers: [cut(vannonClose)] },
+    { scene: 'action', page: 'ABN-ACT-04', layers: [cut(lillith)] },
+    { scene: 'action', page: 'ABN-ACT-05', layers: [cut(lillith), cut(vannonStand)] },
+    { scene: 'dialogue', page: 'ABN-DLG-01', layers: [cut(vannonClose), cut(lillithClose)] },
+  ];
+  return {
+    pages: [
+      { id: 'ABN-ART-01', scene: 'artwork', meanAbsDiff: 6.4, maxDelta: 58, changedRatio: 0.97 },
+      { id: 'ABN-ACT-01', scene: 'action', meanAbsDiff: 6.9, maxDelta: 68, changedRatio: 0.96 },
+      { id: 'ABN-ACT-02', scene: 'action', meanAbsDiff: 6.7, maxDelta: 68, changedRatio: 0.96 },
+      { id: 'ABN-ACT-03', scene: 'action', meanAbsDiff: 6.1, maxDelta: 55, changedRatio: 0.95 },
+      { id: 'ABN-ACT-04', scene: 'action', meanAbsDiff: 6.8, maxDelta: 65, changedRatio: 0.96 },
+      { id: 'ABN-ACT-05', scene: 'action', meanAbsDiff: 6.9, maxDelta: 70, changedRatio: 0.96 },
+      { id: 'ABN-DLG-01', scene: 'dialogue', meanAbsDiff: 6.2, maxDelta: 70, changedRatio: 0.94 },
+    ],
+    usage: summarizeUsage(entries, cast),
+    matte: { cutouts: 4, ratioBefore: 0.2325, ratioAfter: 0.0008, alphaUnchanged: true },
+  };
+}
+
+test('quality gate accepts the current budgeted baseline', () => {
+  const result = validateQuality(fixture(), budget);
+  assert.equal(result.ok, true, result.errors.join(' | '));
+  assert.equal(result.checks['post-thresholds'].ok, true);
+  assert.equal(result.checks['usage-caps'].ok, true);
+  assert.equal(result.checks['matte-thresholds'].ok, true);
+  assert.ok(result.warnings.length > 0, 'known targets should be reported as debt');
+  assert.equal(result.checks['usage-caps'].detail.includes('11'), true);
+});
+
+test('quality gate fails an under-finished page', () => {
+  const report = fixture();
+  report.pages[2].meanAbsDiff = 3.2;
+  const result = validateQuality(report, budget);
+  assert.equal(result.ok, false);
+  assert.equal(result.checks['post-thresholds'].ok, false);
+  assert.match(result.errors.join(' '), /ABN-ACT-02 mean/);
+});
+
+test('quality gate fails a scene variant over its cap', () => {
+  const report = fixture();
+  report.usage.byScene.action.variants['lillith-challenge'] = 5;
+  const result = validateQuality(report, budget);
+  assert.equal(result.ok, false);
+  assert.equal(result.checks['usage-caps'].ok, false);
+  assert.match(result.errors.join(' '), /lillith-challenge: 5 > cap 4/);
+});
+
+test('quality gate fails a weak matte result', () => {
+  const report = fixture();
+  report.matte.ratioAfter = 0.05;
+  const result = validateQuality(report, budget);
+  assert.equal(result.ok, false);
+  assert.equal(result.checks['matte-thresholds'].ok, false);
+  assert.match(result.errors.join(' '), /ratioAfter/);
+});
