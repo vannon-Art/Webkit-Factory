@@ -1,6 +1,6 @@
 {
   "format": "agent-factory.abnahme-proof/1",
-  "generatedAt": "2026-12-08T22:22:38.104Z",
+  "generatedAt": "2026-12-08T23:04:05.648Z",
   "source": "out/abnahme/report.json + page files + contracts",
   "report": "out/abnahme/report.json",
   "status": "PASS",
@@ -19,7 +19,7 @@
     },
     "artwork-hd": {
       "ok": true,
-      "detail": "{\"id\":\"ABN-ART-01\",\"file\":\"pages/00-artwork-hd.jpg\",\"width\":1600,\"height\":2200,\"hash\":\"6f9b8d0bc495b2852f94f4023194cb94b4227d0e6dc0c1f29c4e226951fc7dc0\",\"sourceHash\":\"e45a4bdd12d42761d01eb2f706331672b39ba5720bd0164d6c77c4586d15aab9\",\"meanAbsDiff\":6.439,\"maxDelta\":58,\"changedPixels\":3442386}"
+      "detail": "{\"id\":\"ABN-ART-01\",\"file\":\"pages/00-artwork-hd.jpg\",\"width\":1600,\"height\":2200,\"hash\":\"07d759d9302a018b028dbefcfc1853f31e2d7928eae591da667a215f283d4023\",\"sourceHash\":\"bb331833a4cf32db21be9fa3ef5d9c41a7028b15da6862d1bb8acfa22816ad9f\",\"meanAbsDiff\":6.41,\"maxDelta\":58,\"changedPixels\":3442119}"
     },
     "action-five": {
       "ok": true,
@@ -44,6 +44,22 @@
     "post-page-count": {
       "ok": true,
       "detail": "7/7"
+    },
+    "matte-cutouts": {
+      "ok": true,
+      "detail": "4 cutouts"
+    },
+    "matte-clean": {
+      "ok": true,
+      "detail": "bright edge after=0.0008, before=0.2325"
+    },
+    "matte-alpha-unchanged": {
+      "ok": true,
+      "detail": "alpha hash"
+    },
+    "matte-source-hashes": {
+      "ok": true,
+      "detail": "source files"
     },
     "page-ABN-ART-01-dimensions": {
       "ok": true,
@@ -141,49 +157,49 @@
       "file": "pages/00-artwork-hd.jpg",
       "width": 1600,
       "height": 2200,
-      "hash": "6f9b8d0bc495b2852f94f4023194cb94b4227d0e6dc0c1f29c4e226951fc7dc0"
+      "hash": "07d759d9302a018b028dbefcfc1853f31e2d7928eae591da667a215f283d4023"
     },
     {
       "id": "ABN-ACT-01",
       "file": "pages/01-action-01.jpg",
       "width": 1080,
       "height": 1000,
-      "hash": "6de7e1ac025f9316a6037aed7dadc0ba218a7c366b0500a17320406f6a610561"
+      "hash": "ec0241905ea2b00af58a73439885830679566b148b0bde38334b057c3ddb0b8d"
     },
     {
       "id": "ABN-ACT-02",
       "file": "pages/01-action-02.jpg",
       "width": 1080,
       "height": 800,
-      "hash": "d12c20adff4d269a6a1a9efc571ed588562d2adacbffcbc8c15a3a6fae02186b"
+      "hash": "e06b0f6a9a997a55a1bd0ccfdba54245e1f894e751b60447c10a8e6c464be6a5"
     },
     {
       "id": "ABN-ACT-03",
       "file": "pages/01-action-03.jpg",
       "width": 1080,
       "height": 760,
-      "hash": "ee5b13477c78526f773e1c89c33fa06c09a75035a20e6a9998c26ad35d485a54"
+      "hash": "ef7db13ea75c1ede5d5899056d9942cd6ecdef143a44af7f7ec5156ccbfef7c7"
     },
     {
       "id": "ABN-ACT-04",
       "file": "pages/01-action-04.jpg",
       "width": 1080,
       "height": 820,
-      "hash": "453eb7322276f1ed58a7af946c576bf4ea7b75c1bb60e0175c3fd342c6ee0e70"
+      "hash": "6916449901c59f8b3dce814372e9fd28a765816b233413b8f120ab035413771a"
     },
     {
       "id": "ABN-ACT-05",
       "file": "pages/01-action-05.jpg",
       "width": 1080,
       "height": 1100,
-      "hash": "e131a2465b6bf2705962ba8e84a4c36ed5842d4d803c1ff4b956ea41a14a0257"
+      "hash": "14579c66b754a6c42cf510ab1ea143acc404d4fea96b486b570711dcf0a8a7a2"
     },
     {
       "id": "ABN-DLG-01",
       "file": "pages/06-dialogue.jpg",
       "width": 1080,
       "height": 1600,
-      "hash": "4fb8d42d80f58b161788645f2fa3ce02ead4caff7e4ec696981200266af98736"
+      "hash": "e345069f5d597c91972b5866a0a21bcc30d202f2203ea0824b7dfa539d454791"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "format": "agent-factory.abnahme/1",
-  "generatedAt": "2026-12-08T22:22:37.850Z",
+  "generatedAt": "2026-12-08T23:04:04.549Z",
   "source": "chapter01/v2/scene-abnahme-*.json",
   "status": "PASS",
   "scenes": [
@@ -44,83 +44,174 @@
       "dialogue"
     ]
   },
+  "matte": {
+    "version": "1.0.0",
+    "cutouts": 4,
+    "bandPixels": 70130,
+    "semiPixels": 47238,
+    "changedPixels": 10941,
+    "brightEdgeBefore": 10981,
+    "brightEdgeAfter": 40,
+    "ratioBefore": 0.2325,
+    "ratioAfter": 0.0008,
+    "clean": true,
+    "alphaUnchanged": true,
+    "items": [
+      {
+        "source": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+        "version": "1.0.0",
+        "width": 681,
+        "height": 1142,
+        "bandPixels": 18124,
+        "semiPixels": 12906,
+        "brightEdgeBefore": 3580,
+        "brightEdgeAfter": 0,
+        "ratioBefore": 0.2774,
+        "ratioAfter": 0,
+        "changedPixels": 3580,
+        "alphaUnchanged": true,
+        "alphaHashBefore": "1b95828e1f03299597030c095597fd9385178677f03d7f3947cd418dc21db592",
+        "alphaHashAfter": "1b95828e1f03299597030c095597fd9385178677f03d7f3947cd418dc21db592",
+        "sourceHash": "7bcd646f0c11d06b65f68b8c46a46d8df116fe5590c495fd45024806df12bdb7",
+        "outputHash": "400b3f155f8dc431f58ffce27bb62c168c65d7e4451fb2f7ef221c5a86642892",
+        "clean": true
+      },
+      {
+        "source": "assets/chapter01/v2/cast/cutouts/lillith-close-amused.png",
+        "version": "1.0.0",
+        "width": 876,
+        "height": 1206,
+        "bandPixels": 21518,
+        "semiPixels": 14531,
+        "brightEdgeBefore": 4154,
+        "brightEdgeAfter": 0,
+        "ratioBefore": 0.2859,
+        "ratioAfter": 0,
+        "changedPixels": 4154,
+        "alphaUnchanged": true,
+        "alphaHashBefore": "c3ea5a95f26705da50c10f71cc6f081355b66885fb5263519b18a5fec5621888",
+        "alphaHashAfter": "c3ea5a95f26705da50c10f71cc6f081355b66885fb5263519b18a5fec5621888",
+        "sourceHash": "f4a2c0b08f299271267a3fba1a5c03bbfa122c357b91319eeb8ea4a78517c2a3",
+        "outputHash": "32181addc85d4ce3bae606e865ee0647b89947da6dee0a41cc6e9ab1becbb960",
+        "clean": true
+      },
+      {
+        "source": "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png",
+        "version": "1.0.0",
+        "width": 890,
+        "height": 1148,
+        "bandPixels": 16057,
+        "semiPixels": 10386,
+        "brightEdgeBefore": 1593,
+        "brightEdgeAfter": 40,
+        "ratioBefore": 0.1534,
+        "ratioAfter": 0.0039,
+        "changedPixels": 1553,
+        "alphaUnchanged": true,
+        "alphaHashBefore": "266639b3671d501a4db065482d46ab5c81da019b1b659bd4da120c7d8ed390aa",
+        "alphaHashAfter": "266639b3671d501a4db065482d46ab5c81da019b1b659bd4da120c7d8ed390aa",
+        "sourceHash": "9f34a7984593baa7be6b811bbf903f246fb38dbcc02eeaf7f2afe2ad91ced8e1",
+        "outputHash": "5f962f474102dd5b1115057c76f74886d33db60516cdb54bcab65b0e431c9d33",
+        "clean": true
+      },
+      {
+        "source": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+        "version": "1.0.0",
+        "width": 400,
+        "height": 1182,
+        "bandPixels": 14431,
+        "semiPixels": 9415,
+        "brightEdgeBefore": 1654,
+        "brightEdgeAfter": 0,
+        "ratioBefore": 0.1757,
+        "ratioAfter": 0,
+        "changedPixels": 1654,
+        "alphaUnchanged": true,
+        "alphaHashBefore": "54e14de975ce8fbc39079449e1f85f3db877573254e6fb76720733b9e9a51785",
+        "alphaHashAfter": "54e14de975ce8fbc39079449e1f85f3db877573254e6fb76720733b9e9a51785",
+        "sourceHash": "778ac2f0c1f5e11d5e5c267cc364d5f29446e9e79e9a9c35715a7f899526f716",
+        "outputHash": "2e070a10872be035ab8a4f9932c88914729c3bd0b3b60471b5a78e510ef23792",
+        "clean": true
+      }
+    ]
+  },
   "pages": [
     {
       "id": "ABN-ART-01",
       "file": "pages/00-artwork-hd.jpg",
       "width": 1600,
       "height": 2200,
-      "hash": "6f9b8d0bc495b2852f94f4023194cb94b4227d0e6dc0c1f29c4e226951fc7dc0",
-      "sourceHash": "e45a4bdd12d42761d01eb2f706331672b39ba5720bd0164d6c77c4586d15aab9",
-      "meanAbsDiff": 6.439,
+      "hash": "07d759d9302a018b028dbefcfc1853f31e2d7928eae591da667a215f283d4023",
+      "sourceHash": "bb331833a4cf32db21be9fa3ef5d9c41a7028b15da6862d1bb8acfa22816ad9f",
+      "meanAbsDiff": 6.41,
       "maxDelta": 58,
-      "changedPixels": 3442386
+      "changedPixels": 3442119
     },
     {
       "id": "ABN-ACT-01",
       "file": "pages/01-action-01.jpg",
       "width": 1080,
       "height": 1000,
-      "hash": "6de7e1ac025f9316a6037aed7dadc0ba218a7c366b0500a17320406f6a610561",
-      "sourceHash": "e0de82140eb659653754273018e912f840e9ea846cb5b187addca93d6011ea54",
-      "meanAbsDiff": 7.019,
-      "maxDelta": 64,
-      "changedPixels": 1041924
+      "hash": "ec0241905ea2b00af58a73439885830679566b148b0bde38334b057c3ddb0b8d",
+      "sourceHash": "73dee6d5d57a440cb19a2d6a2d7156644601a455133075bc48aaf8d8905797a8",
+      "meanAbsDiff": 6.984,
+      "maxDelta": 68,
+      "changedPixels": 1041781
     },
     {
       "id": "ABN-ACT-02",
       "file": "pages/01-action-02.jpg",
       "width": 1080,
       "height": 800,
-      "hash": "d12c20adff4d269a6a1a9efc571ed588562d2adacbffcbc8c15a3a6fae02186b",
-      "sourceHash": "623acf4986363114b346b5490645a1c8ffb4d17fb92e958eedf661cc9dddab40",
-      "meanAbsDiff": 6.76,
-      "maxDelta": 66,
-      "changedPixels": 831639
+      "hash": "e06b0f6a9a997a55a1bd0ccfdba54245e1f894e751b60447c10a8e6c464be6a5",
+      "sourceHash": "ebe613c9e02d9b5a7a9987173bfd4ca14bec94182afd5ec503df8c8c1c923e29",
+      "meanAbsDiff": 6.732,
+      "maxDelta": 68,
+      "changedPixels": 831843
     },
     {
       "id": "ABN-ACT-03",
       "file": "pages/01-action-03.jpg",
       "width": 1080,
       "height": 760,
-      "hash": "ee5b13477c78526f773e1c89c33fa06c09a75035a20e6a9998c26ad35d485a54",
-      "sourceHash": "3a94aee7a33df2c11f62a1ffeb9c699ba6abf4845d7be326e8b1b9dc3b17b26e",
-      "meanAbsDiff": 6.178,
-      "maxDelta": 56,
-      "changedPixels": 780021
+      "hash": "ef7db13ea75c1ede5d5899056d9942cd6ecdef143a44af7f7ec5156ccbfef7c7",
+      "sourceHash": "84a51d3a6b89514a456f359b29f34a750d5c6f34c317a2aa1b0496399c631978",
+      "meanAbsDiff": 6.166,
+      "maxDelta": 55,
+      "changedPixels": 779810
     },
     {
       "id": "ABN-ACT-04",
       "file": "pages/01-action-04.jpg",
       "width": 1080,
       "height": 820,
-      "hash": "453eb7322276f1ed58a7af946c576bf4ea7b75c1bb60e0175c3fd342c6ee0e70",
-      "sourceHash": "1c294b9222a332e5e16c399ba61ba6ac86853cf0f4dfa3051e24f0aa243fdd82",
-      "meanAbsDiff": 6.871,
+      "hash": "6916449901c59f8b3dce814372e9fd28a765816b233413b8f120ab035413771a",
+      "sourceHash": "c3e97e25793358abca73baffff4fd30a42f1cb7351beb64c82e86a44d1852307",
+      "meanAbsDiff": 6.813,
       "maxDelta": 65,
-      "changedPixels": 856053
+      "changedPixels": 855512
     },
     {
       "id": "ABN-ACT-05",
       "file": "pages/01-action-05.jpg",
       "width": 1080,
       "height": 1100,
-      "hash": "e131a2465b6bf2705962ba8e84a4c36ed5842d4d803c1ff4b956ea41a14a0257",
-      "sourceHash": "d949020457c0e9c13d92e5e84dbb7d729c2f3396cbbcdd916939393a7e088b8f",
-      "meanAbsDiff": 6.962,
-      "maxDelta": 69,
-      "changedPixels": 1146435
+      "hash": "14579c66b754a6c42cf510ab1ea143acc404d4fea96b486b570711dcf0a8a7a2",
+      "sourceHash": "3e46a027e61c28081068d6ae36635c7e86624600948164cb1f80725e7247db03",
+      "meanAbsDiff": 6.934,
+      "maxDelta": 70,
+      "changedPixels": 1146610
     },
     {
       "id": "ABN-DLG-01",
       "file": "pages/06-dialogue.jpg",
       "width": 1080,
       "height": 1600,
-      "hash": "4fb8d42d80f58b161788645f2fa3ce02ead4caff7e4ec696981200266af98736",
-      "sourceHash": "ffa2c39c5e7049d58011cf8868a44c0644265bf142be5f2c3878ccbe55afb96d",
-      "meanAbsDiff": 6.302,
-      "maxDelta": 65,
-      "changedPixels": 1640426
+      "hash": "e345069f5d597c91972b5866a0a21bcc30d202f2203ea0824b7dfa539d454791",
+      "sourceHash": "1e0e9a5748d708eecc2c410b38e85ca2ed3a0c149d093354e43a62bac62d6dcb",
+      "meanAbsDiff": 6.257,
+      "maxDelta": 70,
+      "changedPixels": 1639956
     }
   ],
   "post": {
@@ -131,8 +222,8 @@
       "sourceUnchanged": true,
       "dimensionsPreserved": true,
       "allChanged": true,
-      "meanAbsDiff": 6.647,
-      "maxDelta": 69
+      "meanAbsDiff": 6.614,
+      "maxDelta": 70
     },
     "checks": {
       "sourceManifestHash": true,
@@ -172,6 +263,7 @@
     "matrixComplete": true,
     "postSourceUnchanged": true,
     "postDimensionsPreserved": true,
-    "postChanged": true
+    "postChanged": true,
+    "matteClean": true
   }
 }

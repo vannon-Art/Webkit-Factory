@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 780" width="1600" height="780" role="img" aria-labelledby="title desc">
   <title id="title">Agent Factory Abnahme 01 production graph</title>
-  <desc id="desc">Three scene contracts and the fixed cast matrix feed the layer composer. The composer writes raw pages. The finish pass grades, sharpens, vignettes and adds one grain pass. The only output folder is out/abnahme, with seven pages, a PDF, a contact sheet and a proof. Old results and legacy code are in archive.</desc>
+  <desc id="desc">Three scene contracts and the fixed cast matrix feed the layer composer. The composer applies the matte edge finish and writes raw pages. The finish pass grades, sharpens, vignettes and adds one grain pass. The only output folder is out/abnahme, with seven pages, a PDF, a contact sheet and a proof. Old results and legacy code are in archive.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#050a12"/>
@@ -59,7 +59,7 @@
     <rect x="666" y="216" width="346" height="36" rx="6" fill="#0d2135" stroke="#1e4b6d"/>
     <text x="680" y="239" font-size="13" fill="#bae6fd">background plate</text>
     <rect x="666" y="260" width="346" height="36" rx="6" fill="#2a1b0a" stroke="#b45309"/>
-    <text x="680" y="283" font-size="13" fill="#fbbf24">cutout + alpha feather + edge blend</text>
+    <text x="680" y="283" font-size="13" fill="#fbbf24">cutout + matte + alpha feather + edge blend</text>
     <rect x="666" y="304" width="346" height="36" rx="6" fill="#0d2135" stroke="#1e4b6d"/>
     <text x="680" y="327" font-size="13" fill="#bae6fd">procedural speedlines / rim / rain</text>
     <rect x="666" y="348" width="346" height="36" rx="6" fill="#0d2135" stroke="#1e4b6d"/>
@@ -75,7 +75,7 @@
     <text x="1078" y="300" font-size="13" fill="#fbbf24" font-weight="700">one grain pass</text>
     <text x="1078" y="330" font-size="12" fill="#8fa6bd">source hashes stay fixed</text>
     <text x="1078" y="352" font-size="12" fill="#8fa6bd">dimensions preserved</text>
-    <text x="1078" y="384" font-size="12" fill="#86efac" font-weight="700">32/32 proof</text>
+    <text x="1078" y="384" font-size="12" fill="#86efac" font-weight="700">36/36 proof</text>
     <text x="1078" y="406" font-size="12" fill="#86efac">7/7 post pass</text>
 
     <rect x="1340" y="194" width="212" height="250" rx="14" fill="#07121f" stroke="#38bdf8" stroke-opacity="0.45"/>
