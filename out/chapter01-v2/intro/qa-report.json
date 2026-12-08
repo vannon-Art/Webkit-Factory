@@ -3,7 +3,7 @@
   "scene": "P00-INTRO-V2",
   "title": "SESSION ZERO",
   "renderer": "2.1.0",
-  "generatedAt": "2026-12-08T20:53:29.284Z",
+  "generatedAt": "2026-12-08T21:24:14.649Z",
   "contract": "chapter01/v2/scene-intro.json",
   "render": {
     "manifest": "out/chapter01-v2/intro/manifest.json",
@@ -61,37 +61,37 @@
     {
       "id": "page-P00-01",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=6.5372 file=pages/00-p00-01.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=6.5360 file=pages/00-p00-01.jpg"
     },
     {
       "id": "page-P00-02",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=7.3010 file=pages/01-p00-02.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=7.2986 file=pages/01-p00-02.jpg"
     },
     {
       "id": "page-P00-03",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=7.0751 file=pages/02-p00-03.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=7.0737 file=pages/02-p00-03.jpg"
     },
     {
       "id": "page-P00-04",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=7.4152 file=pages/03-p00-04.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=7.4151 file=pages/03-p00-04.jpg"
     },
     {
       "id": "page-P00-05",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=6.9866 file=pages/04-p00-05.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=6.9830 file=pages/04-p00-05.jpg"
     },
     {
       "id": "page-P00-06",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=7.6454 file=pages/05-p00-06.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=7.6453 file=pages/05-p00-06.jpg"
     },
     {
       "id": "page-P00-07",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=7.0131 file=pages/06-p00-07.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=7.0194 file=pages/06-p00-07.jpg"
     },
     {
       "id": "page-P00-08",
@@ -101,7 +101,7 @@
     {
       "id": "page-P00-09",
       "ok": true,
-      "detail": "exists=true dimensions=true fresh=true entropy=7.0493 file=pages/08-p00-09.jpg"
+      "detail": "exists=true dimensions=true fresh=true entropy=7.0495 file=pages/08-p00-09.jpg"
     },
     {
       "id": "page-P00-10",
@@ -265,7 +265,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 6.537227105405691,
+      "entropy": 6.536025865088959,
       "file": "pages/00-p00-01.jpg"
     },
     {
@@ -273,7 +273,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 7.300980944186449,
+      "entropy": 7.298556319030467,
       "file": "pages/01-p00-02.jpg"
     },
     {
@@ -281,7 +281,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 7.075087009754498,
+      "entropy": 7.0736822436447255,
       "file": "pages/02-p00-03.jpg"
     },
     {
@@ -289,7 +289,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 7.415186939382693,
+      "entropy": 7.415083623869577,
       "file": "pages/03-p00-04.jpg"
     },
     {
@@ -297,7 +297,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 6.986593245761469,
+      "entropy": 6.982967233780073,
       "file": "pages/04-p00-05.jpg"
     },
     {
@@ -305,7 +305,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 7.645389064331539,
+      "entropy": 7.645345611264929,
       "file": "pages/05-p00-06.jpg"
     },
     {
@@ -313,7 +313,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 7.013080077129416,
+      "entropy": 7.0194281969816075,
       "file": "pages/06-p00-07.jpg"
     },
     {
@@ -329,7 +329,7 @@
       "exists": true,
       "dimensions": true,
       "fresh": true,
-      "entropy": 7.049315890464641,
+      "entropy": 7.049543334724149,
       "file": "pages/08-p00-09.jpg"
     },
     {

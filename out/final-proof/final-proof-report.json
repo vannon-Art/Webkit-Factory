@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T20:53:29.371Z",
+  "generatedAt": "2026-12-08T21:24:14.748Z",
   "source": "current on-disk code/data; one orchestrated run; derived evidence deleted first",
   "commands": [
     {
@@ -8,7 +8,7 @@
       "command": "node chapter01/v2/build-v1-layers.mjs",
       "status": 0,
       "signal": null,
-      "ms": 98,
+      "ms": 110,
       "log": "out/final-proof/logs/1-v1-layer-plans.log",
       "tail": [
         "V1 layer plans: 53 pages, 53 plate, 74 text, 47 overlay, 121 baked"
@@ -19,7 +19,7 @@
       "command": "node chapter01/v2/recompose-v1.mjs",
       "status": 0,
       "signal": null,
-      "ms": 17031,
+      "ms": 23880,
       "log": "out/final-proof/logs/2-v1-recompose.log",
       "tail": [
         "PIXEL-SAME P08-05 1080x1600 layers=4",
@@ -35,7 +35,7 @@
       "command": "node chapter01/v2/layer-swap-v1.mjs",
       "status": 0,
       "signal": null,
-      "ms": 958,
+      "ms": 1466,
       "log": "out/final-proof/logs/3-v1-plate-swap.log",
       "tail": [
         "PASS plate-swap: P01-01 -> P08-04 pixels=1459588/1512000 (96.53%) beforeMatches=true",
@@ -47,7 +47,7 @@
       "command": "node chapter01/v2/recompose.mjs --contract chapter01/v2/scene-intro.json --out out/chapter01-v2/intro",
       "status": 0,
       "signal": null,
-      "ms": 5160,
+      "ms": 8989,
       "log": "out/final-proof/logs/4-v2-intro-recompose.log",
       "tail": [
         "SAME P00-06 layers=10 text=1 out/chapter01-v2/intro/recompose/pages/05-p00-06.jpg == out/chapter01-v2/intro/pages/05-p00-06.jpg",
@@ -63,11 +63,11 @@
       "command": "node chapter01/v2/layer-swap-tests.mjs --contract chapter01/v2/scene-intro.json --out out/chapter01-v2/intro",
       "status": 0,
       "signal": null,
-      "ms": 1928,
+      "ms": 2490,
       "log": "out/final-proof/logs/5-v2-intro-swap.log",
       "tail": [
-        "PASS expression-swap: P00-07/vannon changed=true pixels=456568/885600 (51.55%) beforeMatchesPage=true",
-        "PASS background-swap: P00-04/bg changed=true pixels=384899/950400 (40.50%) beforeMatchesPage=true",
+        "PASS expression-swap: P00-07/vannon changed=true pixels=457830/885600 (51.70%) beforeMatchesPage=true",
+        "PASS background-swap: P00-04/bg changed=true pixels=386878/950400 (40.71%) beforeMatchesPage=true",
         "layer swap: 2/2 passed"
       ]
     },
@@ -76,7 +76,7 @@
       "command": "node chapter01/v2/recompose.mjs --contract chapter01/v2/scene-p05.json --out out/chapter01-v2/p05",
       "status": 0,
       "signal": null,
-      "ms": 4802,
+      "ms": 6793,
       "log": "out/final-proof/logs/6-v2-p05-recompose.log",
       "tail": [
         "SAME P05-06 layers=8 text=1 out/chapter01-v2/p05/recompose/pages/05-p05-06.jpg == out/chapter01-v2/p05/pages/05-p05-06.jpg",
@@ -92,7 +92,7 @@
       "command": "node chapter01/v2/recompose-all.mjs",
       "status": 0,
       "signal": null,
-      "ms": 26134,
+      "ms": 31813,
       "log": "out/final-proof/logs/7-all-recompose.log",
       "tail": [
         "v1: 53/53 passed (bytes=0, pixels=53)",
@@ -106,12 +106,12 @@
       "command": "node chapter01/v2/layer-qa.mjs --contract chapter01/v2/scene-intro.json --out out/chapter01-v2/intro",
       "status": 0,
       "signal": null,
-      "ms": 38,
+      "ms": 35,
       "log": "out/final-proof/logs/8-v2-intro-layer-qa.log",
       "tail": [
         "PASS recompose-identical: 10/10 byte-identisch",
         "PASS recompose-hashes: jedes Panel SHA-256-gleich",
-        "PASS swap-visible: 2/2 sichtbar, Pixelquote expression-swap=51.6%, background-swap=40.5%",
+        "PASS swap-visible: 2/2 sichtbar, Pixelquote expression-swap=51.7%, background-swap=40.7%",
         "PASS no-panel-id-special-cases: keine Panel-ID-/P00-/P05-Sonderfälle im Composer",
         "PASS regie-fields-present: 10/10 Panels mit Emotion/Acting/Kamera/Komposition",
         "layer QA: 13/13 passed, 0 failed"
@@ -122,7 +122,7 @@
       "command": "node chapter01/v2/build-storyboard.mjs --contract chapter01/v2/scene-intro.json --out out/chapter01-v2/intro",
       "status": 0,
       "signal": null,
-      "ms": 83,
+      "ms": 95,
       "log": "out/final-proof/logs/9-v2-intro-storyboard.log",
       "tail": [
         "storyboard: out/chapter01-v2/intro/storyboard.csv",
@@ -137,7 +137,7 @@
       "command": "node chapter01/v2/layer-qa.mjs --contract chapter01/v2/scene-p05.json --out out/chapter01-v2/p05",
       "status": 0,
       "signal": null,
-      "ms": 32,
+      "ms": 46,
       "log": "out/final-proof/logs/10-v2-p05-layer-qa.log",
       "tail": [
         "PASS recompose-identical: 10/10 byte-identisch",
@@ -153,7 +153,7 @@
       "command": "node chapter01/v2/build-storyboard.mjs --contract chapter01/v2/scene-p05.json --out out/chapter01-v2/p05",
       "status": 0,
       "signal": null,
-      "ms": 85,
+      "ms": 123,
       "log": "out/final-proof/logs/11-v2-p05-storyboard.log",
       "tail": [
         "storyboard: out/chapter01-v2/p05/storyboard.csv",
@@ -168,7 +168,7 @@
       "command": "node chapter01/v2/build-storyboard.mjs --contract chapter01/v2/scene-intro.json --out chapter01/v2/intro",
       "status": 0,
       "signal": null,
-      "ms": 84,
+      "ms": 89,
       "log": "out/final-proof/logs/12-v2-intro-storyboard-canonical.log",
       "tail": [
         "storyboard: chapter01/v2/intro/storyboard.csv",
@@ -183,7 +183,7 @@
       "command": "node chapter01/v2/build-storyboard.mjs --contract chapter01/v2/scene-p05.json --out chapter01/v2",
       "status": 0,
       "signal": null,
-      "ms": 82,
+      "ms": 98,
       "log": "out/final-proof/logs/13-v2-p05-storyboard-canonical.log",
       "tail": [
         "storyboard: chapter01/v2/storyboard.csv",
@@ -198,10 +198,10 @@
       "command": "node chapter01/build-graph.mjs",
       "status": 0,
       "signal": null,
-      "ms": 37,
+      "ms": 41,
       "log": "out/final-proof/logs/14-v1-graph.log",
       "tail": [
-        "graph 1.0.11: 53 nodes, 64 edges, 9 scenes",
+        "graph 1.0.14: 53 nodes, 64 edges, 9 scenes",
         "csv -> chapter01/storyboard.csv",
         "mmd -> chapter01/connections.mmd",
         "json -> chapter01/graph.json"
@@ -212,14 +212,14 @@
       "command": "node chapter01/v2/layer-qa-v1.mjs",
       "status": 0,
       "signal": null,
-      "ms": 38,
+      "ms": 53,
       "log": "out/final-proof/logs/15-v1-layer-qa.log",
       "tail": [
         "PASS recompose-report: out/chapter01/recompose-report.json",
         "PASS recompose-pixel-identical: 53/53 pixelgleich, diff=0",
         "PASS plate-swap-visible: 1/1 sichtbar, 96.53%",
         "PASS no-panel-id-special-cases: keine Panel-ID-/P00-/P05-Sonderfälle im Composer",
-        "PASS assets-unchanged: 171 Dateien, hash=7621bc1a7aa29b21…",
+        "PASS assets-unchanged: 171 Dateien, hash=4cd3dfa81cc9e67f…",
         "V1 layer QA: 13/13 passed, 0 failed"
       ]
     },
@@ -228,7 +228,7 @@
       "command": "node chapter01/v2/repair-tests.mjs",
       "status": 0,
       "signal": null,
-      "ms": 1888,
+      "ms": 2331,
       "log": "out/final-proof/logs/16-v2-repair-tests.log",
       "tail": [
         "PASS dialogue-only: rendered=P05-02 changedPages=01-p05-02.jpg semanticExtra=-",
@@ -242,7 +242,7 @@
       "command": "node chapter01/v2/cast-tests.mjs",
       "status": 0,
       "signal": null,
-      "ms": 133,
+      "ms": 170,
       "log": "out/final-proof/logs/17-v2-cast-tests.log",
       "tail": [
         "PASS p05-has-vannon: vannon",
@@ -250,7 +250,7 @@
         "PASS p05-cast-variety: 3 distinct (min 3)",
         "PASS no-legacy-vannon-bust: old repeated desk bust removed from V2 contracts",
         "PASS all-cast-files-referenced-in-library: 12 cast files",
-        "cast tests: 26/26 passed"
+        "cast tests: 28/28 passed"
       ]
     },
     {
@@ -258,7 +258,7 @@
       "command": "node chapter01/v2/qa.mjs --contract chapter01/v2/scene-p05.json --out out/chapter01-v2/p05",
       "status": 0,
       "signal": null,
-      "ms": 529,
+      "ms": 602,
       "log": "out/final-proof/logs/18-v2-p05-qa.log",
       "tail": [
         "35/35 Checks bestanden; 8 Reparaturen abgeschlossen, 0 Watch.",
@@ -270,7 +270,7 @@
       "command": "node chapter01/v2/qa-intro.mjs --contract chapter01/v2/scene-intro.json --out out/chapter01-v2/intro",
       "status": 0,
       "signal": null,
-      "ms": 651,
+      "ms": 774,
       "log": "out/final-proof/logs/19-v2-intro-qa.log",
       "tail": [
         "47/47 Checks bestanden; 4/4 Cast-Mitglieder sichtbar; 0 offene Cast-Lücken.",
@@ -282,7 +282,7 @@
       "command": "node chapter01/v2/cast-coupling-tests.mjs",
       "status": 0,
       "signal": null,
-      "ms": 71,
+      "ms": 74,
       "log": "out/final-proof/logs/20-v2-cast-negative.log",
       "tail": [
         "PASS base-has-all-four: present=vannon, shinon, lhytaria, lillith missing=keine",
@@ -431,8 +431,8 @@
       "total": 2
     },
     "castVariants": {
-      "total": 26,
-      "passed": 26,
+      "total": 28,
+      "passed": 28,
       "failed": 0
     }
   },
@@ -523,11 +523,11 @@
   "assets": {
     "before": {
       "count": 171,
-      "hash": "7621bc1a7aa29b21adf0558a4661856f5222fd6f2fd66b69930ca3509b960904"
+      "hash": "4cd3dfa81cc9e67f52380bb48243897b68c5997e2160c02841ec7ac951d2084d"
     },
     "after": {
       "count": 171,
-      "hash": "7621bc1a7aa29b21adf0558a4661856f5222fd6f2fd66b69930ca3509b960904"
+      "hash": "4cd3dfa81cc9e67f52380bb48243897b68c5997e2160c02841ec7ac951d2084d"
     },
     "unchanged": true
   },

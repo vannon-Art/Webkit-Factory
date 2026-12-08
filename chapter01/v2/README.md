@@ -32,8 +32,9 @@ Zehn Panels P05 und ein neues zehnpaneliges Intro, echte Regieverträge. V2 erse
 | `cast.mjs` | Cast-Resolver (`character + pose/emotion/framing`) und Katalog-Validator |
 | `build-cast.mjs` | Katalog-/Alpha-Gate und Kontaktbogen der 12 Varianten |
 | `feather-cast.mjs` | Alpha-Kanten der Cutouts vor dem Compositing federieren |
+| `edge-blend.mjs` | Backdrop-Textur im gefederten Alpha-Saum per Soft-Light/Multiply zurückblenden |
 | `effects.mjs` | Seed-deterministische Speedlines, Wind, Glühbirne und Cutout-Rim |
-| `cast-tests.mjs` | 26 Checks für Katalog, Anker, Alpha-Feather, Resolver und Szenen-Vielfalt |
+| `cast-tests.mjs` | 28 Checks für Katalog, Anker, Alpha-Feather, Edge-Blend, Resolver und Szenen-Vielfalt |
 | `camera.mjs` | Contract-zu-Layer-Kopplung für Kamera-Winkel |
 | `camera-coupling-tests.mjs` | Positiv-/Negativtest der Kamera-Kopplung |
 | `assets/chapter01/v2/library.json` | 33 registrierte Assets inklusive Quellen und Verwendung |
@@ -51,6 +52,7 @@ Zehn Panels P05 und ein neues zehnpaneliges Intro, echte Regieverträge. V2 erse
 | `out/chapter01-v2/intro/agent-factory-v2-intro.pdf` | Gedrucktes Intro, 10 Seiten |
 | `out/chapter01-v2/intro/qa-report.md` | Intro-QA mit Cast-Negativtest |
 | `out/chapter01-v2/intro/evidence/cast-coupling-tests.json` | 2/2 Cast-Tests; Lillith entfernt → fehlt |
+| `out/edge-blend-evidence/edge-blend-p00-06.json` | Vorher/Nachher- und Saum-Diff-Beleg für P00-06 |
 | `connections.mmd` | Mermaid-Übergänge inklusive Rhythmus/Emotion |
 | `graph.json` | Panels, Kanten, Coverage |
 
@@ -72,7 +74,7 @@ findVariant(cast, 'vannon', { emotion: 'defensive', framing: 'close' });
 // -> vannon-close-defensive
 ```
 
-`requireVariant()` wirft bei fehlender Variante; `findVariant()` gibt `null` zurück. So können neue Panels nach Absicht auswählen, statt eine Datei zu kopieren. Jede Variante hat genormte `anchors` für `face`, `leftShoulder` und `rightShoulder`; der `rim`-Effekt nutzt sie. Die Alpha-Kante wird mit `npm run chapter01:v2:cast:feather` vor dem Compositing gefedert statt als Post-Filter über die Naht gelegt. Der Kontaktbogen liegt unter `assets/chapter01/v2/cast/contact-sheet.jpg`.
+`requireVariant()` wirft bei fehlender Variante; `findVariant()` gibt `null` zurück. So können neue Panels nach Absicht auswählen, statt eine Datei zu kopieren. Jede Variante hat genormte `anchors` für `face`, `leftShoulder` und `rightShoulder`; der `rim`-Effekt nutzt sie. Die Alpha-Kante wird mit `npm run chapter01:v2:cast:feather` vor dem Compositing gefedert statt als Post-Filter über die Naht gelegt. Der Composer zeichnet danach den Backdrop durch genau diesen Alpha-Saum per Soft-Light zurück; der Post-Pass bleibt der einzige globale Grain. Der Kontaktbogen liegt unter `assets/chapter01/v2/cast/contact-sheet.jpg`.
 
 ## Asset-Bibliothek
 
@@ -102,14 +104,15 @@ Die Expressions und Silhouetten sind aus den vorhandenen Brown-Jacket-Referenzen
 - **Intro `SESSION ZERO`:** 10 Panels, alle vier Figuren (Vannon, Shinon, Lhytaria, Lillith), 47/47 Intro-Checks inklusive PDF-Bildabgleich, PDF `out/chapter01-v2/intro/agent-factory-v2-intro.pdf`.
 - **Intro-Storyboard:** `intro/storyboard.csv`, `intro/connections.mmd`, `intro/graph.json`; Cast und Stimmen sind getrennte Spalten. Storyboard, Graph und Coverage zählen die kompilierten Layer inklusive Text.
 - **Final-Proof:** `out/final-proof/final-proof-report.json` (Exit 0, **14/14 Checks**, 73/73).
-- **Cast-Tests:** 26/26 bestanden; Intro nutzt 9 unterschiedliche Cast-Varianten, P05 nutzt 3 Vannon-Posen, alle 12 Cutouts haben Face-/Shoulder-Anker und eine gefederte Alpha-Kante; der Lillith-Negativtest bleibt wirksam.
+- **Cast-Tests:** 28/28 bestanden; Intro nutzt 9 unterschiedliche Cast-Varianten, P05 nutzt 3 Vannon-Posen, alle 12 Cutouts haben Face-/Shoulder-Anker und eine gefederte Alpha-Kante; der Lillith-Negativtest bleibt wirksam. Die zwei Edge-Blend-Checks verlangen eine messbare Änderung im Saum und unveränderte Kern-/Außenpixel.
+- **Kantenblend-Beleg:** `out/edge-blend-evidence/edge-blend-p00-06.json`; P00-06 mit `edgeBlend:false` gegen Standard: **6.866 Pixel geändert, davon 6.866 im Alpha-Saum, 0 außerhalb**, max. Δ34. Die Vorher-/Nachher-Crops und der Kante-Diff liegen im selben Ordner.
 - **Effekte:** `P05-03` nutzt radiale Speedlines und ein Vannon-Rim aus dem Cutout-Anker, `P00-06` ein Lillith-Rim, `P05-10` Windlinien. Die Effekte sind Layer, keine nachträglichen Bildfilter; Re-Compose bleibt byte-identisch.
 - **Layer-Evidenz:** `out/recompose-all/recompose-all-report.json`, `out/chapter01/recompose-report.json`, `out/chapter01/layer-qa-report.json`, `out/chapter01/layer-swap-report.json` sowie die V2-Reports unter `out/chapter01-v2/`.
 - **Cast-Negativtest:** Entfernt alle Lillith-Cutouts aus einer Contract-Kopie; `cast-negative-test` muss fehlschlagen.
 
 ## Post-Production
 
-`post.mjs` wendet die generische Finish-Stage aus `chapter01/post-production.mjs` auf beide V2-Ziele an. Der Pass liest das jeweilige `manifest.json`, schreibt einen separaten `post/`-Baum und verändert keine Quellseite. Pro Szene entstehen `manifest.json`, `report.json`, `contact-sheet.jpg`, `intro-post.pdf` bzw. `p05-post.pdf` und die polierten JPEGs.
+`post.mjs` wendet die generische Finish-Stage aus `chapter01/post-production.mjs` auf beide V2-Ziele an. Der Pass liest das jeweilige `manifest.json`, schreibt einen separaten `post/`-Baum und verändert keine Quellseite. Pro Szene entstehen `manifest.json`, `report.json`, `contact-sheet.jpg`, `intro-post.pdf` bzw. `p05-post.pdf` und die polierten JPEGs. Der Kantenblend ist kein Post-Filter: Er läuft im Composer direkt nach dem Cutout und vor Text/Post; der einzige globale Grain bleibt die Finish-Stage.
 
 ```bash
 npm run chapter01:v2:post

@@ -1,0 +1,28 @@
+{
+  "page": "P00-06",
+  "comparison": "controlled composer render: edgeBlend:false vs default",
+  "generatedAt": "2026-12-08T21:15:31.841Z",
+  "dimensions": {
+    "width": 1080,
+    "height": 880
+  },
+  "bandPixels": 17254,
+  "changedPixels": 6866,
+  "changedInsideBand": 6866,
+  "changedOutsideBand": 0,
+  "maxDelta": 34,
+  "meanDelta": 8.02,
+  "crop": {
+    "left": 250,
+    "top": 60,
+    "width": 340,
+    "height": 300,
+    "changedInsideBand": 1191,
+    "changedOutsideBand": 0
+  },
+  "artifacts": {
+    "before": "out/edge-blend-evidence/controlled-before-p00-06-crop.jpg",
+    "after": "out/edge-blend-evidence/controlled-after-p00-06-crop.jpg",
+    "diff": "out/edge-blend-evidence/controlled-diff-p00-06-crop.jpg"
+  }
+}

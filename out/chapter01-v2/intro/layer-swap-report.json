@@ -24,11 +24,11 @@
       "changed": true,
       "width": 1080,
       "height": 820,
-      "differentPixels": 456568,
+      "differentPixels": 457830,
       "totalPixels": 885600,
-      "ratio": 0.515546522131888,
-      "meanDelta": 23.51258807588076,
-      "maxDelta": 173,
+      "ratio": 0.5169715447154472,
+      "meanDelta": 23.48329155374887,
+      "maxDelta": 172,
       "passed": true
     },
     {
@@ -52,10 +52,10 @@
       "changed": true,
       "width": 1080,
       "height": 880,
-      "differentPixels": 384899,
+      "differentPixels": 386878,
       "totalPixels": 950400,
-      "ratio": 0.4049863215488215,
-      "meanDelta": 25.356082702020203,
+      "ratio": 0.4070686026936027,
+      "meanDelta": 25.477463173400672,
       "maxDelta": 242,
       "passed": true
     }
