@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "contract": "chapter01/v2/scene-p05.json",
+  "scene": "P05-V2",
+  "layerPlans": 10,
+  "checks": [
+    {
+      "id": "plans-complete",
+      "pass": true,
+      "detail": "10/10 Layer-Pläne"
+    },
+    {
+      "id": "plans-only-layers",
+      "pass": true,
+      "detail": "jeder Plan enthält nur Metadaten + Layer"
+    },
+    {
+      "id": "plans-carry-direction",
+      "pass": true,
+      "detail": "Regie-Felder (Emotion/Acting/Kamera/Komposition) bleiben im Layer-Plan erhalten"
+    },
+    {
+      "id": "layer-ids-unique",
+      "pass": true,
+      "detail": "Layer-IDs pro Panel eindeutig"
+    },
+    {
+      "id": "known-layer-types",
+      "pass": true,
+      "detail": "Typen: image, camera, cutout, glow, rain, vignette, grain, text, terminal, effect, linear, scanlines, diagram, prop, silhouette"
+    },
+    {
+      "id": "text-overlays-as-layers",
+      "pass": true,
+      "detail": "P05-01:2/2 P05-02:1/1 P05-03:1/1 P05-04:1/1 P05-05:0/0 P05-06:1/1 P05-07:1/1 P05-08:1/1 P05-09:1/1 P05-10:2/2"
+    },
+    {
+      "id": "text-layers-after-visual",
+      "pass": true,
+      "detail": "Text-Layer haben z >= 1000"
+    },
+    {
+      "id": "recompose-report",
+      "pass": true,
+      "detail": "out/chapter01-v2/p05/recompose-report.json"
+    },
+    {
+      "id": "recompose-identical",
+      "pass": true,
+      "detail": "10/10 byte-identisch"
+    },
+    {
+      "id": "recompose-hashes",
+      "pass": true,
+      "detail": "jedes Panel SHA-256-gleich"
+    },
+    {
+      "id": "swap-visible",
+      "pass": true,
+      "detail": "kein Swap-Report für diese Szene (Swap wird in Intro geführt)"
+    },
+    {
+      "id": "no-panel-id-special-cases",
+      "pass": true,
+      "detail": "keine Panel-ID-/P00-/P05-Sonderfälle im Composer"
+    },
+    {
+      "id": "regie-fields-present",
+      "pass": true,
+      "detail": "10/10 Panels mit Emotion/Acting/Kamera/Komposition"
+    }
+  ],
+  "summary": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0
+  }
+}

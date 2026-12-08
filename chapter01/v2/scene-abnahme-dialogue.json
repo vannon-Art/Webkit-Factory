@@ -1,0 +1,186 @@
+{
+  "format": "agent-factory.scene/2",
+  "id": "ABN-DLG",
+  "chapter": "ABNAHME",
+  "scene": "A2",
+  "title": "Das ist nicht dasselbe",
+  "time": "03:12",
+  "location": "Werkstatt",
+  "width": 1080,
+  "referenceLock": {
+    "vannon": "Brown Jacket, Amber Eyes, Headphones",
+    "lillith": "Magenta Hair, Violet Coat Lining, Silver Chain"
+  },
+  "panels": [
+    {
+      "id": "ABN-DLG-01",
+      "height": 1600,
+      "purpose": "Dialogue with emotional friction: both faces are close, but the frame keeps them on separate sides.",
+      "rhythm": "peak",
+      "emotion": {
+        "from": "guarded",
+        "to": "hurt",
+        "intensity": 0.88
+      },
+      "acting": {
+        "vannon": {
+          "pose": "close-defensive",
+          "gesture": "jaw set",
+          "gaze": "Lillith",
+          "movement": "still"
+        },
+        "lillith": {
+          "pose": "close-amused",
+          "gesture": "head tilted",
+          "gaze": "Vannon",
+          "movement": "still"
+        }
+      },
+      "camera": {
+        "distance": "close-up",
+        "angle": "leicht seitlich",
+        "lens": "85mm",
+        "perspective": "two faces, one axis",
+        "focus": "the space between the eyes"
+      },
+      "composition": {
+        "anchor": "Vannon left, Lillith right",
+        "negativeSpace": "center gap",
+        "eyeline": "Vannon <-> Lillith",
+        "rule": "They share a frame but not a side"
+      },
+      "continuity": {
+        "time": "03:12",
+        "location": "Werkstatt",
+        "jacket": "braune Techwear",
+        "headphones": "um den Hals",
+        "props": ["Terminallicht", "Regen"],
+        "weather": "drinnen"
+      },
+      "assets": {
+        "background": "assets/chapter01/workshop-wide.jpg",
+        "characters": [
+          "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png",
+          "assets/chapter01/v2/cast/cutouts/lillith-close-amused.png"
+        ]
+      },
+      "sceneLabel": {
+        "id": "A2",
+        "time": "03:12",
+        "location": "WERKSTATT / NACH DEM REGEN"
+      },
+      "caption": "Die Höflichkeit ist auch nur ein weiterer Layer.",
+      "dialogue": [
+        { "speaker": "vannon", "text": "Du hast den Auftrag verändert.", "side": "left" },
+        { "speaker": "lillith", "text": "Ich habe ihn verstanden.", "side": "right" },
+        { "speaker": "vannon", "text": "Das ist nicht dasselbe.", "side": "left" },
+        { "speaker": "lillith", "text": "Für dich nicht.", "side": "right" }
+      ],
+      "layers": [
+        {
+          "id": "bg",
+          "type": "image",
+          "src": "assets/chapter01/workshop-wide.jpg",
+          "rect": { "x": 0, "y": 0, "w": 1, "h": 1 },
+          "focus": [0.5, 0.5],
+          "zoom": 1.12,
+          "z": -100,
+          "intent": "Workshop as a shared but asymmetrical space."
+        },
+        {
+          "id": "terminal-glow",
+          "type": "glow",
+          "x": 0.5,
+          "y": 0.3,
+          "radius": 0.5,
+          "color": "#38bdf8",
+          "alpha": 0.16,
+          "z": -60,
+          "intent": "The terminal remains the third presence."
+        },
+        {
+          "id": "vannon",
+          "type": "cutout",
+          "src": "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png",
+          "rect": { "x": -0.2, "y": 0.06, "w": 0.9, "h": 0.9 },
+          "anchor": "center",
+          "opacity": 1,
+          "tint": "#38bdf8",
+          "tintAlpha": 0.035,
+          "edgeBlend": { "mode": "soft-light", "strength": 0.58 },
+          "z": 10,
+          "intent": "Vannon holds the left edge; the armor is emotional, not physical."
+        },
+        {
+          "id": "lillith",
+          "type": "cutout",
+          "src": "assets/chapter01/v2/cast/cutouts/lillith-close-amused.png",
+          "rect": { "x": 0.34, "y": 0.03, "w": 0.86, "h": 0.92 },
+          "anchor": "center",
+          "opacity": 1,
+          "tint": "#e879f9",
+          "tintAlpha": 0.04,
+          "edgeBlend": { "mode": "soft-light", "strength": 0.62 },
+          "z": 12,
+          "intent": "Lillith is close enough to hurt, not close enough to agree."
+        },
+        {
+          "id": "vannon-rim",
+          "type": "effect",
+          "effect": "rim",
+          "character": "vannon",
+          "variant": "vannon-close-defensive",
+          "rect": { "x": -0.2, "y": 0.06, "w": 0.9, "h": 0.9 },
+          "anchor": "center",
+          "side": "right",
+          "color": "#38bdf8",
+          "strength": 0.42,
+          "opacity": 0.5,
+          "blend": "screen",
+          "z": 14,
+          "intent": "Cold terminal light on Vannon's face."
+        },
+        {
+          "id": "lillith-rim",
+          "type": "effect",
+          "effect": "rim",
+          "character": "lillith",
+          "variant": "lillith-close-amused",
+          "rect": { "x": 0.34, "y": 0.03, "w": 0.86, "h": 0.92 },
+          "anchor": "center",
+          "side": "left",
+          "color": "#e879f9",
+          "strength": 0.4,
+          "opacity": 0.52,
+          "blend": "screen",
+          "z": 14,
+          "intent": "Magenta edge on Lillith's cheek."
+        },
+        {
+          "id": "scanlines",
+          "type": "scanlines",
+          "step": 7,
+          "alpha": 0.035,
+          "color": "#38bdf8",
+          "z": 30,
+          "intent": "A fine screen memory between them."
+        },
+        {
+          "id": "vignette",
+          "type": "vignette",
+          "strength": 0.4,
+          "z": 40,
+          "intent": "Keep the eyes and the gap."
+        },
+        {
+          "id": "grain",
+          "type": "grain",
+          "strength": 0.12,
+          "seed": "ABN-DLG-01",
+          "z": 50,
+          "intent": "Material grain before the finish pass."
+        }
+      ]
+    }
+  ]
+}

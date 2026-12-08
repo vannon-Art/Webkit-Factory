@@ -1,0 +1,137 @@
+{
+  "format": "agent-factory.scene/2",
+  "id": "ABN-ACT",
+  "chapter": "ABNAHME",
+  "scene": "A1",
+  "title": "Fünf Panel, ein Bruch",
+  "time": "03:14–03:16",
+  "location": "Hinterhof / Werkstatt",
+  "width": 1080,
+  "referenceLock": {
+    "vannon": "Brown Jacket, Amber Eyes, Headphones",
+    "lillith": "Magenta Hair, Violet Coat Lining, Silver Chain"
+  },
+  "panels": [
+    {
+      "id": "ABN-ACT-01",
+      "height": 1000,
+      "purpose": "Action establishing: the distance between Vannon and Lillith is the first weapon.",
+      "rhythm": "establishing",
+      "emotion": { "from": "wary", "to": "alert", "intensity": 0.55 },
+      "acting": {
+        "vannon": { "pose": "stand-wary", "gesture": "hands low", "gaze": "Lillith", "movement": "step back" },
+        "lillith": { "pose": "challenge", "gesture": "coat open", "gaze": "Vannon", "movement": "step in" }
+      },
+      "camera": { "distance": "wide", "angle": "Untersicht", "lens": "24mm", "perspective": "yard wall behind", "focus": "the gap" },
+      "composition": { "anchor": "Vannon left, Lillith right", "negativeSpace": "wet ground between them", "eyeline": "each other", "rule": "No contact yet" },
+      "continuity": { "time": "03:14", "location": "Hinterhof", "jacket": "braune Techwear", "headphones": "um den Hals", "props": ["Regen", "Pfütze"], "weather": "nass" },
+      "assets": { "background": "assets/chapter01/backstreet.jpg", "characters": ["assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png", "assets/chapter01/v2/cast/cutouts/lillith-challenge.png"] },
+      "caption": "03:14 / HINTERHOF. Der Regen ist vorbei. Die Pfütze erinnert sich.",
+      "captionPos": "bottom",
+      "layers": [
+        { "id": "bg", "type": "image", "src": "assets/chapter01/backstreet.jpg", "rect": { "x": 0, "y": 0, "w": 1, "h": 1 }, "focus": [0.48, 0.5], "zoom": 1.08, "z": -100 },
+        { "id": "camera", "type": "camera", "mode": "low", "angle": "Untersicht", "strength": 0.48, "band": 0.16, "color": "#02070d", "lineColor": "#38bdf8", "vanishY": 0.38, "z": -80 },
+        { "id": "pressure", "type": "effect", "effect": "speedlines", "seed": "ABN-ACT-01", "center": [0.5, 0.36], "count": 34, "inner": 0.08, "outer": 0.92, "color": "#7dd3fc", "alpha": 0.18, "width": 2, "z": -20 },
+        { "id": "vannon", "type": "cutout", "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png", "rect": { "x": 0.03, "y": 0.36, "w": 0.19, "h": 0.58 }, "anchor": "bottom", "z": 10, "edgeBlend": { "mode": "soft-light", "strength": 0.62 } },
+        { "id": "lillith", "type": "cutout", "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png", "rect": { "x": 0.56, "y": 0.18, "w": 0.4, "h": 0.68 }, "anchor": "bottom", "z": 12, "edgeBlend": { "mode": "soft-light", "strength": 0.7 } },
+        { "id": "lillith-rim", "type": "effect", "effect": "rim", "character": "lillith", "variant": "lillith-challenge", "rect": { "x": 0.56, "y": 0.18, "w": 0.4, "h": 0.68 }, "anchor": "bottom", "side": "left", "color": "#e879f9", "strength": 0.48, "opacity": 0.55, "blend": "screen", "z": 14 },
+        { "id": "rain", "type": "rain", "strength": 0.28, "seed": "ABN-ACT-01", "z": 20 },
+        { "id": "vignette", "type": "vignette", "strength": 0.32, "z": 40 },
+        { "id": "grain", "type": "grain", "strength": 0.12, "seed": "ABN-ACT-01", "z": 50 }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "ABN-ACT-02",
+      "height": 800,
+      "purpose": "Impact: Lillith closes the distance; the coat and the low angle do the action.",
+      "rhythm": "action",
+      "emotion": { "from": "alert", "to": "aggressive", "intensity": 0.86 },
+      "acting": { "vannon": { "pose": "off-frame", "gesture": "none", "gaze": "off-frame", "movement": "none" }, "lillith": { "pose": "challenge", "gesture": "coat flare", "gaze": "down", "movement": "forward" } },
+      "camera": { "distance": "medium", "angle": "leicht tief", "lens": "35mm", "perspective": "coat fills the frame", "focus": "Lillith's shoulder" },
+      "composition": { "anchor": "Lillith center-right", "negativeSpace": "left edge", "eyeline": "off-frame Vannon", "rule": "The coat is the impact" },
+      "continuity": { "time": "03:15", "location": "Hinterhof", "jacket": "braune Techwear", "headphones": "um den Hals", "props": ["Mantel"], "weather": "nass" },
+      "assets": { "background": "assets/chapter01/backstreet.jpg", "characters": ["assets/chapter01/v2/cast/cutouts/lillith-challenge.png"] },
+      "layers": [
+        { "id": "bg", "type": "image", "src": "assets/chapter01/backstreet.jpg", "rect": { "x": 0, "y": 0, "w": 1, "h": 1 }, "focus": [0.62, 0.48], "zoom": 1.45, "z": -100 },
+        { "id": "camera", "type": "camera", "mode": "low", "angle": "leicht tief", "strength": 0.52, "band": 0.13, "color": "#02070d", "lineColor": "#e879f9", "z": -80 },
+        { "id": "pressure", "type": "effect", "effect": "speedlines", "seed": "ABN-ACT-02", "center": [0.62, 0.46], "count": 42, "inner": 0.04, "outer": 1.05, "color": "#e879f9", "alpha": 0.22, "width": 2.6, "z": -20 },
+        { "id": "lillith", "type": "cutout", "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png", "rect": { "x": 0.3, "y": 0.02, "w": 0.4, "h": 0.94 }, "anchor": "center", "z": 12, "edgeBlend": { "mode": "soft-light", "strength": 0.72 } },
+        { "id": "rim", "type": "effect", "effect": "rim", "character": "lillith", "variant": "lillith-challenge", "rect": { "x": 0.3, "y": 0.02, "w": 0.4, "h": 0.94 }, "anchor": "center", "side": "left", "color": "#e879f9", "strength": 0.6, "opacity": 0.7, "blend": "screen", "z": 14 },
+        { "id": "vignette", "type": "vignette", "strength": 0.28, "z": 40 },
+        { "id": "grain", "type": "grain", "strength": 0.14, "seed": "ABN-ACT-02", "z": 50 }
+      ],
+      "sfx": [{ "text": "KLIRR", "x": 0.34, "y": 0.56, "size": 74, "rotate": -7, "color": "#fbbf24" }]
+    },
+    {
+      "id": "ABN-ACT-03",
+      "height": 760,
+      "purpose": "Reaction: Vannon does not strike back. The held breath is the beat.",
+      "rhythm": "reaction",
+      "emotion": { "from": "shock", "to": "defensive", "intensity": 0.78 },
+      "acting": { "vannon": { "pose": "close-defensive", "gesture": "jaw set", "gaze": "Lillith", "movement": "still" }, "lillith": { "pose": "off-frame", "gesture": "none", "gaze": "Vannon", "movement": "held" } },
+      "camera": { "distance": "close-up", "angle": "leicht seitlich", "lens": "85mm", "perspective": "face fills the left", "focus": "Vannon's eyes" },
+      "composition": { "anchor": "Vannon left third", "negativeSpace": "right side for Lillith's voice", "eyeline": "Vannon -> off-frame", "rule": "No smile" },
+      "continuity": { "time": "03:15", "location": "Hinterhof", "jacket": "braune Techwear", "headphones": "um den Hals", "props": ["Terminallicht"], "weather": "nass" },
+      "assets": { "background": "assets/chapter01/workshop-wide.jpg", "characters": ["assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png"] },
+      "layers": [
+        { "id": "bg", "type": "image", "src": "assets/chapter01/workshop-wide.jpg", "rect": { "x": 0, "y": 0, "w": 1, "h": 1 }, "focus": [0.5, 0.45], "zoom": 1.55, "z": -100 },
+        { "id": "pressure", "type": "effect", "effect": "speedlines", "seed": "ABN-ACT-03", "center": [0.45, 0.34], "count": 18, "color": "#38bdf8", "alpha": 0.12, "z": -20 },
+        { "id": "vannon", "type": "cutout", "src": "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png", "rect": { "x": -0.25, "y": -0.12, "w": 1.2, "h": 1.18 }, "anchor": "center", "z": 10, "edgeBlend": { "mode": "soft-light", "strength": 0.6 } },
+        { "id": "rim", "type": "effect", "effect": "rim", "character": "vannon", "variant": "vannon-close-defensive", "rect": { "x": -0.25, "y": -0.12, "w": 1.2, "h": 1.18 }, "anchor": "center", "side": "right", "color": "#38bdf8", "strength": 0.44, "opacity": 0.58, "blend": "screen", "z": 14 },
+        { "id": "scanlines", "type": "scanlines", "step": 7, "alpha": 0.04, "color": "#38bdf8", "z": 30 },
+        { "id": "vignette", "type": "vignette", "strength": 0.3, "z": 40 },
+        { "id": "grain", "type": "grain", "strength": 0.12, "seed": "ABN-ACT-03", "z": 50 }
+      ],
+      "sfx": [{ "text": "NEIN", "x": 0.78, "y": 0.1, "size": 52, "rotate": 5, "color": "#ff9d2e" }]
+    },
+    {
+      "id": "ABN-ACT-04",
+      "height": 820,
+      "purpose": "Counter-action: Lillith turns the refusal into an invitation; the mirror makes the same pose a new threat.",
+      "rhythm": "action",
+      "emotion": { "from": "aggressive", "to": "amused", "intensity": 0.9 },
+      "acting": { "vannon": { "pose": "off-frame", "gesture": "none", "gaze": "off-frame", "movement": "none" }, "lillith": { "pose": "challenge", "gesture": "open hand", "gaze": "down", "movement": "turn" } },
+      "camera": { "distance": "medium", "angle": "Untersicht", "lens": "35mm", "perspective": "mirrored coat", "focus": "open hand" },
+      "composition": { "anchor": "Lillith center", "negativeSpace": "top edge", "eyeline": "down at Vannon", "rule": "The mirror is a new angle, not a duplicate" },
+      "continuity": { "time": "03:16", "location": "Hinterhof", "jacket": "braune Techwear", "headphones": "um den Hals", "props": ["Mantel", "Hand"], "weather": "nass" },
+      "assets": { "background": "assets/chapter01/backstreet.jpg", "characters": ["assets/chapter01/v2/cast/cutouts/lillith-challenge.png"] },
+      "layers": [
+        { "id": "bg", "type": "image", "src": "assets/chapter01/backstreet.jpg", "rect": { "x": 0, "y": 0, "w": 1, "h": 1 }, "focus": [0.36, 0.5], "zoom": 1.25, "z": -100 },
+        { "id": "camera", "type": "camera", "mode": "low", "angle": "Untersicht", "strength": 0.46, "band": 0.12, "color": "#02070d", "lineColor": "#e879f9", "z": -80 },
+        { "id": "pressure", "type": "effect", "effect": "speedlines", "seed": "ABN-ACT-04", "center": [0.5, 0.38], "count": 38, "inner": 0.1, "outer": 1.0, "color": "#fbbf24", "alpha": 0.17, "width": 2.2, "z": -20 },
+        { "id": "lillith", "type": "cutout", "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png", "rect": { "x": 0.3, "y": 0.02, "w": 0.4, "h": 0.94 }, "anchor": "center", "mirror": true, "z": 12, "edgeBlend": { "mode": "soft-light", "strength": 0.7 } },
+        { "id": "rim", "type": "effect", "effect": "rim", "character": "lillith", "variant": "lillith-challenge", "rect": { "x": 0.3, "y": 0.02, "w": 0.4, "h": 0.94 }, "anchor": "center", "side": "right", "color": "#fbbf24", "strength": 0.52, "opacity": 0.62, "blend": "screen", "z": 14 },
+        { "id": "vignette", "type": "vignette", "strength": 0.3, "z": 40 },
+        { "id": "grain", "type": "grain", "strength": 0.13, "seed": "ABN-ACT-04", "z": 50 }
+      ],
+      "sfx": [{ "text": "JETZT", "x": 0.25, "y": 0.22, "size": 58, "rotate": -9, "color": "#fbbf24" }]
+    },
+    {
+      "id": "ABN-ACT-05",
+      "height": 1100,
+      "purpose": "Aftermath: the fight stops, but the emotional debt remains. The terminal adds the third presence.",
+      "rhythm": "rest",
+      "emotion": { "from": "aggressive", "to": "tired", "intensity": 0.6 },
+      "acting": { "vannon": { "pose": "stand-wary", "gesture": "hands empty", "gaze": "Lillith", "movement": "still" }, "lillith": { "pose": "challenge", "gesture": "arm down", "gaze": "Vannon", "movement": "still" } },
+      "camera": { "distance": "wide", "angle": "leicht seitlich", "lens": "28mm", "perspective": "terminal light behind", "focus": "the space between" },
+      "composition": { "anchor": "both figures low", "negativeSpace": "terminal above", "eyeline": "each other", "rule": "Nobody wins the frame" },
+      "continuity": { "time": "03:16", "location": "Werkstatt", "jacket": "braune Techwear", "headphones": "um den Hals", "props": ["Terminal", "Regen"], "weather": "drinnen" },
+      "assets": { "background": "assets/chapter01/workshop-wide.jpg", "characters": ["assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png", "assets/chapter01/v2/cast/cutouts/lillith-challenge.png"] },
+      "dialogue": [
+        { "speaker": "vannon", "text": "Du hast es gewusst.", "side": "left" },
+        { "speaker": "lillith", "text": "Ich habe gehofft, du merkst es.", "side": "right" }
+      ],
+      "layers": [
+        { "id": "bg", "type": "image", "src": "assets/chapter01/workshop-wide.jpg", "rect": { "x": 0, "y": 0, "w": 1, "h": 1 }, "focus": [0.5, 0.55], "zoom": 1.02, "z": -100 },
+        { "id": "terminal-glow", "type": "glow", "x": 0.7, "y": 0.4, "radius": 0.44, "color": "#38bdf8", "alpha": 0.2, "z": -60 },
+        { "id": "terminal", "type": "terminal", "rect": { "x": 0.58, "y": 0.12, "w": 0.36, "h": 0.42 }, "title": "SESSION 000 / ABNAHME", "lines": ["cast: 4 / 4", "state: unresolved"], "color": "#38bdf8", "z": -50 },
+        { "id": "vannon", "type": "cutout", "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png", "rect": { "x": 0.02, "y": 0.42, "w": 0.18, "h": 0.55 }, "anchor": "bottom", "z": 10, "edgeBlend": { "mode": "soft-light", "strength": 0.64 } },
+        { "id": "lillith", "type": "cutout", "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png", "rect": { "x": 0.46, "y": 0.38, "w": 0.28, "h": 0.54 }, "anchor": "bottom", "z": 12, "edgeBlend": { "mode": "soft-light", "strength": 0.68 } },
+        { "id": "rain", "type": "rain", "strength": 0.16, "seed": "ABN-ACT-05", "z": 20 },
+        { "id": "vignette", "type": "vignette", "strength": 0.38, "z": 40 },
+        { "id": "grain", "type": "grain", "strength": 0.12, "seed": "ABN-ACT-05", "z": 50 }
+      ]
+    }
+  ]
+}

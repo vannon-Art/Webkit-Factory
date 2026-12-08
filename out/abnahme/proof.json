@@ -1,0 +1,189 @@
+{
+  "format": "agent-factory.abnahme-proof/1",
+  "generatedAt": "2026-12-08T22:22:38.104Z",
+  "source": "out/abnahme/report.json + page files + contracts",
+  "report": "out/abnahme/report.json",
+  "status": "PASS",
+  "checks": {
+    "report-format": {
+      "ok": true,
+      "detail": "agent-factory.abnahme/1"
+    },
+    "report-pass": {
+      "ok": true,
+      "detail": "PASS"
+    },
+    "page-count": {
+      "ok": true,
+      "detail": "7/7"
+    },
+    "artwork-hd": {
+      "ok": true,
+      "detail": "{\"id\":\"ABN-ART-01\",\"file\":\"pages/00-artwork-hd.jpg\",\"width\":1600,\"height\":2200,\"hash\":\"6f9b8d0bc495b2852f94f4023194cb94b4227d0e6dc0c1f29c4e226951fc7dc0\",\"sourceHash\":\"e45a4bdd12d42761d01eb2f706331672b39ba5720bd0164d6c77c4586d15aab9\",\"meanAbsDiff\":6.439,\"maxDelta\":58,\"changedPixels\":3442386}"
+    },
+    "action-five": {
+      "ok": true,
+      "detail": "ABN-ACT pages"
+    },
+    "dialogue-four-lines": {
+      "ok": true,
+      "detail": "dialogue count"
+    },
+    "post-source-unchanged": {
+      "ok": true,
+      "detail": "post source hash"
+    },
+    "post-dimensions": {
+      "ok": true,
+      "detail": "post dimensions"
+    },
+    "post-changed": {
+      "ok": true,
+      "detail": "post pixels"
+    },
+    "post-page-count": {
+      "ok": true,
+      "detail": "7/7"
+    },
+    "page-ABN-ART-01-dimensions": {
+      "ok": true,
+      "detail": "1600x2200 != 1600x2200"
+    },
+    "page-ABN-ART-01-hash": {
+      "ok": true,
+      "detail": "sha256"
+    },
+    "page-ABN-ACT-01-dimensions": {
+      "ok": true,
+      "detail": "1080x1000 != 1080x1000"
+    },
+    "page-ABN-ACT-01-hash": {
+      "ok": true,
+      "detail": "sha256"
+    },
+    "page-ABN-ACT-02-dimensions": {
+      "ok": true,
+      "detail": "1080x800 != 1080x800"
+    },
+    "page-ABN-ACT-02-hash": {
+      "ok": true,
+      "detail": "sha256"
+    },
+    "page-ABN-ACT-03-dimensions": {
+      "ok": true,
+      "detail": "1080x760 != 1080x760"
+    },
+    "page-ABN-ACT-03-hash": {
+      "ok": true,
+      "detail": "sha256"
+    },
+    "page-ABN-ACT-04-dimensions": {
+      "ok": true,
+      "detail": "1080x820 != 1080x820"
+    },
+    "page-ABN-ACT-04-hash": {
+      "ok": true,
+      "detail": "sha256"
+    },
+    "page-ABN-ACT-05-dimensions": {
+      "ok": true,
+      "detail": "1080x1100 != 1080x1100"
+    },
+    "page-ABN-ACT-05-hash": {
+      "ok": true,
+      "detail": "sha256"
+    },
+    "page-ABN-DLG-01-dimensions": {
+      "ok": true,
+      "detail": "1080x1600 != 1080x1600"
+    },
+    "page-ABN-DLG-01-hash": {
+      "ok": true,
+      "detail": "sha256"
+    },
+    "pdf": {
+      "ok": true,
+      "detail": "out/abnahme/abnahme.pdf"
+    },
+    "contact-sheet": {
+      "ok": true,
+      "detail": "out/abnahme/contact-sheet.jpg"
+    },
+    "cast-matrix": {
+      "ok": true,
+      "detail": "12 variants"
+    },
+    "cast-slots": {
+      "ok": true,
+      "detail": "fixed slots"
+    },
+    "cast-count": {
+      "ok": true,
+      "detail": "{\"characters\":4,\"variants\":12,\"perCharacter\":{\"vannon\":3,\"shinon\":3,\"lhytaria\":3,\"lillith\":3},\"slots\":[\"establishing\",\"action\",\"dialogue\"]}"
+    },
+    "action-contract": {
+      "ok": true,
+      "detail": "5/5"
+    },
+    "dialogue-contract": {
+      "ok": true,
+      "detail": "four dialogue lines"
+    },
+    "artwork-contract": {
+      "ok": true,
+      "detail": "1600x2200"
+    }
+  },
+  "errors": [],
+  "pages": [
+    {
+      "id": "ABN-ART-01",
+      "file": "pages/00-artwork-hd.jpg",
+      "width": 1600,
+      "height": 2200,
+      "hash": "6f9b8d0bc495b2852f94f4023194cb94b4227d0e6dc0c1f29c4e226951fc7dc0"
+    },
+    {
+      "id": "ABN-ACT-01",
+      "file": "pages/01-action-01.jpg",
+      "width": 1080,
+      "height": 1000,
+      "hash": "6de7e1ac025f9316a6037aed7dadc0ba218a7c366b0500a17320406f6a610561"
+    },
+    {
+      "id": "ABN-ACT-02",
+      "file": "pages/01-action-02.jpg",
+      "width": 1080,
+      "height": 800,
+      "hash": "d12c20adff4d269a6a1a9efc571ed588562d2adacbffcbc8c15a3a6fae02186b"
+    },
+    {
+      "id": "ABN-ACT-03",
+      "file": "pages/01-action-03.jpg",
+      "width": 1080,
+      "height": 760,
+      "hash": "ee5b13477c78526f773e1c89c33fa06c09a75035a20e6a9998c26ad35d485a54"
+    },
+    {
+      "id": "ABN-ACT-04",
+      "file": "pages/01-action-04.jpg",
+      "width": 1080,
+      "height": 820,
+      "hash": "453eb7322276f1ed58a7af946c576bf4ea7b75c1bb60e0175c3fd342c6ee0e70"
+    },
+    {
+      "id": "ABN-ACT-05",
+      "file": "pages/01-action-05.jpg",
+      "width": 1080,
+      "height": 1100,
+      "hash": "e131a2465b6bf2705962ba8e84a4c36ed5842d4d803c1ff4b956ea41a14a0257"
+    },
+    {
+      "id": "ABN-DLG-01",
+      "file": "pages/06-dialogue.jpg",
+      "width": 1080,
+      "height": 1600,
+      "hash": "4fb8d42d80f58b161788645f2fa3ce02ead4caff7e4ec696981200266af98736"
+    }
+  ]
+}

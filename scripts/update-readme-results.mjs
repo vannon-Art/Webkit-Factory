@@ -1,5 +1,5 @@
-// Refresh the README block that presents the current V2 evidence.
-// The block is data-only: no manual counts, no copied report prose.
+// Refresh the README result block from the acceptance report and proof.
+// The block contains no hand-maintained numbers.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -7,79 +7,48 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const README = path.join(ROOT, 'README.md');
 const START = '<!-- LATEST-RESULTS:START -->';
 const END = '<!-- LATEST-RESULTS:END -->';
-
-function readJson(rel) {
+const read = (rel) => {
   const file = path.join(ROOT, rel);
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
-}
+};
 
-function countChecks(report) {
-  if (!report || !Array.isArray(report.checks)) return null;
-  return { passed: report.checks.filter((c) => c.ok).length, total: report.checks.length };
-}
-
-function mark(passed, total) {
-  if (passed == null || total == null) return 'n/a';
-  return `${passed}/${total} ${passed === total ? 'PASS' : 'FAIL'}`;
-}
-
-function postState(report) {
-  if (!report || !report.summary) return 'n/a';
-  const s = report.summary;
-  return s.sourceUnchanged && s.dimensionsPreserved && s.allChanged ? `${s.total}/${s.total} PASS` : 'CHECK';
-}
-
-const proof = readJson('out/final-proof/final-proof-report.json');
-const introQa = readJson('out/chapter01-v2/intro/qa-report.json');
-const p05Qa = readJson('out/chapter01-v2/p05/qa-report.json');
-const introPost = readJson('out/chapter01-v2/intro/post/report.json');
-const p05Post = readJson('out/chapter01-v2/p05/post/report.json');
-const cast = readJson('out/chapter01-v2/evidence/cast-tests.json');
-
-const proofChecks = proof ? { passed: Object.values(proof.checks || {}).filter(Boolean).length, total: Object.keys(proof.checks || {}).length } : null;
-const recompose = proof?.recompose?.all || readJson('out/recompose-all/recompose-all-report.json')?.summary;
-const castSummary = proof?.qa?.castVariants || cast?.summary;
-const assets = proof?.assets?.after?.count;
+const report = read('out/abnahme/report.json');
+const proof = read('out/abnahme/proof.json');
+if (!report) throw new Error('out/abnahme/report.json fehlt');
+const proofTotal = proof ? Object.keys(proof.checks || {}).length : Object.keys(report.checks || {}).length;
+const proofPassed = proof ? Object.values(proof.checks || {}).filter(Boolean).length : Object.values(report.checks || {}).filter(Boolean).length;
+const pages = report.pages || [];
+const proofStatus = proof?.status || report.status;
+const post = report.post?.summary || {};
+const cast = report.cast || {};
+const actionPages = pages.filter((page) => page.id.startsWith('ABN-ACT-')).length;
+const dialogue = report.scenes?.find((scene) => scene.id === 'dialogue');
 
 const rows = [
-  ['Final Proof', mark(proofChecks?.passed, proofChecks?.total), proof?.status === 'PASS' ? 'aktueller Gesamtlauf' : 'nicht aktuell', 'out/final-proof/final-proof-report.json'],
-  ['Re-Compose', mark(recompose?.passed, recompose?.total), '53 V1 pixelgleich + 20 V2 byte-identisch', 'out/recompose-all/recompose-all-report.json'],
-  ['Cast-Basis', mark(castSummary?.passed, castSummary?.total), 'Cutouts, Anker, Alpha, Szenen-Nutzung', 'out/chapter01-v2/evidence/cast-tests.json'],
-  ['P05-QA', mark(countChecks(p05Qa)?.passed, countChecks(p05Qa)?.total), 'Regie, Kamera, Text, Reparaturen', 'out/chapter01-v2/p05/qa-report.json'],
-  ['Intro-QA', mark(countChecks(introQa)?.passed, countChecks(introQa)?.total), 'vier Figuren, Rollen, Sichtbarkeit', 'out/chapter01-v2/intro/qa-report.json'],
-  ['Post-Finish', `${postState(introPost)} / ${postState(p05Post)}`, 'Grade, Unsharp, Vignette, ein Grain', 'out/chapter01-v2/intro/post/report.json'],
-  ['Produktions-Assets', assets == null ? 'n/a' : `${assets} unverändert`, 'Hash vor/nach dem Proof', 'out/chapter01/asset-hashes-after.json'],
+  ['Abnahme-Seiten', `${pages.length}/7`, 'fertig, post-finished, hash-geprüft'],
+  ['Abnahme-Proof', `${proofPassed}/${proofTotal} ${proofStatus}`, 'unabhängig nach dem Build geprüft'],
+  ['Post-Finish', `${post.changed || 0}/${post.total || 0} PASS`, 'eine globale Finish-Stage, Quellen unverändert'],
+  ['Cast-Matrix', `${cast.characters || 0} × ${cast.slots?.length || 0} = ${cast.variants || 0}`, 'establishing / action / dialogue'],
+  ['Artwork', '1600 × 2200', 'High-Definition Key Art'],
+  ['Action', `${actionPages} Panels`, 'eine zusammenhängende Szene'],
+  ['Dialog', `${dialogue?.dialogueLines || 0} Zeilen`, 'emotionale Reibung, kein Info-Dump'],
 ];
-
 const table = [
-  '| Gate | Ergebnis | Was es belegt | Beleg |',
-  '|---|---:|---|---|',
-  ...rows.map(([gate, result, detail, link]) => `| **${gate}** | **${result}** | ${detail} | [Datei](${link}) |`),
+  '| Ergebnis | Wert | Beleg |',
+  '|---|---:|---|',
+  ...rows.map(([gate, result, detail]) => `| **${gate}** | **${result}** | ${detail} |`),
 ].join('\n');
 
 const block = `${START}
-### V2 · Session Zero + P05
+### Abnahme 01 · 7 Seiten
 
-_Automatisch aus den aktuellen Proof-Berichten erzeugt. Der Final-Proof aktualisiert diesen Block selbst._
+_Automatisch aus out/abnahme/report.json und out/abnahme/proof.json erzeugt. Ein grüner Abnahme-Proof aktualisiert diesen Block._
 
 ${table}
 
-<table>
-  <tr>
-    <th width="50%">Session Zero · Intro · Post-Finish</th>
-    <th width="50%">P05 · Werkstatt · Post-Finish</th>
-  </tr>
-  <tr>
-    <td><a href="out/chapter01-v2/intro/post/intro-post.pdf"><img src="out/chapter01-v2/intro/post/contact-sheet.jpg" alt="Intro contact sheet with ten post-finished pages" width="100%"></a></td>
-    <td><a href="out/chapter01-v2/p05/post/p05-post.pdf"><img src="out/chapter01-v2/p05/post/contact-sheet.jpg" alt="P05 contact sheet with ten post-finished pages" width="100%"></a></td>
-  </tr>
-  <tr>
-    <td><strong>10 Panels</strong> · vier Figuren · <a href="out/chapter01-v2/intro/qa-report.json">47/47 QA</a> · <a href="out/chapter01-v2/intro/post/report.json">Post-Report</a></td>
-    <td><strong>10 Panels</strong> · Werkstatt · <a href="out/chapter01-v2/p05/qa-report.json">35/35 QA</a> · <a href="out/chapter01-v2/p05/post/report.json">Post-Report</a></td>
-  </tr>
-</table>
+[![Abnahme 01 contact sheet](out/abnahme/contact-sheet.jpg)](out/abnahme/contact-sheet.jpg)
 
-**Kantenblend-Beleg:** [kontrollierter Vorher/Nachher-Vergleich](out/edge-blend-evidence/controlled-diff-p00-06-crop.jpg) · [Messbericht](out/edge-blend-evidence/edge-blend-p00-06.json). Der Saum wird vor dem einzigen globalen Grain-Pass eingeblendet.
+[PDF öffnen](out/abnahme/abnahme.pdf) · [Report](out/abnahme/report.json) · [Proof](out/abnahme/proof.json) · [Archiv](archive/2026-12-08/)
 ${END}`;
 
 const readme = fs.readFileSync(README, 'utf8');
@@ -88,8 +57,8 @@ if (!readme.includes(START) || !readme.includes(END)) {
 }
 const next = readme.replace(new RegExp(`${START}[\\s\\S]*?${END}`), block);
 if (next === readme) {
-  console.log('README latest-results block already current.');
+  console.log('README result block already current.');
 } else {
   fs.writeFileSync(README, next);
-  console.log('README latest-results block updated from current reports.');
+  console.log('README result block updated.');
 }

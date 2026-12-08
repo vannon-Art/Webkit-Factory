@@ -1,0 +1,92 @@
+// Independent gate for the acceptance folder. It does not trust the build
+// summary: it re-hashes every page, re-reads image dimensions, checks the
+// contracts, the cast matrix and the post-finish summary.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import sharp from 'sharp';
+import { ROOT } from '../chapter01/v2/hash.mjs';
+import { validateCastMatrix } from '../chapter01/v2/cast-matrix.mjs';
+import { loadCast } from '../chapter01/v2/cast.mjs';
+
+const OUT = path.join(ROOT, 'out/abnahme');
+const REPORT = path.join(OUT, 'report.json');
+const PROOF = path.join(OUT, 'proof.json');
+const sha = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+
+if (!fs.existsSync(REPORT)) {
+  console.error('acceptance-proof: out/abnahme/report.json fehlt. Zuerst npm run abnahme.');
+  process.exit(1);
+}
+const report = read(REPORT);
+const errors = [];
+const checks = {};
+const assert = (name, ok, detail) => {
+  checks[name] = { ok: Boolean(ok), detail };
+  if (!ok) errors.push(`${name}: ${detail}`);
+};
+
+assert('report-format', report.format === 'agent-factory.abnahme/1', report.format);
+assert('report-pass', report.status === 'PASS', report.status);
+assert('page-count', report.pages?.length === 7, `${report.pages?.length || 0}/7`);
+assert('artwork-hd', report.pages?.[0]?.width === 1600 && report.pages?.[0]?.height === 2200, JSON.stringify(report.pages?.[0]));
+assert('action-five', report.pages?.filter((page) => page.id.startsWith('ABN-ACT-')).length === 5, 'ABN-ACT pages');
+assert('dialogue-four-lines', report.scenes?.find((scene) => scene.id === 'dialogue')?.dialogueLines === 4, 'dialogue count');
+assert('post-source-unchanged', report.post?.checks?.sourceUnchanged === true, 'post source hash');
+assert('post-dimensions', report.post?.checks?.dimensionsPreserved === true, 'post dimensions');
+assert('post-changed', report.post?.checks?.allChanged === true, 'post pixels');
+assert('post-page-count', report.post?.summary?.total === 7, `${report.post?.summary?.total || 0}/7`);
+
+for (const page of report.pages || []) {
+  const file = path.join(OUT, page.file);
+  if (!fs.existsSync(file)) {
+    assert(`page-${page.id}`, false, 'file missing');
+    continue;
+  }
+  const meta = await sharp(file).metadata();
+  assert(`page-${page.id}-dimensions`, meta.width === page.width && meta.height === page.height, `${meta.width}x${meta.height} != ${page.width}x${page.height}`);
+  assert(`page-${page.id}-hash`, sha(file) === page.hash, 'sha256');
+}
+
+const pdf = path.join(OUT, 'abnahme.pdf');
+const pdfOk = fs.existsSync(pdf) && fs.readFileSync(pdf).subarray(0, 4).toString() === '%PDF';
+assert('pdf', pdfOk, 'out/abnahme/abnahme.pdf');
+assert('contact-sheet', fs.existsSync(path.join(OUT, 'contact-sheet.jpg')), 'out/abnahme/contact-sheet.jpg');
+
+const cast = loadCast();
+const matrix = await validateCastMatrix(cast);
+assert('cast-matrix', matrix.ok, matrix.errors.join(' | ') || `${matrix.metrics.variants} variants`);
+assert('cast-slots', JSON.stringify(matrix.metrics.slots) === JSON.stringify(['establishing', 'action', 'dialogue']), 'fixed slots');
+assert('cast-count', matrix.metrics.characters === 4 && matrix.metrics.variants === 12, JSON.stringify(matrix.metrics));
+
+const action = read(path.join(ROOT, 'chapter01/v2/scene-abnahme-action.json'));
+assert('action-contract', action.panels?.length === 5, `${action.panels?.length || 0}/5`);
+const dialogue = read(path.join(ROOT, 'chapter01/v2/scene-abnahme-dialogue.json'));
+assert('dialogue-contract', dialogue.panels?.reduce((n, panel) => n + (panel.dialogue?.length || 0), 0) === 4, 'four dialogue lines');
+const artwork = read(path.join(ROOT, 'chapter01/v2/scene-abnahme-artwork.json'));
+assert('artwork-contract', artwork.width === 1600 && artwork.panels?.[0]?.height === 2200, '1600x2200');
+
+const proof = {
+  format: 'agent-factory.abnahme-proof/1',
+  generatedAt: new Date().toISOString(),
+  source: 'out/abnahme/report.json + page files + contracts',
+  report: path.relative(ROOT, REPORT),
+  status: errors.length ? 'FAIL' : 'PASS',
+  checks,
+  errors,
+  pages: (report.pages || []).map(({ id, file, width, height, hash }) => ({ id, file, width, height, hash })),
+};
+fs.writeFileSync(PROOF, JSON.stringify(proof, null, 2));
+console.log(`ABNAHME PROOF ${proof.status}: ${Object.keys(checks).length - errors.length}/${Object.keys(checks).length} checks`);
+if (errors.length) {
+  for (const error of errors) console.error(`FAIL ${error}`);
+  process.exit(1);
+}
+const readme = spawnSync(process.execPath, [path.join(ROOT, 'scripts/update-readme-results.mjs')], { cwd: ROOT, encoding: 'utf8' });
+if (readme.status !== 0) {
+  console.error(`README update failed: ${(readme.stdout || readme.stderr || '').trim()}`);
+  process.exit(1);
+}
+console.log((readme.stdout || 'README result block updated.').trim());

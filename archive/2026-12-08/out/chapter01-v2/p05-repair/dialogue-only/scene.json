@@ -1,0 +1,1624 @@
+{
+  "format": "agent-factory.webtoon.scene/2",
+  "id": "P05-V2",
+  "chapter": "01",
+  "scene": "05",
+  "title": "DIE DEFINITION",
+  "time": "03:00",
+  "location": "WERKSTATT",
+  "width": 1080,
+  "referenceLock": {
+    "vannon": {
+      "hair": "dunkelbraun, unordentlich",
+      "eyes": "Amber",
+      "face": "Stoppeln",
+      "headphones": "schwarz, um den Hals",
+      "jacket": "braune Techwear",
+      "sources": [
+        "assets/chapter01/vannon-desk-2.jpg",
+        "assets/chapter01/vannon-street-2.jpg",
+        "assets/cutouts-webtoon/vannon.png"
+      ]
+    },
+    "shinon": {
+      "mode": "terminal only",
+      "accent": "#38bdf8",
+      "rule": "Keine Figur im Raum; nur Fenster, Stimme und Cursor."
+    }
+  },
+  "roles": {
+    "storyAnalyst": "Handlung, Ursache, Konsequenz",
+    "dramaturg": "Rhythmus, Übergänge, Höhepunkt",
+    "artDirector": "Referenz-Lock und visuelle Sprache",
+    "panelDirector": "Emotion, Acting, Kamera, Komposition",
+    "assetManager": "Vorhandene Bilder und abgeleitete Cutouts",
+    "composer": "Layer zusammensetzen, keine Story ändern",
+    "qa": "Semantik, Kontinuität und Reparatur prüfen"
+  },
+  "panels": [
+    {
+      "id": "P05-01",
+      "height": 1180,
+      "purpose": "Establishing: Der Raum ist zu klein für zwei. Vannon sitzt links, das Terminal leuchtet rechts; die Machtverteilung ist noch offen.",
+      "rhythm": "establishing",
+      "emotion": {
+        "from": "erschöpft",
+        "to": "wach",
+        "intensity": 0.35
+      },
+      "acting": {
+        "vannon": {
+          "pose": "sit",
+          "gesture": "Hände auf dem Tisch",
+          "gaze": "Monitor",
+          "movement": "keine"
+        },
+        "shinon": {
+          "presence": "terminal",
+          "pulse": "idle"
+        }
+      },
+      "camera": {
+        "distance": "wide",
+        "angle": "leicht erhöht",
+        "lens": "24mm",
+        "perspective": "raumfüllend",
+        "focus": "Werkstatt"
+      },
+      "composition": {
+        "anchor": "Vannon im linken Drittel",
+        "negativeSpace": "rechte Monitorwand",
+        "eyeline": "Vannon -> Terminal",
+        "rule": "Vannon bleibt kleiner als der Raum"
+      },
+      "continuity": {
+        "time": "03:00",
+        "location": "Werkstatt",
+        "jacket": "braune Techwear",
+        "headphones": "um den Hals",
+        "props": [
+          "zwei Monitore",
+          "drei Becher",
+          "Terminal"
+        ],
+        "weather": "Regen draußen"
+      },
+      "assets": {
+        "background": "assets/chapter01/workshop-vertical.jpg",
+        "characters": [
+          "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png"
+        ],
+        "props": [
+          "Terminal"
+        ]
+      },
+      "sceneLabel": {
+        "id": "05",
+        "time": "03:00",
+        "location": "WERKSTATT"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "type": "image",
+          "src": "assets/chapter01/workshop-vertical.jpg",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1.04,
+          "intent": "Raum als Enge und Kontext"
+        },
+        {
+          "id": "camera-angle",
+          "type": "camera",
+          "angle": "leicht erhöht",
+          "mode": "high",
+          "strength": 0.55,
+          "color": "#02070d",
+          "lineColor": "#38bdf8",
+          "vanishY": 0.44,
+          "intent": "Erhöhte Kamera: Bodenfläche und Fluchtlinien liegen sichtbar unter der Figur"
+        },
+        {
+          "id": "vannon",
+          "type": "cutout",
+          "src": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
+          "rect": {
+            "x": 0.02,
+            "y": 0.37,
+            "w": 0.33,
+            "h": 0.55
+          },
+          "anchor": "bottom",
+          "opacity": 0.98,
+          "tint": "#ff9d2e",
+          "tintAlpha": 0.04,
+          "intent": "Vannon als kleine Figur im Raum"
+        },
+        {
+          "id": "terminal-glow",
+          "type": "glow",
+          "x": 0.74,
+          "y": 0.5,
+          "radius": 0.42,
+          "color": "#38bdf8",
+          "alpha": 0.18,
+          "intent": "Terminal als zweite Präsenz"
+        },
+        {
+          "id": "rain",
+          "type": "rain",
+          "strength": 0.32,
+          "seed": "P05-01",
+          "intent": "Regen hinter dem Fenster, kein Effekt um seiner selbst willen"
+        },
+        {
+          "id": "vignette",
+          "type": "vignette",
+          "strength": 0.42,
+          "intent": "Fokus auf Vannon und Terminal"
+        },
+        {
+          "id": "grain",
+          "type": "grain",
+          "strength": 0.16,
+          "seed": "P05-01",
+          "intent": "Materialkorn"
+        }
+      ],
+      "caption": "03:00. Die Werkstatt ist zu klein für zwei.",
+      "transition": {
+        "to": "P05-02",
+        "change": "Schnitt von der Totale in die Interaktion; Shinon übernimmt den ersten Satz."
+      },
+      "not_needed": {
+        "sfx": "Kein SFX: Regen und Monitorbrummen tragen den Einstieg."
+      }
+    },
+    {
+      "id": "P05-02",
+      "height": 860,
+      "purpose": "Interaktion: Vannon nennt seinen Besitz, Shinon verweigert die Anerkennung. Das Terminal ist räumlich rechts, nicht im Off.",
+      "rhythm": "interaction",
+      "emotion": {
+        "from": "wach",
+        "to": "verteidigend",
+        "intensity": 0.55
+      },
+      "acting": {
+        "vannon": {
+          "pose": "sit, left",
+          "gesture": "eine Hand am Trackpad",
+          "gaze": "Terminal",
+          "movement": "leicht nach vorn"
+        },
+        "shinon": {
+          "presence": "terminal",
+          "pulse": "speaking"
+        }
+      },
+      "camera": {
+        "distance": "medium",
+        "angle": "Augenhöhe",
+        "lens": "35mm",
+        "perspective": "Zweierkomposition",
+        "focus": "Vannon links, Terminal rechts"
+      },
+      "composition": {
+        "anchor": "Vannon links, Terminal rechts",
+        "negativeSpace": "Mitte als Konfliktlinie",
+        "eyeline": "Vannon -> Terminal",
+        "rule": "Keine Überlappung der Gesichter"
+      },
+      "continuity": {
+        "time": "03:00",
+        "location": "Werkstatt",
+        "jacket": "braune Techwear",
+        "headphones": "um den Hals",
+        "props": [
+          "Terminal",
+          "Trackpad"
+        ],
+        "state": "Vannon sitzt noch"
+      },
+      "assets": {
+        "background": "assets/chapter01/workshop-vertical.jpg",
+        "characters": [
+          "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
+          "assets/chapter01/v2/vannon-hands-desk.png"
+        ],
+        "props": [
+          "Terminal"
+        ]
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "type": "image",
+          "src": "assets/chapter01/workshop-vertical.jpg",
+          "focus": [
+            0.52,
+            0.4
+          ],
+          "zoom": 1.14,
+          "intent": "Werkstatt als Bühne, aber nicht als Hauptdarsteller"
+        },
+        {
+          "id": "vannon",
+          "type": "cutout",
+          "src": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
+          "rect": {
+            "x": -0.02,
+            "y": 0.1,
+            "w": 0.55,
+            "h": 0.9
+          },
+          "anchor": "bottom",
+          "opacity": 1,
+          "intent": "Vannon als antwortende Figur"
+        },
+        {
+          "id": "hands",
+          "type": "cutout",
+          "src": "assets/chapter01/v2/vannon-hands-desk.png",
+          "rect": {
+            "x": -0.02,
+            "y": 0.72,
+            "w": 0.42,
+            "h": 0.28
+          },
+          "anchor": "bottom",
+          "opacity": 0.96,
+          "shadow": false,
+          "floorShadow": false,
+          "intent": "Vannons Hände auf dem Tisch: separate Pose, kein neu generiertes Bild"
+        },
+        {
+          "id": "terminal",
+          "type": "terminal",
+          "rect": {
+            "x": 0.56,
+            "y": 0.16,
+            "w": 0.4,
+            "h": 0.62
+          },
+          "title": "SHINON / LISTENING",
+          "lines": [
+            "input: unbestimmt",
+            "ziel: fehlt",
+            "status: offen"
+          ],
+          "color": "#38bdf8",
+          "cursor": true,
+          "intent": "Shinon als räumliche Präsenz"
+        },
+        {
+          "id": "monitor-glow",
+          "type": "glow",
+          "x": 0.76,
+          "y": 0.46,
+          "radius": 0.34,
+          "color": "#38bdf8",
+          "alpha": 0.2,
+          "intent": "Lichtquelle auf Vannons Gesicht"
+        },
+        {
+          "id": "vignette",
+          "type": "vignette",
+          "strength": 0.4,
+          "intent": "Zweierkomposition bündeln"
+        },
+        {
+          "id": "grain",
+          "type": "grain",
+          "strength": 0.14,
+          "seed": "P05-02",
+          "intent": "Materialkorn"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "vannon",
+          "text": "Meine Arbeit. Nicht deine.",
+          "side": "left"
+        },
+        {
+          "speaker": "shinon",
+          "text": "Das ist kein Ziel.",
+          "side": "right"
+        }
+      ],
+      "transition": {
+        "to": "P05-03",
+        "change": "Shinon fordert eine Eingrenzung; Schnitt auf Vannons Reaktion."
+      },
+      "not_needed": {
+        "sfx": "Kein SFX: Der Satz ist der Einschlag."
+      }
+    },
+    {
+      "id": "P05-03",
+      "height": 900,
+      "purpose": "Reaktion 1: Vannons müde Freundlichkeit wird zur Selbstverteidigung; das Terminal bleibt im Off, aber sein Licht liegt auf seinem Gesicht.",
+      "rhythm": "reaction",
+      "emotion": {
+        "from": "verteidigend",
+        "to": "irritiert",
+        "intensity": 0.68
+      },
+      "acting": {
+        "vannon": {
+          "pose": "close-up",
+          "gesture": "Kiefer spannt sich",
+          "gaze": "zur Seite ins Terminallicht",
+          "movement": "minimal"
+        },
+        "shinon": {
+          "presence": "off-frame voice",
+          "pulse": "speaking"
+        }
+      },
+      "camera": {
+        "distance": "close-up",
+        "angle": "leicht seitlich",
+        "lens": "85mm",
+        "perspective": "Gesicht links, Licht rechts",
+        "focus": "Vannons Augen"
+      },
+      "composition": {
+        "anchor": "Gesicht im linken Drittel",
+        "negativeSpace": "rechte Bildhälfte für das Terminallicht",
+        "eyeline": "Vannon -> off-frame Terminal",
+        "rule": "Kein vollständiges Lächeln; der Witz ist vorbei"
+      },
+      "continuity": {
+        "time": "03:00",
+        "location": "Werkstatt",
+        "jacket": "braune Techwear",
+        "headphones": "um den Hals",
+        "props": [
+          "Terminallicht"
+        ],
+        "state": "Vannon sitzt, Oberkörper sichtbar"
+      },
+      "assets": {
+        "background": "assets/chapter01/workshop-wide.jpg",
+        "characters": [
+          "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png"
+        ],
+        "props": []
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "type": "image",
+          "src": "assets/chapter01/workshop-wide.jpg",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "zoom": 1.5,
+          "intent": "unscharfer Raum als Tiefe"
+        },
+        {
+          "id": "pressure-lines",
+          "type": "effect",
+          "effect": "speedlines",
+          "seed": "P05-03",
+          "center": [
+            0.55,
+            0.32
+          ],
+          "count": 26,
+          "inner": 0.08,
+          "outer": 0.95,
+          "color": "#38bdf8",
+          "alpha": 0.16,
+          "width": 2.2,
+          "intent": "Radiale Drucklinien hinter Vannon: die Nahaufnahme bekommt eine gerichtete, aber keine dekorative Energie"
+        },
+        {
+          "id": "vannon",
+          "type": "cutout",
+          "src": "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png",
+          "rect": {
+            "x": -0.08,
+            "y": -0.1,
+            "w": 1.16,
+            "h": 1.18
+          },
+          "anchor": "center",
+          "tint": "#38bdf8",
+          "tintAlpha": 0.08,
+          "opacity": 1,
+          "intent": "Vannon als Gesicht, das die Frage nicht sofort beantwortet"
+        },
+        {
+          "id": "vannon-rim",
+          "type": "effect",
+          "effect": "rim",
+          "character": "vannon",
+          "variant": "vannon-close-defensive",
+          "rect": {
+            "x": -0.08,
+            "y": -0.1,
+            "w": 1.16,
+            "h": 1.18
+          },
+          "anchor": "center",
+          "side": "right",
+          "color": "#38bdf8",
+          "strength": 0.45,
+          "opacity": 0.58,
+          "blend": "screen",
+          "intent": "Mechanisches Rim-Licht aus dem Cast-Anker, auf der Gesichtsmaske statt als Schleier über dem Panel"
+        },
+        {
+          "id": "keylight",
+          "type": "linear",
+          "x0": 1,
+          "y0": 0,
+          "x1": 0.1,
+          "y1": 1,
+          "color": "#38bdf8",
+          "stops": [
+            {
+              "at": 0,
+              "color": "#38bdf8",
+              "alpha": 0.18
+            },
+            {
+              "at": 1,
+              "color": "#05080f",
+              "alpha": 0.38
+            }
+          ],
+          "intent": "Terminallicht als zweite Ebene"
+        },
+        {
+          "id": "scanlines",
+          "type": "scanlines",
+          "step": 7,
+          "alpha": 0.045,
+          "color": "#38bdf8",
+          "intent": "leise Screen-Reflexion"
+        },
+        {
+          "id": "camera-angle",
+          "type": "camera",
+          "angle": "leicht seitlich",
+          "mode": "side",
+          "side": "right",
+          "strength": 0.6,
+          "color": "#02070d",
+          "lineColor": "#38bdf8",
+          "vanishX": 0.38,
+          "vanishY": 0.42,
+          "foreground": true,
+          "intent": "Seitliche Kamera: rechter Foreground-Rahmen und verschobener Fluchtpunkt"
+        },
+        {
+          "id": "vignette",
+          "type": "vignette",
+          "strength": 0.34,
+          "intent": "Gesicht halten"
+        },
+        {
+          "id": "grain",
+          "type": "grain",
+          "strength": 0.13,
+          "seed": "P05-03",
+          "intent": "Materialkorn"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "shinon",
+          "text": "Ich benötige eine Eingrenzung.",
+          "side": "left"
+        },
+        {
+          "speaker": "vannon",
+          "text": "Du bist seit drei Sekunden da und schon anstrengend.",
+          "side": "right"
+        }
+      ],
+      "transition": {
+        "to": "P05-04",
+        "change": "Vannon lehnt sich zurück; der Stuhl bleibt leer im Bild."
+      },
+      "not_needed": {
+        "sfx": "Kein SFX: Die Reaktion ist die Bewegung."
+      }
+    },
+    {
+      "id": "P05-04",
+      "height": 760,
+      "purpose": "Bewusster Ruhepunkt: Kein Gesicht, kein Dialogbubble. Die leere Werkstatt und das Terminal tragen die Entscheidung.",
+      "rhythm": "rest",
+      "emotion": {
+        "from": "irritiert",
+        "to": "entschlossen",
+        "intensity": 0.45
+      },
+      "acting": {
+        "vannon": {
+          "pose": "lean back, off-frame",
+          "gesture": "keine sichtbare",
+          "gaze": "nicht im Bild",
+          "movement": "zurückgelehnt"
+        },
+        "shinon": {
+          "presence": "terminal",
+          "pulse": "waiting"
+        }
+      },
+      "camera": {
+        "distance": "medium wide",
+        "angle": "frontal",
+        "lens": "40mm",
+        "perspective": "leerer Stuhl als Zentrum",
+        "focus": "Werkstatt"
+      },
+      "composition": {
+        "anchor": "leerer Stuhl im Zentrum",
+        "negativeSpace": "oberes Drittel",
+        "eyeline": "keine",
+        "rule": "Der Ruhepunkt ist ein bewusst leeres Bild"
+      },
+      "continuity": {
+        "time": "03:00",
+        "location": "Werkstatt",
+        "jacket": "nicht sichtbar",
+        "headphones": "nicht sichtbar",
+        "props": [
+          "zwei Monitore",
+          "drei Becher",
+          "Stuhl"
+        ],
+        "state": "Vannon außerhalb des Bildes"
+      },
+      "assets": {
+        "background": "assets/chapter01/workshop-vertical.jpg",
+        "characters": [],
+        "props": [
+          "Terminal",
+          "Stuhl"
+        ]
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "type": "image",
+          "src": "assets/chapter01/workshop-vertical.jpg",
+          "focus": [
+            0.54,
+            0.54
+          ],
+          "zoom": 1.08,
+          "intent": "Raum als leerer Gegenschnitt"
+        },
+        {
+          "id": "terminal",
+          "type": "terminal",
+          "rect": {
+            "x": 0.1,
+            "y": 0.24,
+            "w": 0.8,
+            "h": 0.34
+          },
+          "title": "SESSION 001 / PAUSE",
+          "lines": [
+            "VANNON: Okay.",
+            "SHINON: Definiere das System."
+          ],
+          "color": "#38bdf8",
+          "cursor": true,
+          "intent": "Die Entscheidung bleibt als Text im Raum"
+        },
+        {
+          "id": "glow",
+          "type": "glow",
+          "x": 0.5,
+          "y": 0.45,
+          "radius": 0.4,
+          "color": "#38bdf8",
+          "alpha": 0.13,
+          "intent": "Terminallicht auf dem leeren Stuhl"
+        },
+        {
+          "id": "rain",
+          "type": "rain",
+          "strength": 0.24,
+          "seed": "P05-04",
+          "intent": "Regen als Zeitfluss"
+        },
+        {
+          "id": "vignette",
+          "type": "vignette",
+          "strength": 0.46,
+          "intent": "Leere betonen"
+        },
+        {
+          "id": "grain",
+          "type": "grain",
+          "strength": 0.14,
+          "seed": "P05-04",
+          "intent": "Materialkorn"
+        }
+      ],
+      "caption": "Er lehnt sich zurück. Die Frage bleibt im Raum.",
+      "transition": {
+        "to": "P05-05",
+        "change": "Die Antwort wird zum Systemdiagramm; Vannon bleibt außerhalb des Bildes."
+      },
+      "not_needed": {
+        "dialogue": "Keine Sprechblase: Der leere Stuhl ist die Aussage.",
+        "sfx": "Kein SFX: Stille ist hier Regie."
+      }
+    },
+    {
+      "id": "P05-05",
+      "height": 960,
+      "purpose": "Visuelle Handlung: Das System zerlegt die diffuse Aufgabe in prüfbare Pfade; die Task-UI ist die Action, nicht Dekoration.",
+      "rhythm": "action",
+      "emotion": {
+        "from": "entschlossen",
+        "to": "konzentriert",
+        "intensity": 0.6
+      },
+      "acting": {
+        "vannon": {
+          "pose": "off-frame",
+          "gesture": "tippt nicht sichtbar",
+          "gaze": "auf das Diagramm",
+          "movement": "keine"
+        },
+        "shinon": {
+          "presence": "terminal",
+          "pulse": "processing"
+        }
+      },
+      "camera": {
+        "distance": "insert",
+        "angle": "frontal",
+        "lens": "50mm",
+        "perspective": "Screen-füllend",
+        "focus": "Task-Graph"
+      },
+      "composition": {
+        "anchor": "Task-Graph zentriert",
+        "negativeSpace": "dunkler Rand",
+        "eyeline": "keine",
+        "rule": "Die UI zeigt eine Veränderung, keinen Zustand"
+      },
+      "continuity": {
+        "time": "03:01",
+        "location": "Werkstatt",
+        "jacket": "nicht sichtbar",
+        "headphones": "nicht sichtbar",
+        "props": [
+          "Terminal",
+          "Task-Graph"
+        ],
+        "state": "System arbeitet"
+      },
+      "assets": {
+        "background": "assets/chapter01/workshop-vertical.jpg",
+        "characters": [],
+        "props": [
+          "Task-Graph"
+        ]
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "type": "image",
+          "src": "assets/chapter01/workshop-vertical.jpg",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "zoom": 1.2,
+          "intent": "dunkler Raum hinter dem Screen"
+        },
+        {
+          "id": "terminal",
+          "type": "terminal",
+          "rect": {
+            "x": 0.06,
+            "y": 0.08,
+            "w": 0.88,
+            "h": 0.14
+          },
+          "title": "AUFGABENZERLEGUNG / LIVE",
+          "color": "#38bdf8",
+          "cursor": false,
+          "intent": "Die Zerlegung als sichtbare Handlung",
+          "compact": true,
+          "lines": [
+            "4 PFADE / 1 BLOCKIERT"
+          ]
+        },
+        {
+          "id": "diagram",
+          "type": "diagram",
+          "rect": {
+            "x": 0.06,
+            "y": 0.25,
+            "w": 0.88,
+            "h": 0.57
+          },
+          "color": "#38bdf8",
+          "nodes": [
+            {
+              "id": "ZIEL",
+              "label": "Ziel definieren",
+              "status": "done",
+              "x": 0.04,
+              "y": 0.08,
+              "w": 0.28,
+              "h": 0.22
+            },
+            {
+              "id": "FAEHIG",
+              "label": "Fähigkeiten zuordnen",
+              "status": "active",
+              "x": 0.39,
+              "y": 0.08,
+              "w": 0.28,
+              "h": 0.22
+            },
+            {
+              "id": "PRUEF",
+              "label": "Ergebnisse prüfen",
+              "status": "queued",
+              "x": 0.7,
+              "y": 0.42,
+              "w": 0.26,
+              "h": 0.22
+            },
+            {
+              "id": "KONTROLLE",
+              "label": "Kontrolle klären",
+              "status": "blocked",
+              "x": 0.36,
+              "y": 0.7,
+              "w": 0.28,
+              "h": 0.22
+            }
+          ],
+          "edges": [
+            {
+              "from": "ZIEL",
+              "to": "FAEHIG"
+            },
+            {
+              "from": "FAEHIG",
+              "to": "PRUEF"
+            },
+            {
+              "from": "FAEHIG",
+              "to": "KONTROLLE",
+              "status": "blocked"
+            },
+            {
+              "from": "PRUEF",
+              "to": "KONTROLLE"
+            }
+          ],
+          "note": "T-04 BLOCKIERT // ENTSCHEIDUNG AUSSTEHEND",
+          "intent": "Sichtbarer Task-Graph: Aus dem Satz werden verbundene, prüfbare Pfade"
+        },
+        {
+          "id": "scanlines",
+          "type": "scanlines",
+          "step": 6,
+          "alpha": 0.06,
+          "color": "#38bdf8",
+          "intent": "Screen-Materialität"
+        },
+        {
+          "id": "vignette",
+          "type": "vignette",
+          "strength": 0.4,
+          "intent": "Screen halten"
+        },
+        {
+          "id": "grain",
+          "type": "grain",
+          "strength": 0.14,
+          "seed": "P05-05",
+          "intent": "Materialkorn"
+        }
+      ],
+      "transition": {
+        "to": "P05-06",
+        "change": "Zurück zu Vannons Reaktion; die Kamera geht in die Untersicht."
+      },
+      "not_needed": {
+        "dialogue": "Keine Sprechblase: Das Diagramm spricht."
+      }
+    },
+    {
+      "id": "P05-06",
+      "height": 860,
+      "purpose": "Reaktion 2 und Perspektivwechsel: Vannon geht in die Defensive; die Untersicht macht das Terminal größer als ihn.",
+      "rhythm": "reaction",
+      "emotion": {
+        "from": "konzentriert",
+        "to": "skeptisch",
+        "intensity": 0.72
+      },
+      "acting": {
+        "vannon": {
+          "pose": "lean back",
+          "gesture": "Handflächen nach unten",
+          "gaze": "von unten zum Terminal",
+          "movement": "zurück"
+        },
+        "shinon": {
+          "presence": "terminal",
+          "pulse": "alert"
+        }
+      },
+      "camera": {
+        "distance": "medium close-up",
+        "angle": "Untersicht",
+        "lens": "28mm",
+        "perspective": "Terminal über Vannon",
+        "focus": "Vannons Gesicht"
+      },
+      "composition": {
+        "anchor": "Vannon rechts, Terminallicht links oben",
+        "negativeSpace": "obere linke Ecke",
+        "eyeline": "Vannon -> Terminal",
+        "rule": "Die Untersicht verschiebt die Macht"
+      },
+      "continuity": {
+        "time": "03:02",
+        "location": "Werkstatt",
+        "jacket": "braune Techwear",
+        "headphones": "um den Hals",
+        "props": [
+          "Terminal",
+          "Stuhl"
+        ],
+        "state": "Vannon zurückgelehnt"
+      },
+      "assets": {
+        "background": "assets/chapter01/workshop-wide.jpg",
+        "characters": [
+          "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png"
+        ],
+        "props": [
+          "Terminal"
+        ]
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "type": "image",
+          "src": "assets/chapter01/workshop-wide.jpg",
+          "focus": [
+            0.55,
+            0.5
+          ],
+          "zoom": 1.35,
+          "intent": "Werkstatt als dunkler Grund"
+        },
+        {
+          "id": "vannon",
+          "type": "cutout",
+          "src": "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png",
+          "rect": {
+            "x": 0.2,
+            "y": 0.2,
+            "w": 0.68,
+            "h": 0.76
+          },
+          "anchor": "bottom",
+          "mirror": true,
+          "rotate": 2,
+          "tint": "#ff3d5a",
+          "tintAlpha": 0.05,
+          "intent": "Vannon zurückgelehnt, gespiegelt für den Gegenwinkel"
+        },
+        {
+          "id": "alert",
+          "type": "glow",
+          "x": 0.38,
+          "y": 0.24,
+          "radius": 0.38,
+          "color": "#ff3d5a",
+          "alpha": 0.18,
+          "intent": "Warnlicht der Task-UI"
+        },
+        {
+          "id": "terminal",
+          "type": "terminal",
+          "rect": {
+            "x": 0.04,
+            "y": 0.04,
+            "w": 0.32,
+            "h": 0.26
+          },
+          "title": "ALERT",
+          "lines": [
+            "T-04: blocked"
+          ],
+          "color": "#ff3d5a",
+          "alert": true,
+          "cursor": false,
+          "intent": "Der blockierte Pfad bleibt im Bild"
+        },
+        {
+          "id": "camera-angle",
+          "type": "camera",
+          "angle": "Untersicht",
+          "mode": "low",
+          "strength": 1,
+          "band": 0.32,
+          "color": "#02070d",
+          "lineColor": "#38bdf8",
+          "foreground": true,
+          "intent": "Untersicht: Vordergrund-Tischkante unten, Fluchtlinien laufen über Vannon nach oben",
+          "pillar": true,
+          "pillarSide": "left",
+          "pillarWidth": 0.1,
+          "pillarTop": 0.52
+        },
+        {
+          "id": "vignette",
+          "type": "vignette",
+          "strength": 0.44,
+          "intent": "Druck von oben"
+        },
+        {
+          "id": "grain",
+          "type": "grain",
+          "strength": 0.16,
+          "seed": "P05-06",
+          "intent": "Materialkorn"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "shinon",
+          "text": "Das System besteht aus Komponenten, deren Ergebnisse geprüft werden müssen.",
+          "side": "left"
+        },
+        {
+          "speaker": "vannon",
+          "text": "Du willst also jemanden, der euch kontrolliert.",
+          "side": "right"
+        }
+      ],
+      "transition": {
+        "to": "P05-07",
+        "change": "Schnitt auf die Augen; die Frage wird zum emotionalen Höhepunkt."
+      },
+      "not_needed": {
+        "sfx": "Kein SFX: Die Untersicht ist der Druck."
+      }
+    },
+    {
+      "id": "P05-07",
+      "height": 780,
+      "purpose": "Emotionaler Höhepunkt: Kein neues Argument, nur die Erkenntnis im Gesicht. Das Bild hält länger als der Dialog.",
+      "rhythm": "peak",
+      "emotion": {
+        "from": "skeptisch",
+        "to": "erkannt",
+        "intensity": 0.95
+      },
+      "acting": {
+        "vannon": {
+          "pose": "extreme close-up",
+          "gesture": "keine",
+          "gaze": "durch das Terminal hindurch",
+          "movement": "Stillstand"
+        },
+        "shinon": {
+          "presence": "off-frame",
+          "pulse": "silent"
+        }
+      },
+      "camera": {
+        "distance": "extreme close-up",
+        "angle": "frontal",
+        "lens": "100mm",
+        "perspective": "Augen und Monitorreflex",
+        "focus": "Amber-Augen"
+      },
+      "composition": {
+        "anchor": "Augen im oberen Drittel",
+        "negativeSpace": "untere Hälfte für Reflexe",
+        "eyeline": "direkt",
+        "rule": "Ein Gesicht, keine Ablenkung"
+      },
+      "continuity": {
+        "time": "03:02",
+        "location": "Werkstatt",
+        "jacket": "nicht sichtbar",
+        "headphones": "nicht sichtbar",
+        "props": [
+          "Monitorreflex"
+        ],
+        "state": "Vannon still"
+      },
+      "assets": {
+        "background": "assets/chapter01/workshop-wide.jpg",
+        "characters": [
+          "assets/chapter01/v2/vannon-face-downcast.png"
+        ],
+        "props": [
+          "Monitorreflex"
+        ]
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "type": "image",
+          "src": "assets/chapter01/workshop-wide.jpg",
+          "focus": [
+            0.5,
+            0.4
+          ],
+          "zoom": 1.7,
+          "intent": "dunkler Grund, fast abstrakt"
+        },
+        {
+          "id": "vannon",
+          "type": "cutout",
+          "src": "assets/chapter01/v2/vannon-face-downcast.png",
+          "rect": {
+            "x": 0.06,
+            "y": -0.02,
+            "w": 0.9,
+            "h": 1.02
+          },
+          "anchor": "center",
+          "tint": "#38bdf8",
+          "tintAlpha": 0.1,
+          "intent": "Gesicht als alleinige Information"
+        },
+        {
+          "id": "split-left",
+          "type": "linear",
+          "x0": 0,
+          "y0": 0,
+          "x1": 0.6,
+          "y1": 1,
+          "stops": [
+            {
+              "at": 0,
+              "color": "#38bdf8",
+              "alpha": 0.16
+            },
+            {
+              "at": 1,
+              "color": "#05080f",
+              "alpha": 0.52
+            }
+          ],
+          "intent": "kaltes Terminallicht links"
+        },
+        {
+          "id": "split-right",
+          "type": "glow",
+          "x": 0.9,
+          "y": 0.3,
+          "radius": 0.3,
+          "color": "#ff9d2e",
+          "alpha": 0.2,
+          "intent": "warmes Restlicht rechts"
+        },
+        {
+          "id": "scanlines",
+          "type": "scanlines",
+          "step": 9,
+          "alpha": 0.035,
+          "color": "#38bdf8",
+          "intent": "Reflexion auf der Haut"
+        },
+        {
+          "id": "vignette",
+          "type": "vignette",
+          "strength": 0.3,
+          "intent": "Gesicht halten"
+        },
+        {
+          "id": "grain",
+          "type": "grain",
+          "strength": 0.12,
+          "seed": "P05-07",
+          "intent": "Materialkorn"
+        }
+      ],
+      "caption": "Die Frage ist keine Frage.",
+      "transition": {
+        "to": "P05-08",
+        "change": "Schnitt auf den leeren Raum; der Höhepunkt bekommt Luft."
+      },
+      "not_needed": {
+        "dialogue": "Kein Dialog: Das Gesicht ist die Antwort.",
+        "sfx": "Kein SFX: Stille nach dem Satz."
+      },
+      "captionPos": "bottom"
+    },
+    {
+      "id": "P05-08",
+      "height": 720,
+      "purpose": "Ruhe nach dem Höhepunkt: Drei Becher, zwei Monitore, ein Stuhl. Die Werkstatt erzählt die Vorgeschichte ohne Figur.",
+      "rhythm": "rest",
+      "emotion": {
+        "from": "erkannt",
+        "to": "still",
+        "intensity": 0.38
+      },
+      "acting": {
+        "vannon": {
+          "pose": "off-frame",
+          "gesture": "keine",
+          "gaze": "nicht im Bild",
+          "movement": "keine"
+        },
+        "shinon": {
+          "presence": "terminal",
+          "pulse": "idle"
+        }
+      },
+      "camera": {
+        "distance": "wide",
+        "angle": "frontal",
+        "lens": "35mm",
+        "perspective": "Raum als Stillleben",
+        "focus": "Becher und Monitore"
+      },
+      "composition": {
+        "anchor": "Becher links, Terminal rechts",
+        "negativeSpace": "Mitte",
+        "eyeline": "keine",
+        "rule": "Die Requisiten tragen die Kontinuität"
+      },
+      "continuity": {
+        "time": "03:03",
+        "location": "Werkstatt",
+        "jacket": "nicht sichtbar",
+        "headphones": "nicht sichtbar",
+        "props": [
+          "zwei Monitore",
+          "drei Becher",
+          "Stuhl",
+          "Notiz ZIEL?"
+        ],
+        "state": "Vannon außerhalb des Bildes"
+      },
+      "assets": {
+        "background": "assets/chapter01/workshop-wide.jpg",
+        "characters": [],
+        "props": [
+          "zwei Monitore",
+          "drei Becher",
+          "Notiz ZIEL?"
+        ]
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "type": "image",
+          "src": "assets/chapter01/workshop-wide.jpg",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1.08,
+          "intent": "Werkstatt als Stillleben"
+        },
+        {
+          "id": "terminal",
+          "type": "terminal",
+          "rect": {
+            "x": 0.76,
+            "y": 0.1,
+            "w": 0.19,
+            "h": 0.15
+          },
+          "title": "IDLE",
+          "lines": [
+            "session: offen"
+          ],
+          "color": "#38bdf8",
+          "cursor": false,
+          "intent": "Terminal bleibt als stille Präsenz an",
+          "compact": true
+        },
+        {
+          "id": "glow",
+          "type": "glow",
+          "x": 0.5,
+          "y": 0.42,
+          "radius": 0.45,
+          "color": "#38bdf8",
+          "alpha": 0.12,
+          "intent": "Terminal bleibt an"
+        },
+        {
+          "id": "ziel-note",
+          "type": "prop",
+          "kind": "note",
+          "rect": {
+            "x": 0.12,
+            "y": 0.3,
+            "w": 0.16,
+            "h": 0.12
+          },
+          "rotate": -4,
+          "paper": "#f5c542",
+          "ink": "#1a160c",
+          "text": "ZIEL?",
+          "intent": "Requisite auf dem Monitor: die offene Frage als physischer Zettel"
+        },
+        {
+          "id": "rain",
+          "type": "rain",
+          "strength": 0.2,
+          "seed": "P05-08",
+          "intent": "Regen als Zeit"
+        },
+        {
+          "id": "vignette",
+          "type": "vignette",
+          "strength": 0.42,
+          "intent": "Stillleben rahmen"
+        },
+        {
+          "id": "grain",
+          "type": "grain",
+          "strength": 0.14,
+          "seed": "P05-08",
+          "intent": "Materialkorn"
+        }
+      ],
+      "caption": "Drei Becher. Zwei Monitore. Eine Antwort, die noch niemand ausgesprochen hat.",
+      "transition": {
+        "to": "P05-09",
+        "change": "Vannon stellt die Namensfrage; die Kamera geht über die Schulter."
+      },
+      "not_needed": {
+        "dialogue": "Kein Dialog: Das Stillleben ist die Pause.",
+        "sfx": "Kein SFX: Nur Regen."
+      }
+    },
+    {
+      "id": "P05-09",
+      "height": 920,
+      "purpose": "Interaktion und Übergabe: Vannon ist als Silhouette im Vordergrund, das Terminal trägt den Namen. Die Frage ist ein Angebot, keine Drohung.",
+      "rhythm": "interaction",
+      "emotion": {
+        "from": "still",
+        "to": "neugierig",
+        "intensity": 0.58
+      },
+      "acting": {
+        "vannon": {
+          "pose": "over-shoulder",
+          "gesture": "Hand bleibt auf dem Tisch",
+          "gaze": "Terminal",
+          "movement": "keine"
+        },
+        "shinon": {
+          "presence": "terminal",
+          "pulse": "listening"
+        }
+      },
+      "camera": {
+        "distance": "over-the-shoulder",
+        "angle": "leicht seitlich",
+        "lens": "50mm",
+        "perspective": "Schulter links, Terminal rechts",
+        "focus": "Terminal"
+      },
+      "composition": {
+        "anchor": "Silhouette links, Terminal rechts",
+        "negativeSpace": "dunkle Schulter",
+        "eyeline": "Vannon -> Terminal",
+        "rule": "Die Frage bleibt im Offenen"
+      },
+      "continuity": {
+        "time": "03:04",
+        "location": "Werkstatt",
+        "jacket": "braune Techwear, Silhouette",
+        "headphones": "um den Hals",
+        "props": [
+          "Terminal"
+        ],
+        "state": "Vannon sitzt"
+      },
+      "assets": {
+        "background": "assets/chapter01/workshop-vertical.jpg",
+        "characters": [
+          "assets/chapter01/v2/vannon-desk-silhouette.png"
+        ],
+        "props": [
+          "Terminal"
+        ]
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "type": "image",
+          "src": "assets/chapter01/workshop-vertical.jpg",
+          "focus": [
+            0.55,
+            0.4
+          ],
+          "zoom": 1.18,
+          "intent": "Raum als Tiefe"
+        },
+        {
+          "id": "silhouette-rim",
+          "type": "glow",
+          "x": 0.2,
+          "y": 0.35,
+          "radius": 0.3,
+          "color": "#38bdf8",
+          "alpha": 0.3,
+          "intent": "Rim-Licht trennt die Silhouette vom dunklen Raum"
+        },
+        {
+          "id": "vannon",
+          "type": "silhouette",
+          "src": "assets/chapter01/v2/vannon-desk-silhouette.png",
+          "rect": {
+            "x": -0.06,
+            "y": 0.22,
+            "w": 0.5,
+            "h": 0.7
+          },
+          "anchor": "bottom",
+          "opacity": 0.94,
+          "shadow": false,
+          "intent": "Vannon als Silhouette, nicht als zweites Gesicht",
+          "color": "#07131f"
+        },
+        {
+          "id": "terminal",
+          "type": "terminal",
+          "rect": {
+            "x": 0.38,
+            "y": 0.1,
+            "w": 0.56,
+            "h": 0.62
+          },
+          "title": "NAME / UNRESOLVED",
+          "big": "SHINON",
+          "sub": "Bezeichnung wird akzeptiert.",
+          "color": "#38bdf8",
+          "cursor": true,
+          "intent": "Der Name als sichtbare Antwort"
+        },
+        {
+          "id": "glow",
+          "type": "glow",
+          "x": 0.62,
+          "y": 0.45,
+          "radius": 0.4,
+          "color": "#38bdf8",
+          "alpha": 0.2,
+          "intent": "Terminallicht auf der Schulter"
+        },
+        {
+          "id": "camera-angle",
+          "type": "camera",
+          "angle": "leicht seitlich",
+          "mode": "side",
+          "side": "left",
+          "strength": 0.55,
+          "color": "#02070d",
+          "lineColor": "#38bdf8",
+          "vanishX": 0.56,
+          "vanishY": 0.4,
+          "foreground": true,
+          "intent": "Seitliche Kamera: linker Foreground-Rahmen vor der Silhouette"
+        },
+        {
+          "id": "vignette",
+          "type": "vignette",
+          "strength": 0.42,
+          "intent": "Fokus auf den Namen"
+        },
+        {
+          "id": "grain",
+          "type": "grain",
+          "strength": 0.14,
+          "seed": "P05-09",
+          "intent": "Materialkorn"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "vannon",
+          "text": "Und wie soll ich dich nennen?",
+          "side": "left"
+        }
+      ],
+      "transition": {
+        "to": "P05-10",
+        "change": "Schnitt auf die Tür; die Antwort bleibt als Nachhall."
+      },
+      "not_needed": {
+        "sfx": "Kein SFX: Der Cursor ist das Geräusch."
+      }
+    },
+    {
+      "id": "P05-10",
+      "height": 1180,
+      "purpose": "Übergang: Vannon verlässt die Werkstatt, das Terminal bleibt an. Die nächste Szene beginnt außerhalb, nicht mit einem neuen Erklärbild.",
+      "rhythm": "transition",
+      "emotion": {
+        "from": "neugierig",
+        "to": "wachsam",
+        "intensity": 0.5
+      },
+      "acting": {
+        "vannon": {
+          "pose": "standing, going",
+          "gesture": "eine Hand an der Tür",
+          "gaze": "zur Treppe",
+          "movement": "aus dem Raum"
+        },
+        "shinon": {
+          "presence": "off-frame terminal",
+          "pulse": "idle"
+        }
+      },
+      "camera": {
+        "distance": "medium wide",
+        "angle": "leicht tief",
+        "lens": "35mm",
+        "perspective": "Türrahmen als Übergang",
+        "focus": "Vannon und Treppe"
+      },
+      "composition": {
+        "anchor": "Vannon links, Treppe rechts",
+        "negativeSpace": "oberes Drittel",
+        "eyeline": "Vannon -> Treppe",
+        "rule": "Der Ausgang ist sichtbar, die Antwort nicht"
+      },
+      "continuity": {
+        "time": "03:05",
+        "location": "Werkstatt / Tür",
+        "jacket": "braune Techwear",
+        "headphones": "um den Hals",
+        "props": [
+          "Tür",
+          "Treppe"
+        ],
+        "state": "Vannon steht auf"
+      },
+      "assets": {
+        "background": "assets/chapter01/stairwell.jpg",
+        "characters": [
+          "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png"
+        ],
+        "props": [
+          "Tür"
+        ]
+      },
+      "sceneLabel": {
+        "id": "05",
+        "time": "03:05",
+        "location": "WERKSTATT / TÜR"
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "type": "image",
+          "src": "assets/chapter01/stairwell.jpg",
+          "focus": [
+            0.5,
+            0.48
+          ],
+          "zoom": 1.1,
+          "intent": "Treppenhaus als nächste Welt"
+        },
+        {
+          "id": "stair-wind",
+          "type": "effect",
+          "effect": "wind",
+          "seed": "P05-10",
+          "direction": "horizontal",
+          "count": 16,
+          "color": "#38bdf8",
+          "alpha": 0.12,
+          "width": 1.2,
+          "intent": "Windlinien im Treppenhaus als Richtung, nicht als Bildfilter"
+        },
+        {
+          "id": "vannon",
+          "type": "cutout",
+          "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+          "rect": {
+            "x": 0.01,
+            "y": 0.3,
+            "w": 0.42,
+            "h": 0.62
+          },
+          "anchor": "bottom",
+          "tint": "#38bdf8",
+          "tintAlpha": 0.08,
+          "opacity": 0.9,
+          "intent": "Vannon als Übergangsfigur"
+        },
+        {
+          "id": "door-light",
+          "type": "linear",
+          "x0": 0.8,
+          "y0": 0,
+          "x1": 0.2,
+          "y1": 1,
+          "stops": [
+            {
+              "at": 0,
+              "color": "#ff9d2e",
+              "alpha": 0.12
+            },
+            {
+              "at": 1,
+              "color": "#05080f",
+              "alpha": 0.56
+            }
+          ],
+          "intent": "Türlicht als Richtung"
+        },
+        {
+          "id": "glow",
+          "type": "glow",
+          "x": 0.18,
+          "y": 0.55,
+          "radius": 0.32,
+          "color": "#38bdf8",
+          "alpha": 0.12,
+          "intent": "Terminal leuchtet hinter ihm"
+        },
+        {
+          "id": "camera-angle",
+          "type": "camera",
+          "angle": "leicht tief",
+          "mode": "low",
+          "strength": 0.45,
+          "band": 0.12,
+          "color": "#02070d",
+          "lineColor": "#38bdf8",
+          "foreground": true,
+          "intent": "Leicht tiefe Kamera: Treppenkante als Vordergrund, Fluchtlinien nach oben"
+        },
+        {
+          "id": "vignette",
+          "type": "vignette",
+          "strength": 0.46,
+          "intent": "Übergang rahmen"
+        },
+        {
+          "id": "grain",
+          "type": "grain",
+          "strength": 0.15,
+          "seed": "P05-10",
+          "intent": "Materialkorn"
+        }
+      ],
+      "caption": "03:05. Der Name kommt später.",
+      "transition": {
+        "to": "P06-01",
+        "change": "Die Treppe übernimmt; die Werkstatt bleibt als Nachbild."
+      },
+      "not_needed": {
+        "dialogue": "Kein Dialog: Der Übergang ist eine Bewegung.",
+        "sfx": "Kein SFX: Die Tür fällt leise ins Schloss."
+      }
+    }
+  ]
+}
