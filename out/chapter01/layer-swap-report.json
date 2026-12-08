@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "group": "v1",
+  "tests": [
+    {
+      "name": "plate-swap",
+      "group": "v1",
+      "panel": "P01-01",
+      "afterPanel": "P08-04",
+      "layerId": "plate",
+      "beforeLayer": {
+        "type": "plate",
+        "src": "out/chapter01/pages/01-p01-01.jpg"
+      },
+      "afterLayer": {
+        "type": "plate",
+        "src": "out/chapter01/pages/47-p08-04.jpg"
+      },
+      "before": "out/chapter01/layer-swap/plate-swap-before.png",
+      "after": "out/chapter01/layer-swap/plate-swap-after.png",
+      "beforeReference": "out/chapter01/pages/01-p01-01.jpg",
+      "beforePixels": {
+        "differentPixels": 0,
+        "totalPixels": 1512000,
+        "ratio": 0,
+        "maxDelta": 0
+      },
+      "beforeMatchesReference": true,
+      "differentPixels": 1459588,
+      "totalPixels": 1512000,
+      "ratio": 0.9653359788359789,
+      "maxDelta": 251,
+      "passed": true
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0
+  }
+}

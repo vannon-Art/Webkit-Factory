@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "group": "v1",
+  "panelId": "P08-05",
+  "width": 1080,
+  "height": 1600,
+  "legacy": true,
+  "sourcePlate": "out/chapter01/pages/48-p08-05.jpg",
+  "direction": {
+    "legacy": true,
+    "scene": "08",
+    "time": "02:17 – 03:12",
+    "location": null,
+    "bakedOnly": true
+  },
+  "layers": [
+    {
+      "id": "plate",
+      "type": "plate",
+      "src": "out/chapter01/pages/48-p08-05.jpg",
+      "z": -1000,
+      "intent": "V1-Rasterbasis; keine semantische Figur/kein semantischer Hintergrund"
+    },
+    {
+      "id": "text-caption",
+      "type": "text",
+      "subtype": "caption",
+      "z": 1000,
+      "data": {
+        "text": "Sieben Zellen. Symmetrisch. Zwei bilden eine kurze Achse, fünf umgeben sie.",
+        "pos": "top"
+      },
+      "intent": "Caption als Text-Layer",
+      "render": false,
+      "bakedIntoPlate": true
+    },
+    {
+      "id": "text-dialogue",
+      "type": "text",
+      "subtype": "dialogue",
+      "z": 1001,
+      "lines": [
+        {
+          "speaker": "vannon",
+          "text": "Interessant.",
+          "side": "left"
+        },
+        {
+          "speaker": "shinon",
+          "text": "Das Muster ist nicht Teil des aktuellen Seed.",
+          "side": "right"
+        },
+        {
+          "speaker": "vannon",
+          "text": "Ich weiß.",
+          "side": "left"
+        },
+        {
+          "speaker": "shinon",
+          "text": "Es wurde auch nicht durch die zuletzt definierten Regeln erzeugt.",
+          "side": "right"
+        }
+      ],
+      "intent": "Sprechblasen als Text-Layer",
+      "render": false,
+      "bakedIntoPlate": true
+    },
+    {
+      "id": "overlay-seven",
+      "type": "overlay",
+      "subtype": "seven",
+      "z": 951,
+      "render": false,
+      "bakedIntoPlate": true,
+      "data": {
+        "seven": {
+          "cells": [
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        }
+      },
+      "intent": "V1-seven-Overlay; im Plate eingebrannt"
+    }
+  ]
+}

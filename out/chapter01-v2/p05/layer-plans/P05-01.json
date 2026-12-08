@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "group": "v2",
+  "legacy": false,
+  "scene": "P05-V2",
+  "panelId": "P05-01",
+  "width": 1080,
+  "height": 1180,
+  "direction": {
+    "emotion": {
+      "from": "erschöpft",
+      "to": "wach",
+      "intensity": 0.35
+    },
+    "acting": {
+      "vannon": {
+        "pose": "sit",
+        "gesture": "Hände auf dem Tisch",
+        "gaze": "Monitor",
+        "movement": "keine"
+      },
+      "shinon": {
+        "presence": "terminal",
+        "pulse": "idle"
+      }
+    },
+    "camera": {
+      "distance": "wide",
+      "angle": "leicht erhöht",
+      "lens": "24mm",
+      "perspective": "raumfüllend",
+      "focus": "Werkstatt"
+    },
+    "composition": {
+      "anchor": "Vannon im linken Drittel",
+      "negativeSpace": "rechte Monitorwand",
+      "eyeline": "Vannon -> Terminal",
+      "rule": "Vannon bleibt kleiner als der Raum"
+    },
+    "continuity": {
+      "time": "03:00",
+      "location": "Werkstatt",
+      "jacket": "braune Techwear",
+      "headphones": "um den Hals",
+      "props": [
+        "zwei Monitore",
+        "drei Becher",
+        "Terminal"
+      ],
+      "weather": "Regen draußen"
+    },
+    "assets": {
+      "background": "assets/chapter01/workshop-vertical.jpg",
+      "characters": [
+        "assets/chapter01/v2/vannon-desk-bust.png"
+      ],
+      "props": [
+        "Terminal"
+      ]
+    },
+    "cast": [
+      "assets/chapter01/v2/vannon-desk-bust.png"
+    ],
+    "transition": {
+      "to": "P05-02",
+      "change": "Schnitt von der Totale in die Interaktion; Shinon übernimmt den ersten Satz."
+    }
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "type": "image",
+      "src": "assets/chapter01/workshop-vertical.jpg",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "zoom": 1.04,
+      "intent": "Raum als Enge und Kontext"
+    },
+    {
+      "id": "camera-angle",
+      "type": "camera",
+      "angle": "leicht erhöht",
+      "mode": "high",
+      "strength": 0.55,
+      "color": "#02070d",
+      "lineColor": "#38bdf8",
+      "vanishY": 0.44,
+      "intent": "Erhöhte Kamera: Bodenfläche und Fluchtlinien liegen sichtbar unter der Figur"
+    },
+    {
+      "id": "vannon",
+      "type": "cutout",
+      "src": "assets/chapter01/v2/vannon-desk-bust.png",
+      "rect": {
+        "x": 0.02,
+        "y": 0.37,
+        "w": 0.33,
+        "h": 0.55
+      },
+      "anchor": "bottom",
+      "opacity": 0.98,
+      "tint": "#ff9d2e",
+      "tintAlpha": 0.04,
+      "intent": "Vannon als kleine Figur im Raum"
+    },
+    {
+      "id": "terminal-glow",
+      "type": "glow",
+      "x": 0.74,
+      "y": 0.5,
+      "radius": 0.42,
+      "color": "#38bdf8",
+      "alpha": 0.18,
+      "intent": "Terminal als zweite Präsenz"
+    },
+    {
+      "id": "rain",
+      "type": "rain",
+      "strength": 0.32,
+      "seed": "P05-01",
+      "intent": "Regen hinter dem Fenster, kein Effekt um seiner selbst willen"
+    },
+    {
+      "id": "vignette",
+      "type": "vignette",
+      "strength": 0.42,
+      "intent": "Fokus auf Vannon und Terminal"
+    },
+    {
+      "id": "grain",
+      "type": "grain",
+      "strength": 0.16,
+      "seed": "P05-01",
+      "intent": "Materialkorn"
+    },
+    {
+      "id": "text-scene-label",
+      "type": "text",
+      "subtype": "sceneLabel",
+      "z": 1000,
+      "data": {
+        "id": "05",
+        "time": "03:00",
+        "location": "WERKSTATT"
+      },
+      "intent": "Scene-Label als Text-Layer",
+      "render": true,
+      "bakedIntoPlate": false
+    },
+    {
+      "id": "text-caption",
+      "type": "text",
+      "subtype": "caption",
+      "z": 1001,
+      "data": {
+        "text": "03:00. Die Werkstatt ist zu klein für zwei.",
+        "pos": "top"
+      },
+      "intent": "Caption als Text-Layer",
+      "render": true,
+      "bakedIntoPlate": false
+    }
+  ]
+}

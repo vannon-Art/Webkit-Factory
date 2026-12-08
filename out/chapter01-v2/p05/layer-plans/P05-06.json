@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "group": "v2",
+  "legacy": false,
+  "scene": "P05-V2",
+  "panelId": "P05-06",
+  "width": 1080,
+  "height": 860,
+  "direction": {
+    "emotion": {
+      "from": "konzentriert",
+      "to": "skeptisch",
+      "intensity": 0.72
+    },
+    "acting": {
+      "vannon": {
+        "pose": "lean back",
+        "gesture": "Handflächen nach unten",
+        "gaze": "von unten zum Terminal",
+        "movement": "zurück"
+      },
+      "shinon": {
+        "presence": "terminal",
+        "pulse": "alert"
+      }
+    },
+    "camera": {
+      "distance": "medium close-up",
+      "angle": "Untersicht",
+      "lens": "28mm",
+      "perspective": "Terminal über Vannon",
+      "focus": "Vannons Gesicht"
+    },
+    "composition": {
+      "anchor": "Vannon rechts, Terminallicht links oben",
+      "negativeSpace": "obere linke Ecke",
+      "eyeline": "Vannon -> Terminal",
+      "rule": "Die Untersicht verschiebt die Macht"
+    },
+    "continuity": {
+      "time": "03:02",
+      "location": "Werkstatt",
+      "jacket": "braune Techwear",
+      "headphones": "um den Hals",
+      "props": [
+        "Terminal",
+        "Stuhl"
+      ],
+      "state": "Vannon zurückgelehnt"
+    },
+    "assets": {
+      "background": "assets/chapter01/workshop-wide.jpg",
+      "characters": [
+        "assets/chapter01/v2/vannon-desk-bust.png"
+      ],
+      "props": [
+        "Terminal"
+      ]
+    },
+    "cast": [
+      "assets/chapter01/v2/vannon-desk-bust.png"
+    ],
+    "transition": {
+      "to": "P05-07",
+      "change": "Schnitt auf die Augen; die Frage wird zum emotionalen Höhepunkt."
+    }
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "type": "image",
+      "src": "assets/chapter01/workshop-wide.jpg",
+      "focus": [
+        0.55,
+        0.5
+      ],
+      "zoom": 1.35,
+      "intent": "Werkstatt als dunkler Grund"
+    },
+    {
+      "id": "vannon",
+      "type": "cutout",
+      "src": "assets/chapter01/v2/vannon-desk-bust.png",
+      "rect": {
+        "x": 0.2,
+        "y": 0.2,
+        "w": 0.68,
+        "h": 0.76
+      },
+      "anchor": "bottom",
+      "mirror": true,
+      "rotate": 2,
+      "tint": "#ff3d5a",
+      "tintAlpha": 0.05,
+      "intent": "Vannon zurückgelehnt, gespiegelt für den Gegenwinkel"
+    },
+    {
+      "id": "alert",
+      "type": "glow",
+      "x": 0.38,
+      "y": 0.24,
+      "radius": 0.38,
+      "color": "#ff3d5a",
+      "alpha": 0.18,
+      "intent": "Warnlicht der Task-UI"
+    },
+    {
+      "id": "terminal",
+      "type": "terminal",
+      "rect": {
+        "x": 0.04,
+        "y": 0.04,
+        "w": 0.32,
+        "h": 0.26
+      },
+      "title": "ALERT",
+      "lines": [
+        "T-04: blocked"
+      ],
+      "color": "#ff3d5a",
+      "alert": true,
+      "cursor": false,
+      "intent": "Der blockierte Pfad bleibt im Bild"
+    },
+    {
+      "id": "camera-angle",
+      "type": "camera",
+      "angle": "Untersicht",
+      "mode": "low",
+      "strength": 1,
+      "band": 0.32,
+      "color": "#02070d",
+      "lineColor": "#38bdf8",
+      "foreground": true,
+      "intent": "Untersicht: Vordergrund-Tischkante unten, Fluchtlinien laufen über Vannon nach oben",
+      "pillar": true,
+      "pillarSide": "left",
+      "pillarWidth": 0.1,
+      "pillarTop": 0.52
+    },
+    {
+      "id": "vignette",
+      "type": "vignette",
+      "strength": 0.44,
+      "intent": "Druck von oben"
+    },
+    {
+      "id": "grain",
+      "type": "grain",
+      "strength": 0.16,
+      "seed": "P05-06",
+      "intent": "Materialkorn"
+    },
+    {
+      "id": "text-dialogue",
+      "type": "text",
+      "subtype": "dialogue",
+      "z": 1000,
+      "lines": [
+        {
+          "speaker": "shinon",
+          "text": "Das System besteht aus Komponenten, deren Ergebnisse geprüft werden müssen.",
+          "side": "left"
+        },
+        {
+          "speaker": "vannon",
+          "text": "Du willst also jemanden, der euch kontrolliert.",
+          "side": "right"
+        }
+      ],
+      "intent": "Sprechblasen als Text-Layer",
+      "render": true,
+      "bakedIntoPlate": false
+    }
+  ]
+}

@@ -12,6 +12,22 @@ const MMD = path.join(ROOT, 'chapter01/connections.mmd');
 
 const data = JSON.parse(fs.readFileSync(CHAPTER, 'utf8'));
 const panels = data.panels;
+const PLAN_DIR = path.join(ROOT, 'out/chapter01/layer-plans');
+const planById = new Map(
+  (fs.existsSync(PLAN_DIR) ? fs.readdirSync(PLAN_DIR).filter((f) => f.endsWith('.json')) : [])
+    .map((f) => JSON.parse(fs.readFileSync(path.join(PLAN_DIR, f), 'utf8')))
+    .map((p) => [p.panelId, p]),
+);
+const layerStats = (p) => {
+  const layers = planById.get(p.id)?.layers || [];
+  return {
+    layers: layers.length,
+    plate: layers.filter((l) => l.type === 'plate').length,
+    text: layers.filter((l) => l.type === 'text').length,
+    overlay: layers.filter((l) => l.type === 'overlay').length,
+    baked: layers.filter((l) => l.render === false).length,
+  };
+};
 const ids = new Set(panels.map((p) => p.id));
 const old = fs.existsSync(GRAPH) ? JSON.parse(fs.readFileSync(GRAPH, 'utf8')) : { nodes: [], edges: [], scenes: [] };
 
@@ -28,6 +44,13 @@ const nodes = panels.map((p) => {
     time: timeFor(p),
     kind: p.kind,
     location: locationFor(p),
+    layerPlan: planById.has(p.id) ? `out/chapter01/layer-plans/${p.id}.json` : null,
+    layers: (planById.get(p.id)?.layers || []).map((l) => ({ id: l.id, type: l.type, subtype: l.subtype || null, render: l.render !== false, bakedIntoPlate: Boolean(l.bakedIntoPlate), intent: l.intent })),
+    layerCount: layerStats(p).layers,
+    plateLayers: layerStats(p).plate,
+    textLayers: layerStats(p).text,
+    overlayLayers: layerStats(p).overlay,
+    bakedLayers: layerStats(p).baked,
   };
 });
 
@@ -64,7 +87,7 @@ const rels = (arr, relation) => arr.filter((e) => e.relation === relation).map((
 const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
 const compact = (v) => (v ? JSON.stringify(v) : '');
 const csvRows = [
-  ['panel_id', 'scene', 'time', 'location', 'kind', 'height', 'art', 'overlay', 'label', 'text', 'dialogue', 'terminal', 'game', 'ui', 'note', 'seven', 'causes', 'payoffs', 'status'],
+  ['panel_id', 'scene', 'time', 'location', 'kind', 'height', 'art', 'overlay', 'label', 'text', 'dialogue', 'terminal', 'game', 'ui', 'note', 'seven', 'layers', 'plate_layer', 'text_layers', 'overlay_layers', 'baked_layers', 'causes', 'payoffs', 'status'],
 ];
 for (const p of panels) {
   const out = outgoing(p.id), inc = incoming(p.id);
@@ -85,6 +108,11 @@ for (const p of panels) {
     compact(p.ui),
     compact(p.note),
     compact(p.seven),
+    layerStats(p).layers,
+    layerStats(p).plate,
+    layerStats(p).text,
+    layerStats(p).overlay,
+    layerStats(p).baked,
     [rels(out, 'causes'), rels(out, 'reveals'), rels(out, 'pays-off')].filter(Boolean).join('; '),
     [rels(inc, 'pays-off'), rels(inc, 'causes')].filter(Boolean).join('; '),
     'scripted',
@@ -112,6 +140,15 @@ const version = old.version || '1.0.0';
 const versionParts = version.split('.').map(Number);
 if (old.nodes?.length !== nodes.length || old.scenes?.length !== scenes.length) versionParts[1] += 1;
 versionParts[2] += 1;
+const layerCoverage = {
+  panels: panels.length,
+  plans: panels.filter((p) => planById.has(p.id)).length,
+  plateLayers: panels.reduce((n, p) => n + layerStats(p).plate, 0),
+  textLayers: panels.reduce((n, p) => n + layerStats(p).text, 0),
+  overlayLayers: panels.reduce((n, p) => n + layerStats(p).overlay, 0),
+  bakedLayers: panels.reduce((n, p) => n + layerStats(p).baked, 0),
+};
+fs.writeFileSync(path.join(ROOT, 'out/chapter01/coverage.md'), `# V1-Regie- und Layerabdeckung\n\nSzene: ${data.meta.chapter} · ${panels.length} Seiten\n\n| Kriterium | Wert |\n| --- | --- |\n| Layer-Pläne | ${layerCoverage.plans}/${layerCoverage.panels} |\n| plate-Layer | ${layerCoverage.plateLayers} |\n| Text-Layer (baked) | ${layerCoverage.textLayers} |\n| Overlay-Layer (baked) | ${layerCoverage.overlayLayers} |\n| gebackene Layer | ${layerCoverage.bakedLayers} |\n\n## Ehrliche Grenze\n\nDie V1-Seiten sind flache Raster. Der \`plate\`-Layer ist die Rasterbasis, keine semantische Figur und kein semantischer Hintergrund. Text- und Overlay-Layer sind aus \`chapter.json\` abgeleitet, liegen aber bereits im Raster; sie sind als \`render: false\` / \`bakedIntoPlate: true\` markiert und werden nicht doppelt gezeichnet.\n`);
 const graph = {
   ...old,
   version: versionParts.join('.'),
@@ -140,6 +177,7 @@ const graph = {
   nodes,
   edges,
   scenes,
+  layerCoverage,
 };
 fs.writeFileSync(GRAPH, JSON.stringify(graph, null, 2) + '\n');
 

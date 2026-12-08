@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "group": "v1",
+  "panelId": "P05-03",
+  "width": 1080,
+  "height": 850,
+  "legacy": true,
+  "sourcePlate": "out/chapter01/pages/27-p05-03.jpg",
+  "direction": {
+    "legacy": true,
+    "scene": "05",
+    "time": "02:17 – 03:12",
+    "location": null,
+    "bakedOnly": true
+  },
+  "layers": [
+    {
+      "id": "plate",
+      "type": "plate",
+      "src": "out/chapter01/pages/27-p05-03.jpg",
+      "z": -1000,
+      "intent": "V1-Rasterbasis; keine semantische Figur/kein semantischer Hintergrund"
+    },
+    {
+      "id": "text-dialogue",
+      "type": "text",
+      "subtype": "dialogue",
+      "z": 1000,
+      "lines": [
+        {
+          "speaker": "shinon",
+          "text": "Ich benötige eine Eingrenzung.",
+          "side": "left"
+        },
+        {
+          "speaker": "vannon",
+          "text": "Du bist seit drei Sekunden da und schon anstrengend.",
+          "side": "right"
+        }
+      ],
+      "intent": "Sprechblasen als Text-Layer",
+      "render": false,
+      "bakedIntoPlate": true
+    }
+  ]
+}

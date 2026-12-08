@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "renderer": "2.1.0",
+  "sceneHash": "b44bb27bed2fce9f35e8df91522149cdbc62482bdbd3ccc7e3b5c2a161289c28",
+  "panels": {
+    "P00-01": {
+      "hash": "38e128176815a1fccc85bc1fb74389024244cee5499b46b0c638a91703a2c331",
+      "file": "pages/00-p00-01.jpg",
+      "height": 1180,
+      "index": 1,
+      "renderedAt": "2026-12-08T11:51:37.095Z",
+      "renderer": "2.1.0"
+    },
+    "P00-02": {
+      "hash": "9cffec687019e5ba810a0216a054cc1a50af192a545e99b6b911da8bb1020ccb",
+      "file": "pages/01-p00-02.jpg",
+      "height": 900,
+      "index": 2,
+      "renderedAt": "2026-12-08T11:51:37.619Z",
+      "renderer": "2.1.0"
+    },
+    "P00-03": {
+      "hash": "dada919d5b267c15bf088cfb287b73068c2d3298556fccb118413db5cb66cec2",
+      "file": "pages/02-p00-03.jpg",
+      "height": 920,
+      "index": 3,
+      "renderedAt": "2026-12-08T11:51:38.107Z",
+      "renderer": "2.1.0"
+    },
+    "P00-04": {
+      "hash": "73cc979b328ec2ee157aff9f3c4c42e37aa98f5421f7b3389e28caf72593bb20",
+      "file": "pages/03-p00-04.jpg",
+      "height": 880,
+      "index": 4,
+      "renderedAt": "2026-12-08T11:51:38.590Z",
+      "renderer": "2.1.0"
+    },
+    "P00-05": {
+      "hash": "fe037871c79feb593715510ab461a6b7436cfb255849e61d89d101f6983b6f6a",
+      "file": "pages/04-p00-05.jpg",
+      "height": 960,
+      "index": 5,
+      "renderedAt": "2026-12-08T11:51:39.140Z",
+      "renderer": "2.1.0"
+    },
+    "P00-06": {
+      "hash": "d9dc887c5edaa4bb41cfdc29363201ff32acff8de87314e43deee134511f8be1",
+      "file": "pages/05-p00-06.jpg",
+      "height": 880,
+      "index": 6,
+      "renderedAt": "2026-12-08T11:51:39.569Z",
+      "renderer": "2.1.0"
+    },
+    "P00-07": {
+      "hash": "73c60586cedd188c663e4845be418c6ce3504b80e82fea8b14c58f08388d3480",
+      "file": "pages/06-p00-07.jpg",
+      "height": 820,
+      "index": 7,
+      "renderedAt": "2026-12-08T11:51:40.043Z",
+      "renderer": "2.1.0"
+    },
+    "P00-08": {
+      "hash": "fff355395f787bc6b27e17a5116cf4119d7476474340f264f2cafeb02b027020",
+      "file": "pages/07-p00-08.jpg",
+      "height": 760,
+      "index": 8,
+      "renderedAt": "2026-12-08T11:51:40.466Z",
+      "renderer": "2.1.0"
+    },
+    "P00-09": {
+      "hash": "9b62b77772c2cacf26a14843590dd0b459108dec33c46e1a5066fffb06d6afb0",
+      "file": "pages/08-p00-09.jpg",
+      "height": 1080,
+      "index": 9,
+      "renderedAt": "2026-12-08T11:51:41.067Z",
+      "renderer": "2.1.0"
+    },
+    "P00-10": {
+      "hash": "78e32d268342c734bb1548bb4996888af00585d0c00a75ff3115bdab130b4579",
+      "file": "pages/09-p00-10.jpg",
+      "height": 1080,
+      "index": 10,
+      "renderedAt": "2026-12-08T11:51:41.698Z",
+      "renderer": "2.1.0"
+    }
+  }
+}

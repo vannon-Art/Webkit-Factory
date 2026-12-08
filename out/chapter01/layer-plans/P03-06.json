@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "group": "v1",
+  "panelId": "P03-06",
+  "width": 1080,
+  "height": 1200,
+  "legacy": true,
+  "sourcePlate": "out/chapter01/pages/16-p03-06.jpg",
+  "direction": {
+    "legacy": true,
+    "scene": "03",
+    "time": "02:17 – 03:12",
+    "location": null,
+    "bakedOnly": true
+  },
+  "layers": [
+    {
+      "id": "plate",
+      "type": "plate",
+      "src": "out/chapter01/pages/16-p03-06.jpg",
+      "z": -1000,
+      "intent": "V1-Rasterbasis; keine semantische Figur/kein semantischer Hintergrund"
+    },
+    {
+      "id": "text-caption",
+      "type": "text",
+      "subtype": "caption",
+      "z": 1000,
+      "data": {
+        "text": "Nach zwanzig Minuten. Nach vierzig Minuten. Nach fünfundfünfzig Minuten.",
+        "pos": "top"
+      },
+      "intent": "Caption als Text-Layer",
+      "render": false,
+      "bakedIntoPlate": true
+    },
+    {
+      "id": "overlay-game",
+      "type": "overlay",
+      "subtype": "game",
+      "z": 951,
+      "render": false,
+      "bakedIntoPlate": true,
+      "data": {
+        "game": {
+          "steps": [
+            20,
+            40,
+            55
+          ],
+          "seed": "glider"
+        }
+      },
+      "intent": "V1-game-Overlay; im Plate eingebrannt"
+    }
+  ]
+}

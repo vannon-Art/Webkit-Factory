@@ -1,0 +1,540 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-08T19:10:34.997Z",
+  "source": "current on-disk code/data; one orchestrated run; derived evidence deleted first",
+  "commands": [
+    {
+      "label": "v1-layer-plans",
+      "command": "node chapter01/v2/build-v1-layers.mjs",
+      "status": 0,
+      "signal": null,
+      "ms": 74,
+      "log": "out/final-proof/logs/1-v1-layer-plans.log",
+      "tail": [
+        "V1 layer plans: 53 pages, 53 plate, 74 text, 47 overlay, 121 baked"
+      ]
+    },
+    {
+      "label": "v1-recompose",
+      "command": "node chapter01/v2/recompose-v1.mjs",
+      "status": 0,
+      "signal": null,
+      "ms": 17181,
+      "log": "out/final-proof/logs/2-v1-recompose.log",
+      "tail": [
+        "PIXEL-SAME P08-05 1080x1600 layers=4",
+        "PIXEL-SAME P08-06 1080x850 layers=3",
+        "PIXEL-SAME P08-07 1080x1800 layers=3",
+        "PIXEL-SAME P08-08 1080x1400 layers=3",
+        "PIXEL-SAME P08-09 1080x1200 layers=3",
+        "V1 recompose: 53/53 pixel-identical, differingPixels=0"
+      ]
+    },
+    {
+      "label": "v1-plate-swap",
+      "command": "node chapter01/v2/layer-swap-v1.mjs",
+      "status": 0,
+      "signal": null,
+      "ms": 1003,
+      "log": "out/final-proof/logs/3-v1-plate-swap.log",
+      "tail": [
+        "PASS plate-swap: P01-01 -> P08-04 pixels=1459588/1512000 (96.53%) beforeMatches=true",
+        "V1 layer swap: 1/1 passed"
+      ]
+    },
+    {
+      "label": "v2-intro-recompose",
+      "command": "node chapter01/v2/recompose.mjs --contract chapter01/v2/scene-intro.json --out out/chapter01-v2/intro",
+      "status": 0,
+      "signal": null,
+      "ms": 5249,
+      "log": "out/final-proof/logs/4-v2-intro-recompose.log",
+      "tail": [
+        "SAME P00-06 layers=9 text=1 out/chapter01-v2/intro/recompose/pages/05-p00-06.jpg == out/chapter01-v2/intro/pages/05-p00-06.jpg",
+        "SAME P00-07 layers=8 text=1 out/chapter01-v2/intro/recompose/pages/06-p00-07.jpg == out/chapter01-v2/intro/pages/06-p00-07.jpg",
+        "SAME P00-08 layers=10 text=1 out/chapter01-v2/intro/recompose/pages/07-p00-08.jpg == out/chapter01-v2/intro/pages/07-p00-08.jpg",
+        "SAME P00-09 layers=8 text=2 out/chapter01-v2/intro/recompose/pages/08-p00-09.jpg == out/chapter01-v2/intro/pages/08-p00-09.jpg",
+        "SAME P00-10 layers=8 text=0 out/chapter01-v2/intro/recompose/pages/09-p00-10.jpg == out/chapter01-v2/intro/pages/09-p00-10.jpg",
+        "recompose: 10/10 byte-identical"
+      ]
+    },
+    {
+      "label": "v2-intro-swap",
+      "command": "node chapter01/v2/layer-swap-tests.mjs --contract chapter01/v2/scene-intro.json --out out/chapter01-v2/intro",
+      "status": 0,
+      "signal": null,
+      "ms": 2005,
+      "log": "out/final-proof/logs/5-v2-intro-swap.log",
+      "tail": [
+        "PASS expression-swap: P00-07/vannon changed=true pixels=456568/885600 (51.55%) beforeMatchesPage=true",
+        "PASS background-swap: P00-04/bg changed=true pixels=315508/950400 (33.20%) beforeMatchesPage=true",
+        "layer swap: 2/2 passed"
+      ]
+    },
+    {
+      "label": "v2-p05-recompose",
+      "command": "node chapter01/v2/recompose.mjs --contract chapter01/v2/scene-p05.json --out out/chapter01-v2/p05",
+      "status": 0,
+      "signal": null,
+      "ms": 4956,
+      "log": "out/final-proof/logs/6-v2-p05-recompose.log",
+      "tail": [
+        "SAME P05-06 layers=8 text=1 out/chapter01-v2/p05/recompose/pages/05-p05-06.jpg == out/chapter01-v2/p05/pages/05-p05-06.jpg",
+        "SAME P05-07 layers=8 text=1 out/chapter01-v2/p05/recompose/pages/06-p05-07.jpg == out/chapter01-v2/p05/pages/06-p05-07.jpg",
+        "SAME P05-08 layers=8 text=1 out/chapter01-v2/p05/recompose/pages/07-p05-08.jpg == out/chapter01-v2/p05/pages/07-p05-08.jpg",
+        "SAME P05-09 layers=9 text=1 out/chapter01-v2/p05/recompose/pages/08-p05-09.jpg == out/chapter01-v2/p05/pages/08-p05-09.jpg",
+        "SAME P05-10 layers=9 text=2 out/chapter01-v2/p05/recompose/pages/09-p05-10.jpg == out/chapter01-v2/p05/pages/09-p05-10.jpg",
+        "recompose: 10/10 byte-identical"
+      ]
+    },
+    {
+      "label": "all-recompose",
+      "command": "node chapter01/v2/recompose-all.mjs",
+      "status": 0,
+      "signal": null,
+      "ms": 26566,
+      "log": "out/final-proof/logs/7-all-recompose.log",
+      "tail": [
+        "v1: 53/53 passed (bytes=0, pixels=53)",
+        "v2-intro: 10/10 passed (bytes=10, pixels=0)",
+        "v2-p05: 10/10 passed (bytes=10, pixels=0)",
+        "ALL: 73/73 (V1 53, V2 20)"
+      ]
+    },
+    {
+      "label": "v2-intro-layer-qa",
+      "command": "node chapter01/v2/layer-qa.mjs --contract chapter01/v2/scene-intro.json --out out/chapter01-v2/intro",
+      "status": 0,
+      "signal": null,
+      "ms": 35,
+      "log": "out/final-proof/logs/8-v2-intro-layer-qa.log",
+      "tail": [
+        "PASS recompose-identical: 10/10 byte-identisch",
+        "PASS recompose-hashes: jedes Panel SHA-256-gleich",
+        "PASS swap-visible: 2/2 sichtbar, Pixelquote expression-swap=51.6%, background-swap=33.2%",
+        "PASS no-panel-id-special-cases: keine Panel-ID-/P00-/P05-Sonderfälle im Composer",
+        "PASS regie-fields-present: 10/10 Panels mit Emotion/Acting/Kamera/Komposition",
+        "layer QA: 13/13 passed, 0 failed"
+      ]
+    },
+    {
+      "label": "v2-intro-storyboard",
+      "command": "node chapter01/v2/build-storyboard.mjs --contract chapter01/v2/scene-intro.json --out out/chapter01-v2/intro",
+      "status": 0,
+      "signal": null,
+      "ms": 49,
+      "log": "out/final-proof/logs/9-v2-intro-storyboard.log",
+      "tail": [
+        "storyboard: out/chapter01-v2/intro/storyboard.csv",
+        "mermaid: out/chapter01-v2/intro/connections.mmd",
+        "graph: out/chapter01-v2/intro/graph.json",
+        "coverage: out/chapter01-v2/intro/coverage.md",
+        "panels=10 variants=10 warnings=0"
+      ]
+    },
+    {
+      "label": "v2-p05-layer-qa",
+      "command": "node chapter01/v2/layer-qa.mjs --contract chapter01/v2/scene-p05.json --out out/chapter01-v2/p05",
+      "status": 0,
+      "signal": null,
+      "ms": 37,
+      "log": "out/final-proof/logs/10-v2-p05-layer-qa.log",
+      "tail": [
+        "PASS recompose-identical: 10/10 byte-identisch",
+        "PASS recompose-hashes: jedes Panel SHA-256-gleich",
+        "PASS swap-visible: kein Swap-Report für diese Szene (Swap wird in Intro geführt)",
+        "PASS no-panel-id-special-cases: keine Panel-ID-/P00-/P05-Sonderfälle im Composer",
+        "PASS regie-fields-present: 10/10 Panels mit Emotion/Acting/Kamera/Komposition",
+        "layer QA: 13/13 passed, 0 failed"
+      ]
+    },
+    {
+      "label": "v2-p05-storyboard",
+      "command": "node chapter01/v2/build-storyboard.mjs --contract chapter01/v2/scene-p05.json --out out/chapter01-v2/p05",
+      "status": 0,
+      "signal": null,
+      "ms": 46,
+      "log": "out/final-proof/logs/11-v2-p05-storyboard.log",
+      "tail": [
+        "storyboard: out/chapter01-v2/p05/storyboard.csv",
+        "mermaid: out/chapter01-v2/p05/connections.mmd",
+        "graph: out/chapter01-v2/p05/graph.json",
+        "coverage: out/chapter01-v2/p05/coverage.md",
+        "panels=10 variants=10 warnings=0"
+      ]
+    },
+    {
+      "label": "v2-intro-storyboard-canonical",
+      "command": "node chapter01/v2/build-storyboard.mjs --contract chapter01/v2/scene-intro.json --out chapter01/v2/intro",
+      "status": 0,
+      "signal": null,
+      "ms": 45,
+      "log": "out/final-proof/logs/12-v2-intro-storyboard-canonical.log",
+      "tail": [
+        "storyboard: chapter01/v2/intro/storyboard.csv",
+        "mermaid: chapter01/v2/intro/connections.mmd",
+        "graph: chapter01/v2/intro/graph.json",
+        "coverage: chapter01/v2/intro/coverage.md",
+        "panels=10 variants=10 warnings=0"
+      ]
+    },
+    {
+      "label": "v2-p05-storyboard-canonical",
+      "command": "node chapter01/v2/build-storyboard.mjs --contract chapter01/v2/scene-p05.json --out chapter01/v2",
+      "status": 0,
+      "signal": null,
+      "ms": 46,
+      "log": "out/final-proof/logs/13-v2-p05-storyboard-canonical.log",
+      "tail": [
+        "storyboard: chapter01/v2/storyboard.csv",
+        "mermaid: chapter01/v2/connections.mmd",
+        "graph: chapter01/v2/graph.json",
+        "coverage: chapter01/v2/coverage.md",
+        "panels=10 variants=10 warnings=0"
+      ]
+    },
+    {
+      "label": "v1-graph",
+      "command": "node chapter01/build-graph.mjs",
+      "status": 0,
+      "signal": null,
+      "ms": 40,
+      "log": "out/final-proof/logs/14-v1-graph.log",
+      "tail": [
+        "graph 1.0.7: 53 nodes, 64 edges, 9 scenes",
+        "csv -> chapter01/storyboard.csv",
+        "mmd -> chapter01/connections.mmd",
+        "json -> chapter01/graph.json"
+      ]
+    },
+    {
+      "label": "v1-layer-qa",
+      "command": "node chapter01/v2/layer-qa-v1.mjs",
+      "status": 0,
+      "signal": null,
+      "ms": 46,
+      "log": "out/final-proof/logs/15-v1-layer-qa.log",
+      "tail": [
+        "PASS recompose-report: out/chapter01/recompose-report.json",
+        "PASS recompose-pixel-identical: 53/53 pixelgleich, diff=0",
+        "PASS plate-swap-visible: 1/1 sichtbar, 96.53%",
+        "PASS no-panel-id-special-cases: keine Panel-ID-/P00-/P05-Sonderfälle im Composer",
+        "PASS assets-unchanged: 156 Dateien, hash=74a3274ad841d431…",
+        "V1 layer QA: 13/13 passed, 0 failed"
+      ]
+    },
+    {
+      "label": "v2-repair-tests",
+      "command": "node chapter01/v2/repair-tests.mjs",
+      "status": 0,
+      "signal": null,
+      "ms": 1984,
+      "log": "out/final-proof/logs/16-v2-repair-tests.log",
+      "tail": [
+        "PASS dialogue-only: rendered=P05-02 changedPages=01-p05-02.jpg semanticExtra=-",
+        "PASS position-only: rendered=P05-06 changedPages=05-p05-06.jpg semanticExtra=-",
+        "PASS emotion-pose-swap: rendered=P05-07 changedPages=06-p05-07.jpg semanticExtra=-",
+        "repair summary: 3/3 passed"
+      ]
+    },
+    {
+      "label": "v2-p05-qa",
+      "command": "node chapter01/v2/qa.mjs --contract chapter01/v2/scene-p05.json --out out/chapter01-v2/p05",
+      "status": 0,
+      "signal": null,
+      "ms": 614,
+      "log": "out/final-proof/logs/17-v2-p05-qa.log",
+      "tail": [
+        "35/35 Checks bestanden; 8 Reparaturen abgeschlossen, 0 Watch.",
+        "QA PASS"
+      ]
+    },
+    {
+      "label": "v2-intro-qa",
+      "command": "node chapter01/v2/qa-intro.mjs --contract chapter01/v2/scene-intro.json --out out/chapter01-v2/intro",
+      "status": 0,
+      "signal": null,
+      "ms": 688,
+      "log": "out/final-proof/logs/18-v2-intro-qa.log",
+      "tail": [
+        "47/47 Checks bestanden; 4/4 Cast-Mitglieder sichtbar; 0 offene Cast-Lücken.",
+        "INTRO QA PASS"
+      ]
+    },
+    {
+      "label": "v2-cast-negative",
+      "command": "node chapter01/v2/cast-coupling-tests.mjs",
+      "status": 0,
+      "signal": null,
+      "ms": 35,
+      "log": "out/final-proof/logs/19-v2-cast-negative.log",
+      "tail": [
+        "PASS base-has-all-four: present=vannon, shinon, lhytaria, lillith missing=keine",
+        "PASS negative-missing-lillith-fails: ohne Lillith-Layer: missing=lillith",
+        "cast summary: 2/2 passed"
+      ]
+    }
+  ],
+  "plans": {
+    "v1": {
+      "plans": 53,
+      "layers": 174,
+      "types": {
+        "plate": 53,
+        "text": 74,
+        "overlay": 47
+      },
+      "plateLayers": 53,
+      "textLayers": 74,
+      "overlayLayers": 47,
+      "bakedLayers": 121
+    },
+    "v2": [
+      {
+        "group": "intro",
+        "plans": 10,
+        "layers": 97,
+        "types": {
+          "image": 10,
+          "camera": 5,
+          "cutout": 14,
+          "terminal": 8,
+          "glow": 15,
+          "rain": 4,
+          "vignette": 10,
+          "grain": 10,
+          "text": 12,
+          "scanlines": 4,
+          "silhouette": 1,
+          "linear": 4
+        },
+        "plateLayers": 0,
+        "textLayers": 12,
+        "overlayLayers": 0,
+        "bakedLayers": 0
+      },
+      {
+        "group": "p05",
+        "plans": 10,
+        "layers": 80,
+        "types": {
+          "image": 10,
+          "camera": 5,
+          "cutout": 7,
+          "glow": 9,
+          "rain": 3,
+          "vignette": 10,
+          "grain": 10,
+          "text": 11,
+          "terminal": 6,
+          "linear": 3,
+          "scanlines": 3,
+          "diagram": 1,
+          "prop": 1,
+          "silhouette": 1
+        },
+        "plateLayers": 0,
+        "textLayers": 11,
+        "overlayLayers": 0,
+        "bakedLayers": 0
+      }
+    ],
+    "total": 73
+  },
+  "recompose": {
+    "all": {
+      "total": 73,
+      "v1": 53,
+      "v2": 20,
+      "passed": 73,
+      "failed": 0
+    },
+    "v1": {
+      "total": 53,
+      "pixelEqual": 53,
+      "different": 0,
+      "differentPixels": 0
+    },
+    "v2": {
+      "intro": {
+        "total": 10,
+        "identical": 10,
+        "different": 0
+      },
+      "p05": {
+        "total": 10,
+        "identical": 10,
+        "different": 0
+      }
+    }
+  },
+  "swaps": {
+    "v1": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "v2": {
+      "intro": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0
+      }
+    }
+  },
+  "qa": {
+    "v1": {
+      "total": 13,
+      "passed": 13,
+      "failed": 0
+    },
+    "v2": {
+      "intro": {
+        "total": 13,
+        "passed": 13,
+        "failed": 0
+      },
+      "p05": {
+        "total": 13,
+        "passed": 13,
+        "failed": 0
+      }
+    },
+    "intro": "47/47 Checks bestanden; 4/4 Cast-Mitglieder sichtbar; 0 offene Cast-Lücken.",
+    "p05": "35/35 Checks bestanden; 8 Reparaturen abgeschlossen, 0 Watch.",
+    "repair": {
+      "passed": 3,
+      "failed": 0,
+      "total": 3
+    },
+    "cast": {
+      "passed": 2,
+      "failed": 0,
+      "total": 2
+    }
+  },
+  "composerInspection": {
+    "path": "chapter01/v2/composer.mjs",
+    "patterns": [
+      "panelId",
+      "p00",
+      "p05",
+      "v1Branch",
+      "kindBranch"
+    ],
+    "matches": {
+      "panelId": [],
+      "p00": [],
+      "p05": [],
+      "v1Branch": [],
+      "kindBranch": []
+    }
+  },
+  "layers": {
+    "v1": {
+      "plans": 53,
+      "layers": 174,
+      "types": {
+        "plate": 53,
+        "text": 74,
+        "overlay": 47
+      },
+      "plateLayers": 53,
+      "textLayers": 74,
+      "overlayLayers": 47,
+      "bakedLayers": 121
+    },
+    "v2": [
+      {
+        "group": "intro",
+        "plans": 10,
+        "layers": 97,
+        "types": {
+          "image": 10,
+          "camera": 5,
+          "cutout": 14,
+          "terminal": 8,
+          "glow": 15,
+          "rain": 4,
+          "vignette": 10,
+          "grain": 10,
+          "text": 12,
+          "scanlines": 4,
+          "silhouette": 1,
+          "linear": 4
+        },
+        "plateLayers": 0,
+        "textLayers": 12,
+        "overlayLayers": 0,
+        "bakedLayers": 0
+      },
+      {
+        "group": "p05",
+        "plans": 10,
+        "layers": 80,
+        "types": {
+          "image": 10,
+          "camera": 5,
+          "cutout": 7,
+          "glow": 9,
+          "rain": 3,
+          "vignette": 10,
+          "grain": 10,
+          "text": 11,
+          "terminal": 6,
+          "linear": 3,
+          "scanlines": 3,
+          "diagram": 1,
+          "prop": 1,
+          "silhouette": 1
+        },
+        "plateLayers": 0,
+        "textLayers": 11,
+        "overlayLayers": 0,
+        "bakedLayers": 0
+      }
+    ]
+  },
+  "assets": {
+    "before": {
+      "count": 156,
+      "hash": "74a3274ad841d431005d18d778144f87391959b4d8cd75f2b036be3c02c379bd"
+    },
+    "after": {
+      "count": 156,
+      "hash": "74a3274ad841d431005d18d778144f87391959b4d8cd75f2b036be3c02c379bd"
+    },
+    "unchanged": true
+  },
+  "coverage": {
+    "v1": {
+      "panels": 53,
+      "plans": 53,
+      "plateLayers": 53,
+      "textLayers": 74,
+      "overlayLayers": 47,
+      "bakedLayers": 121
+    },
+    "v2": [
+      "intro",
+      "p05"
+    ]
+  },
+  "checks": {
+    "composerNoSpecialBranches": true,
+    "v1Plans53": true,
+    "v1ExactlyOnePlateEach": true,
+    "v1BakedTextOverlayIndependent": true,
+    "v2Plans20": true,
+    "all73": true,
+    "v1Pixel53": true,
+    "v2Hash20": true,
+    "swaps": true,
+    "assetsUnchanged": true,
+    "qaGreen": true,
+    "v1Coverage": true,
+    "v2Coverage": true
+  },
+  "failed": [],
+  "status": "PASS"
+}

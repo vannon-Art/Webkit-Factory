@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "group": "v2",
+  "legacy": false,
+  "scene": "P05-V2",
+  "panelId": "P05-09",
+  "width": 1080,
+  "height": 920,
+  "direction": {
+    "emotion": {
+      "from": "still",
+      "to": "neugierig",
+      "intensity": 0.58
+    },
+    "acting": {
+      "vannon": {
+        "pose": "over-shoulder",
+        "gesture": "Hand bleibt auf dem Tisch",
+        "gaze": "Terminal",
+        "movement": "keine"
+      },
+      "shinon": {
+        "presence": "terminal",
+        "pulse": "listening"
+      }
+    },
+    "camera": {
+      "distance": "over-the-shoulder",
+      "angle": "leicht seitlich",
+      "lens": "50mm",
+      "perspective": "Schulter links, Terminal rechts",
+      "focus": "Terminal"
+    },
+    "composition": {
+      "anchor": "Silhouette links, Terminal rechts",
+      "negativeSpace": "dunkle Schulter",
+      "eyeline": "Vannon -> Terminal",
+      "rule": "Die Frage bleibt im Offenen"
+    },
+    "continuity": {
+      "time": "03:04",
+      "location": "Werkstatt",
+      "jacket": "braune Techwear, Silhouette",
+      "headphones": "um den Hals",
+      "props": [
+        "Terminal"
+      ],
+      "state": "Vannon sitzt"
+    },
+    "assets": {
+      "background": "assets/chapter01/workshop-vertical.jpg",
+      "characters": [
+        "assets/chapter01/v2/vannon-desk-silhouette.png"
+      ],
+      "props": [
+        "Terminal"
+      ]
+    },
+    "cast": [
+      "assets/chapter01/v2/vannon-desk-silhouette.png"
+    ],
+    "transition": {
+      "to": "P05-10",
+      "change": "Schnitt auf die Tür; die Antwort bleibt als Nachhall."
+    }
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "type": "image",
+      "src": "assets/chapter01/workshop-vertical.jpg",
+      "focus": [
+        0.55,
+        0.4
+      ],
+      "zoom": 1.18,
+      "intent": "Raum als Tiefe"
+    },
+    {
+      "id": "silhouette-rim",
+      "type": "glow",
+      "x": 0.2,
+      "y": 0.35,
+      "radius": 0.3,
+      "color": "#38bdf8",
+      "alpha": 0.3,
+      "intent": "Rim-Licht trennt die Silhouette vom dunklen Raum"
+    },
+    {
+      "id": "vannon",
+      "type": "silhouette",
+      "src": "assets/chapter01/v2/vannon-desk-silhouette.png",
+      "rect": {
+        "x": -0.06,
+        "y": 0.22,
+        "w": 0.5,
+        "h": 0.7
+      },
+      "anchor": "bottom",
+      "opacity": 0.94,
+      "shadow": false,
+      "intent": "Vannon als Silhouette, nicht als zweites Gesicht",
+      "color": "#07131f"
+    },
+    {
+      "id": "terminal",
+      "type": "terminal",
+      "rect": {
+        "x": 0.38,
+        "y": 0.1,
+        "w": 0.56,
+        "h": 0.62
+      },
+      "title": "NAME / UNRESOLVED",
+      "big": "SHINON",
+      "sub": "Bezeichnung wird akzeptiert.",
+      "color": "#38bdf8",
+      "cursor": true,
+      "intent": "Der Name als sichtbare Antwort"
+    },
+    {
+      "id": "glow",
+      "type": "glow",
+      "x": 0.62,
+      "y": 0.45,
+      "radius": 0.4,
+      "color": "#38bdf8",
+      "alpha": 0.2,
+      "intent": "Terminallicht auf der Schulter"
+    },
+    {
+      "id": "camera-angle",
+      "type": "camera",
+      "angle": "leicht seitlich",
+      "mode": "side",
+      "side": "left",
+      "strength": 0.55,
+      "color": "#02070d",
+      "lineColor": "#38bdf8",
+      "vanishX": 0.56,
+      "vanishY": 0.4,
+      "foreground": true,
+      "intent": "Seitliche Kamera: linker Foreground-Rahmen vor der Silhouette"
+    },
+    {
+      "id": "vignette",
+      "type": "vignette",
+      "strength": 0.42,
+      "intent": "Fokus auf den Namen"
+    },
+    {
+      "id": "grain",
+      "type": "grain",
+      "strength": 0.14,
+      "seed": "P05-09",
+      "intent": "Materialkorn"
+    },
+    {
+      "id": "text-dialogue",
+      "type": "text",
+      "subtype": "dialogue",
+      "z": 1000,
+      "lines": [
+        {
+          "speaker": "vannon",
+          "text": "Und wie soll ich dich nennen?",
+          "side": "left"
+        }
+      ],
+      "intent": "Sprechblasen als Text-Layer",
+      "render": true,
+      "bakedIntoPlate": false
+    }
+  ]
+}

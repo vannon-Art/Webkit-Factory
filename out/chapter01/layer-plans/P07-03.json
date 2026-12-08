@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "group": "v1",
+  "panelId": "P07-03",
+  "width": 1080,
+  "height": 800,
+  "legacy": true,
+  "sourcePlate": "out/chapter01/pages/40-p07-03.jpg",
+  "direction": {
+    "legacy": true,
+    "scene": "07",
+    "time": "02:17 – 03:12",
+    "location": null,
+    "bakedOnly": true
+  },
+  "layers": [
+    {
+      "id": "plate",
+      "type": "plate",
+      "src": "out/chapter01/pages/40-p07-03.jpg",
+      "z": -1000,
+      "intent": "V1-Rasterbasis; keine semantische Figur/kein semantischer Hintergrund"
+    },
+    {
+      "id": "text-dialogue",
+      "type": "text",
+      "subtype": "dialogue",
+      "z": 1000,
+      "lines": [
+        {
+          "speaker": "vannon",
+          "text": "Eine kleine Änderung.",
+          "side": "left"
+        }
+      ],
+      "intent": "Sprechblasen als Text-Layer",
+      "render": false,
+      "bakedIntoPlate": true
+    },
+    {
+      "id": "overlay-monitor",
+      "type": "overlay",
+      "subtype": "monitor",
+      "z": 950,
+      "render": false,
+      "bakedIntoPlate": true,
+      "data": {
+        "overlay": "monitor"
+      },
+      "intent": "V1-Overlay; im Plate eingebrannt"
+    }
+  ]
+}

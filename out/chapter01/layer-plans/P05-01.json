@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "group": "v1",
+  "panelId": "P05-01",
+  "width": 1080,
+  "height": 850,
+  "legacy": true,
+  "sourcePlate": "out/chapter01/pages/25-p05-01.jpg",
+  "direction": {
+    "legacy": true,
+    "scene": "05",
+    "time": "03:00",
+    "location": "WERKSTATT",
+    "bakedOnly": true
+  },
+  "layers": [
+    {
+      "id": "plate",
+      "type": "plate",
+      "src": "out/chapter01/pages/25-p05-01.jpg",
+      "z": -1000,
+      "intent": "V1-Rasterbasis; keine semantische Figur/kein semantischer Hintergrund"
+    },
+    {
+      "id": "text-scene-label",
+      "type": "text",
+      "subtype": "sceneLabel",
+      "z": 1000,
+      "data": {
+        "id": "05",
+        "time": "03:00",
+        "location": "WERKSTATT"
+      },
+      "intent": "Scene-Label als Text-Layer",
+      "render": false,
+      "bakedIntoPlate": true
+    },
+    {
+      "id": "text-dialogue",
+      "type": "text",
+      "subtype": "dialogue",
+      "z": 1001,
+      "lines": [
+        {
+          "speaker": "vannon",
+          "text": "Na, immerhin ehrlich.",
+          "side": "left"
+        },
+        {
+          "speaker": "shinon",
+          "text": "Was soll organisiert werden?",
+          "side": "right"
+        }
+      ],
+      "intent": "Sprechblasen als Text-Layer",
+      "render": false,
+      "bakedIntoPlate": true
+    },
+    {
+      "id": "overlay-monitor",
+      "type": "overlay",
+      "subtype": "monitor",
+      "z": 950,
+      "render": false,
+      "bakedIntoPlate": true,
+      "data": {
+        "overlay": "monitor"
+      },
+      "intent": "V1-Overlay; im Plate eingebrannt"
+    }
+  ]
+}

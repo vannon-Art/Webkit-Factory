@@ -1,0 +1,32 @@
+flowchart TD
+  classDef establish fill:#10243a,stroke:#38bdf8,color:#eaf6ff
+  classDef reaction fill:#2a1620,stroke:#ff9d2e,color:#fff3e6
+  classDef peak fill:#3a1020,stroke:#ff3d5a,color:#ffe8ed
+  classDef rest fill:#17201b,stroke:#7bd88f,color:#effff3
+  classDef action fill:#16222f,stroke:#8b5cf6,color:#f4efff
+  P00_01["P00-01<br/>establishing · erschöpft → wach<br/>wide · leicht erhöht"]
+  class P00_01 establish
+  P00_02["P00-02<br/>interaction · wach → gefordert<br/>medium · Augenhöhe"]
+  P00_03["P00-03<br/>interaction · gefordert → wachsam<br/>medium · leicht seitlich"]
+  P00_04["P00-04<br/>reaction · neugierig → geprüft<br/>medium close-up · leicht tief"]
+  class P00_04 reaction
+  P00_05["P00-05<br/>action · geprüft → angespannt<br/>wide · frontal"]
+  class P00_05 action
+  P00_06["P00-06<br/>peak · amüsiert → herausfordernd<br/>medium close-up · Untersicht"]
+  class P00_06 peak
+  P00_07["P00-07<br/>reaction · getroffen → entschlossen<br/>extreme close-up · frontal"]
+  class P00_07 reaction
+  P00_08["P00-08<br/>rest · entschlossen → still<br/>wide · frontal"]
+  class P00_08 rest
+  P00_09["P00-09<br/>transition · still → wachsam<br/>medium wide · leicht tief"]
+  P00_10["P00-10<br/>transition · wachsam → bereit<br/>wide · frontal"]
+  P00_01 -->|"Vannon öffnet die Sitzung; der erste Agent wird sichtbar."| P00_02
+  P00_02 -->|"Shinon tritt zur Seite; das Edit-Terminal übernimmt."| P00_03
+  P00_03 -->|"Der Serverraum fällt weg; die Straße und Lillith übernehmen."| P00_04
+  P00_04 -->|"Alle vier stehen gleichzeitig im Bild; die Behauptung wird zur Besetzung."| P00_05
+  P00_05 -->|"Lillith löst sich aus der Gruppe und geht in den Angriff."| P00_06
+  P00_06 -->|"Schnitt auf Vannons Gesicht; die Antwort wird zur Regel."| P00_07
+  P00_07 -->|"Schnitt auf den leeren Tisch; die Regel bekommt Raum."| P00_08
+  P00_08 -->|"Vannon steht auf; die Werkstatt wird zur Schwelle."| P00_09
+  P00_09 -->|"Die Treppe übernimmt; der Titel des Kapitels wird sichtbar."| P00_10
+  P00_10 -.->|"Die Titelkarte übergibt an Kapitel 01; die Werkstatt bleibt als Nachbild. → P01-01"| END["P01-01"]

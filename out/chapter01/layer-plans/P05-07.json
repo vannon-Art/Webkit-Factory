@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "group": "v1",
+  "panelId": "P05-07",
+  "width": 1080,
+  "height": 800,
+  "legacy": true,
+  "sourcePlate": "out/chapter01/pages/31-p05-07.jpg",
+  "direction": {
+    "legacy": true,
+    "scene": "05",
+    "time": "02:17 – 03:12",
+    "location": null,
+    "bakedOnly": true
+  },
+  "layers": [
+    {
+      "id": "plate",
+      "type": "plate",
+      "src": "out/chapter01/pages/31-p05-07.jpg",
+      "z": -1000,
+      "intent": "V1-Rasterbasis; keine semantische Figur/kein semantischer Hintergrund"
+    },
+    {
+      "id": "overlay-terminal",
+      "type": "overlay",
+      "subtype": "terminal",
+      "z": 951,
+      "render": false,
+      "bakedIntoPlate": true,
+      "data": {
+        "terminal": {
+          "title": "SHINON / SESSION 001",
+          "lines": [
+            {
+              "text": "SHINON: Das wäre eine mögliche Interpretation.",
+              "tone": "shinon"
+            },
+            {
+              "text": "VANNON: Und wie soll ich dich nennen?",
+              "tone": "vannon"
+            }
+          ],
+          "cursor": true
+        }
+      },
+      "intent": "V1-terminal-Overlay; im Plate eingebrannt"
+    }
+  ]
+}

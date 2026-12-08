@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "group": "v1",
+  "panelId": "P04-07",
+  "width": 1080,
+  "height": 850,
+  "legacy": true,
+  "sourcePlate": "out/chapter01/pages/23-p04-07.jpg",
+  "direction": {
+    "legacy": true,
+    "scene": "04",
+    "time": "02:17 – 03:12",
+    "location": null,
+    "bakedOnly": true
+  },
+  "layers": [
+    {
+      "id": "plate",
+      "type": "plate",
+      "src": "out/chapter01/pages/23-p04-07.jpg",
+      "z": -1000,
+      "intent": "V1-Rasterbasis; keine semantische Figur/kein semantischer Hintergrund"
+    },
+    {
+      "id": "text-caption",
+      "type": "text",
+      "subtype": "caption",
+      "z": 1000,
+      "data": {
+        "text": "Fenster geschlossen. Fenster geöffnet.",
+        "pos": "top"
+      },
+      "intent": "Caption als Text-Layer",
+      "render": false,
+      "bakedIntoPlate": true
+    },
+    {
+      "id": "text-dialogue",
+      "type": "text",
+      "subtype": "dialogue",
+      "z": 1001,
+      "lines": [
+        {
+          "speaker": "vannon",
+          "text": "Sehr kommunikativ.",
+          "side": "left"
+        }
+      ],
+      "intent": "Sprechblasen als Text-Layer",
+      "render": false,
+      "bakedIntoPlate": true
+    },
+    {
+      "id": "text-sfx-1",
+      "type": "text",
+      "subtype": "sfx",
+      "z": 1002,
+      "sfx": [
+        {
+          "text": "CLICK",
+          "x": 0.76,
+          "y": 0.22,
+          "size": 58,
+          "rotate": 5,
+          "color": "#ff9d2e"
+        }
+      ],
+      "intent": "SFX als Text-Layer",
+      "render": false,
+      "bakedIntoPlate": true
+    },
+    {
+      "id": "overlay-monitor",
+      "type": "overlay",
+      "subtype": "monitor",
+      "z": 950,
+      "render": false,
+      "bakedIntoPlate": true,
+      "data": {
+        "overlay": "monitor"
+      },
+      "intent": "V1-Overlay; im Plate eingebrannt"
+    }
+  ]
+}

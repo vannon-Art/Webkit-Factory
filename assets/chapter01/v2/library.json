@@ -1,0 +1,231 @@
+{
+  "format": "agent-factory.webtoon.asset-library/2",
+  "note": "Abgeleitete Assets und freigegebene Cast-Cutouts. Keine neue Bildgenerierung; jede Datei nennt ihre Quelle.",
+  "referenceLock": {
+    "hair": "dunkelbraun, unordentlich",
+    "eyes": "Amber",
+    "face": "Stoppeln",
+    "headphones": "schwarz, um den Hals",
+    "jacket": "braune Techwear"
+  },
+  "assets": [
+    {
+      "id": "vannon-desk-cutout",
+      "kind": "cutout",
+      "pose": "sit",
+      "file": "assets/chapter01/v2/vannon-desk-cutout.png",
+      "source": "assets/chapter01/vannon-desk-2.jpg",
+      "use": [
+        "library"
+      ]
+    },
+    {
+      "id": "vannon-street-cutout",
+      "kind": "cutout",
+      "pose": "stand",
+      "file": "assets/chapter01/v2/vannon-street-cutout.png",
+      "source": "assets/chapter01/vannon-street-2.jpg",
+      "use": [
+        "library"
+      ]
+    },
+    {
+      "id": "vannon-desk-bust",
+      "kind": "cutout",
+      "pose": "sit",
+      "file": "assets/chapter01/v2/vannon-desk-bust.png",
+      "source": "assets/chapter01/vannon-desk-2.jpg",
+      "use": [
+        "P05-01",
+        "P05-02",
+        "P05-03",
+        "P05-06"
+      ]
+    },
+    {
+      "id": "vannon-street-bust",
+      "kind": "cutout",
+      "pose": "stand",
+      "file": "assets/chapter01/v2/vannon-street-bust.png",
+      "source": "assets/chapter01/vannon-street-2.jpg",
+      "use": [
+        "P05-10"
+      ]
+    },
+    {
+      "id": "vannon-face-smirk",
+      "kind": "expression",
+      "expression": "smirk",
+      "file": "assets/chapter01/v2/vannon-face-smirk.png",
+      "source": "assets/chapter01/v2/vannon-desk-bust.png",
+      "use": [
+        "library"
+      ]
+    },
+    {
+      "id": "vannon-face-downcast",
+      "kind": "expression",
+      "expression": "downcast",
+      "file": "assets/chapter01/v2/vannon-face-downcast.png",
+      "source": "assets/chapter01/v2/vannon-street-bust.png",
+      "use": [
+        "P05-07"
+      ]
+    },
+    {
+      "id": "vannon-face-grin",
+      "kind": "expression",
+      "expression": "grin",
+      "file": "assets/chapter01/v2/vannon-face-grin.png",
+      "source": "assets/cutouts-webtoon/vannon.png",
+      "use": [
+        "library"
+      ]
+    },
+    {
+      "id": "vannon-hands-desk",
+      "kind": "hands",
+      "pose": "hands-on-desk",
+      "file": "assets/chapter01/v2/vannon-hands-desk.png",
+      "source": "assets/chapter01/v2/vannon-desk-cutout.png",
+      "use": [
+        "P05-02"
+      ]
+    },
+    {
+      "id": "vannon-desk-silhouette",
+      "kind": "silhouette",
+      "pose": "sit",
+      "file": "assets/chapter01/v2/vannon-desk-silhouette.png",
+      "source": "assets/chapter01/v2/vannon-desk-cutout.png",
+      "use": [
+        "P05-09"
+      ]
+    },
+    {
+      "id": "vannon-street-silhouette",
+      "kind": "silhouette",
+      "pose": "stand",
+      "file": "assets/chapter01/v2/vannon-street-silhouette.png",
+      "source": "assets/chapter01/v2/vannon-street-cutout.png",
+      "use": [
+        "library"
+      ]
+    },
+    {
+      "id": "prop-sticky-note",
+      "kind": "prop",
+      "mode": "procedural",
+      "prop": "note",
+      "use": [
+        "P05-08"
+      ]
+    },
+    {
+      "id": "prop-mug",
+      "kind": "prop",
+      "mode": "procedural",
+      "prop": "mug",
+      "use": [
+        "library"
+      ]
+    },
+    {
+      "id": "bg-workshop-vertical",
+      "kind": "background",
+      "file": "assets/chapter01/workshop-vertical.jpg",
+      "source": "assets/chapter01/workshop-vertical.jpg",
+      "use": [
+        "P05-01",
+        "P05-02",
+        "P05-04",
+        "P05-05",
+        "P05-09"
+      ]
+    },
+    {
+      "id": "bg-workshop-wide",
+      "kind": "background",
+      "file": "assets/chapter01/workshop-wide.jpg",
+      "source": "assets/chapter01/workshop-wide.jpg",
+      "use": [
+        "P05-03",
+        "P05-06",
+        "P05-07",
+        "P05-08"
+      ]
+    },
+    {
+      "id": "bg-stairwell",
+      "kind": "background",
+      "file": "assets/chapter01/stairwell.jpg",
+      "source": "assets/chapter01/stairwell.jpg",
+      "use": [
+        "P05-10"
+      ]
+    },
+    {
+      "id": "shinon-cutout",
+      "kind": "cutout",
+      "pose": "stand",
+      "file": "assets/cutouts-webtoon/shinon.png",
+      "source": "assets/cutouts-webtoon/shinon.png",
+      "use": [
+        "P00-02",
+        "P00-05"
+      ]
+    },
+    {
+      "id": "lhytaria-cutout",
+      "kind": "cutout",
+      "pose": "stand",
+      "file": "assets/cutouts-webtoon/lhytaria.png",
+      "source": "assets/cutouts-webtoon/lhytaria.png",
+      "use": [
+        "P00-03",
+        "P00-05"
+      ]
+    },
+    {
+      "id": "lillith-cutout",
+      "kind": "cutout",
+      "pose": "stand",
+      "file": "assets/cutouts-webtoon/lillith.png",
+      "source": "assets/cutouts-webtoon/lillith.png",
+      "use": [
+        "P00-04",
+        "P00-05",
+        "P00-06"
+      ]
+    },
+    {
+      "id": "bg-server-room",
+      "kind": "background",
+      "file": "assets/chapter01/server-room.jpg",
+      "source": "assets/chapter01/server-room.jpg",
+      "use": [
+        "P00-03"
+      ]
+    },
+    {
+      "id": "bg-backstreet",
+      "kind": "background",
+      "file": "assets/chapter01/backstreet.jpg",
+      "source": "assets/chapter01/backstreet.jpg",
+      "use": [
+        "P00-04",
+        "P00-06"
+      ]
+    },
+    {
+      "id": "bg-city-normal",
+      "kind": "background",
+      "file": "assets/chapter01/city-normal.jpg",
+      "source": "assets/chapter01/city-normal.jpg",
+      "use": [
+        "P00-05",
+        "P00-10"
+      ]
+    }
+  ]
+}
