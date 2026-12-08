@@ -28,7 +28,7 @@ Szene: P00-INTRO-V2 · 02:17 · WERKSTATT / SESSION ZERO · 10 Panels
 
 ## Layer
 
-- Gesamt: 97 Layer
+- Gesamt: 98 Layer
 - Text-Layer: 12
 - Panels mit Text-Layern: 9/10
 - Panel-Sonderlogik im Composer: keine (Layer-Compiler + generischer Dispatch)

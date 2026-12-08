@@ -28,16 +28,16 @@ Es wird nicht behauptet, ein Render fehle. Die Prüfung basiert auf Manifest, St
 | scene-fingerprint-current | PASS | state=0dd06d690d1c48d37694c47cc240b8ca4e40ca3ed990744307fbe1d30065cb01 current=0dd06d690d1c48d37694c47cc240b8ca4e40ca3ed990744307fbe1d30065cb01 |
 | renderer-version-current | PASS | state=2.1.0 current=2.1.0 |
 | page-count | PASS | manifest=10/10 |
-| page-P05-01 | PASS | exists=true dimensions=true fresh=true entropy=6.9397 file=pages/00-p05-01.jpg |
-| page-P05-02 | PASS | exists=true dimensions=true fresh=true entropy=6.9446 file=pages/01-p05-02.jpg |
-| page-P05-03 | PASS | exists=true dimensions=true fresh=true entropy=7.3493 file=pages/02-p05-03.jpg |
+| page-P05-01 | PASS | exists=true dimensions=true fresh=true entropy=6.9370 file=pages/00-p05-01.jpg |
+| page-P05-02 | PASS | exists=true dimensions=true fresh=true entropy=6.9385 file=pages/01-p05-02.jpg |
+| page-P05-03 | PASS | exists=true dimensions=true fresh=true entropy=7.4890 file=pages/02-p05-03.jpg |
 | page-P05-04 | PASS | exists=true dimensions=true fresh=true entropy=6.5728 file=pages/03-p05-04.jpg |
 | page-P05-05 | PASS | exists=true dimensions=true fresh=true entropy=6.0215 file=pages/04-p05-05.jpg |
-| page-P05-06 | PASS | exists=true dimensions=true fresh=true entropy=7.0974 file=pages/05-p05-06.jpg |
+| page-P05-06 | PASS | exists=true dimensions=true fresh=true entropy=7.0955 file=pages/05-p05-06.jpg |
 | page-P05-07 | PASS | exists=true dimensions=true fresh=true entropy=6.9470 file=pages/06-p05-07.jpg |
 | page-P05-08 | PASS | exists=true dimensions=true fresh=true entropy=7.1646 file=pages/07-p05-08.jpg |
 | page-P05-09 | PASS | exists=true dimensions=true fresh=true entropy=6.2912 file=pages/08-p05-09.jpg |
-| page-P05-10 | PASS | exists=true dimensions=true fresh=true entropy=7.0281 file=pages/09-p05-10.jpg |
+| page-P05-10 | PASS | exists=true dimensions=true fresh=true entropy=7.0277 file=pages/09-p05-10.jpg |
 | coverage-all | PASS | {"establishing":true,"interaction":true,"reactions":true,"perspective":true,"closeUp":true,"visualAction":true,"peak":true,"rest":true,"transition":true} |
 | coverage-reactions | PASS | P05-03, P05-06 |
 | coverage-rest | PASS | P05-04, P05-08 |

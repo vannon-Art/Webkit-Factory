@@ -5,7 +5,7 @@ Zehn Panels P05 und ein neues zehnpaneliges Intro, echte Regieverträge. V2 erse
 ## Was hier anders ist
 
 - **Regie-Contract pro Panel:** `purpose`, `emotion.from/to`, `acting`, `camera`, `composition`, `continuity`, `assets`, `layers`, `transition` und ein begründetes `not_needed`.
-- **Layer statt flacher Seite:** `image`, `cutout`, `silhouette`, `camera`, `terminal`, `diagram`, `prop`, `glow`, `linear`, `rain`, `scanlines`, `vignette`, `grain`, `text`. Jede Ebene hat Zweck, Position und eigene Parameter. Label, Caption, Dialog und SFX werden von `compilePanelLayers()` zu Text-Layern; der Composer rendert nur noch Layer-Pläne.
+- **Layer statt flacher Seite:** `image`, `cutout`, `silhouette`, `camera`, `terminal`, `diagram`, `prop`, `glow`, `linear`, `rain`, `scanlines`, `vignette`, `grain`, `effect`, `text`. Jede Ebene hat Zweck, Position und eigene Parameter. Label, Caption, Dialog und SFX werden von `compilePanelLayers()` zu Text-Layern; der Composer rendert nur noch Layer-Pläne.
 - **Selektives Rendering:** Panel-Hash aus Contract + Asset-Hash. `--changed` rendert nur dirty Panels; `--only P05-03` rendert gezielt. Ein unveränderter Lauf rendert `0` Seiten.
 - **QA mit Rückkopplung:** Jeder Befund hat Ursache, Reparatur, erneuten semantischen Test und Status. Ein Bildfix wird nicht als Storyfix verkauft.
 - **Cast-Basis als bewusste Ausnahme:** Die bestehenden Master-Assets bleiben unverändert; zusätzlich liegt eine separat generierte Cast-Basis mit vier Figuren × drei Varianten vor. Rohbilder, Cutouts und Katalog sind getrennt, damit neue Szenen nur über `cast.mjs` auflösen und nicht erneut Einheits-Cutouts kopieren.
@@ -31,7 +31,9 @@ Zehn Panels P05 und ein neues zehnpaneliges Intro, echte Regieverträge. V2 erse
 | `assets/chapter01/v2/cast/cast.json` | Cast-Katalog: 4 Figuren, 12 Varianten, Roh-/Cutout-Provenienz |
 | `cast.mjs` | Cast-Resolver (`character + pose/emotion/framing`) und Katalog-Validator |
 | `build-cast.mjs` | Katalog-/Alpha-Gate und Kontaktbogen der 12 Varianten |
-| `cast-tests.mjs` | 23 Checks für Katalog, Resolver, Szenen-Vielfalt und Negativfall |
+| `feather-cast.mjs` | Alpha-Kanten der Cutouts vor dem Compositing federieren |
+| `effects.mjs` | Seed-deterministische Speedlines, Wind, Glühbirne und Cutout-Rim |
+| `cast-tests.mjs` | 26 Checks für Katalog, Anker, Alpha-Feather, Resolver und Szenen-Vielfalt |
 | `camera.mjs` | Contract-zu-Layer-Kopplung für Kamera-Winkel |
 | `camera-coupling-tests.mjs` | Positiv-/Negativtest der Kamera-Kopplung |
 | `assets/chapter01/v2/library.json` | 33 registrierte Assets inklusive Quellen und Verwendung |
@@ -70,7 +72,7 @@ findVariant(cast, 'vannon', { emotion: 'defensive', framing: 'close' });
 // -> vannon-close-defensive
 ```
 
-`requireVariant()` wirft bei fehlender Variante; `findVariant()` gibt `null` zurück. So können neue Panels nach Absicht auswählen, statt eine Datei zu kopieren. Der Kontaktbogen liegt unter `assets/chapter01/v2/cast/contact-sheet.jpg`.
+`requireVariant()` wirft bei fehlender Variante; `findVariant()` gibt `null` zurück. So können neue Panels nach Absicht auswählen, statt eine Datei zu kopieren. Jede Variante hat genormte `anchors` für `face`, `leftShoulder` und `rightShoulder`; der `rim`-Effekt nutzt sie. Die Alpha-Kante wird mit `npm run chapter01:v2:cast:feather` vor dem Compositing gefedert statt als Post-Filter über die Naht gelegt. Der Kontaktbogen liegt unter `assets/chapter01/v2/cast/contact-sheet.jpg`.
 
 ## Asset-Bibliothek
 
@@ -100,7 +102,8 @@ Die Expressions und Silhouetten sind aus den vorhandenen Brown-Jacket-Referenzen
 - **Intro `SESSION ZERO`:** 10 Panels, alle vier Figuren (Vannon, Shinon, Lhytaria, Lillith), 47/47 Intro-Checks inklusive PDF-Bildabgleich, PDF `out/chapter01-v2/intro/agent-factory-v2-intro.pdf`.
 - **Intro-Storyboard:** `intro/storyboard.csv`, `intro/connections.mmd`, `intro/graph.json`; Cast und Stimmen sind getrennte Spalten. Storyboard, Graph und Coverage zählen die kompilierten Layer inklusive Text.
 - **Final-Proof:** `out/final-proof/final-proof-report.json` (Exit 0, **14/14 Checks**, 73/73).
-- **Cast-Tests:** 23/23 bestanden; Intro nutzt 9 unterschiedliche Cast-Varianten, P05 nutzt 3 Vannon-Posen, der Lillith-Negativtest bleibt wirksam.
+- **Cast-Tests:** 26/26 bestanden; Intro nutzt 9 unterschiedliche Cast-Varianten, P05 nutzt 3 Vannon-Posen, alle 12 Cutouts haben Face-/Shoulder-Anker und eine gefederte Alpha-Kante; der Lillith-Negativtest bleibt wirksam.
+- **Effekte:** `P05-03` nutzt radiale Speedlines und ein Vannon-Rim aus dem Cutout-Anker, `P00-06` ein Lillith-Rim, `P05-10` Windlinien. Die Effekte sind Layer, keine nachträglichen Bildfilter; Re-Compose bleibt byte-identisch.
 - **Layer-Evidenz:** `out/recompose-all/recompose-all-report.json`, `out/chapter01/recompose-report.json`, `out/chapter01/layer-qa-report.json`, `out/chapter01/layer-swap-report.json` sowie die V2-Reports unter `out/chapter01-v2/`.
 - **Cast-Negativtest:** Entfernt alle Lillith-Cutouts aus einer Contract-Kopie; `cast-negative-test` muss fehlschlagen.
 
@@ -124,6 +127,7 @@ npm run chapter01:v2
 # Expressions, Hände, Silhouetten, Cast-Basis und library.json
 npm run chapter01:v2:assets
 npm run chapter01:v2:cast
+npm run chapter01:v2:cast:feather
 npm run chapter01:v2:cast:test
 
 # Gezielt ein Panel

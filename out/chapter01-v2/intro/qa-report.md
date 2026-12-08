@@ -55,15 +55,15 @@ Die Kamera-Spalte ist der Contract; die sichtbare Perspektive wird zus√§tzlich √
 | renderer-version-current | PASS | state=2.1.0 current=2.1.0 |
 | page-count | PASS | manifest=10/10 |
 | manifest-scene | PASS | manifest=P00-INTRO-V2 contract=P00-INTRO-V2 |
-| page-P00-01 | PASS | exists=true dimensions=true fresh=true entropy=6.5401 file=pages/00-p00-01.jpg |
-| page-P00-02 | PASS | exists=true dimensions=true fresh=true entropy=7.3107 file=pages/01-p00-02.jpg |
-| page-P00-03 | PASS | exists=true dimensions=true fresh=true entropy=7.0810 file=pages/02-p00-03.jpg |
-| page-P00-04 | PASS | exists=true dimensions=true fresh=true entropy=7.4209 file=pages/03-p00-04.jpg |
-| page-P00-05 | PASS | exists=true dimensions=true fresh=true entropy=6.9964 file=pages/04-p00-05.jpg |
-| page-P00-06 | PASS | exists=true dimensions=true fresh=true entropy=7.5721 file=pages/05-p00-06.jpg |
+| page-P00-01 | PASS | exists=true dimensions=true fresh=true entropy=6.5372 file=pages/00-p00-01.jpg |
+| page-P00-02 | PASS | exists=true dimensions=true fresh=true entropy=7.3010 file=pages/01-p00-02.jpg |
+| page-P00-03 | PASS | exists=true dimensions=true fresh=true entropy=7.0751 file=pages/02-p00-03.jpg |
+| page-P00-04 | PASS | exists=true dimensions=true fresh=true entropy=7.4152 file=pages/03-p00-04.jpg |
+| page-P00-05 | PASS | exists=true dimensions=true fresh=true entropy=6.9866 file=pages/04-p00-05.jpg |
+| page-P00-06 | PASS | exists=true dimensions=true fresh=true entropy=7.6454 file=pages/05-p00-06.jpg |
 | page-P00-07 | PASS | exists=true dimensions=true fresh=true entropy=7.0131 file=pages/06-p00-07.jpg |
 | page-P00-08 | PASS | exists=true dimensions=true fresh=true entropy=6.7178 file=pages/07-p00-08.jpg |
-| page-P00-09 | PASS | exists=true dimensions=true fresh=true entropy=7.0508 file=pages/08-p00-09.jpg |
+| page-P00-09 | PASS | exists=true dimensions=true fresh=true entropy=7.0493 file=pages/08-p00-09.jpg |
 | page-P00-10 | PASS | exists=true dimensions=true fresh=true entropy=6.3825 file=pages/09-p00-10.jpg |
 | coverage-all | PASS | {"establishing":true,"interaction":true,"reactions":true,"perspective":true,"closeUp":true,"visualAction":true,"peak":true,"rest":true,"transition":true} |
 | coverage-reactions | PASS | P00-04, P00-07 |

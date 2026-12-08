@@ -1,6 +1,6 @@
 {
   "label": "after-final-proof",
-  "generatedAt": "2026-12-08T20:37:19.926Z",
+  "generatedAt": "2026-12-08T20:53:26.053Z",
   "roots": [
     "assets",
     "out/chapter01/pages",
@@ -63,59 +63,59 @@
     },
     {
       "path": "assets/chapter01/v2/cast/cast.json",
-      "hash": "01fb5e10a5262e74ba9a6aa1f4c34f3658f772d6ad6f09849ba691700a55e3dc"
+      "hash": "c3e4641d25def539c392e2f95d3f1e612407b618f6d11cafe9684f450b6f9bb5"
     },
     {
       "path": "assets/chapter01/v2/cast/contact-sheet.jpg",
-      "hash": "8a39f0b8e964a6857017fd77dc175576e1b8147d47a7a4602a0320dfbaae73b9"
+      "hash": "054ea4f054545457c47f8cf266db10bb6dfbc1a7762918baf16fd93384aae900"
     },
     {
       "path": "assets/chapter01/v2/cast/cutouts/lhytaria-arms-crossed.png",
-      "hash": "bfe335e343f1c63ea3b56e930dcd8ea4d7f728aac898c449172d4b30c662ad6f"
+      "hash": "8a70ea6b7cb9d17a66776cad02424b0bb75df6ac5c9467928a58017c32b66627"
     },
     {
       "path": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
-      "hash": "db921891d8230427e520a146fbfe596089ac1a6ad9e0094d19590fe52e975bad"
+      "hash": "7f01f5826dc6821aaeed12fab2c351b3fb9a8c9e137c7b8698c58cd99bdbacde"
     },
     {
       "path": "assets/chapter01/v2/cast/cutouts/lhytaria-edit-focused.png",
-      "hash": "b84cea300dce6b1b91bcc755935f8a37310c97dfda7f64bba0f849d7a9ed4a63"
+      "hash": "28ffa5a5492dac46ae7e91c3f7c620a2df4729290c7e8817ef064c253168049f"
     },
     {
       "path": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
-      "hash": "5a7b0191472b402eb9cbcd47136a11d9cc928cc87cafba09401f8ed39fb5840b"
+      "hash": "7bcd646f0c11d06b65f68b8c46a46d8df116fe5590c495fd45024806df12bdb7"
     },
     {
       "path": "assets/chapter01/v2/cast/cutouts/lillith-close-amused.png",
-      "hash": "3445eadd649c3553210124b67397b68b06456dbed7f884a6a5eeaa1808372f5f"
+      "hash": "f4a2c0b08f299271267a3fba1a5c03bbfa122c357b91319eeb8ea4a78517c2a3"
     },
     {
       "path": "assets/chapter01/v2/cast/cutouts/lillith-lean-smirk.png",
-      "hash": "d4c9110ac219ecd6e5706e310d2bc6d01da63a7da271d8441834963306d372d7"
+      "hash": "e915ae87a475d4673041db0cfb460ea352af03a6a07477f10d22cce4a053aa59"
     },
     {
       "path": "assets/chapter01/v2/cast/cutouts/shinon-close-concerned.png",
-      "hash": "8688b05d1bba14be9e09b60520085bbfad15678d6b71d98aeb99cb9ae29184d9"
+      "hash": "492e2b13729003beaaae54c6de59c88073daffa1afb066d83720ce1c33118c5e"
     },
     {
       "path": "assets/chapter01/v2/cast/cutouts/shinon-command.png",
-      "hash": "0b95feafd077fc8715770a0e945e1c304f431aaf2eff38d1a9ff84fd562def2c"
+      "hash": "229a04e91c0e6dfd3960752ae2e44d72dc57d537ff6e890962a5e06ddee7f9ee"
     },
     {
       "path": "assets/chapter01/v2/cast/cutouts/shinon-terminal-neutral.png",
-      "hash": "2b2f3d6a601e581468f364ad7deab290e9255c0116a68b28049517e7a72d9b16"
+      "hash": "8f189520e9ba935eb9a2b25103c49bc73e2f1a76dc18e84bb66b039948840fbe"
     },
     {
       "path": "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png",
-      "hash": "99b20fa2c4a6ee4127637a2c0fbd5a8394d8179381da38601758336ac63e2484"
+      "hash": "9f34a7984593baa7be6b811bbf903f246fb38dbcc02eeaf7f2afe2ad91ced8e1"
     },
     {
       "path": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
-      "hash": "c67cb7bd61b2115601ac6672142e0b2da65053432561f0df433b304520d6e535"
+      "hash": "23cc210e56e182a12c1b6fd9f329a66a33c7105e06fe4551e650b5814b326b1d"
     },
     {
       "path": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
-      "hash": "16114e8f0f2a6fe8dfeb41162921bf503e8f3883289cce775e307df64a784189"
+      "hash": "778ac2f0c1f5e11d5e5c267cc364d5f29446e9e79e9a9c35715a7f899526f716"
     },
     {
       "path": "assets/chapter01/v2/cast/raw/lhytaria-arms-crossed.jpg",
@@ -167,7 +167,7 @@
     },
     {
       "path": "assets/chapter01/v2/library.json",
-      "hash": "3a9d61f286f786349d8bf52d93ecd8d7031f2bfdc8c89459a9575b23bd03a967"
+      "hash": "c65de3465328cbac2f8d39497a82b55e49a1c290e7dba6d498772a3e5d7f4401"
     },
     {
       "path": "assets/chapter01/v2/sources.json",
@@ -615,27 +615,27 @@
     },
     {
       "path": "out/chapter01-v2/intro/pages/00-p00-01.jpg",
-      "hash": "c5ede7def5aaea0bef6e2800eb44a7c40441a38b1c1309be269307e7363a79f0"
+      "hash": "b615fe3f3426ee1dc96eb501260dedf9dd0c4d64aa4ea15f960e29fd91629ccd"
     },
     {
       "path": "out/chapter01-v2/intro/pages/01-p00-02.jpg",
-      "hash": "68af2bd7e381454417cbb88c52b784fdd740fe81d2e4d7ac3381cc9c1f78af08"
+      "hash": "510477d5acb0dc9ad8df1c5c690c5d6e5eff8a00386e96b08e40dbaaeb8c5d1b"
     },
     {
       "path": "out/chapter01-v2/intro/pages/02-p00-03.jpg",
-      "hash": "eb64d37ac5af726d5ae840805f4648385e06b299fd35ec13b92964a020114442"
+      "hash": "5ba703faffbacf7a12be6f4cf2c2f102acdb40f24c75a918b43ce882234c3255"
     },
     {
       "path": "out/chapter01-v2/intro/pages/03-p00-04.jpg",
-      "hash": "7f2a852072be3c45e6f5af1fbf6929133a5b0f92c48aec2b0d937f03b7c4a2d7"
+      "hash": "7e5e4831b98f0aa684a405b036a859e504389e5325d22973195d2c4c35f29dd3"
     },
     {
       "path": "out/chapter01-v2/intro/pages/04-p00-05.jpg",
-      "hash": "8c5e5d09ba03cd228884dc8c1d6e60d73a6fef4de29275c8e73ea4140704e0e4"
+      "hash": "cd2a267eadff8fb58910bd317233f99433cf31afe02a20e3b24fe9d62c74fce4"
     },
     {
       "path": "out/chapter01-v2/intro/pages/05-p00-06.jpg",
-      "hash": "34dd99519388267ec1a2b8765ea4ac563ee2fefc6ca79cfd887ca2799786a9bc"
+      "hash": "c620e01333edabf12dad9ed1ce0065ccfb1b9872fdaae1c029fe13a0fa48d3f1"
     },
     {
       "path": "out/chapter01-v2/intro/pages/06-p00-07.jpg",
@@ -647,7 +647,7 @@
     },
     {
       "path": "out/chapter01-v2/intro/pages/08-p00-09.jpg",
-      "hash": "224ea40513bc7cfc60078570c9f88f9ab67bb6b68e4ebd95ba2f8e50243a5a95"
+      "hash": "f39f6ce17cdf6107780471ae9605940371d5b6214387173d919aa45dd42251e1"
     },
     {
       "path": "out/chapter01-v2/intro/pages/09-p00-10.jpg",
@@ -655,15 +655,15 @@
     },
     {
       "path": "out/chapter01-v2/p05/pages/00-p05-01.jpg",
-      "hash": "7f8ac09315c50d0d4bbfb814c6d46b8d788401c2bdc9ae9a099167113099f730"
+      "hash": "73ea3340cf5eaa762e0ee29ac880dbb77795ecd444fc7d99a57b0dabbca7edb3"
     },
     {
       "path": "out/chapter01-v2/p05/pages/01-p05-02.jpg",
-      "hash": "eb401bbdd52ac259e1f874bfbfe183e24bbc8288f0d509a03641d952ee82022f"
+      "hash": "ad15802a90ed484ce2cf3d99c1ac7e185cae539d50b322840a3c095dcfa62800"
     },
     {
       "path": "out/chapter01-v2/p05/pages/02-p05-03.jpg",
-      "hash": "60cff11151dd391c92e7619a686ea9342abd98e5b83650e2925324942bd1557e"
+      "hash": "014d7de93f91326ddc478362bb712562254bc60df1ee59fc8bd3bc4689237fe2"
     },
     {
       "path": "out/chapter01-v2/p05/pages/03-p05-04.jpg",
@@ -675,7 +675,7 @@
     },
     {
       "path": "out/chapter01-v2/p05/pages/05-p05-06.jpg",
-      "hash": "347dc0c08ffceff189b29816b0c1fbbbadc14936287cb4a2824587f9a2888d85"
+      "hash": "d7c18c8da82a3959a8591058822813d5f6b6734b3589c6ed90b88cfda9f69d18"
     },
     {
       "path": "out/chapter01-v2/p05/pages/06-p05-07.jpg",
@@ -691,8 +691,8 @@
     },
     {
       "path": "out/chapter01-v2/p05/pages/09-p05-10.jpg",
-      "hash": "0bdd57149560f00cc6947e44593ed31afdcbe1186cbfd540abd9d613e1f6907c"
+      "hash": "4c23458245db25d825b394b687f36358dc0b639c20deff5f2113d12ca3af90ce"
     }
   ],
-  "hash": "90ffb02e9e19f266565ce0e5c75c1fb9eac3d818a5aa4455eddb2799bc63a73a"
+  "hash": "7621bc1a7aa29b21adf0558a4661856f5222fd6f2fd66b69930ca3509b960904"
 }

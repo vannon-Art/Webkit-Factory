@@ -854,6 +854,12 @@
           "intent": "Lillith als Figur im Zentrum des Angriffs"
         },
         {
+          "id": "lillith-rim",
+          "type": "effect",
+          "subtype": null,
+          "intent": "Magenta-Rim aus dem Lillith-Anker: Trennung von Hintergrund ohne flächigen Magenta-Schleier"
+        },
+        {
           "id": "magenta-glow",
           "type": "glow",
           "subtype": null,

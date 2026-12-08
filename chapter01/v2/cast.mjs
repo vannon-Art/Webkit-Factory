@@ -8,6 +8,7 @@ import { ROOT } from './hash.mjs';
 export const CAST_PATH = path.join(ROOT, 'assets/chapter01/v2/cast/cast.json');
 export const CAST_FORMAT = 'agent-factory.cast/1';
 export const CAST_FILE_PREFIX = 'assets/chapter01/v2/cast/cutouts/';
+export const ANCHOR_NAMES = ['face', 'leftShoulder', 'rightShoulder'];
 
 export function loadCast(file = CAST_PATH) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -63,6 +64,7 @@ export function castAssets(cast) {
       file: variant.file,
       source: variant.source,
       raw: variant.raw,
+      anchors: variant.anchors,
       use: [],
     })),
   );
@@ -97,6 +99,12 @@ export async function validateCast(cast, { file = CAST_PATH } = {}) {
       }
       if (variant.framing && !['full', 'close'].includes(variant.framing)) {
         errors.push(`${variant.id}: framing=${variant.framing}`);
+      }
+      for (const anchorName of ANCHOR_NAMES) {
+        const point = variant.anchors?.[anchorName];
+        if (!Array.isArray(point) || point.length !== 2 || point.some((value) => !Number.isFinite(value) || value < 0 || value > 1)) {
+          errors.push(`${variant.id}: Anker ${anchorName} fehlt oder liegt außerhalb 0..1`);
+        }
       }
       for (const key of ['file', 'raw', 'source']) {
         if (variant[key] && !fs.existsSync(path.join(ROOT, variant[key]))) errors.push(`${variant.id}: ${key} fehlt: ${variant[key]}`);

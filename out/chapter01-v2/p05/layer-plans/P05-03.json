@@ -75,6 +75,23 @@
       "intent": "unscharfer Raum als Tiefe"
     },
     {
+      "id": "pressure-lines",
+      "type": "effect",
+      "effect": "speedlines",
+      "seed": "P05-03",
+      "center": [
+        0.55,
+        0.32
+      ],
+      "count": 26,
+      "inner": 0.08,
+      "outer": 0.95,
+      "color": "#38bdf8",
+      "alpha": 0.16,
+      "width": 2.2,
+      "intent": "Radiale Drucklinien hinter Vannon: die Nahaufnahme bekommt eine gerichtete, aber keine dekorative Energie"
+    },
+    {
       "id": "vannon",
       "type": "cutout",
       "src": "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png",
@@ -89,6 +106,26 @@
       "tintAlpha": 0.08,
       "opacity": 1,
       "intent": "Vannon als Gesicht, das die Frage nicht sofort beantwortet"
+    },
+    {
+      "id": "vannon-rim",
+      "type": "effect",
+      "effect": "rim",
+      "character": "vannon",
+      "variant": "vannon-close-defensive",
+      "rect": {
+        "x": -0.08,
+        "y": -0.1,
+        "w": 1.16,
+        "h": 1.18
+      },
+      "anchor": "center",
+      "side": "right",
+      "color": "#38bdf8",
+      "strength": 0.45,
+      "opacity": 0.58,
+      "blend": "screen",
+      "intent": "Mechanisches Rim-Licht aus dem Cast-Anker, auf der Gesichtsmaske statt als Schleier über dem Panel"
     },
     {
       "id": "keylight",

@@ -2,8 +2,9 @@
 // This is deliberately a gate on reuse, not a beauty contest.
 import fs from 'node:fs';
 import path from 'node:path';
+import sharp from 'sharp';
 import { ROOT } from './hash.mjs';
-import { loadCast, validateCast, findVariant, requireVariant, variants } from './cast.mjs';
+import { ANCHOR_NAMES, loadCast, validateCast, findVariant, requireVariant, variants } from './cast.mjs';
 
 const cast = loadCast();
 const validation = await validateCast(cast);
@@ -24,6 +25,28 @@ check('catalog-twelve-variants', validation.metrics.variants === 12, String(vali
 check('catalog-reference-lock', Object.keys(cast.referenceLock || {}).length === 4, Object.keys(cast.referenceLock || {}).join(','));
 check('library-cast-ids', [...libraryCastIds].every((id) => libraryIds.has(id)), `${libraryCastIds.size} cast ids in library`);
 check('library-cast-count', libraryCastIds.size === 12, String(libraryCastIds.size));
+const anchorVariants = variants(cast);
+const hasAnchors = (variant) => ANCHOR_NAMES.every((name) => Array.isArray(variant.anchors?.[name]) && variant.anchors[name].length === 2 && variant.anchors[name].every((v) => Number.isFinite(v) && v >= 0 && v <= 1));
+check('catalog-cast-anchors', anchorVariants.every(hasAnchors), `${anchorVariants.filter(hasAnchors).length}/${anchorVariants.length} Varianten mit Face-/Shoulder-Ankern`);
+const libraryCastAssets = (library.assets || []).filter((asset) => asset.cast);
+check('library-cast-anchors', libraryCastAssets.length === 12 && libraryCastAssets.every(hasAnchors), `${libraryCastAssets.filter(hasAnchors).length}/${libraryCastAssets.length} library cast assets mit Ankern`);
+const edgeSamples = await Promise.all(
+  anchorVariants.map(async (variant) => {
+    const { data, info } = await sharp(path.join(ROOT, variant.file)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    let partial = 0;
+    let opaque = 0;
+    for (let i = 3; i < data.length; i += 4) {
+      if (data[i] > 0 && data[i] < 255) partial += 1;
+      if (data[i] === 255) opaque += 1;
+    }
+    return { id: variant.id, partial, opaque, pixels: info.width * info.height };
+  }),
+);
+check(
+  'cast-alpha-feather',
+  edgeSamples.every((sample) => sample.partial > 0 && sample.opaque > 0),
+  edgeSamples.map((sample) => `${sample.id}:${sample.partial}`).join(' '),
+);
 
 const resolverCases = [
   ['vannon', { emotion: 'defensive', framing: 'close' }, 'vannon-close-defensive'],

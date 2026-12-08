@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export const ROOT = path.resolve(import.meta.dirname, '../..');
-export const KNOWN_LAYER_TYPES = new Set(['plate', 'image', 'cutout', 'silhouette', 'camera', 'terminal', 'diagram', 'prop', 'glow', 'linear', 'rain', 'scanlines', 'vignette', 'grain', 'text', 'overlay']);
+export const KNOWN_LAYER_TYPES = new Set(['plate', 'image', 'cutout', 'silhouette', 'camera', 'terminal', 'diagram', 'prop', 'glow', 'linear', 'rain', 'scanlines', 'vignette', 'grain', 'effect', 'text', 'overlay']);
+export const KNOWN_EFFECTS = new Set(['speedlines', 'wind', 'bulb', 'rim']);
 const REQUIRED_FIELDS = ['purpose', 'emotion', 'acting', 'camera', 'composition', 'continuity', 'assets', 'layers', 'transition'];
 
 function nonEmpty(v) {
@@ -16,6 +17,13 @@ function checkLayer(layer, errors, warnings) {
   if (!KNOWN_LAYER_TYPES.has(layer.type)) errors.push(`Layer ${layer.id}: unbekannter Typ ${layer.type}`);
   if (!layer.intent || String(layer.intent).trim().length < 8) errors.push(`Layer ${layer.id}: intent fehlt oder ist zu dünn`);
   if ((layer.type === 'image' || layer.type === 'cutout' || layer.type === 'silhouette') && layer.src && !fs.existsSync(path.join(ROOT, layer.src))) errors.push(`Layer ${layer.id}: Asset fehlt: ${layer.src}`);
+  if (layer.type === 'effect') {
+    if (!KNOWN_EFFECTS.has(layer.effect)) errors.push(`Layer ${layer.id}: unbekannter Effekt ${layer.effect}`);
+    if (layer.effect === 'rim' && !layer.src && (!layer.character || !layer.variant)) {
+      errors.push(`Layer ${layer.id}: Rim braucht src oder character/variant`);
+    }
+    if (layer.src && !fs.existsSync(path.join(ROOT, layer.src))) errors.push(`Layer ${layer.id}: Effekt-Asset fehlt: ${layer.src}`);
+  }
   if (layer.type === 'cutout' && !layer.intent?.toLowerCase().includes('figur') && !layer.intent?.toLowerCase().includes('vannon') && !layer.intent?.toLowerCase().includes('silhouette') && !layer.intent?.toLowerCase().includes('gesicht')) {
     warnings.push(`Layer ${layer.id}: Cutout ohne erkennbare Figurenabsicht`);
   }

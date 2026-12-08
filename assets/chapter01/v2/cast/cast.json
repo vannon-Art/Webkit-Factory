@@ -5,7 +5,7 @@
     "tool": "generate_image",
     "style": "manhwa/anime, cel-shaded",
     "aspectRatio": "3:4",
-    "cutout": "rembg 2.0.89 / u2netp, alpha trim, 12px transparent pad",
+    "cutout": "rembg 2.0.89 / u2netp, alpha trim, 1.1px alpha feather, 12px transparent pad",
     "date": "2026-12-08"
   },
   "referenceLock": {
@@ -51,7 +51,26 @@
           "pose": "sit-guarded",
           "emotion": "tired-guarded",
           "framing": "full",
-          "tags": ["establishing", "seated", "workshop", "defensive"]
+          "tags": [
+            "establishing",
+            "seated",
+            "workshop",
+            "defensive"
+          ],
+          "anchors": {
+            "face": [
+              0.5,
+              0.16
+            ],
+            "leftShoulder": [
+              0.32,
+              0.31
+            ],
+            "rightShoulder": [
+              0.68,
+              0.31
+            ]
+          }
         },
         {
           "id": "vannon-stand-wary",
@@ -61,7 +80,26 @@
           "pose": "stand-wary",
           "emotion": "wary",
           "framing": "full",
-          "tags": ["transition", "standing", "stairwell", "alert"]
+          "tags": [
+            "transition",
+            "standing",
+            "stairwell",
+            "alert"
+          ],
+          "anchors": {
+            "face": [
+              0.5,
+              0.13
+            ],
+            "leftShoulder": [
+              0.35,
+              0.27
+            ],
+            "rightShoulder": [
+              0.65,
+              0.27
+            ]
+          }
         },
         {
           "id": "vannon-close-defensive",
@@ -71,7 +109,26 @@
           "pose": "close-defensive",
           "emotion": "defensive",
           "framing": "close",
-          "tags": ["reaction", "close-up", "conflict", "guarded"]
+          "tags": [
+            "reaction",
+            "close-up",
+            "conflict",
+            "guarded"
+          ],
+          "anchors": {
+            "face": [
+              0.53,
+              0.33
+            ],
+            "leftShoulder": [
+              0.27,
+              0.56
+            ],
+            "rightShoulder": [
+              0.73,
+              0.56
+            ]
+          }
         }
       ]
     },
@@ -89,7 +146,26 @@
           "pose": "stand-neutral",
           "emotion": "calm",
           "framing": "full",
-          "tags": ["interaction", "standing", "orchestrator", "neutral"]
+          "tags": [
+            "interaction",
+            "standing",
+            "orchestrator",
+            "neutral"
+          ],
+          "anchors": {
+            "face": [
+              0.5,
+              0.14
+            ],
+            "leftShoulder": [
+              0.36,
+              0.28
+            ],
+            "rightShoulder": [
+              0.64,
+              0.28
+            ]
+          }
         },
         {
           "id": "shinon-command",
@@ -99,7 +175,26 @@
           "pose": "command",
           "emotion": "commanding",
           "framing": "full",
-          "tags": ["interaction", "command", "hand-gesture", "control"]
+          "tags": [
+            "interaction",
+            "command",
+            "hand-gesture",
+            "control"
+          ],
+          "anchors": {
+            "face": [
+              0.5,
+              0.14
+            ],
+            "leftShoulder": [
+              0.34,
+              0.28
+            ],
+            "rightShoulder": [
+              0.66,
+              0.28
+            ]
+          }
         },
         {
           "id": "shinon-close-concerned",
@@ -109,7 +204,26 @@
           "pose": "close",
           "emotion": "concerned",
           "framing": "close",
-          "tags": ["reaction", "close-up", "concern", "restraint"]
+          "tags": [
+            "reaction",
+            "close-up",
+            "concern",
+            "restraint"
+          ],
+          "anchors": {
+            "face": [
+              0.5,
+              0.33
+            ],
+            "leftShoulder": [
+              0.3,
+              0.57
+            ],
+            "rightShoulder": [
+              0.7,
+              0.57
+            ]
+          }
         }
       ]
     },
@@ -127,7 +241,26 @@
           "pose": "edit-focused",
           "emotion": "focused",
           "framing": "full",
-          "tags": ["interaction", "stylus", "editor", "focused"]
+          "tags": [
+            "interaction",
+            "stylus",
+            "editor",
+            "focused"
+          ],
+          "anchors": {
+            "face": [
+              0.5,
+              0.14
+            ],
+            "leftShoulder": [
+              0.34,
+              0.29
+            ],
+            "rightShoulder": [
+              0.66,
+              0.29
+            ]
+          }
         },
         {
           "id": "lhytaria-arms-crossed",
@@ -137,7 +270,26 @@
           "pose": "arms-crossed",
           "emotion": "critical",
           "framing": "full",
-          "tags": ["group", "standing", "critical", "editor"]
+          "tags": [
+            "group",
+            "standing",
+            "critical",
+            "editor"
+          ],
+          "anchors": {
+            "face": [
+              0.5,
+              0.14
+            ],
+            "leftShoulder": [
+              0.35,
+              0.29
+            ],
+            "rightShoulder": [
+              0.65,
+              0.29
+            ]
+          }
         },
         {
           "id": "lhytaria-close-skeptical",
@@ -147,7 +299,26 @@
           "pose": "close",
           "emotion": "skeptical",
           "framing": "close",
-          "tags": ["reaction", "close-up", "skeptical", "editor"]
+          "tags": [
+            "reaction",
+            "close-up",
+            "skeptical",
+            "editor"
+          ],
+          "anchors": {
+            "face": [
+              0.5,
+              0.33
+            ],
+            "leftShoulder": [
+              0.3,
+              0.57
+            ],
+            "rightShoulder": [
+              0.7,
+              0.57
+            ]
+          }
         }
       ]
     },
@@ -165,7 +336,26 @@
           "pose": "lean",
           "emotion": "smug",
           "framing": "full",
-          "tags": ["group", "lean", "smug", "adversarial"]
+          "tags": [
+            "group",
+            "lean",
+            "smug",
+            "adversarial"
+          ],
+          "anchors": {
+            "face": [
+              0.5,
+              0.14
+            ],
+            "leftShoulder": [
+              0.35,
+              0.3
+            ],
+            "rightShoulder": [
+              0.65,
+              0.3
+            ]
+          }
         },
         {
           "id": "lillith-challenge",
@@ -175,7 +365,26 @@
           "pose": "challenge",
           "emotion": "aggressive",
           "framing": "full",
-          "tags": ["interaction", "challenge", "coat-flare", "aggressive"]
+          "tags": [
+            "interaction",
+            "challenge",
+            "coat-flare",
+            "aggressive"
+          ],
+          "anchors": {
+            "face": [
+              0.5,
+              0.16
+            ],
+            "leftShoulder": [
+              0.31,
+              0.33
+            ],
+            "rightShoulder": [
+              0.69,
+              0.33
+            ]
+          }
         },
         {
           "id": "lillith-close-amused",
@@ -185,7 +394,26 @@
           "pose": "close",
           "emotion": "amused",
           "framing": "close",
-          "tags": ["reaction", "close-up", "amused", "predatory"]
+          "tags": [
+            "reaction",
+            "close-up",
+            "amused",
+            "predatory"
+          ],
+          "anchors": {
+            "face": [
+              0.5,
+              0.34
+            ],
+            "leftShoulder": [
+              0.29,
+              0.58
+            ],
+            "rightShoulder": [
+              0.71,
+              0.58
+            ]
+          }
         }
       ]
     }

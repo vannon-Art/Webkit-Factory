@@ -1,6 +1,6 @@
 {
   "format": "agent-factory.cast-tests/1",
-  "generatedAt": "2026-12-08T20:37:30.223Z",
+  "generatedAt": "2026-12-08T20:53:28.105Z",
   "cast": {
     "characters": 4,
     "variants": 12,
@@ -59,6 +59,21 @@
       "id": "library-cast-count",
       "ok": true,
       "detail": "12"
+    },
+    {
+      "id": "catalog-cast-anchors",
+      "ok": true,
+      "detail": "12/12 Varianten mit Face-/Shoulder-Ankern"
+    },
+    {
+      "id": "library-cast-anchors",
+      "ok": true,
+      "detail": "12/12 library cast assets mit Ankern"
+    },
+    {
+      "id": "cast-alpha-feather",
+      "ok": true,
+      "detail": "vannon-desk-guarded:14123 vannon-stand-wary:9415 vannon-close-defensive:10386 shinon-terminal-neutral:10111 shinon-command:11746 shinon-close-concerned:13456 lhytaria-edit-focused:11478 lhytaria-arms-crossed:9324 lhytaria-close-skeptical:9104 lillith-lean-smirk:8561 lillith-challenge:12961 lillith-close-amused:14598"
     },
     {
       "id": "resolver-vannon",
@@ -147,8 +162,8 @@
     }
   ],
   "summary": {
-    "total": 23,
-    "passed": 23,
+    "total": 26,
+    "passed": 26,
     "failed": 0
   },
   "status": "PASS"

@@ -4,71 +4,71 @@
   "out": "out/chapter01-v2/intro",
   "changed": false,
   "only": [],
-  "force": true,
+  "force": false,
   "rendered": [
     {
       "id": "P00-01",
       "file": "pages/00-p00-01.jpg",
       "height": 1180,
-      "ms": 708
+      "ms": 849
     },
     {
       "id": "P00-02",
       "file": "pages/01-p00-02.jpg",
       "height": 900,
-      "ms": 1267
+      "ms": 1336
     },
     {
       "id": "P00-03",
       "file": "pages/02-p00-03.jpg",
       "height": 920,
-      "ms": 1774
+      "ms": 1887
     },
     {
       "id": "P00-04",
       "file": "pages/03-p00-04.jpg",
       "height": 880,
-      "ms": 2289
+      "ms": 2349
     },
     {
       "id": "P00-05",
       "file": "pages/04-p00-05.jpg",
       "height": 960,
-      "ms": 2993
+      "ms": 3004
     },
     {
       "id": "P00-06",
       "file": "pages/05-p00-06.jpg",
       "height": 880,
-      "ms": 3491
+      "ms": 3454
     },
     {
       "id": "P00-07",
       "file": "pages/06-p00-07.jpg",
       "height": 820,
-      "ms": 3918
+      "ms": 3942
     },
     {
       "id": "P00-08",
       "file": "pages/07-p00-08.jpg",
       "height": 760,
-      "ms": 4348
+      "ms": 4453
     },
     {
       "id": "P00-09",
       "file": "pages/08-p00-09.jpg",
       "height": 1080,
-      "ms": 4953
+      "ms": 5149
     },
     {
       "id": "P00-10",
       "file": "pages/09-p00-10.jpg",
       "height": 1080,
-      "ms": 5629
+      "ms": 5746
     }
   ],
   "skipped": [],
-  "ms": 5671,
+  "ms": 5789,
   "validation": {
     "ok": true,
     "warnings": [],

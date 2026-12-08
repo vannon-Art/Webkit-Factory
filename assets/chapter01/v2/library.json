@@ -220,6 +220,20 @@
       "file": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
       "source": "assets/chapter01/vannon-desk-2.jpg",
       "raw": "assets/chapter01/v2/cast/raw/vannon-desk-guarded.jpg",
+      "anchors": {
+        "face": [
+          0.5,
+          0.16
+        ],
+        "leftShoulder": [
+          0.32,
+          0.31
+        ],
+        "rightShoulder": [
+          0.68,
+          0.31
+        ]
+      },
       "use": [
         "P00-01",
         "P00-02",
@@ -240,6 +254,20 @@
       "file": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
       "source": "assets/chapter01/vannon-desk-2.jpg",
       "raw": "assets/chapter01/v2/cast/raw/vannon-stand-wary.jpg",
+      "anchors": {
+        "face": [
+          0.5,
+          0.13
+        ],
+        "leftShoulder": [
+          0.35,
+          0.27
+        ],
+        "rightShoulder": [
+          0.65,
+          0.27
+        ]
+      },
       "use": [
         "P00-04",
         "P00-06",
@@ -259,6 +287,20 @@
       "file": "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png",
       "source": "assets/chapter01/vannon-desk-2.jpg",
       "raw": "assets/chapter01/v2/cast/raw/vannon-close-defensive.jpg",
+      "anchors": {
+        "face": [
+          0.53,
+          0.33
+        ],
+        "leftShoulder": [
+          0.27,
+          0.56
+        ],
+        "rightShoulder": [
+          0.73,
+          0.56
+        ]
+      },
       "use": [
         "P05-03",
         "P05-06"
@@ -276,6 +318,20 @@
       "file": "assets/chapter01/v2/cast/cutouts/shinon-terminal-neutral.png",
       "source": "assets/portraits/shinon.jpg",
       "raw": "assets/chapter01/v2/cast/raw/shinon-terminal-neutral.jpg",
+      "anchors": {
+        "face": [
+          0.5,
+          0.14
+        ],
+        "leftShoulder": [
+          0.36,
+          0.28
+        ],
+        "rightShoulder": [
+          0.64,
+          0.28
+        ]
+      },
       "use": [
         "P00-05"
       ]
@@ -292,6 +348,20 @@
       "file": "assets/chapter01/v2/cast/cutouts/shinon-command.png",
       "source": "assets/portraits/shinon.jpg",
       "raw": "assets/chapter01/v2/cast/raw/shinon-command.jpg",
+      "anchors": {
+        "face": [
+          0.5,
+          0.14
+        ],
+        "leftShoulder": [
+          0.34,
+          0.28
+        ],
+        "rightShoulder": [
+          0.66,
+          0.28
+        ]
+      },
       "use": [
         "P00-02"
       ]
@@ -308,6 +378,20 @@
       "file": "assets/chapter01/v2/cast/cutouts/shinon-close-concerned.png",
       "source": "assets/portraits/shinon.jpg",
       "raw": "assets/chapter01/v2/cast/raw/shinon-close-concerned.jpg",
+      "anchors": {
+        "face": [
+          0.5,
+          0.33
+        ],
+        "leftShoulder": [
+          0.3,
+          0.57
+        ],
+        "rightShoulder": [
+          0.7,
+          0.57
+        ]
+      },
       "use": []
     },
     {
@@ -322,6 +406,20 @@
       "file": "assets/chapter01/v2/cast/cutouts/lhytaria-edit-focused.png",
       "source": "assets/portraits/lhytaria.jpg",
       "raw": "assets/chapter01/v2/cast/raw/lhytaria-edit-focused.jpg",
+      "anchors": {
+        "face": [
+          0.5,
+          0.14
+        ],
+        "leftShoulder": [
+          0.34,
+          0.29
+        ],
+        "rightShoulder": [
+          0.66,
+          0.29
+        ]
+      },
       "use": [
         "P00-03"
       ]
@@ -338,6 +436,20 @@
       "file": "assets/chapter01/v2/cast/cutouts/lhytaria-arms-crossed.png",
       "source": "assets/portraits/lhytaria.jpg",
       "raw": "assets/chapter01/v2/cast/raw/lhytaria-arms-crossed.jpg",
+      "anchors": {
+        "face": [
+          0.5,
+          0.14
+        ],
+        "leftShoulder": [
+          0.35,
+          0.29
+        ],
+        "rightShoulder": [
+          0.65,
+          0.29
+        ]
+      },
       "use": [
         "P00-05"
       ]
@@ -354,6 +466,20 @@
       "file": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
       "source": "assets/portraits/lhytaria.jpg",
       "raw": "assets/chapter01/v2/cast/raw/lhytaria-close-skeptical.jpg",
+      "anchors": {
+        "face": [
+          0.5,
+          0.33
+        ],
+        "leftShoulder": [
+          0.3,
+          0.57
+        ],
+        "rightShoulder": [
+          0.7,
+          0.57
+        ]
+      },
       "use": []
     },
     {
@@ -368,6 +494,20 @@
       "file": "assets/chapter01/v2/cast/cutouts/lillith-lean-smirk.png",
       "source": "assets/portraits/lillith.jpg",
       "raw": "assets/chapter01/v2/cast/raw/lillith-lean-smirk.jpg",
+      "anchors": {
+        "face": [
+          0.5,
+          0.14
+        ],
+        "leftShoulder": [
+          0.35,
+          0.3
+        ],
+        "rightShoulder": [
+          0.65,
+          0.3
+        ]
+      },
       "use": [
         "P00-05"
       ]
@@ -384,6 +524,20 @@
       "file": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
       "source": "assets/portraits/lillith.jpg",
       "raw": "assets/chapter01/v2/cast/raw/lillith-challenge.jpg",
+      "anchors": {
+        "face": [
+          0.5,
+          0.16
+        ],
+        "leftShoulder": [
+          0.31,
+          0.33
+        ],
+        "rightShoulder": [
+          0.69,
+          0.33
+        ]
+      },
       "use": [
         "P00-04"
       ]
@@ -400,6 +554,20 @@
       "file": "assets/chapter01/v2/cast/cutouts/lillith-close-amused.png",
       "source": "assets/portraits/lillith.jpg",
       "raw": "assets/chapter01/v2/cast/raw/lillith-close-amused.jpg",
+      "anchors": {
+        "face": [
+          0.5,
+          0.34
+        ],
+        "leftShoulder": [
+          0.29,
+          0.58
+        ],
+        "rightShoulder": [
+          0.71,
+          0.58
+        ]
+      },
       "use": [
         "P00-06"
       ]

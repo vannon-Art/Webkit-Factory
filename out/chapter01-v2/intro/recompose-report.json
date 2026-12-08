@@ -3,7 +3,7 @@
   "contract": "chapter01/v2/scene-intro.json",
   "scene": "P00-INTRO-V2",
   "title": "SESSION ZERO",
-  "generatedAt": "2026-12-08T20:36:34.016Z",
+  "generatedAt": "2026-12-08T20:52:52.672Z",
   "panels": [
     {
       "panel": "P00-01",
@@ -13,8 +13,8 @@
       "liveLayers": 10,
       "textLayers": 2,
       "planHash": "16cd434b693af19764122ba359b3c6b8a0fac0f56d6c2cfbe4d01abffb267253",
-      "outputHash": "c5ede7def5aaea0bef6e2800eb44a7c40441a38b1c1309be269307e7363a79f0",
-      "referenceHash": "c5ede7def5aaea0bef6e2800eb44a7c40441a38b1c1309be269307e7363a79f0",
+      "outputHash": "b615fe3f3426ee1dc96eb501260dedf9dd0c4d64aa4ea15f960e29fd91629ccd",
+      "referenceHash": "b615fe3f3426ee1dc96eb501260dedf9dd0c4d64aa4ea15f960e29fd91629ccd",
       "identical": true
     },
     {
@@ -25,8 +25,8 @@
       "liveLayers": 9,
       "textLayers": 1,
       "planHash": "0ce6b7035c683c61339f61e581556db916b8e6f358d193f95057ff94d4d33849",
-      "outputHash": "68af2bd7e381454417cbb88c52b784fdd740fe81d2e4d7ac3381cc9c1f78af08",
-      "referenceHash": "68af2bd7e381454417cbb88c52b784fdd740fe81d2e4d7ac3381cc9c1f78af08",
+      "outputHash": "510477d5acb0dc9ad8df1c5c690c5d6e5eff8a00386e96b08e40dbaaeb8c5d1b",
+      "referenceHash": "510477d5acb0dc9ad8df1c5c690c5d6e5eff8a00386e96b08e40dbaaeb8c5d1b",
       "identical": true
     },
     {
@@ -37,8 +37,8 @@
       "liveLayers": 10,
       "textLayers": 1,
       "planHash": "a5c49387fe7b7f13ad06678935c76780fae786184c7cab8436a79025d375550d",
-      "outputHash": "eb64d37ac5af726d5ae840805f4648385e06b299fd35ec13b92964a020114442",
-      "referenceHash": "eb64d37ac5af726d5ae840805f4648385e06b299fd35ec13b92964a020114442",
+      "outputHash": "5ba703faffbacf7a12be6f4cf2c2f102acdb40f24c75a918b43ce882234c3255",
+      "referenceHash": "5ba703faffbacf7a12be6f4cf2c2f102acdb40f24c75a918b43ce882234c3255",
       "identical": true
     },
     {
@@ -49,8 +49,8 @@
       "liveLayers": 10,
       "textLayers": 1,
       "planHash": "a2a87880685ef97b43c1f73c8bfd37f693d58889702153096df2329b83f0dda6",
-      "outputHash": "7f2a852072be3c45e6f5af1fbf6929133a5b0f92c48aec2b0d937f03b7c4a2d7",
-      "referenceHash": "7f2a852072be3c45e6f5af1fbf6929133a5b0f92c48aec2b0d937f03b7c4a2d7",
+      "outputHash": "7e5e4831b98f0aa684a405b036a859e504389e5325d22973195d2c4c35f29dd3",
+      "referenceHash": "7e5e4831b98f0aa684a405b036a859e504389e5325d22973195d2c4c35f29dd3",
       "identical": true
     },
     {
@@ -61,8 +61,8 @@
       "liveLayers": 15,
       "textLayers": 2,
       "planHash": "cd491721c584429ebcf9ba36099ab326df4a8011b3b2bd9157f30e23f3d7191e",
-      "outputHash": "8c5e5d09ba03cd228884dc8c1d6e60d73a6fef4de29275c8e73ea4140704e0e4",
-      "referenceHash": "8c5e5d09ba03cd228884dc8c1d6e60d73a6fef4de29275c8e73ea4140704e0e4",
+      "outputHash": "cd2a267eadff8fb58910bd317233f99433cf31afe02a20e3b24fe9d62c74fce4",
+      "referenceHash": "cd2a267eadff8fb58910bd317233f99433cf31afe02a20e3b24fe9d62c74fce4",
       "identical": true
     },
     {
@@ -70,11 +70,11 @@
       "plan": "out/chapter01-v2/intro/layer-plans/P00-06.json",
       "output": "out/chapter01-v2/intro/recompose/pages/05-p00-06.jpg",
       "reference": "out/chapter01-v2/intro/pages/05-p00-06.jpg",
-      "liveLayers": 9,
+      "liveLayers": 10,
       "textLayers": 1,
-      "planHash": "9ef5379a68736582a522334fb3700110da11d45c28b36d45b65721cc5c6f8f61",
-      "outputHash": "34dd99519388267ec1a2b8765ea4ac563ee2fefc6ca79cfd887ca2799786a9bc",
-      "referenceHash": "34dd99519388267ec1a2b8765ea4ac563ee2fefc6ca79cfd887ca2799786a9bc",
+      "planHash": "3d58c8f04626ed786e28daf624c8a9caaff1c725f5b31e92b9bcfe0c54278263",
+      "outputHash": "c620e01333edabf12dad9ed1ce0065ccfb1b9872fdaae1c029fe13a0fa48d3f1",
+      "referenceHash": "c620e01333edabf12dad9ed1ce0065ccfb1b9872fdaae1c029fe13a0fa48d3f1",
       "identical": true
     },
     {
@@ -109,8 +109,8 @@
       "liveLayers": 8,
       "textLayers": 2,
       "planHash": "4a949a8430a2b0b6a5a30d2096d44bdfc1afe4d2cc40fb79f85682d85fb2a0d9",
-      "outputHash": "224ea40513bc7cfc60078570c9f88f9ab67bb6b68e4ebd95ba2f8e50243a5a95",
-      "referenceHash": "224ea40513bc7cfc60078570c9f88f9ab67bb6b68e4ebd95ba2f8e50243a5a95",
+      "outputHash": "f39f6ce17cdf6107780471ae9605940371d5b6214387173d919aa45dd42251e1",
+      "referenceHash": "f39f6ce17cdf6107780471ae9605940371d5b6214387173d919aa45dd42251e1",
       "identical": true
     },
     {

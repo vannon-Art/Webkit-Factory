@@ -119,7 +119,8 @@ V2 ist kein 53-Seiten-Remake. Es ist die Gegenprobe: **eine Szene, zehn Panels, 
 - **Layer statt flacher Bilder:** Hintergrund, Cutout, Silhouette, Kamera, Terminal, Diagramm, Requisite, Licht, Regen, Scanlines, Korn und Text sind getrennte Ebenen; P05-05 zeigt die Zerlegung als gerichteten Task-Graph, nicht als Statusliste. `compilePanelLayers()` kompiliert auch Label, Caption, Dialog und SFX zu `text`-Layern; der Composer kennt keine Panel-ID-Sonderfälle.
 - **Kamera im Bild, nicht nur im Contract:** Fünf nicht-neutrale Winkel haben einen benannten `camera`-Layer. P05-06 zeigt die Untersicht über Vordergrund-Tischkante und Fluchtlinien; P05-01, P05-03, P05-09 und P05-10 sind ebenfalls gekoppelt. Der Negativtest entfernt den Layer und muss fehlschlagen.
 - **Asset-Bibliothek statt Namensordner:** 33 registrierte Assets in 19 Cutouts, drei Expressions, einer Hand-Pose, zwei Silhouetten, zwei prozeduralen Requisiten und sechs Hintergründen. P05-02 nutzt die Hände, P05-07 die Downcast-Expression, P05-08 die Notiz, P05-09 die Silhouette.
-- **Wiederverwendbare Cast-Basis:** Vier Figuren, je drei generierte Posen/Emotionen (Establishing, Interaktion, Close-up). `cast.json` ist der Katalog; `cast.mjs` löst `character + pose/emotion/framing` auf, `build-cast.mjs` prüft Alpha und baut den Kontaktbogen. Das Intro nutzt neun unterschiedliche Cast-Varianten, P05 drei Vannon-Posen. Die Bilder sind generierte Rohassets, der Renderer bleibt modellfrei.
+- **Wiederverwendbare Cast-Basis:** Vier Figuren, je drei generierte Posen/Emotionen (Establishing, Interaktion, Close-up). `cast.json` ist der Katalog; `cast.mjs` löst `character + pose/emotion/framing` auf, `build-cast.mjs` prüft Alpha und baut den Kontaktbogen. Jede Variante trägt Face-/Shoulder-Anker; `feather-cast.mjs` weicht die Alpha-Kante vor dem Compositing auf. Das Intro nutzt neun unterschiedliche Cast-Varianten, P05 drei Vannon-Posen. Die Bilder sind generierte Rohassets, der Renderer bleibt modellfrei.
+- **Prozedurale Effekte:** `speedlines`, `wind`, `bulb` und `rim` sind seed-deterministische `effect`-Layer. Rim-Licht liest die Cutout-Maske und den Face-Anker, statt einen Schleier über das Panel zu legen. Der Post-Finish setzt danach einen gemeinsamen Grain-Pass über die fertige Seite.
 - **Session Zero als Intro:** Zehn Panels führen alle vier Figuren ein. P00-05 zeigt Vannon, Shinon, Lhytaria und Lillith gleichzeitig; jede Figur spricht, jede Rolle hat ein eigenes Terminal. Das Intro liegt als eigener Contract, Storyboard, PDF und QA-Report vor.
 - **Selektives Rendering:** `--changed` nutzt Panel- und Asset-Hashes; ein unveränderter Lauf rendert 0 Seiten. Die drei Reparaturtests ändern jeweils genau eine Seite, alle anderen bleiben byte-identisch.
 - **QA mit Rückkopplung:** 35/35 Checks bestanden, acht Reparaturen dokumentiert, kein offener Watch. `camera-angle-composition` prüft die Contract-zu-Bild-Kopplung für jedes nicht-neutrale Panel; die drei Reparaturtests bleiben separat.
@@ -129,7 +130,8 @@ V2 ist kein 53-Seiten-Remake. Es ist die Gegenprobe: **eine Szene, zehn Panels, 
 npm run chapter01:v2              # nur geänderte Panels
 npm run chapter01:v2:assets       # Expressions, Hände, Silhouetten, Cast-Library
 npm run chapter01:v2:cast         # Cast-Katalog prüfen + Kontaktbogen
-npm run chapter01:v2:cast:test    # 23 Cast-/Resolver-/Szenen-Checks
+npm run chapter01:v2:cast:feather # Alpha-Kanten der 12 Cutouts federieren
+npm run chapter01:v2:cast:test    # 26 Cast-/Anker-/Alpha-/Szenen-Checks
 npm run chapter01:v2:camera-tests # Kamera-Kopplung + Negativfälle
 npm run chapter01:v2:intro        # Session Zero + PDF
 npm run chapter01:v2:intro-qa     # Cast-QA + Negativtest

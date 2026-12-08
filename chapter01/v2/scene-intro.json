@@ -1135,6 +1135,26 @@
           "intent": "Lillith als Figur im Zentrum des Angriffs"
         },
         {
+          "id": "lillith-rim",
+          "type": "effect",
+          "effect": "rim",
+          "character": "lillith",
+          "variant": "lillith-close-amused",
+          "rect": {
+            "x": 0.18,
+            "y": -0.08,
+            "w": 0.86,
+            "h": 1.12
+          },
+          "anchor": "center",
+          "side": "right",
+          "color": "#e879f9",
+          "strength": 0.5,
+          "opacity": 0.6,
+          "blend": "screen",
+          "intent": "Magenta-Rim aus dem Lillith-Anker: Trennung von Hintergrund ohne flächigen Magenta-Schleier"
+        },
+        {
           "id": "magenta-glow",
           "type": "glow",
           "x": 0.62,
