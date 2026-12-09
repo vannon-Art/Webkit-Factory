@@ -1,0 +1,29 @@
+{
+  "format": "agent-factory.story-world/1",
+  "at": "02:17",
+  "note": "Zustand vor B01. Nur was die Seiten zeigen oder die Zeitrechnung belegt. Angedeutetes Wissen ist kein hergestellter Fakt.",
+  "cast": ["vannon", "shinon", "lhytaria", "lillith"],
+  "facts": [
+    { "id": "fact:stadt-wach", "note": "P00-01: 02:17, die Stadt schläft nicht." },
+    { "id": "fact:regen", "note": "P00-01: Regen hinter dem Fenster." },
+    { "id": "fact:terminal-an", "note": "P00-01: Das Terminal ist an, obwohl niemand eine Sitzung angefordert hat." },
+    { "id": "fact:auftrag-existiert", "note": "ABN-ACT-01: Der Auftrag ist um 03:14 drei Stunden alt, also seit 00:14 in der Welt. Die Intro-Seiten zeigen ihn nicht." }
+  ],
+  "knowledge": {
+    "vannon": [],
+    "shinon": [],
+    "lhytaria": [],
+    "lillith": []
+  },
+  "relations": {
+    "trust.vannon.shinon": 0,
+    "trust.vannon.lhytaria": 0,
+    "trust.vannon.lillith": 0
+  },
+  "places": {
+    "vannon": "werkstatt",
+    "shinon": "terminal",
+    "lhytaria": "terminal",
+    "lillith": "projektion"
+  }
+}

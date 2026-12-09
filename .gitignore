@@ -18,6 +18,10 @@ __pycache__/
 .DS_Store
 *.log
 out/server.pid
+
+# Ingest tools: local models and generated comparisons stay local.
+tools/ingest/.models/
+tools/ingest/out/
 .wrangler/
 .next/
 dist/

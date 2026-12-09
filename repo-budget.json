@@ -15,5 +15,11 @@
   },
   "duplicates": {
     "maxSurplusBytes": 96000000
+  },
+  "tests": {
+    "minTotal": 109,
+    "minFiles": 12,
+    "minLayoutGuard": 19,
+    "note": "A test may not be removed to make a run green. The floor is the current count; it may grow, never shrink."
   }
 }

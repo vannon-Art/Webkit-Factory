@@ -14,9 +14,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+import { ROOT } from '../chapter.config.mjs';
 const BUDGET_PATH = path.join(ROOT, 'repo-budget.json');
 const CHECK = process.argv.includes('--check');
 const MIB = 1024 * 1024;

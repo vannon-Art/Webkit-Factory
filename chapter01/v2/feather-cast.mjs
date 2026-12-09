@@ -3,7 +3,7 @@
 // This is the seam-prevention step, not a post-hoc blur over the finished panel.
 import sharp from 'sharp';
 import { loadCast } from './cast.mjs';
-import { ROOT } from './hash.mjs';
+import { ROOT } from '../../chapter.config.mjs';
 
 const cast = loadCast();
 let changed = 0;

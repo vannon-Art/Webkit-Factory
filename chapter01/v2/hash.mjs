@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { ROOT } from '../../chapter.config.mjs';
 
-export const ROOT = path.resolve(import.meta.dirname, '../..');
 export const RENDERER_VERSION = '2.1.0';
 
 export function sha256File(rel) {

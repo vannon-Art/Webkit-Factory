@@ -4,7 +4,7 @@
 // Abnahme 01, so a new page cannot repeat it silently.
 //
 // A finding is either new (fails the build) or listed in
-// chapter01/layout-baseline.json with a written reason (accepted debt). A
+// the chapter baseline with a written reason (accepted debt). A
 // baseline entry that no longer matches a finding is stale and fails too:
 // when a defect is fixed, its permission has to be deleted.
 export const GUARD_VERSION = '2';

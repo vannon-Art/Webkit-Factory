@@ -2,6 +2,7 @@
 
 The gates exist to stop a page from shipping with a defect that is visible at full
 size. Each gate is either a hard cap (fails the proof) or a target (reported as debt).
+A green proof is necessary but not sufficient: a human must sign the page list.
 
 ## 1. Finish thresholds
 
@@ -37,15 +38,17 @@ pixels. Twelve rule IDs:
 
 Post-Finish, measured:
 
+<!-- POST-FINISH:START -->
 | Page | Mean | Max delta | Changed |
 |---|---:|---:|---:|
 | ABN-ART-01 | 6.412 | 61 | 97.87% |
 | ABN-ACT-01 | 7.101 | 69 | 95.95% |
-| ABN-ACT-02 | 6.858 | 66 | 96.59% |
+| ABN-ACT-02 | 7.254 | 66 | 96.17% |
 | ABN-ACT-03 | 6.811 | 60 | 97.21% |
 | ABN-ACT-04 | 6.778 | 65 | 95.27% |
-| ABN-ACT-05 | 7.094 | 63 | 97.02% |
+| ABN-ACT-05 | 6.751 | 63 | 98.73% |
 | ABN-DLG-01 | 7.217 | 69 | 96.46% |
+<!-- POST-FINISH:END -->
 
 Known cases live in [`chapter01/layout-baseline.json`](../chapter01/layout-baseline.json) with a
 written reason. New findings fail the proof. An entry that no longer matches a finding is
@@ -74,9 +77,42 @@ the build immediately and force an unplanned composition rewrite. The cap is the
 set at the current count. A higher count fails. A lower count is allowed and encouraged.
 The target values show the intended direction.
 
+## 4. Human review
+
+`out/abnahme/review.json` is the human sign-off. It names the reviewer, the date and
+the reviewed page IDs. `abnahme:check` fails when the file is missing, when a field is
+empty, or when the page list does not match the seven pages in `report.json`. A rebuild
+preserves the file; a review is not a build product.
+
+```json
+{
+  "format": "agent-factory.abnahme-review/1",
+  "reviewer": "vannon",
+  "date": "2026-12-09",
+  "pages": ["ABN-ART-01", "ABN-ACT-01", "..."]
+}
+```
+
+This gate proves only that a named person looked at the listed pages. It does not make
+the geometry checks true, and it does not replace them.
+
+## 5. Golden snapshot
+
+`chapter01/golden/abnahme01.json` is a frozen fixture, not the live chapter. It stores
+the seven page hashes, `report.json` without `generatedAt`, and `proof.json`.
+`npm run golden:check` fails when a hash, a report value or a proof check changes.
+`npm run golden:freeze` writes a new fixture; it is a deliberate act, not a build step.
+The fixture makes a refactor prove that it changed nothing before it can update its own
+baseline.
+
+`report.json` and `proof.json` get a fixed `generatedAt` from `chapter.config.mjs`.
+`SOURCE_DATE_EPOCH` overrides it for reproducible-build tooling; the system clock never
+does. The PDF is not part of the snapshot: pdf-lib writes its own timestamp.
+
 ## Commands
 
 ```bash
+npm run golden:check
 npm run layout:check
 npm run repo:size:check
 npm run abnahme:check

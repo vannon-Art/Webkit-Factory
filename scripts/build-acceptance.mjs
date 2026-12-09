@@ -1,39 +1,32 @@
 // Build the single acceptance deliverable from three data contracts.
 // Raw pages are rendered into a temporary tree, the shared post-production
-// finish runs once, and only the finished pages/report/pdf remain in out/abnahme.
+// finish runs once, and only the finished pages/report/pdf remain in the chapter out dir.
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { createCanvas, loadImage, GlobalFonts } from '@napi-rs/canvas';
-import { ROOT } from '../chapter01/v2/hash.mjs';
-import { composePanel, getMatteStats, layoutPanel } from '../chapter01/v2/composer.mjs';
-import { MATTE_VERSION } from '../chapter01/v2/matte-finish.mjs';
-import { summarizeUsage } from '../chapter01/v2/usage.mjs';
-import { processTarget } from '../chapter01/post-production.mjs';
-import { validateCastMatrix } from '../chapter01/v2/cast-matrix.mjs';
-import { loadCast } from '../chapter01/v2/cast.mjs';
+import { CHAPTER, ROOT, abs } from '../chapter.config.mjs';
+import { generatedAt } from './generated-at.mjs';
+import { loadChapterModule } from './chapter-modules.mjs';
 
-const OUT = path.join(ROOT, 'out/abnahme');
+const { composePanel, getMatteStats, layoutPanel } = await loadChapterModule('composer');
+const { MATTE_VERSION } = await loadChapterModule('matteFinish');
+const { summarizeUsage } = await loadChapterModule('usage');
+const { processTarget } = await loadChapterModule('postProduction');
+const { validateCastMatrix } = await loadChapterModule('castMatrix');
+const { loadCast } = await loadChapterModule('cast');
+
+const OUT = abs(CHAPTER.out);
 const BUILD = path.join(OUT, '.build');
 const PAGES = path.join(OUT, 'pages');
+const REVIEW = path.join(OUT, 'review.json');
+// A review is a human record, not a build product. Keep it across rebuilds.
+const reviewBackup = fs.existsSync(REVIEW) ? fs.readFileSync(REVIEW) : null;
 
-const SCENES = [
-  {
-    id: 'artwork',
-    contract: 'chapter01/v2/scene-abnahme-artwork.json',
-    prefix: '00-artwork',
-  },
-  {
-    id: 'action',
-    contract: 'chapter01/v2/scene-abnahme-action.json',
-    prefix: '01-action',
-  },
-  {
-    id: 'dialogue',
-    contract: 'chapter01/v2/scene-abnahme-dialogue.json',
-    prefix: '06-dialogue',
-  },
-];
+const SCENES = CHAPTER.scenes;
+const artworkScene = SCENES.find((scene) => scene.id === 'artwork');
+const actionScene = SCENES.find((scene) => scene.id === 'action');
+const dialogueScene = SCENES.find((scene) => scene.id === 'dialogue');
 
 if (process.argv.includes('--check')) {
   console.error('build-acceptance: use acceptance-proof.mjs --check');
@@ -49,6 +42,7 @@ if (!matrix.ok) {
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(PAGES, { recursive: true });
+if (reviewBackup) fs.writeFileSync(REVIEW, reviewBackup);
 fs.mkdirSync(path.join(BUILD, 'pages'), { recursive: true });
 
 const pages = [];
@@ -58,7 +52,7 @@ const usageEntries = [];
 for (const sceneSpec of SCENES) {
   const contract = JSON.parse(fs.readFileSync(path.join(ROOT, sceneSpec.contract), 'utf8'));
   if (!contract.panels?.length) throw new Error(`${sceneSpec.id}: keine Panels`);
-  const expected = sceneSpec.id === 'action' ? 5 : 1;
+  const expected = sceneSpec.panels;
   if (contract.panels.length !== expected) {
     throw new Error(`${sceneSpec.id}: ${contract.panels.length} panels, erwartet ${expected}`);
   }
@@ -69,9 +63,9 @@ for (const sceneSpec of SCENES) {
     // The renderer reports the boxes it drew; the layout guard judges them.
     const layout = await layoutPanel(panel, { width });
     layouts.set(panel.id, layout);
-    const fileName = sceneSpec.id === 'action'
+    const fileName = sceneSpec.naming === 'sequence'
       ? `${sceneSpec.prefix}-${String(index + 1).padStart(2, '0')}.jpg`
-      : `${sceneSpec.prefix}${sceneSpec.id === 'dialogue' ? '' : '-hd'}.jpg`;
+      : `${sceneSpec.prefix}${sceneSpec.naming === 'hd' ? '-hd' : ''}.jpg`;
     const target = path.join(BUILD, 'pages', fileName);
     // 92 keeps line art crisp at 1080 px and cuts about a third of the weight.
     const jpeg = await sharp(png).jpeg({ quality: 92, chromaSubsampling: '4:4:4', mozjpeg: true }).toBuffer();
@@ -111,11 +105,11 @@ for (const sceneSpec of SCENES) {
 
 const manifest = {
   version: 2,
-  scene: 'ABNAHME',
-  chapter: 'ABNAHME',
-  title: 'Abnahme 01',
-  time: '03:12–03:16',
-  location: 'Treppenhaus / Hinterhof / Werkstatt',
+  scene: CHAPTER.code,
+  chapter: CHAPTER.code,
+  title: CHAPTER.title,
+  time: CHAPTER.time,
+  location: CHAPTER.location,
   width: null,
   pageCount: pages.length,
   pages,
@@ -148,10 +142,10 @@ async function buildFinalContactSheet(finalPages) {
   ctx.fillRect(0, 0, width, height);
   ctx.fillStyle = '#f4efe3';
   ctx.font = '26px BarlowSemi';
-  ctx.fillText('ABNAHME 01 / 7 FINISHED PAGES', gap, 38);
+  ctx.fillText(`${CHAPTER.code} ${CHAPTER.number} / ${CHAPTER.pages} FINISHED PAGES`, gap, 38);
   ctx.fillStyle = '#7dd3fc';
   ctx.font = '12px Mono';
-  ctx.fillText('POST-FINISH · 1600×2200 KEY ART · 5-PANEL ACTION · DIALOGUE', gap, 60);
+  ctx.fillText(`POST-FINISH · ${artworkScene.width}×${artworkScene.height} KEY ART · ${actionScene.panels}-PANEL ACTION · DIALOGUE`, gap, 60);
   ctx.fillStyle = '#ff9d2e';
   ctx.fillRect(gap, 72, 64, 3);
   for (const [index, page] of finalPages.entries()) {
@@ -200,6 +194,7 @@ const finalPages = post.report.pages.map((page) => ({
   layoutKind: pageKind.get(page.id) ?? null,
   layout: layouts.get(page.id) || null,
 }));
+const artworkPage = finalPages.find((page) => page.scene === artworkScene.id);
 
 await buildFinalContactSheet(finalPages);
 
@@ -224,8 +219,8 @@ const matte = {
 
 const report = {
   format: 'agent-factory.abnahme/1',
-  generatedAt: new Date().toISOString(),
-  source: 'chapter01/v2/scene-abnahme-*.json',
+  generatedAt: generatedAt(),
+  source: CHAPTER.sourceGlob,
   status: 'PASS',
   scenes: sceneReports,
   cast: matrix.metrics,
@@ -238,13 +233,13 @@ const report = {
     settings: post.report.settings,
     settingsHash: post.report.settingsHash,
   },
-  pdf: 'out/abnahme/abnahme.pdf',
-  contactSheet: 'out/abnahme/contact-sheet.jpg',
+  pdf: `${CHAPTER.out}/abnahme.pdf`,
+  contactSheet: `${CHAPTER.out}/contact-sheet.jpg`,
   checks: {
-    pageCount: finalPages.length === 7,
-    artworkIsHd: finalPages[0]?.width === 1600 && finalPages[0]?.height === 2200,
-    actionHasFivePanels: finalPages.filter((page) => page.id.startsWith('ABN-ACT-')).length === 5,
-    dialogueHasFourLines: (sceneReports.find((scene) => scene.id === 'dialogue')?.dialogueLines || 0) === 4,
+    pageCount: finalPages.length === CHAPTER.pages,
+    artworkIsHd: artworkPage?.width === artworkScene.width && artworkPage?.height === artworkScene.height,
+    actionHasFivePanels: finalPages.filter((page) => page.scene === 'action').length === actionScene.panels,
+    dialogueHasFourLines: (sceneReports.find((scene) => scene.id === dialogueScene.id)?.dialogueLines || 0) === dialogueScene.dialogueLines,
     matrixComplete: matrix.ok,
     postSourceUnchanged: post.report.checks.sourceUnchanged,
     postDimensionsPreserved: post.report.checks.dimensionsPreserved,

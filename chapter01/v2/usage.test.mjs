@@ -1,12 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { CHAPTER } from '../../chapter.config.mjs';
 import { loadCast } from './cast.mjs';
 import { summarizeUsage } from './usage.mjs';
 
 const cast = loadCast();
-const lillith = 'assets/chapter01/v2/cast/cutouts/lillith-challenge.png';
-const vannonStand = 'assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png';
-const vannonClose = 'assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png';
+const cutout = (name) => `${CHAPTER.cast.cutouts}${name}.png`;
+const lillith = cutout('lillith-challenge');
+const vannonStand = cutout('vannon-stand-wary');
+const vannonClose = cutout('vannon-close-defensive');
 
 const cut = (src, mirror = false) => ({ type: 'cutout', src, mirror });
 

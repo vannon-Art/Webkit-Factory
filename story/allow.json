@@ -1,0 +1,28 @@
+{
+  "format": "agent-factory.story-allow/1",
+  "note": "Akzeptierte weiche Schuld. Jeder Eintrag nennt Ursache, Besitzer und Ablaufdatum. Harte Findings sind hier nicht akzeptierbar: eine fehlende Voraussetzung ist keine Geschmacksfrage.",
+  "maxAccepted": 3,
+  "accepted": [
+    {
+      "id": "thread-overdue:thread:wer-hat-die-sitzung-gestartet",
+      "cause": "chapter-opening",
+      "owner": "vannon",
+      "expires": "2027-03-31",
+      "reason": "Kapitel 01 öffnet diesen Faden absichtlich. Der Payoff gehört in Kapitel 02; ohne ihn wäre das Intro eine Erklärung statt einer Drohung."
+    },
+    {
+      "id": "thread-overdue:thread:was-ist-der-test",
+      "cause": "chapter-opening",
+      "owner": "vannon",
+      "expires": "2027-03-31",
+      "reason": "Die Definition des Tests ist der Spannungsbogen des Kapitels. Sie darf offen bleiben, solange die Abnahme sie nicht beantwortet."
+    },
+    {
+      "id": "thread-overdue:thread:casting-oder-story",
+      "cause": "chapter-opening",
+      "owner": "vannon",
+      "expires": "2027-03-31",
+      "reason": "Die Frage ist die These des Kapitels. Sie wird in der Abnahme nicht geschlossen, nur verschärft."
+    }
+  ]
+}
