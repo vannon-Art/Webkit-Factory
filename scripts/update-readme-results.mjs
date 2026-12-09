@@ -56,7 +56,7 @@ const table = [
 ].join('\n');
 
 const release = releaseIdentity();
-const RELEASE_BASE = `https://github.com/vannon-Art/agent-factory-manhwa-kit/releases/download/${release.tag}`;
+const RELEASE_BASE = `https://github.com/vannon-Art/Webkit-Factory/releases/download/${release.tag}`;
 const block = `${START}
 ### ${CHAPTER.title} · ${CHAPTER.pages} Seiten
 
