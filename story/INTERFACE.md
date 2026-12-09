@@ -9,6 +9,7 @@
 | Markup input | [`parser.mjs`](parser.mjs) | writes `agent-factory.story-beats/2` |
 | Report | [`schema.mjs`](schema.mjs) | `agent-factory.story-report/2` |
 | Registry | [`registry.mjs`](registry.mjs) | `agent-factory.story-registry/1` |
+| Sweet-spot bands | [`bands.json`](bands.json) | `agent-factory.story-bands/1` |
 
 The live [`beats.json`](beats.json) is `agent-factory.story-beats/2`.
 `npm run story:status -- --json` reports it directly; `beatFormat` and
@@ -68,12 +69,35 @@ field becomes `null` or `[]`; `payloadStatus` stays `partial`.
 
 `--check` validates the parsed beats against the live world, the threads they
 reference and the live registry. A partial file must not carry every open thread
-of the chapter, so the check filters the thread list to the referenced IDs. The
-full causal check stays `npm run story:status`.
+of the chapter, so the check filters the thread list to the referenced IDs. It
+does not check the sweet-spot bands: a slice has no section, and the CLI says
+`Bänder nicht geprüft (Teilkapitel)`. The full causal and band check stays
+`npm run story:status`.
 
 The complete marker list is in [`README.md`](README.md). The frozen proof is
 [`fixtures/markup-v2.md`](fixtures/markup-v2.md): it parses to the two beats in
 [`fixtures/story-v2.json`](fixtures/story-v2.json).
+
+## Sweet-spot bands
+
+[`bands.json`](bands.json) defines the target range for each section of the
+chapter. A band has two axes: `g` (1–6) and `density` (`low`, `mid`, `high`).
+The sections cover the chapter in reading order. A gap, an overlap, a reversed
+range or a beat outside the file is a schema error, not a finding.
+
+A beat outside its section is a soft finding `band-weight:<beat>` or
+`band-density:<beat>`. The report carries:
+
+- `bands.sections[]`: `id`, `title`, `from`, `to`, `beats[]`, `g`, `density`,
+  `measured`, `unknown`, `outside`
+- `bands.coverage`: `beats`, `measured`, `unknown`, `outside`
+
+`g: null` is unmeasured: it counts in `unknown`, never in `outside`. Do not
+read it as 0 and do not read it as inside the band. The live 19 beats declare
+no `g`, so their weight bands are open; the density check is complete.
+
+A band is not a page band. `page-dressing.mjs` uses "band" for the tear
+between two cells. This band is the target range of a chapter section.
 
 ## Registry
 
@@ -123,5 +147,8 @@ test remains green.
   Their optional fields are null/empty until the chapter is authored in full.
 - Tags on assets should use the `characters` IDs, the `state.axis` values and
   the `wall.style` values above.
+- `bands.sections[].beats` groups the reading order into sections. It is not a
+  page layout. Use `bands.coverage.unknown` to see how much weight data is
+  still missing before you trust a weight band.
 - `npm run story:parse -- <file>` writes exactly the `chain` payload the comic
   side reads. Use `--check` before the file replaces anything.

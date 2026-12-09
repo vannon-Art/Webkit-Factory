@@ -1,0 +1,78 @@
+{
+  "format": "agent-factory.story-bands/1",
+  "note": "Der Sweet Spot je Kapitelabschnitt. g ist das Zielgewicht 1-6, density der Zielbereich low/mid/high aus dem Pace. Ein Beat außerhalb wird als weiches Finding gemeldet, nicht verboten. Die Bänder decken das Kapitel in Lesereihenfolge lückenlos ab; ein neuer Beat ohne Band ist ein Schemafehler. g null heißt ungemessen und liegt nicht im Band.",
+  "sections": [
+    {
+      "id": "section:auftakt",
+      "title": "Auftakt",
+      "from": "B01",
+      "to": "B04",
+      "g": [2, 3],
+      "density": ["low", "mid"],
+      "note": "Zwei Uhr siebzehn. Das Terminal läuft, Shinon fragt, Lhytaria grenzt ein. Ruhig, aber nicht flach."
+    },
+    {
+      "id": "section:behauptung",
+      "title": "Die Behauptung",
+      "from": "B05",
+      "to": "B06",
+      "g": [3, 4],
+      "density": ["mid", "high"],
+      "note": "Vannon behauptet die Besetzung. Lillith nennt es beim Namen. Der erste Peak des Kapitels."
+    },
+    {
+      "id": "section:regel",
+      "title": "Die Regel",
+      "from": "B07",
+      "to": "B10",
+      "g": [2, 4],
+      "density": ["low", "mid"],
+      "note": "Die Entscheidung, der leere Stuhl, der Schnitt. Der Peak fällt ab, damit die Abnahme steigen kann."
+    },
+    {
+      "id": "section:abnahme",
+      "title": "Die Abnahme",
+      "from": "B11",
+      "to": "B13",
+      "g": [2, 3],
+      "density": ["low", "mid"],
+      "note": "Drei Uhr vierzehn. Der Auftrag liegt zwischen beiden. Der Streit beginnt leise."
+    },
+    {
+      "id": "section:vorwurf",
+      "title": "Der Vorwurf",
+      "from": "B14",
+      "to": "B14",
+      "g": [4, 5],
+      "density": ["mid", "high"],
+      "note": "Ein Satz, eine Tasse. Der Beat sitzt allein und darf laut sein."
+    },
+    {
+      "id": "section:streit",
+      "title": "Der Streit",
+      "from": "B15",
+      "to": "B17",
+      "g": [3, 5],
+      "density": ["mid", "high"],
+      "note": "Verstehen statt Nein, unresolved, die offene Tür. Der Druck bleibt oben."
+    },
+    {
+      "id": "section:stille",
+      "title": "Die Stille",
+      "from": "B18",
+      "to": "B18",
+      "g": [2, 3],
+      "density": ["low", "low"],
+      "note": "Der ruhige Beat vor dem Peak. Er zahlt die Pacing-Schuld und hält den Atem an."
+    },
+    {
+      "id": "section:finale",
+      "title": "Das Finale",
+      "from": "B19",
+      "to": "B19",
+      "g": [5, 6],
+      "density": ["high", "high"],
+      "note": "Der Peak. Vier Zeilen, zwei Gesichter, kein Ausweg."
+    }
+  ]
+}

@@ -10,6 +10,7 @@ im Report.
 |---|---|---|
 | **Story-Graph** | Beats, Fäden, Weltzustand, Ideen | **neu, hier** |
 | **Markup-Parser** | Kapiteltext mit Markern → `story-beats/2` | **steht, hier** |
+| **Sweet-Spot-Bänder** | Zielbereich je Abschnitt, gemeldet als weiches Finding | **steht, hier** |
 | Compiler | Beat → Seiten-Rezept (Layout, Slots, Licht) | fehlt, Schritt 2 |
 | Render | Composer, Guard, Post-Finish | steht in `chapter01/v2` |
 
@@ -26,9 +27,11 @@ Kausalität davor.
 | [`beats.json`](beats.json) | Die Kausalkette in Lesereihenfolge, live `story-beats/2` |
 | [`ideas.json`](ideas.json) | Geparkte Ideen mit Voraussetzungen, Wirkung und Preis |
 | [`allow.json`](allow.json) | Akzeptierte **weiche** Schuld, mit Grund, Besitzer und Ablaufdatum |
+| [`bands.json`](bands.json) | Sweet-Spot-Bänder: Zielbereich `g` und Dichte je Kapitelabschnitt |
 | [`registry.json`](registry.json) | Kanon-Bilder, Merkmale, Rename-Ledger und optionale Pronomen |
 | [`schema.mjs`](schema.mjs) | Der ausführbare Vertrag: Laden und Prüfen |
 | [`registry.mjs`](registry.mjs) | Registry-Prüfung, Merkmalsabgleich und Rename-Findings |
+| [`bands.mjs`](bands.mjs) | Bandprüfung: Abdeckung, Abweichung, ungemessenes Gewicht |
 | [`engine.mjs`](engine.mjs) | Der Evaluator: Findings, Rangliste, Ledger, Ideenrechnung |
 | [`cli.mjs`](cli.mjs) | `npm run story:status` |
 | [`parser.mjs`](parser.mjs) | Markup → v2-Beats, strikt und mit Zeilennummern |
@@ -148,7 +151,9 @@ npm run story:parse -- story/fixtures/markup-v2.md --out /tmp/beats.json
 `--check` prüft die geparsten Beats gegen `world.json`, die **referenzierten**
 Fäden und die Registry des Live-Kapitels. Ein Teilkapitel ist erlaubt: der Check
 filtert die Fäden auf die IDs, die im Markup vorkommen. Ein Faden, den das Markup
-schließt, muss darin auch geöffnet werden. `story:status` bleibt der volle Lauf.
+schließt, muss darin auch geöffnet werden. Die Sweet-Spot-Bänder prüft nur der
+volle Lauf: ein Teilkapitel hat keinen Abschnitt. `story:status` bleibt der volle
+Lauf.
 
 ## Registry
 
@@ -186,6 +191,7 @@ durch.
 | `thread-overdue` | Ein offener Faden ist älter als 5 Beats oder 10 Seiten, oder er hat die höchste Schuld im Ledger (Gewicht × Alter, Untergrenze 6) |
 | `pacing-debt` | Drei Beats gleicher Dichte hintereinander ohne `rest` oder `peak`. Dichte: low = establishing/transition/rest, mid = interaction/reaction, high = action/peak |
 | `effect-dangling` | Ein Fakt oder Wissen wird gesetzt, aber kein späterer Beat braucht oder ändert es |
+| `band-weight` / `band-density` | Ein Beat liegt außerhalb des Sweet-Spot-Bands seines Abschnitts. `g: null` bleibt ungemessen |
 
 Jedes Finding trägt zusätzlich `urgency` 1–6 (weich 1–3, hart 4–5). Ein
 Strukturbruch ist ein Schemafehler und bricht die Validierung mit Exit 2; er wird
@@ -202,6 +208,48 @@ will, braucht eine neue Regel und einen neuen Test.
 
 Die Schwellen stehen in `RULE_DEFAULTS` in [`engine.mjs`](engine.mjs). Wer eine Regel
 ändert, ändert ihren Test in [`engine.test.mjs`](engine.test.mjs).
+
+## Die Sweet-Spot-Bänder
+
+Ein Kapitel hat einen Rhythmus. Jeder Abschnitt hat einen Zielbereich, den **Sweet
+Spot**. [`bands.json`](bands.json) legt ihn fest; [`bands.mjs`](bands.mjs) prüft ihn.
+Ein Band hat zwei Achsen:
+
+| Achse | Werte | Bedeutung |
+|---|---|---|
+| `g` | 1–6 | Das Gewicht eines Beats, wie im Beat-Feld `g`. |
+| `density` | `low`, `mid`, `high` | Die Dichte aus dem Pace, dieselbe Skala wie bei `pacing-debt`. |
+
+Ein Beat außerhalb seines Abschnitts ist ein **weiches** Finding
+(`band-weight:B05` oder `band-density:B06`). Es nennt Beat, Wert, Band und Abschnitt.
+Es verbietet nichts: ein bewusster Ausbruch darf mit Grund in `allow.json` stehen.
+`rest` und `peak` sind keine Ausnahmen; das Band sagt, wo sie hingehören.
+
+`g: null` heißt **ungemessen**: kein Nullwert und nicht „im Band“. Der Report zählt die
+Lücke (`Gewicht 0/19 deklariert`); er setzt keinen Standardwert ein. Die Live-Beats
+tragen noch kein `g`, deshalb sind ihre Gewichtsbänder offen. Die Dichte ist
+gemessen und liegt in jedem Abschnitt im Band. Die Dichte-Bänder halten den
+geprüften Rhythmus dieses Kapitels fest; sie sind eine Regressionssicherung,
+keine Behauptung, dass ein anderer Rhythmus falsch ist.
+
+Die Abschnitte decken das Kapitel in Lesereihenfolge lückenlos ab. Ein Beat ohne
+Band, ein Loch, eine Überlappung, eine falsche Reihenfolge oder ein Band außerhalb
+1–6 ist ein **Schemafehler** (Exit 2), kein Finding: eine fehlende Definition ist
+keine Geschmacksfrage. Ein neuer Beat braucht deshalb zuerst einen Platz im Band.
+
+| Abschnitt | Beats | `g` | `density` |
+|---|---|---:|---|
+| Auftakt | B01–B04 | 2–3 | low–mid |
+| Die Behauptung | B05–B06 | 3–4 | mid–high |
+| Die Regel | B07–B10 | 2–4 | low–mid |
+| Die Abnahme | B11–B13 | 2–3 | low–mid |
+| Der Vorwurf | B14 | 4–5 | mid–high |
+| Der Streit | B15–B17 | 3–5 | mid–high |
+| Die Stille | B18 | 2–3 | low–low |
+| Das Finale | B19 | 5–6 | high–high |
+
+Die Bänder sind kein Seitenformat. Das Wort „Band“ in `page-dressing.mjs` meint den
+Riss zwischen zwei Zellen; hier meint es den Zielbereich eines Kapitelabschnitts.
 
 ## Zwei Strenge-Stufen
 
@@ -251,6 +299,7 @@ Testdaten sind Intro P00 und Abnahme 01: **19 Beats, 16 Story-Seiten, 7 Fäden**
 STORY-STATUS · SESSION ZERO / ABNAHME 01
 19 Beats · 16 Seiten · 6 offene Fäden · 1 geschlossener Faden · 4 Ideen (4 geparkt)
 2 hart · 3 weich offen · 3 akzeptiert (Decke 3)
+  Gesamt: 0 außerhalb · Gewicht 0/19 deklariert (19 ohne g)
 ```
 
 Die zwei harten Lücken sind echt und unangenehm:
@@ -288,7 +337,7 @@ npm run story:status -- --json       # vollständiger v2-Report, festes asOf
 npm run story:status -- --strict     # Gate: Exit 1 bei offenem Finding
 npm run story:parse -- <datei>       # Kapiteltext mit Markern -> Beats als JSON
 npm run story:parse -- <datei> --check  # gegen Live-Welt, Fäden und Registry prüfen
-npm run story:test                   # Schema, Engine, Registry, Parser, Determinismus
+npm run story:test                   # Schema, Engine, Registry, Parser, Bänder, Determinismus
 ```
 
 `beats.json` trägt `asOf: "2026-12-09"`. Der CLI-Report liest die Systemzeit nicht.
@@ -302,7 +351,7 @@ erfindet keine Seiten.
 
 ## Was hier nicht steht
 
-Die Sweet-Spot-Bänder, der Kapitelvertrag, der Compiler (Beat → Seiten-Rezept →
+Der Kapitelvertrag, der Compiler (Beat → Seiten-Rezept →
 die drei Contracts), die Rezeptbibliothek, das Recycle-Ledger mit Ähnlichkeit und
 Abklingzeit, der Agent-Loop, die Eskalationsrunde mit höchstens fünf Fragen und das
 Entscheidungsprotokoll. Diese Schicht liefert die Eingabe dafür: eine Rangliste, ein

@@ -94,6 +94,25 @@ if (report.ranking.length === 0) {
 }
 console.log('');
 
+if (report.bands) {
+  console.log('SWEET-SPOT-BÄNDER (Zielbereich je Abschnitt)');
+  for (const section of report.bands.sections) {
+    const span = section.from === section.to ? section.from : `${section.from}-${section.to}`;
+    const weight = `g ${section.g[0]}-${section.g[1]}`;
+    const density = `Dichte ${section.density[0]}-${section.density[1]}`;
+    console.log(
+      `  ${section.title.padEnd(16)} ${span.padEnd(9)} ${weight.padEnd(7)} ${density.padEnd(19)} `
+      + `Gewicht ${section.measured}/${section.beats.length} · ${section.outside} außerhalb`,
+    );
+  }
+  const { coverage } = report.bands;
+  console.log(
+    `  Gesamt: ${coverage.outside} außerhalb · `
+    + `Gewicht ${coverage.measured}/${coverage.beats} deklariert (${coverage.unknown} ohne g)`,
+  );
+  console.log('');
+}
+
 console.log('FÄDEN (Schuld = Gewicht × Alter)');
 for (const thread of byDebt) {
   const mark = !thread.open ? 'zu' : thread.accepted ? 'akzeptiert' : 'offen';
