@@ -18,7 +18,7 @@ import { parseMarkup } from './parser.mjs';
 
 const HELP = `npm run story:parse -- <datei> [-- --out <datei>] [-- --check]
   --out <datei>  Beats als JSON schreiben
-  --check        gegen world, threads und registry prüfen; Bänder nur im vollen Lauf`;
+  --check        gegen world, threads und registry prüfen; Bänder und Vertrag nur im vollen Lauf`;
 
 const args = process.argv.slice(2);
 if (args.includes('--help') || args.includes('-h')) {
@@ -92,8 +92,8 @@ if (check) {
   // A partial file must not inherit every open thread of the live chapter.
   // Check the threads it references; the full chapter check stays story:status.
   const referenced = new Set(parsed.beats.flatMap((beat) => [...beat.opens, ...beat.closes]));
-  // A slice of the chapter has no section bands: the sweet-spot check needs
-  // the whole reading order. The full chapter check stays story:status.
+  // A slice of the chapter has no section bands and no chapter contract: both
+  // need the whole reading order. The full chapter check stays story:status.
   const candidate = {
     ...story,
     beatFormat: BEATS_FORMAT_V2,
@@ -103,6 +103,7 @@ if (check) {
     ideas: [],
     allow: null,
     bands: null,
+    contract: null,
   };
   const validation = validateStory(candidate);
   if (!validation.ok) {
@@ -112,12 +113,12 @@ if (check) {
   }
   const report = evaluateStory(candidate, { today: story.asOf });
   if (report.counts.hard === 0) {
-    console.log(`MARKUP OK: ${report.counts.beats} Beats · 0 hart · ${report.counts.soft} weich offen · Bänder nicht geprüft (Teilkapitel)`);
+    console.log(`MARKUP OK: ${report.counts.beats} Beats · 0 hart · ${report.counts.soft} weich offen · Bänder und Vertrag nicht geprüft (Teilkapitel)`);
     process.exit(0);
   }
   console.log(
     `MARKUP CHECK FAIL: ${report.counts.beats} Beats · ${report.counts.hard} hart · ${report.counts.soft} weich offen`
-    + ' · Bänder nicht geprüft (Teilkapitel)',
+    + ' · Bänder und Vertrag nicht geprüft (Teilkapitel)',
   );
   process.exit(1);
 }

@@ -11,6 +11,7 @@ im Report.
 | **Story-Graph** | Beats, Fäden, Weltzustand, Ideen | **neu, hier** |
 | **Markup-Parser** | Kapiteltext mit Markern → `story-beats/2` | **steht, hier** |
 | **Sweet-Spot-Bänder** | Zielbereich je Abschnitt, gemeldet als weiches Finding | **steht, hier** |
+| **Kapitelvertrag** | Größe, Fadenentscheidung und Ausgangszustand | **steht, hier** |
 | Compiler | Beat → Seiten-Rezept (Layout, Slots, Licht) | fehlt, Schritt 2 |
 | Render | Composer, Guard, Post-Finish | steht in `chapter01/v2` |
 
@@ -28,10 +29,13 @@ Kausalität davor.
 | [`ideas.json`](ideas.json) | Geparkte Ideen mit Voraussetzungen, Wirkung und Preis |
 | [`allow.json`](allow.json) | Akzeptierte **weiche** Schuld, mit Grund, Besitzer und Ablaufdatum |
 | [`bands.json`](bands.json) | Sweet-Spot-Bänder: Zielbereich `g` und Dichte je Kapitelabschnitt |
+| [`contract.json`](contract.json) | Kapitelvertrag: Budget, Fadenentscheidung, Ausgangszustand |
 | [`registry.json`](registry.json) | Kanon-Bilder, Merkmale, Rename-Ledger und optionale Pronomen |
 | [`schema.mjs`](schema.mjs) | Der ausführbare Vertrag: Laden und Prüfen |
 | [`registry.mjs`](registry.mjs) | Registry-Prüfung, Merkmalsabgleich und Rename-Findings |
 | [`bands.mjs`](bands.mjs) | Bandprüfung: Abdeckung, Abweichung, ungemessenes Gewicht |
+| [`contract.mjs`](contract.mjs) | Vertragsprüfung: Abdeckung, Wahrheit, Budget |
+| [`keys.mjs`](keys.mjs) | Schlüsselgrammatik und Beschriftung: ein Owner für Schema, Engine und Vertrag |
 | [`engine.mjs`](engine.mjs) | Der Evaluator: Findings, Rangliste, Ledger, Ideenrechnung |
 | [`cli.mjs`](cli.mjs) | `npm run story:status` |
 | [`parser.mjs`](parser.mjs) | Markup → v2-Beats, strikt und mit Zeilennummern |
@@ -151,9 +155,9 @@ npm run story:parse -- story/fixtures/markup-v2.md --out /tmp/beats.json
 `--check` prüft die geparsten Beats gegen `world.json`, die **referenzierten**
 Fäden und die Registry des Live-Kapitels. Ein Teilkapitel ist erlaubt: der Check
 filtert die Fäden auf die IDs, die im Markup vorkommen. Ein Faden, den das Markup
-schließt, muss darin auch geöffnet werden. Die Sweet-Spot-Bänder prüft nur der
-volle Lauf: ein Teilkapitel hat keinen Abschnitt. `story:status` bleibt der volle
-Lauf.
+schließt, muss darin auch geöffnet werden. Die Sweet-Spot-Bänder und den
+Kapitelvertrag prüft nur der volle Lauf: ein Teilkapitel hat keinen Abschnitt und
+keine Kapitelgröße. `story:status` bleibt der volle Lauf.
 
 ## Registry
 
@@ -251,6 +255,41 @@ keine Geschmacksfrage. Ein neuer Beat braucht deshalb zuerst einen Platz im Band
 Die Bänder sind kein Seitenformat. Das Wort „Band“ in `page-dressing.mjs` meint den
 Riss zwischen zwei Zellen; hier meint es den Zielbereich eines Kapitelabschnitts.
 
+## Der Kapitelvertrag
+
+[`contract.json`](contract.json) ist die Eingabe für den Compiler. Er ist keine
+Zusammenfassung, sondern eine Zusage. Drei Dinge stehen darin, die kein Beat allein
+beantworten kann:
+
+| Feld | Bedeutung |
+|---|---|
+| `premise` | Ein Satz: worum es in diesem Kapitel geht. |
+| `budget` | Zielgröße: `beats` und `pages` als `[min, max]`. |
+| `promises` | Genau eine Entscheidung pro Faden: `answered`, `carried` oder `open`. |
+| `exit` | Fakten und Wissen, die nach dem letzten Beat gelten müssen. |
+
+Eine Entscheidung ist entweder:
+
+- `answered` mit `by`: dieser Beat schließt den Faden.
+- `carried` mit `to` und `reason`: der Faden geht an ein späteres Kapitel.
+- `open` mit `reason`: der Faden bleibt in diesem Kapitel bewusst offen.
+
+Jeder Faden aus `threads.json` muss genau einmal vorkommen. Fehlt einer, ist das ein
+Schemafehler (Exit 2); der Compiler kann die Lücke nicht raten. Drei Regeln prüfen
+die Wahrheit:
+
+| Regel | Prüfung |
+|---|---|
+| `contract-promise-false` | Der Vertrag sagt beantwortet, aber der Faden ist offen oder wird von einem anderen Beat geschlossen; oder er sagt vertagt/offen, aber der Faden ist zu. Hart. |
+| `contract-exit-unmet` | Ein `exit`-Eintrag gilt nach dem letzten Beat nicht. Hart. |
+| `contract-exit-inherited` | Ein `exit`-Eintrag gilt schon vor B01, und kein Beat setzt ihn. Hart: das ist ein Zustand, kein Ausgang. |
+| `contract-budget` | Beats oder Seiten liegen außerhalb des Budgets. Weich, mit Ist und Soll. |
+
+Der Live-Vertrag entscheidet 7 Fäden: 1 beantwortet (B19), 3 nach Kapitel 02 vertagt,
+3 offen. Sein Budget ist 18–22 Beats und 14–18 Seiten; das Kapitel liefert 19 und 16.
+Alle 5 Ausgangspunkte gelten am Ende, und jeder wird von einem Beat gesetzt: das
+Kapitel erbt keinen davon. Deshalb erzeugt der Vertrag heute kein Finding.
+
 ## Zwei Strenge-Stufen
 
 - **Report** (`npm run story:status`): zeigt alles, Exit 0. Der Experimentmodus. Weiche
@@ -297,9 +336,14 @@ Testdaten sind Intro P00 und Abnahme 01: **19 Beats, 16 Story-Seiten, 7 Fäden**
 
 ```
 STORY-STATUS · SESSION ZERO / ABNAHME 01
+KAPITELVERTRAG (was das Kapitel verspricht)
+  Prämisse: Zwei Menschen streiten über einen Auftrag, den beide gelesen haben — und keiner kann beweisen, was er getan hat.
 19 Beats · 16 Seiten · 6 offene Fäden · 1 geschlossener Faden · 4 Ideen (4 geparkt)
 2 hart · 3 weich offen · 3 akzeptiert (Decke 3)
   Gesamt: 0 außerhalb · Gewicht 0/19 deklariert (19 ohne g)
+  Budget: 19 Beats / 18-22 · 16 Seiten / 14-18
+  Fäden: 1 beantwortet · 3 vertagt · 3 offen · 7 entschieden
+  Ausgang: 5/5 erreicht
 ```
 
 Die zwei harten Lücken sind echt und unangenehm:
@@ -336,8 +380,8 @@ npm run story:status                 # Rangliste: was die Story jetzt braucht
 npm run story:status -- --json       # vollständiger v2-Report, festes asOf
 npm run story:status -- --strict     # Gate: Exit 1 bei offenem Finding
 npm run story:parse -- <datei>       # Kapiteltext mit Markern -> Beats als JSON
-npm run story:parse -- <datei> --check  # gegen Live-Welt, Fäden und Registry prüfen
-npm run story:test                   # Schema, Engine, Registry, Parser, Bänder, Determinismus
+npm run story:parse -- <datei> --check  # Live-Welt, Fäden, Registry; ohne Bänder/Vertrag
+npm run story:test                   # Schema, Engine, Registry, Parser, Bänder, Vertrag, Determinismus
 ```
 
 `beats.json` trägt `asOf: "2026-12-09"`. Der CLI-Report liest die Systemzeit nicht.
@@ -351,7 +395,7 @@ erfindet keine Seiten.
 
 ## Was hier nicht steht
 
-Der Kapitelvertrag, der Compiler (Beat → Seiten-Rezept →
+Der Compiler (Beat → Seiten-Rezept →
 die drei Contracts), die Rezeptbibliothek, das Recycle-Ledger mit Ähnlichkeit und
 Abklingzeit, der Agent-Loop, die Eskalationsrunde mit höchstens fünf Fragen und das
 Entscheidungsprotokoll. Diese Schicht liefert die Eingabe dafür: eine Rangliste, ein

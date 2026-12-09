@@ -9,11 +9,14 @@
 //   story/ideas.json    parked ideas with a price tag
 //   story/allow.json    accepted taste debt (never logic debt)
 //   story/bands.json    the sweet-spot range for each chapter section
+//   story/contract.json the chapter's size, thread decisions and exit state
 
 import fs from 'node:fs';
 import path from 'node:path';
 
 import { BANDS_FORMAT, DENSITY, validateBands } from './bands.mjs';
+import { CONTRACT_FORMAT, validateContract } from './contract.mjs';
+import { FACT, KNOWS, THREAD, isRequirement, isThreadId } from './keys.mjs';
 import { REGISTRY_FORMAT, validateRegistry } from './registry.mjs';
 import {
   DATE, isG, isNullableText, isObject, isStringArray, isText, rejectUnknown, requireKeys,
@@ -27,7 +30,7 @@ export const THREADS_FORMAT = 'agent-factory.story-threads/1';
 export const IDEAS_FORMAT = 'agent-factory.story-ideas/1';
 export const ALLOW_FORMAT = 'agent-factory.story-allow/1';
 export const REPORT_FORMAT = 'agent-factory.story-report/2';
-export { BANDS_FORMAT, DENSITY, REGISTRY_FORMAT };
+export { BANDS_FORMAT, CONTRACT_FORMAT, DENSITY, REGISTRY_FORMAT, isRequirement, isThreadId };
 
 // The pacing vocabulary already used by the intro storyboard.
 export const PACES = ['establishing', 'interaction', 'reaction', 'action', 'peak', 'rest', 'transition'];
@@ -42,11 +45,8 @@ export const WALL_STYLES = ['eye-contact', 'bubble-over-border', 'torn-page'];
 export const STATE_AXES = ['outfit', 'eyes'];
 
 const KEBAB = /^[a-z0-9][a-z0-9-]*$/;
-const FACT = /^fact:[a-z0-9][a-z0-9-]*$/;
-const KNOWS = /^knows:[a-z]+:[a-z0-9][a-z0-9-]*$/;
 const TRUST = /^trust\.[a-z]+\.[a-z]+$/;
 const PLACE = /^place:[a-z]+$/;
-const THREAD = /^thread:[a-z0-9][a-z0-9-]*$/;
 const IDEA = /^idea:[a-z0-9][a-z0-9-]*$/;
 const BEAT_ID = /^B\d{2,3}$/;
 const V2_BEAT_KEYS = new Set([
@@ -64,9 +64,7 @@ const V2_WALL_KEYS = new Set(['kind', 'ref', 'style', 'g']);
 const V2_STATE_KEYS = new Set(['character', 'axis', 'from', 'to', 'reason']);
 const V2_EXPRESSION_KEYS = new Set(['character', 'from', 'to']);
 
-export const isRequirement = (value) => typeof value === 'string' && (FACT.test(value) || KNOWS.test(value));
 export const isChangeKey = (value) => typeof value === 'string' && (FACT.test(value) || KNOWS.test(value) || TRUST.test(value) || PLACE.test(value));
-export const isThreadId = (value) => typeof value === 'string' && THREAD.test(value);
 
 // A v1 beat is still a valid beat. The report normalizes it to the v2 shape and
 // marks missing values as null/empty; it never invents a weight, emotion or line.
@@ -107,9 +105,10 @@ export function loadStory(root = path.resolve(import.meta.dirname, '..')) {
   const allow = fs.existsSync(allowFile) ? readJson(allowFile) : null;
   const registryFile = path.join(dir, 'registry.json');
   const registry = fs.existsSync(registryFile) ? readJson(registryFile) : null;
-  // The live chapter needs its bands. A pure fixture is validated in memory,
-  // so it can leave them out; the report then says bands: null.
+  // The live chapter needs its bands and its contract. A pure fixture is
+  // validated in memory, so it can leave them out; the report then says null.
   const bands = readJson(path.join(dir, 'bands.json'));
+  const contract = readJson(path.join(dir, 'contract.json'));
 
   return {
     format: STORY_FORMAT,
@@ -123,6 +122,7 @@ export function loadStory(root = path.resolve(import.meta.dirname, '..')) {
       ideas: ideas.format,
       registry: registry?.format ?? null,
       bands: bands.format,
+      contract: contract.format,
     },
     world,
     beats: beats.beats,
@@ -131,6 +131,7 @@ export function loadStory(root = path.resolve(import.meta.dirname, '..')) {
     allow,
     registry,
     bands,
+    contract,
   };
 }
 
@@ -522,6 +523,13 @@ export function validateStory(story) {
   if (story.bands !== null && story.bands !== undefined) {
     const beatOrder = story.beats.filter((entry) => isObject(entry) && typeof entry.id === 'string').map((entry) => entry.id);
     validateBands(story.bands, beatOrder, errors);
+  }
+  if (story.contract !== null && story.contract !== undefined) {
+    validateContract(story.contract, {
+      chapter: story.chapter ?? null,
+      threads: story.threads,
+      beats: story.beats.filter(isObject),
+    }, errors);
   }
   if (story.registry !== null && story.registry !== undefined) {
     const registry = validateRegistry(story.registry);

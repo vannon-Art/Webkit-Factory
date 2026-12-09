@@ -10,6 +10,7 @@
 | Report | [`schema.mjs`](schema.mjs) | `agent-factory.story-report/2` |
 | Registry | [`registry.mjs`](registry.mjs) | `agent-factory.story-registry/1` |
 | Sweet-spot bands | [`bands.json`](bands.json) | `agent-factory.story-bands/1` |
+| Chapter contract | [`contract.json`](contract.json) | `agent-factory.story-contract/1` |
 
 The live [`beats.json`](beats.json) is `agent-factory.story-beats/2`.
 `npm run story:status -- --json` reports it directly; `beatFormat` and
@@ -69,9 +70,9 @@ field becomes `null` or `[]`; `payloadStatus` stays `partial`.
 
 `--check` validates the parsed beats against the live world, the threads they
 reference and the live registry. A partial file must not carry every open thread
-of the chapter, so the check filters the thread list to the referenced IDs. It
-does not check the sweet-spot bands: a slice has no section, and the CLI says
-`Bänder nicht geprüft (Teilkapitel)`. The full causal and band check stays
+of the chapter, so the check filters the thread list to the referenced IDs. It does not check the sweet-spot bands or the chapter contract: a slice has no
+section and no chapter size, and the CLI says `Bänder und Vertrag nicht geprüft
+(Teilkapitel)`. The full causal, band and contract check stays
 `npm run story:status`.
 
 The complete marker list is in [`README.md`](README.md). The frozen proof is
@@ -98,6 +99,29 @@ no `g`, so their weight bands are open; the density check is complete.
 
 A band is not a page band. `page-dressing.mjs` uses "band" for the tear
 between two cells. This band is the target range of a chapter section.
+
+## Chapter contract
+
+[`contract.json`](contract.json) is the input for the compiler. It fixes the
+premise (one sentence), the size (`budget.beats`, `budget.pages`), one decision
+per thread (`answered`, `carried`, `open`) and the state that the chapter must
+earn before the last beat (`exit`, a list of `fact:`/`knows:` keys).
+
+The report carries `contract`: `premise`, `budget`, `promises[]` (`thread`,
+`status`, `by`, `to`), `counts` (`promises`, `answered`, `carried`, `open`) and
+`exit` (`required`, `unmet`, `inherited`).
+
+A false decision is a hard finding `contract-promise-false:<thread>`. A missing
+exit state is a hard finding `contract-exit-unmet:<key>`. An exit that already
+held before B01 and that no beat sets is a hard finding
+`contract-exit-inherited:<key>`: it is a condition, not an outcome. A size
+outside the budget is a soft finding `contract-budget:beats` or
+`contract-budget:pages`. Every thread must appear exactly once; a missing
+decision is a schema error.
+
+The compiler reads `promises` to know which thread it must pay off on the page
+and which one it must leave alone, and `exit` to know what the last page must
+establish. Do not treat `carried` or `open` as `answered`.
 
 ## Registry
 
@@ -150,5 +174,8 @@ test remains green.
 - `bands.sections[].beats` groups the reading order into sections. It is not a
   page layout. Use `bands.coverage.unknown` to see how much weight data is
   still missing before you trust a weight band.
+- `contract.promises` is the chapter's thread decision. `answered` needs the
+  closing beat, `carried` needs the next chapter, `open` needs a reason. The
+  compiler must not invent the missing cases.
 - `npm run story:parse -- <file>` writes exactly the `chain` payload the comic
   side reads. Use `--check` before the file replaces anything.
