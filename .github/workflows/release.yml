@@ -48,6 +48,12 @@ jobs:
           npm run scenes:build
           npm run abnahme
           npm run layouts:sheet
+          # ZERO v0.01 is the primary story shipped in the same release;
+          # the Abnahme 01 build above stays the frozen golden cut.
+          node scripts/build-zero.mjs
+
+      - name: Check ZERO v0.01
+        run: node scripts/build-zero.mjs --check
 
       - name: Verify (tests, contracts, golden, layout, budget)
         run: npm run verify
@@ -68,14 +74,33 @@ jobs:
           TITLE=$(node -e "import('./scripts/release-config.mjs').then(m=>console.log(m.releaseIdentity().title))")
           SLUG=$(node -e "import('./scripts/release-config.mjs').then(m=>console.log(m.releaseIdentity().slug))")
           DIR="dist/release/$SLUG"
-          mapfile -t FILES < <(find "$DIR" -type f | sort)
+          NOTES="dist/$SLUG-notes.md"
+          # Release assets are pdf + html + jpg only. Anything else staged
+          # (or left over on an existing release from an older packaging)
+          # is removed so the release stays exactly those three formats.
+          mapfile -t ALL < <(find "$DIR" -type f | sort)
+          FILES=()
+          for f in "${ALL[@]}"; do
+            case "$f" in
+              *.pdf|*.html|*.jpg|*.jpeg) FILES+=("$f") ;;
+              *) echo "Skipping non-pdf/html/jpg asset: $f" ;;
+            esac
+          done
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "Release $TAG exists — uploading refreshed assets"
             gh release upload "$TAG" "${FILES[@]}" --clobber
+            # Drop stale assets that no longer conform (json/md leftovers).
+            KEEP=$(printf '%s\n' "${FILES[@]##*/}")
+            gh release view "$TAG" --json assets --jq '.assets[].name' | while read -r name; do
+              if ! grep -qx "$name" <<<"$KEEP"; then
+                echo "Deleting stale asset: $name"
+                gh release delete-asset "$TAG" "$name" --yes || true
+              fi
+            done
           else
             gh release create "$TAG" "${FILES[@]}" \
               --title "$TITLE" \
-              --notes-file "$DIR/README.md" \
+              --notes-file "$NOTES" \
               --target "$GITHUB_SHA"
           fi
           echo "Published $TITLE ($TAG)"

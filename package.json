@@ -1,12 +1,14 @@
 {
-  "name": "agent-factory-production",
-  "version": "2.2.0",
-  "description": "Agent Factory production cut: contract-driven V2 compositor, fixed cast matrix, post-finish and one acceptance folder.",
+  "name": "agent-factory-zero",
+  "version": "0.1.0",
+  "description": "Agent Factory ZERO v0.01: contract-driven V2 compositor, fixed cast matrix, post-finish; new standard story ZERO, frozen Abnahme 01 kept as golden fixture.",
   "author": "Vannon / vannon-Art",
   "license": "ISC",
   "type": "commonjs",
   "scripts": {
-    "preview": "node scripts/build-scenes.mjs && node scripts/build-acceptance.mjs && node scripts/package-release.mjs && echo Vorschau: dist/release/kapitel-01-teil-01/index.html",
+        "preview": "node scripts/build-scenes.mjs && node scripts/build-acceptance.mjs && node scripts/build-zero.mjs && node scripts/package-release.mjs && echo Vorschau: dist/release/kapitel-01-teil-01/index.html",
+    "zero": "node scripts/build-zero.mjs",
+    "zero:check": "node scripts/build-zero.mjs --check",
     "release:package": "node scripts/package-release.mjs",
     "release:check": "node scripts/package-release.mjs --dry-run",
     "scenes:build": "node scripts/build-scenes.mjs",
