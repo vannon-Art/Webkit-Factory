@@ -6,6 +6,7 @@
 |---|---|---|
 | Story wrapper | [`schema.mjs`](schema.mjs) | `agent-factory.story/1` |
 | Beat payload | [`schema.mjs`](schema.mjs) | `agent-factory.story-beats/2` |
+| Markup input | [`parser.mjs`](parser.mjs) | writes `agent-factory.story-beats/2` |
 | Report | [`schema.mjs`](schema.mjs) | `agent-factory.story-report/2` |
 | Registry | [`registry.mjs`](registry.mjs) | `agent-factory.story-registry/1` |
 
@@ -45,6 +46,34 @@ The core causal fields stay: `status`, `title`, `pages`, `requires`, `because`,
 A v2 beat rejects unknown fields, including unknown nested fields. A missing
 required field fails validation. A v1 beat still validates under the old
 permissive contract; do not author new v1 data.
+
+## Authoring markup
+
+`npm run story:parse -- <file>` reads chapter text with markers and writes a
+`story-beats/2` document. The output is the same payload `story:status` reads.
+The parser rejects unknown markers, unknown attributes, missing required fields
+and plain text inside a beat. Errors carry a line number. A missing optional
+field becomes `null` or `[]`; `payloadStatus` stays `partial`.
+
+```text
+{{beat id=B01 kind=setup pace=establishing pov=vannon title="Das ist nicht dasselbe." pages=FIX-01 g=4}}
+{{characters vannon, lillith}}
+{{continuity time=02:17 place=werkstatt weather=Regen}}
+{{emotion from=ruhig to=misstrauisch intensity=2}}
+{{line who=vannon g=4}}Das ist nicht dasselbe.
+{{wall kind=meta ref=joke:drei-becher style=eye-contact g=2}}
+{{state character=vannon axis=outfit from="Jacke geschlossen" to="Jacke offen"}}
+{{/beat}}
+```
+
+`--check` validates the parsed beats against the live world, the threads they
+reference and the live registry. A partial file must not carry every open thread
+of the chapter, so the check filters the thread list to the referenced IDs. The
+full causal check stays `npm run story:status`.
+
+The complete marker list is in [`README.md`](README.md). The frozen proof is
+[`fixtures/markup-v2.md`](fixtures/markup-v2.md): it parses to the two beats in
+[`fixtures/story-v2.json`](fixtures/story-v2.json).
 
 ## Registry
 
@@ -94,3 +123,5 @@ test remains green.
   Their optional fields are null/empty until the chapter is authored in full.
 - Tags on assets should use the `characters` IDs, the `state.axis` values and
   the `wall.style` values above.
+- `npm run story:parse -- <file>` writes exactly the `chain` payload the comic
+  side reads. Use `--check` before the file replaces anything.
