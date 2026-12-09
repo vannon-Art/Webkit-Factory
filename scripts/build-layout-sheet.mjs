@@ -7,6 +7,7 @@ import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { PAGE_LAYOUTS } from '../chapter01/v2/page-layouts.mjs';
+import { drawShade, drawSilhouetteFigure, drawTornCorner, drawTornDivider, tearBand } from '../chapter01/v2/page-dressing.mjs';
 
 const require = createRequire(import.meta.url);
 const { createCanvas, GlobalFonts } = require('@napi-rs/canvas');
@@ -55,102 +56,6 @@ ctx.fillText('3–6 Panels · eine volle Seite mit Silhouette und Schatten · ge
 ctx.fillStyle = '#55647c';
 ctx.font = '15px "Courier Prime"';
 ctx.fillText('chapter01/v2/page-layouts.mjs', PAD, 138);
-
-const seeded = (seed) => {
-  let s = seed >>> 0;
-  return () => {
-    s = (s * 1664525 + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
-};
-
-// A standing figure: head, shoulders, coat. Coordinates in page fractions.
-function silhouette(c, px, py, pw, ph) {
-  const cx = px + pw / 2;
-  const headY = py + ph * 0.2;
-  const headR = pw * 0.12;
-  const shoulderY = headY + headR * 1.02;
-  c.save();
-  c.fillStyle = 'rgba(3,5,10,0.95)';
-  c.beginPath();
-  c.arc(cx, headY, headR, 0, Math.PI * 2);
-  c.fill();
-  c.beginPath();
-  c.moveTo(cx - pw * 0.1, shoulderY);
-  c.quadraticCurveTo(cx - pw * 0.33, shoulderY + ph * 0.06, cx - pw * 0.34, py + ph);
-  c.lineTo(cx + pw * 0.34, py + ph);
-  c.quadraticCurveTo(cx + pw * 0.33, shoulderY + ph * 0.06, cx + pw * 0.1, shoulderY);
-  c.closePath();
-  c.fill();
-  // rim light on the right edge of the figure
-  c.strokeStyle = 'rgba(232,121,249,0.7)';
-  c.lineWidth = 2.5;
-  c.beginPath();
-  c.arc(cx, headY, headR, -Math.PI * 0.4, Math.PI * 0.4);
-  c.stroke();
-  c.beginPath();
-  c.moveTo(cx + headR * 0.92, headY + headR * 0.4);
-  c.quadraticCurveTo(cx + pw * 0.33, shoulderY + ph * 0.06, cx + pw * 0.34, py + ph);
-  c.stroke();
-  c.restore();
-}
-
-// A torn paper edge: dark gap, two jagged lips, a soft shadow.
-function tear(c, px, py, pw, ph, axis, at, seed) {
-  const rnd = seeded(seed);
-  c.save();
-  if (axis === 'corner') {
-    const size = at * Math.min(pw, ph);
-    c.beginPath();
-    c.moveTo(px + pw, py);
-    c.lineTo(px + pw, py + size * 0.9);
-    for (let i = 8; i >= 1; i -= 1) {
-      const f = i / 8;
-      c.lineTo(px + pw - size * f + (rnd() - 0.5) * 12, py + size * f * 0.92 + (rnd() - 0.5) * 8);
-    }
-    c.lineTo(px + pw - size, py);
-    c.closePath();
-    // the missing corner shows what is behind the page, so it reads as a tear
-    const behind = c.createLinearGradient(px + pw - size, py, px + pw, py + size);
-    behind.addColorStop(0, '#02040a');
-    behind.addColorStop(1, '#0e1626');
-    c.fillStyle = behind;
-    c.fill();
-    c.strokeStyle = 'rgba(243,245,249,0.95)';
-    c.lineWidth = 4;
-    c.stroke();
-    c.strokeStyle = 'rgba(0,0,0,0.6)';
-    c.lineWidth = 10;
-    c.stroke();
-  } else {
-    const y = py + ph * at;
-    const steps = 18;
-    const points = [];
-    for (let i = 0; i <= steps; i += 1) {
-      const f = i / steps;
-      points.push([px + pw * f, y + (i === 0 || i === steps ? 0 : (rnd() - 0.5) * 22)]);
-    }
-    // the tear reads as a gap: a dark band first
-    c.beginPath();
-    c.moveTo(points[0][0], points[0][1] - 7);
-    for (const [x, yy] of points) c.lineTo(x, yy - 7);
-    for (let i = points.length - 1; i >= 0; i -= 1) c.lineTo(points[i][0], points[i][1] + 7);
-    c.closePath();
-    c.fillStyle = '#080b12';
-    c.fill();
-    c.strokeStyle = 'rgba(0,0,0,0.55)';
-    c.lineWidth = 9;
-    c.beginPath();
-    points.forEach(([x, yy], index) => (index ? c.lineTo(x, yy + 4) : c.moveTo(x, yy + 4)));
-    c.stroke();
-    c.strokeStyle = 'rgba(243,245,249,0.92)';
-    c.lineWidth = 2.5;
-    c.beginPath();
-    points.forEach(([x, yy], index) => (index ? c.lineTo(x, yy) : c.moveTo(x, yy)));
-    c.stroke();
-  }
-  c.restore();
-}
 
 PAGE_LAYOUTS.forEach((layout, index) => {
   const col = index % COLUMNS;
@@ -206,16 +111,22 @@ PAGE_LAYOUTS.forEach((layout, index) => {
   });
 
   if (layout.overlay === 'silhouette') {
-    ctx.fillStyle = `rgba(4,6,12,${layout.shade ?? 0.5})`;
-    ctx.fillRect(px, py, pw, ph);
-    silhouette(ctx, px, py, pw, ph);
+    drawShade(ctx, { x: px, y: py, w: pw, h: ph }, layout.shade ?? 0.5);
+    drawSilhouetteFigure(ctx, { x: px + pw * 0.42, y: py + ph * 0.24, w: pw * 0.46, h: ph * 0.62 });
   } else if (layout.shade) {
-    ctx.fillStyle = `rgba(4,6,12,${layout.shade})`;
-    ctx.fillRect(px, py, pw, ph);
+    drawShade(ctx, { x: px, y: py, w: pw, h: ph }, layout.shade);
   }
 
   if (layout.break) {
-    tear(ctx, px, py, pw, ph, layout.break.axis, layout.break.at, layout.break.seed);
+    const band = tearBand(layout.cells, layout.break);
+    if (band) {
+      drawTornDivider(ctx, {
+        x: px + band.x * pw, y: py + band.y * ph, w: band.w * pw, h: band.h * ph,
+        seed: layout.break.seed, width: pw,
+      });
+    } else {
+      drawTornCorner(ctx, { x: px, y: py, w: pw, h: ph, size: layout.break.at, seed: layout.break.seed });
+    }
   }
 
   // page border over everything, so a splash still reads as paper

@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { scenes } from '../chapter01/v2/story-abnahme01.mjs';
+import { dressPanel } from '../chapter01/v2/page-dressing.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FILES = {
@@ -17,9 +18,15 @@ const FILES = {
 };
 const CHECK = process.argv.includes('--check');
 
+// The layout library's overlay and shade become real layers here, once, so the
+// renderer, the usage counter and the guard read the same contract.
+const compiled = Object.fromEntries(
+  Object.entries(scenes).map(([key, scene]) => [key, { ...scene, panels: scene.panels.map(dressPanel) }]),
+);
+
 const problems = [];
 for (const [key, rel] of Object.entries(FILES)) {
-  const scene = scenes[key];
+  const scene = compiled[key];
   if (!scene?.panels?.length) problems.push(`${rel}: keine Panels in der Story`);
   for (const panel of scene.panels || []) {
     if (!Number.isFinite(panel.height)) problems.push(`${panel.id}: height fehlt`);
@@ -44,7 +51,7 @@ if (problems.length) {
 let drift = 0;
 for (const [key, rel] of Object.entries(FILES)) {
   const target = path.join(ROOT, rel);
-  const next = `${JSON.stringify(scenes[key], null, 2)}\n`;
+  const next = `${JSON.stringify(compiled[key], null, 2)}\n`;
   const current = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : '';
   if (current === next) continue;
   drift += 1;

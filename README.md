@@ -29,10 +29,10 @@
 |---|---|---|
 | [01](out/abnahme/pages/00-artwork-hd.jpg) | Key Art | Titel, zwei Figuren, ein Ausgang. Verkauf des Kapitels in einem Bild. |
 | [02](out/abnahme/pages/01-action-01.jpg) | Aufstellung | Weiter Hof, kleine Figur, Caption: Zeit, Ort, Auftrag. Der Satz fällt. |
-| [03](out/abnahme/pages/01-action-02.jpg) | Der Riss | Zwei Nahaufnahmen, zwei Wahrheiten, eine Tasse, die fällt. |
+| [03](out/abnahme/pages/01-action-02.jpg) | Der Riss | Ihr Satz, das Papier reißt, sein Gesicht, die Tasse — die Antwort fällt erst auf der leeren Gasse. |
 | [04](out/abnahme/pages/01-action-03.jpg) | Reaktion | Vannons Gesicht, dann das Terminal: die dritte Person im Streit. |
 | [05](out/abnahme/pages/01-action-04.jpg) | Die Tür | Weite, Insert, Nahaufnahme. Sie nimmt ihm den Fluchtweg. |
-| [06](out/abnahme/pages/01-action-05.jpg) | Nachhall | Werkstatt, Terminal, zwei müde Figuren. |
+| [06](out/abnahme/pages/01-action-05.jpg) | Nachhall | Werkstatt, eine Rechnung, Lillith als Schatten über dem Raum. |
 | [07](out/abnahme/pages/06-dialogue.jpg) | Der Peak | Vier Zeilen, zwei Gesichter, kein Ausweg. |
 
 Die Story liegt in [`chapter01/v2/story-abnahme01.mjs`](chapter01/v2/story-abnahme01.mjs):
@@ -53,8 +53,8 @@ _Automatisch aus out/abnahme/report.json und out/abnahme/proof.json erzeugt. Ein
 | **Abnahme-Proof** | **44/44 PASS** | separat nach dem Build geprüft: Dateien + Geometrie |
 | **Post-Finish** | **7/7 PASS** | eine globale Finish-Stage, Quellen unverändert |
 | **Matte-Finish** | **6 Cutouts** | 23.9% → 0.1% heller Saum |
-| **Nutzung** | **18 Platzierungen** | 6 Varianten · Caps im Budget |
-| **Quality-Gate** | **PASS** | 3 offene Ziele |
+| **Nutzung** | **17 Platzierungen** | 6 Varianten · Caps im Budget |
+| **Quality-Gate** | **PASS** | 2 offene Ziele |
 | **Layout-Guard** | **0 neu / 3 akzeptiert** | 3 Findings im Baseline |
 | **Cast-Matrix** | **4 × 3 = 12** | establishing / action / dialogue |
 | **Artwork** | **1600 × 2200** | 3 Upscale-Findings im Baseline |
@@ -83,7 +83,8 @@ Vier Dinge waren die häufigsten Fehler in V0 und sind jetzt Regeln:
 3. **Kein Text auf einem Gesicht.** Die Platzierung wird gegen den Gesichtsanker der
    Cast-Variante geprüft, nicht nach Augenmaß.
 4. **Kein Ein-Panel-Kapitel.** Der Proof verlangt zwei oder mehr Panels auf jeder
-   Innenseite (`cells-per-page`).
+   Innenseite (`cells-per-page`) — oder eine deklarierte volle Seite mit Riss oder
+   Silhouette.
 
 Die zwölf Regeln und ihre Tests: [`layout-guard.mjs`](chapter01/v2/layout-guard.mjs) ·
 [`layout-guard.test.mjs`](chapter01/v2/layout-guard.test.mjs) (18 Tests).
@@ -117,8 +118,15 @@ Jedes Layout ist Geometrie, kein Bild: Zellen als normalisierte Rechtecke, feste
 feste Spalten. Die Story nennt die ID und darf nur die Gewichte verschieben, nie die
 Struktur. Zwei Action-Seiten bauen ihre Bänder schon aus `three-stack` — die Gewichte
 kommen aus dem Beat, die Seiten sind pixelgleich zu vorher. Volle Seiten beschreiben eine
-Silhouette über dem Raum oder einen Riss quer durch das Papier; der Bogen zeichnet beides,
-der Silhouette-Layer existiert im Composer, der Riss kommt mit der ersten gerissenen Seite.
+Silhouette über dem Raum oder einen Riss quer durch das Papier. Der Composer liest
+dieselben Felder: `break` (Achse, Position, Seed, 0,03 Gap) schneidet die Seite mit einem
+gezackten, seeded Riss, `overlay` + `shade` legen die Figur als Silhouette über den Raum.
+Gerissen wird in [`page-dressing.mjs`](chapter01/v2/page-dressing.mjs) — der Bogen und die
+Seiten rufen dieselbe Funktion, es gibt keine zweite Zeichenlogik.
+
+Seite [03](out/abnahme/pages/01-action-02.jpg) und Seite
+[06](out/abnahme/pages/01-action-05.jpg) sind die Belege: dieselbe Signatur, 48 px Riss
+bei 1080 px Breite, ein Schatten mit Gesicht statt eines Aufklebers.
 
 | Nr. | Layout | Panels | Wofür |
 |---:|---|---:|---|
@@ -192,6 +200,7 @@ npm run scenes:check      # Contracts = Story? (Drift blockiert)
 npm run layouts:sheet     # 20 Layouts als Kontaktbogen zeichnen
 npm run layouts:check     # Bogen = Katalog? (Drift blockiert)
 npm run layouts:test      # 20 Layouts gegen Raster, Rand, Spalt und Riss prüfen
+npm run dressing:test     # Riss seeded und im Band, Schatten begrenzt, Silhouette
 npm run abnahme           # sieben Seiten bauen: Contract -> Composer -> Post-Finish
 npm run abnahme:check     # Proof + Layout-Guard + Repo-Gewicht (44 Checks)
 
@@ -233,7 +242,8 @@ Produktionspfads und nicht Teil des öffentlichen Stands. Wer das Kapitel sehen 
 **Fertig:** 7 Seiten mit 16 Panels, 44/44 Proof, 0 neue Layout-Findings, 3 begründete
 Cover-Upscales im Baseline, 7/7 Post-Finish, sechs genutzte Cast-Varianten, ein
 Ausgabeordner, Story als einzige Quelle für die Contracts, 20 feste Seiten-Layouts
-mit Kontaktbogen und Tests.
+mit Kontaktbogen und Tests. Riss und Silhouette sind keine Zeichnungen im Katalog
+mehr: zwei Kapitelseiten rendern sie aus `pageLayout()`-Daten.
 
 **Nächster Ausbau:** Seite 8 und 9 als echte Fortsetzung — dieselbe Story-Datei, dieselben
 Slots. Neue Assets nur, wenn eine Szene mit den zwölf Varianten nicht erzählbar ist.

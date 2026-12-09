@@ -1,6 +1,6 @@
 {
   "format": "agent-factory.abnahme/1",
-  "generatedAt": "2026-12-09T01:17:32.006Z",
+  "generatedAt": "2026-12-09T01:32:32.791Z",
   "source": "chapter01/v2/scene-abnahme-*.json",
   "status": "PASS",
   "scenes": [
@@ -49,19 +49,19 @@
   },
   "usage": {
     "format": "agent-factory.usage/1",
-    "totalPlacements": 18,
+    "totalPlacements": 17,
     "uniqueVariants": 6,
     "mirroredPlacements": 0,
     "byScene": {
       "action": {
-        "placements": 12,
+        "placements": 11,
         "uniqueVariants": 5,
         "mirroredPlacements": 0,
         "topVariant": "lillith-challenge",
-        "topUses": 5,
-        "topShare": 0.4167,
+        "topUses": 4,
+        "topShare": 0.3636,
         "variants": {
-          "lillith-challenge": 5,
+          "lillith-challenge": 4,
           "vannon-stand-wary": 4,
           "lillith-lean-smirk": 1,
           "vannon-close-defensive": 1,
@@ -110,10 +110,10 @@
     "byVariant": {
       "lillith-challenge": {
         "character": "lillith",
-        "uses": 7,
+        "uses": 6,
         "mirrored": 0,
         "scenes": {
-          "action": 5,
+          "action": 4,
           "artwork": 1,
           "dialogue": 1
         },
@@ -121,7 +121,6 @@
           "ABN-ACT-01",
           "ABN-ACT-02",
           "ABN-ACT-04",
-          "ABN-ACT-05",
           "ABN-ART-01",
           "ABN-DLG-01"
         ]
@@ -226,10 +225,9 @@
       },
       "ABN-ACT-05": {
         "scene": "action",
-        "placements": 3,
+        "placements": 2,
         "mirrored": 0,
         "variants": {
-          "lillith-challenge": 1,
           "lillith-lean-smirk": 1,
           "vannon-desk-guarded": 1
         }
@@ -398,6 +396,7 @@
       "maxDelta": 61,
       "changedPixels": 3444881,
       "changedRatio": 0.9787,
+      "layoutKind": null,
       "layout": {
         "format": "agent-factory.layout/1",
         "width": 1600,
@@ -535,10 +534,12 @@
       "maxDelta": 67,
       "changedPixels": 1659165,
       "changedRatio": 0.9602,
+      "layoutKind": null,
       "layout": {
         "format": "agent-factory.layout/1",
         "width": 1080,
         "height": 1600,
+        "kind": "panels",
         "cells": [
           {
             "x": 30,
@@ -801,16 +802,18 @@
       "rhythm": "action",
       "width": 1080,
       "height": 1600,
-      "hash": "cbcc2c664e01dc73aca6e44405d9a86416d85ced2d995f013437dfadc6caef5e",
-      "sourceHash": "41e857b5ceaa31f66f589b1571bcd5698dc427a0eb308fbb83d640e7c6590ec4",
-      "meanAbsDiff": 6.861,
-      "maxDelta": 68,
-      "changedPixels": 1668856,
-      "changedRatio": 0.9658,
+      "hash": "abe00ed27db78fdc7a4c324c16ef1daee3fe2a664da7b550396084314d2aac1d",
+      "sourceHash": "1139cc2934c8f1edf19c1c35f0aadb4d0ac952459db122201394bf8e9ee4357e",
+      "meanAbsDiff": 7.204,
+      "maxDelta": 67,
+      "changedPixels": 1659407,
+      "changedRatio": 0.9603,
+      "layoutKind": "strip",
       "layout": {
         "format": "agent-factory.layout/1",
         "width": 1080,
         "height": 1600,
+        "kind": "strip",
         "cells": [
           {
             "x": 30,
@@ -820,15 +823,21 @@
           },
           {
             "x": 30,
-            "y": 608,
-            "w": 1020,
-            "h": 464
+            "y": 637,
+            "w": 500,
+            "h": 304
+          },
+          {
+            "x": 543,
+            "y": 637,
+            "w": 504,
+            "h": 304
           },
           {
             "x": 30,
-            "y": 1091,
+            "y": 960,
             "w": 1020,
-            "h": 464
+            "h": 592
           }
         ],
         "text": [
@@ -849,50 +858,50 @@
             }
           },
           {
-            "kind": "dialogue",
-            "speaker": "vannon",
+            "kind": "sfx",
+            "approximate": true,
             "box": {
-              "x": 72,
-              "y": 937,
-              "w": 510,
-              "h": 101
+              "x": 747,
+              "y": 798,
+              "w": 96,
+              "h": 62
             },
             "clip": {
-              "x": 30,
-              "y": 608,
-              "w": 1020,
-              "h": 464
+              "x": 543,
+              "y": 637,
+              "w": 504,
+              "h": 304
             }
           },
           {
             "kind": "caption",
             "box": {
               "x": 72,
-              "y": 1183,
+              "y": 1052,
               "w": 760,
               "h": 71
             },
             "clip": {
               "x": 30,
-              "y": 1091,
+              "y": 960,
               "w": 1020,
-              "h": 464
+              "h": 592
             }
           },
           {
-            "kind": "sfx",
-            "approximate": true,
+            "kind": "dialogue",
+            "speaker": "vannon",
             "box": {
-              "x": 486,
-              "y": 1395,
-              "w": 107,
-              "h": 70
+              "x": 72,
+              "y": 1417,
+              "w": 510,
+              "h": 101
             },
             "clip": {
               "x": 30,
-              "y": 1091,
+              "y": 960,
               "w": 1020,
-              "h": 464
+              "h": 592
             }
           }
         ],
@@ -940,33 +949,33 @@
             "variant": "vannon-stand-wary",
             "slot": "action",
             "rect": {
-              "x": 0.22,
+              "x": 0.26,
               "y": 0,
-              "w": 0.46,
+              "w": 0.4,
               "h": 1
             },
             "mirror": false,
             "box": {
-              "x": 254,
-              "y": 608,
-              "w": 469,
-              "h": 1386
+              "x": 160,
+              "y": 637,
+              "w": 200,
+              "h": 591
             },
             "source": {
               "w": 400,
               "h": 1182
             },
-            "scale": 1.173,
+            "scale": 0.5,
             "face": {
-              "x": 489,
-              "y": 788,
-              "r": 97
+              "x": 260,
+              "y": 714,
+              "r": 41
             },
             "clip": {
               "x": 30,
-              "y": 608,
-              "w": 1020,
-              "h": 464
+              "y": 637,
+              "w": 500,
+              "h": 304
             }
           }
         ],
@@ -1006,17 +1015,41 @@
             "box": {
               "x": 0,
               "y": 0,
-              "w": 1020,
-              "h": 464
+              "w": 500,
+              "h": 304
             },
-            "scale": 1.4373,
+            "scale": 0.7045,
             "x": 30,
-            "y": 608,
+            "y": 637,
             "clip": {
               "x": 30,
-              "y": 608,
-              "w": 1020,
-              "h": 464
+              "y": 637,
+              "w": 500,
+              "h": 304
+            }
+          },
+          {
+            "src": "assets/chapter01/backstreet.jpg",
+            "file": "backstreet.jpg",
+            "kind": "image",
+            "source": {
+              "w": 880,
+              "h": 1184
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": 504,
+              "h": 304
+            },
+            "scale": 0.7732,
+            "x": 543,
+            "y": 637,
+            "clip": {
+              "x": 543,
+              "y": 637,
+              "w": 504,
+              "h": 304
             }
           },
           {
@@ -1031,19 +1064,30 @@
               "x": 0,
               "y": 0,
               "w": 1020,
-              "h": 464
+              "h": 592
             },
-            "scale": 1.5648,
+            "scale": 1.275,
             "x": 30,
-            "y": 1091,
+            "y": 960,
             "clip": {
               "x": 30,
-              "y": 1091,
+              "y": 960,
               "w": 1020,
-              "h": 464
+              "h": 592
             }
           }
-        ]
+        ],
+        "break": {
+          "axis": "y",
+          "at": 0.383,
+          "seed": 11,
+          "band": {
+            "x": 0,
+            "y": 589,
+            "w": 1080,
+            "h": 48
+          }
+        }
       }
     },
     {
@@ -1059,10 +1103,12 @@
       "maxDelta": 60,
       "changedPixels": 1679806,
       "changedRatio": 0.9721,
+      "layoutKind": null,
       "layout": {
         "format": "agent-factory.layout/1",
         "width": 1080,
         "height": 1600,
+        "kind": "panels",
         "cells": [
           {
             "x": 30,
@@ -1213,10 +1259,12 @@
       "maxDelta": 66,
       "changedPixels": 1646889,
       "changedRatio": 0.9531,
+      "layoutKind": null,
       "layout": {
         "format": "agent-factory.layout/1",
         "width": 1080,
         "height": 1600,
+        "kind": "panels",
         "cells": [
           {
             "x": 30,
@@ -1495,76 +1543,72 @@
       "rhythm": "rest",
       "width": 1080,
       "height": 1600,
-      "hash": "c4e366474f293d30a8e02003dba487b1b62f1d96a428a8f6c3fc508c29ea25f6",
-      "sourceHash": "4f1a3e35ed91b1fe92d616b6d4f6dd59d92804cc0bc0859455d212202ff69828",
-      "meanAbsDiff": 7.096,
-      "maxDelta": 66,
-      "changedPixels": 1676440,
-      "changedRatio": 0.9702,
+      "hash": "6133eecfe6d0a8bd29ff18c5502f5a73b0f968f289b145f0dc860ce14e111c76",
+      "sourceHash": "b48283e9c2064da9f4004728063153b8e7e44622e4d18f76bef21ff8110b8c72",
+      "meanAbsDiff": 6.778,
+      "maxDelta": 64,
+      "changedPixels": 1705846,
+      "changedRatio": 0.9872,
+      "layoutKind": "splash",
       "layout": {
         "format": "agent-factory.layout/1",
         "width": 1080,
         "height": 1600,
+        "kind": "splash",
         "cells": [
           {
-            "x": 30,
-            "y": 45,
-            "w": 1020,
-            "h": 864
-          },
-          {
-            "x": 30,
-            "y": 928,
-            "w": 1020,
-            "h": 656
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 1600
           }
         ],
         "text": [
           {
             "kind": "caption",
             "box": {
-              "x": 72,
-              "y": 790,
+              "x": 42,
+              "y": 92,
               "w": 760,
               "h": 71
             },
             "clip": {
-              "x": 30,
-              "y": 45,
-              "w": 1020,
-              "h": 864
+              "x": 0,
+              "y": 0,
+              "w": 1080,
+              "h": 1600
             }
           },
           {
             "kind": "dialogue",
             "speaker": "vannon",
             "box": {
-              "x": 72,
-              "y": 774,
+              "x": 42,
+              "y": 1465,
               "w": 510,
               "h": 101
             },
             "clip": {
-              "x": 30,
-              "y": 45,
-              "w": 1020,
-              "h": 864
+              "x": 0,
+              "y": 0,
+              "w": 1080,
+              "h": 1600
             }
           },
           {
             "kind": "dialogue",
             "speaker": "lillith",
             "box": {
-              "x": 498,
-              "y": 1452,
+              "x": 528,
+              "y": 1468,
               "w": 510,
               "h": 98
             },
             "clip": {
-              "x": 30,
-              "y": 928,
-              "w": 1020,
-              "h": 656
+              "x": 0,
+              "y": 0,
+              "w": 1080,
+              "h": 1600
             }
           }
         ],
@@ -1583,62 +1627,26 @@
             },
             "mirror": false,
             "box": {
-              "x": 50,
-              "y": 189,
-              "w": 347,
-              "h": 686
+              "x": -62,
+              "y": 480,
+              "w": 534,
+              "h": 1056
             },
             "source": {
               "w": 588,
               "h": 1163
             },
-            "scale": 0.5898,
+            "scale": 0.908,
             "face": {
-              "x": 224,
-              "y": 298,
-              "r": 48
+              "x": 205,
+              "y": 649,
+              "r": 74
             },
             "clip": {
-              "x": 30,
-              "y": 45,
-              "w": 1020,
-              "h": 864
-            }
-          },
-          {
-            "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
-            "file": "lillith-challenge.png",
-            "character": "lillith",
-            "variant": "lillith-challenge",
-            "slot": "action",
-            "rect": {
-              "x": 0.7,
-              "y": 0.38,
-              "w": 0.18,
-              "h": 0.58
-            },
-            "mirror": false,
-            "box": {
-              "x": 686,
-              "y": 373,
-              "w": 299,
-              "h": 501
-            },
-            "source": {
-              "w": 681,
-              "h": 1142
-            },
-            "scale": 0.4388,
-            "face": {
-              "x": 836,
-              "y": 453,
-              "r": 35
-            },
-            "clip": {
-              "x": 30,
-              "y": 45,
-              "w": 1020,
-              "h": 864
+              "x": 0,
+              "y": 0,
+              "w": 1080,
+              "h": 1600
             }
           },
           {
@@ -1648,33 +1656,33 @@
             "variant": "lillith-lean-smirk",
             "slot": "establishing",
             "rect": {
-              "x": 0.18,
-              "y": 0,
-              "w": 0.46,
-              "h": 1
+              "x": 0.42,
+              "y": 0.12,
+              "w": 0.4,
+              "h": 0.82
             },
             "mirror": false,
             "box": {
-              "x": 214,
-              "y": 928,
-              "w": 469,
-              "h": 1343
+              "x": 440,
+              "y": 192,
+              "w": 458,
+              "h": 1312
             },
             "source": {
               "w": 408,
               "h": 1168
             },
-            "scale": 1.15,
+            "scale": 1.1233,
             "face": {
-              "x": 448,
-              "y": 1116,
-              "r": 94
+              "x": 670,
+              "y": 376,
+              "r": 92
             },
             "clip": {
-              "x": 30,
-              "y": 928,
-              "w": 1020,
-              "h": 656
+              "x": 0,
+              "y": 0,
+              "w": 1080,
+              "h": 1600
             }
           }
         ],
@@ -1690,44 +1698,22 @@
             "box": {
               "x": 0,
               "y": 0,
-              "w": 1020,
-              "h": 864
+              "w": 1080,
+              "h": 1056
             },
-            "scale": 1.1719,
-            "x": 30,
-            "y": 45,
+            "scale": 1.4043,
+            "x": 0,
+            "y": 0,
             "clip": {
-              "x": 30,
-              "y": 45,
-              "w": 1020,
-              "h": 864
-            }
-          },
-          {
-            "src": "assets/chapter01/workshop-wide.jpg",
-            "file": "workshop-wide.jpg",
-            "kind": "image",
-            "source": {
-              "w": 1392,
-              "h": 752
-            },
-            "box": {
               "x": 0,
               "y": 0,
-              "w": 1020,
-              "h": 656
-            },
-            "scale": 1.0817,
-            "x": 30,
-            "y": 928,
-            "clip": {
-              "x": 30,
-              "y": 928,
-              "w": 1020,
-              "h": 656
+              "w": 1080,
+              "h": 1600
             }
           }
-        ]
+        ],
+        "overlay": "silhouette",
+        "shade": 0.55
       }
     },
     {
@@ -1743,10 +1729,12 @@
       "maxDelta": 69,
       "changedPixels": 1665336,
       "changedRatio": 0.9637,
+      "layoutKind": null,
       "layout": {
         "format": "agent-factory.layout/1",
         "width": 1080,
         "height": 1600,
+        "kind": "panels",
         "cells": [
           {
             "x": 30,
@@ -2064,7 +2052,7 @@
       "sourceUnchanged": true,
       "dimensionsPreserved": true,
       "allChanged": true,
-      "meanAbsDiff": 6.897,
+      "meanAbsDiff": 6.9,
       "maxDelta": 69
     },
     "checks": {

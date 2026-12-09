@@ -105,8 +105,9 @@ const drifted = (report.pages || []).filter(
   (page) => JSON.stringify(page.layout || null) !== JSON.stringify(derived.get(page.id) || null),
 );
 const interior = (report.pages || []).filter((page) => page.scene !== 'artwork');
-const multiPanel = interior.filter((page) => (page.layout?.cells || []).length >= 2).length;
-assert('cells-per-page', interior.length === 6 && multiPanel === interior.length, `${multiPanel}/${interior.length} Innenseiten mit 2+ Panels`);
+// A full page is a declared layout, not an accident: splash pages are exempt.
+const multiPanel = interior.filter((page) => page.layoutKind === 'splash' || (page.layout?.cells || []).length >= 2).length;
+assert('cells-per-page', interior.length === 6 && multiPanel === interior.length, `${multiPanel}/${interior.length} Innenseiten mit 2+ Panels oder einer vollen Seite`);
 
 assert('layout-record-fresh',
   drifted.length === 0 && derived.size === (report.pages || []).length,

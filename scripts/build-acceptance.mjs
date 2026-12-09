@@ -88,6 +88,7 @@ for (const sceneSpec of SCENES) {
       emotion: panel.emotion,
       camera: panel.camera,
       composition: panel.composition,
+      layoutKind: panel.layoutKind || null,
       layout,
     });
     const drawnLayers = panel.cells?.length ? panel.cells.flatMap((cell) => cell.layers || []) : panel.layers || [];
@@ -182,6 +183,7 @@ async function buildFinalContactSheet(finalPages) {
 const usage = summarizeUsage(usageEntries, cast);
 const pageScene = new Map(pages.map((page) => [page.id, page.scene]));
 const pageRhythm = new Map(pages.map((page) => [page.id, page.rhythm]));
+const pageKind = new Map(pages.map((page) => [page.id, page.layoutKind || null]));
 const finalPages = post.report.pages.map((page) => ({
   id: page.id,
   file: `pages/${path.basename(page.output)}`,
@@ -195,6 +197,7 @@ const finalPages = post.report.pages.map((page) => ({
   maxDelta: page.maxDelta,
   changedPixels: page.changedPixels,
   changedRatio: page.changedRatio,
+  layoutKind: pageKind.get(page.id) ?? null,
   layout: layouts.get(page.id) || null,
 }));
 

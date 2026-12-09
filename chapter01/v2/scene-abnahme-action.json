@@ -512,17 +512,10 @@
         {
           "rect": {
             "x": 0.028,
-            "y": 0.38,
-            "w": 0.944,
-            "h": 0.29
+            "y": 0.398,
+            "w": 0.463,
+            "h": 0.19
           },
-          "dialogue": [
-            {
-              "speaker": "vannon",
-              "text": "Ich habe ihn verstanden.",
-              "side": "left"
-            }
-          ],
           "layers": [
             {
               "id": "bg",
@@ -556,9 +549,9 @@
               "type": "cutout",
               "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
               "rect": {
-                "x": 0.22,
+                "x": 0.26,
                 "y": 0,
-                "w": 0.46,
+                "w": 0.4,
                 "h": 1
               },
               "anchor": "top",
@@ -575,9 +568,9 @@
               "character": "vannon",
               "variant": "vannon-stand-wary",
               "rect": {
-                "x": 0.22,
+                "x": 0.26,
                 "y": 0,
-                "w": 0.46,
+                "w": 0.4,
                 "h": 1
               },
               "anchor": "top",
@@ -612,19 +605,17 @@
         },
         {
           "rect": {
-            "x": 0.028,
-            "y": 0.682,
-            "w": 0.944,
-            "h": 0.29
+            "x": 0.503,
+            "y": 0.398,
+            "w": 0.467,
+            "h": 0.19
           },
-          "caption": "Die Tasse war voll. Jetzt ist sie Beweis.",
-          "captionPos": "top",
           "sfx": [
             {
               "text": "KLIRR",
               "x": 0.5,
-              "y": 0.78,
-              "size": 58,
+              "y": 0.7,
+              "size": 52,
               "rotate": -8,
               "color": "#fbbf24"
             }
@@ -678,8 +669,81 @@
               "z": 50
             }
           ]
+        },
+        {
+          "rect": {
+            "x": 0.028,
+            "y": 0.6,
+            "w": 0.944,
+            "h": 0.37
+          },
+          "caption": "Die Tasse war voll. Jetzt ist sie Beweis.",
+          "captionPos": "top",
+          "dialogue": [
+            {
+              "speaker": "vannon",
+              "text": "Ich habe ihn verstanden.",
+              "side": "left"
+            }
+          ],
+          "layers": [
+            {
+              "id": "bg",
+              "type": "image",
+              "src": "assets/chapter01/backstreet.jpg",
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "w": 1,
+                "h": 1
+              },
+              "focus": [
+                0.5,
+                0.68
+              ],
+              "zoom": 1.1,
+              "z": -100
+            },
+            {
+              "id": "camera",
+              "type": "camera",
+              "mode": "low",
+              "strength": 0.3,
+              "band": 0.12,
+              "color": "#02070d",
+              "lineColor": "#38bdf8",
+              "z": -80
+            },
+            {
+              "id": "rain",
+              "type": "rain",
+              "strength": 0.24,
+              "seed": "A2-4",
+              "z": 20
+            },
+            {
+              "id": "vignette",
+              "type": "vignette",
+              "strength": 0.34,
+              "z": 40
+            },
+            {
+              "id": "grain",
+              "type": "grain",
+              "strength": 0.12,
+              "seed": "A2-4",
+              "z": 50
+            }
+          ]
         }
-      ]
+      ],
+      "layoutKind": "strip",
+      "break": {
+        "axis": "y",
+        "at": 0.383,
+        "seed": 11,
+        "gap": 0.03
+      }
     },
     {
       "id": "ABN-ACT-03",
@@ -1261,18 +1325,23 @@
       "cells": [
         {
           "rect": {
-            "x": 0.028,
-            "y": 0.028,
-            "w": 0.944,
-            "h": 0.54
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
           },
           "caption": "Werkstatt. 03:16. Zwei Stühle, eine Rechnung.",
-          "captionPos": "bottom",
+          "captionPos": "top",
           "dialogue": [
             {
               "speaker": "vannon",
               "text": "Du hast es gewusst.",
               "side": "left"
+            },
+            {
+              "speaker": "lillith",
+              "text": "Ich habe gehofft, du merkst es.",
+              "side": "right"
             }
           ],
           "layers": [
@@ -1284,13 +1353,13 @@
                 "x": 0,
                 "y": 0,
                 "w": 1,
-                "h": 1
+                "h": 0.66
               },
               "focus": [
                 0.5,
-                0.55
+                0.5
               ],
-              "zoom": 1.02,
+              "zoom": 1,
               "z": -100
             },
             {
@@ -1304,21 +1373,14 @@
               "z": -60
             },
             {
-              "id": "terminal",
-              "type": "terminal",
-              "rect": {
-                "x": 0.6,
-                "y": 0.12,
-                "w": 0.34,
-                "h": 0.42
-              },
-              "title": "SESSION 000 / ABNAHME",
-              "lines": [
-                "cast: 4 / 4",
-                "state: unresolved"
-              ],
-              "color": "#38bdf8",
-              "z": -50
+              "id": "glow",
+              "type": "glow",
+              "x": 0.42,
+              "y": 0.86,
+              "radius": 0.5,
+              "color": "#0b1220",
+              "alpha": 0.5,
+              "z": -60
             },
             {
               "id": "vannon",
@@ -1336,43 +1398,6 @@
                 "mode": "soft-light",
                 "strength": 0.68
               }
-            },
-            {
-              "id": "lillith",
-              "type": "cutout",
-              "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
-              "rect": {
-                "x": 0.7,
-                "y": 0.38,
-                "w": 0.18,
-                "h": 0.58
-              },
-              "anchor": "bottom",
-              "z": 10,
-              "edgeBlend": {
-                "mode": "soft-light",
-                "strength": 0.68
-              }
-            },
-            {
-              "id": "lillith-challenge-rim",
-              "type": "effect",
-              "effect": "rim",
-              "character": "lillith",
-              "variant": "lillith-challenge",
-              "rect": {
-                "x": 0.7,
-                "y": 0.38,
-                "w": 0.18,
-                "h": 0.58
-              },
-              "anchor": "bottom",
-              "side": "left",
-              "color": "#38bdf8",
-              "strength": 0.42,
-              "opacity": 0.6,
-              "blend": "screen",
-              "z": 14
             },
             {
               "id": "rain",
@@ -1393,104 +1418,44 @@
               "strength": 0.12,
               "seed": "A5-1",
               "z": 50
-            }
-          ]
-        },
-        {
-          "rect": {
-            "x": 0.028,
-            "y": 0.5800000000000001,
-            "w": 0.944,
-            "h": 0.41
-          },
-          "dialogue": [
-            {
-              "speaker": "lillith",
-              "text": "Ich habe gehofft, du merkst es.",
-              "side": "right"
-            }
-          ],
-          "layers": [
-            {
-              "id": "bg",
-              "type": "image",
-              "src": "assets/chapter01/workshop-wide.jpg",
-              "rect": {
-                "x": 0,
-                "y": 0,
-                "w": 1,
-                "h": 1
-              },
-              "focus": [
-                0.5,
-                0.36
-              ],
-              "zoom": 1.24,
-              "z": -100
             },
             {
-              "id": "camera",
-              "type": "camera",
-              "mode": "low",
-              "strength": 0.28,
-              "band": 0.12,
-              "color": "#02070d",
-              "lineColor": "#e879f9",
-              "z": -80
+              "id": "layout-shade",
+              "type": "shade",
+              "alpha": 0.55,
+              "color": "4,6,12",
+              "z": 6
             },
             {
-              "id": "lillith",
-              "type": "cutout",
+              "id": "layout-silhouette",
+              "type": "silhouette",
               "src": "assets/chapter01/v2/cast/cutouts/lillith-lean-smirk.png",
               "rect": {
-                "x": 0.18,
-                "y": 0,
-                "w": 0.46,
-                "h": 1
+                "x": 0.42,
+                "y": 0.12,
+                "w": 0.4,
+                "h": 0.82
               },
               "anchor": "top",
-              "z": 10,
-              "edgeBlend": {
-                "mode": "soft-light",
-                "strength": 0.68
-              }
-            },
-            {
-              "id": "lillith-lean-smirk-rim",
-              "type": "effect",
-              "effect": "rim",
-              "character": "lillith",
-              "variant": "lillith-lean-smirk",
-              "rect": {
-                "x": 0.18,
-                "y": 0,
-                "w": 0.46,
-                "h": 1
-              },
-              "anchor": "top",
-              "side": "right",
-              "color": "#e879f9",
-              "strength": 0.46,
-              "opacity": 0.6,
-              "blend": "screen",
-              "z": 14
-            },
-            {
-              "id": "vignette",
-              "type": "vignette",
-              "strength": 0.32,
-              "z": 40
-            },
-            {
-              "id": "grain",
-              "type": "grain",
-              "strength": 0.12,
-              "seed": "A5-2",
-              "z": 50
+              "z": 12,
+              "color": "#05080f",
+              "opacity": 0.86,
+              "edgeBlend": false
             }
           ]
         }
-      ]
+      ],
+      "layoutKind": "splash",
+      "overlay": "silhouette",
+      "shade": 0.55,
+      "overlayVariant": "lillith-lean-smirk",
+      "overlayRect": {
+        "x": 0.42,
+        "y": 0.12,
+        "w": 0.4,
+        "h": 0.82
+      },
+      "overlayAnchor": "top"
     }
   ]
 }

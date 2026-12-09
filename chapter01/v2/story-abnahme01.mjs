@@ -7,7 +7,7 @@
 // medium shot, not a pair of boots. A band that carries a bubble keeps its
 // faces above the bubble line: the bubble sits 62 px above the band edge.
 
-import { pageLayout } from './page-layouts.mjs';
+import { pageLayout, pageLayoutSpec } from './page-layouts.mjs';
 
 const C = (name) => `assets/chapter01/v2/cast/cutouts/${name}.png`;
 const BG = (name) => `assets/chapter01/${name}.jpg`;
@@ -51,6 +51,17 @@ const tiers = (heights, { margin = 0.028, gutter = 0.012 } = {}) => {
 const page = (id, height, meta, cells) => ({ id, height, ...meta, cells });
 // A cell is a rect plus its content. The rect comes from the layout library.
 const cellAt = (layout, index) => ({ rect: layout[index] });
+// A page takes its kind, tear and overlay from the layout library.
+const withLayout = (definition, spec) => ({
+  ...definition,
+  layoutKind: spec.kind,
+  ...(spec.break ? { break: spec.break } : {}),
+  ...(spec.overlay ? { overlay: spec.overlay } : {}),
+  ...(Number.isFinite(spec.shade) ? { shade: spec.shade } : {}),
+  ...(spec.overlayVariant
+    ? { overlayVariant: spec.overlayVariant, overlayRect: spec.overlayRect, overlayAnchor: spec.overlayAnchor }
+    : {}),
+});
 
 const sceneMeta = (over) => ({
   purpose: 'Ein Beat, ein Bild. Kein Panel ohne Aufgabe.',
@@ -162,10 +173,11 @@ const A1 = page('ABN-ACT-01', 1600, sceneMeta({
   },
 ]);
 
-// the same three-stack, shaped the other way: the first beat holds the frame.
-const A2_LAYOUT = pageLayout('three-stack', { weights: [0.34, 0.29, 0.29] });
+// A torn page: the accusation, then the paper rips before his answer.
+const A2_SPEC = pageLayoutSpec('split-torn');
+const A2_LAYOUT = A2_SPEC.cells;
 
-const A2 = page('ABN-ACT-02', 1600, sceneMeta({
+const A2_BASE = page('ABN-ACT-02', 1600, sceneMeta({
   purpose: 'Der Riss: Sie sagt den Satz, der die Tasse fallen lässt.',
   rhythm: 'action',
   emotion: { from: 'alert', to: 'aggressive', intensity: 0.86 },
@@ -186,12 +198,12 @@ const A2 = page('ABN-ACT-02', 1600, sceneMeta({
   },
   {
     ...cellAt(A2_LAYOUT, 1),
-    dialogue: [{ speaker: 'vannon', text: 'Ich habe ihn verstanden.', side: 'left' }],
+    // after the tear he answers with his face, not with a line
     layers: [
       bg('backstreet', { focus: [0.4, 0.38], zoom: 1.24 }),
       cam('#38bdf8', 0.36),
-      plate('vannon-stand-wary', { x: 0.22, y: 0, w: 0.46, h: 1 }, { id: 'vannon', anchor: 'top' }),
-      rim('vannon-stand-wary', { x: 0.22, y: 0, w: 0.46, h: 1 }, { side: 'right', color: '#38bdf8', strength: 0.4, anchor: 'top' }),
+      plate('vannon-stand-wary', { x: 0.26, y: 0, w: 0.4, h: 1 }, { id: 'vannon', anchor: 'top' }),
+      rim('vannon-stand-wary', { x: 0.26, y: 0, w: 0.4, h: 1 }, { side: 'right', color: '#38bdf8', strength: 0.4, anchor: 'top' }),
       rain('A2-2', 0.2),
       vig(0.3),
       grain('A2-2'),
@@ -199,9 +211,7 @@ const A2 = page('ABN-ACT-02', 1600, sceneMeta({
   },
   {
     ...cellAt(A2_LAYOUT, 2),
-    caption: 'Die Tasse war voll. Jetzt ist sie Beweis.',
-    captionPos: 'top',
-    sfx: [{ text: 'KLIRR', x: 0.5, y: 0.78, size: 58, rotate: -8, color: '#fbbf24' }],
+    sfx: [{ text: 'KLIRR', x: 0.5, y: 0.7, size: 52, rotate: -8, color: '#fbbf24' }],
     layers: [
       bg('backstreet', { focus: [0.5, 0.92], zoom: 1.35 }),
       cam('#fbbf24', 0.28),
@@ -210,7 +220,23 @@ const A2 = page('ABN-ACT-02', 1600, sceneMeta({
       grain('A2-3'),
     ],
   },
+  {
+    ...cellAt(A2_LAYOUT, 3),
+    // the wide beat after the tear: wet street, his answer, no face
+    caption: 'Die Tasse war voll. Jetzt ist sie Beweis.',
+    captionPos: 'top',
+    dialogue: [{ speaker: 'vannon', text: 'Ich habe ihn verstanden.', side: 'left' }],
+    layers: [
+      bg('backstreet', { focus: [0.5, 0.68], zoom: 1.1 }),
+      cam('#38bdf8', 0.3),
+      rain('A2-4', 0.24),
+      vig(0.34),
+      grain('A2-4'),
+    ],
+  },
 ]);
+
+const A2 = withLayout(A2_BASE, A2_SPEC);
 
 const A3 = page('ABN-ACT-03', 1600, sceneMeta({
   purpose: 'Reaktion: Er hebt die Stimme nicht. Das ist der Punkt.',
@@ -294,41 +320,42 @@ const A4 = page('ABN-ACT-04', 1600, sceneMeta({
   },
 ]);
 
-const A5 = page('ABN-ACT-05', 1600, sceneMeta({
+// A shaded splash: Lillith as a silhouette over the room, Vannon under the lamp.
+const A5_SPEC = pageLayoutSpec('splash-silhouette');
+
+const A5_BASE = page('ABN-ACT-05', 1600, sceneMeta({
   purpose: 'Nachhall: Der Streit ist drinnen angekommen. Das Terminal ist die dritte Person.',
   rhythm: 'rest',
   emotion: { from: 'aggressive', to: 'tired', intensity: 0.6 },
 }), [
   {
-    ...tiers([0.54, 0.41])[0],
+    ...cellAt(A5_SPEC.cells, 0),
     caption: 'Werkstatt. 03:16. Zwei Stühle, eine Rechnung.',
-    captionPos: 'bottom',
-    dialogue: [{ speaker: 'vannon', text: 'Du hast es gewusst.', side: 'left' }],
+    captionPos: 'top',
+    dialogue: [
+      { speaker: 'vannon', text: 'Du hast es gewusst.', side: 'left' },
+      { speaker: 'lillith', text: 'Ich habe gehofft, du merkst es.', side: 'right' },
+    ],
     layers: [
-      bg('workshop-wide', { focus: [0.5, 0.55], zoom: 1.02 }),
+      // the room holds the upper two thirds; the lower third is shadow, so the
+      // landscape plate is never upscaled to a portrait page
+      { id: 'bg', type: 'image', src: BG('workshop-wide'), rect: { x: 0, y: 0, w: 1, h: 0.66 }, focus: [0.5, 0.5], zoom: 1, z: -100 },
       glow(0.7, 0.36, 0.46, '#38bdf8', 0.2),
-      terminal({ x: 0.6, y: 0.12, w: 0.34, h: 0.42 }, ['cast: 4 / 4', 'state: unresolved']),
+      glow(0.42, 0.86, 0.5, '#0b1220', 0.5),
       plate('vannon-desk-guarded', { x: 0.02, y: 0.3, w: 0.34, h: 0.66 }, { id: 'vannon', anchor: 'bottom' }),
-      plate('lillith-challenge', { x: 0.7, y: 0.38, w: 0.18, h: 0.58 }, { id: 'lillith', anchor: 'bottom' }),
-      rim('lillith-challenge', { x: 0.7, y: 0.38, w: 0.18, h: 0.58 }, { side: 'left', color: '#38bdf8', strength: 0.42 }),
       rain('A5-1', 0.12),
       vig(0.36),
       grain('A5-1'),
     ],
   },
-  {
-    ...tiers([0.54, 0.41])[1],
-    dialogue: [{ speaker: 'lillith', text: 'Ich habe gehofft, du merkst es.', side: 'right' }],
-    layers: [
-      bg('workshop-wide', { focus: [0.5, 0.36], zoom: 1.24 }),
-      cam('#e879f9', 0.28),
-      plate('lillith-lean-smirk', { x: 0.18, y: 0, w: 0.46, h: 1 }, { id: 'lillith', anchor: 'top' }),
-      rim('lillith-lean-smirk', { x: 0.18, y: 0, w: 0.46, h: 1 }, { side: 'right', color: '#e879f9', strength: 0.46, anchor: 'top' }),
-      vig(0.32),
-      grain('A5-2'),
-    ],
-  },
 ]);
+
+const A5 = withLayout(A5_BASE, {
+  ...A5_SPEC,
+  overlayVariant: 'lillith-lean-smirk',
+  overlayRect: { x: 0.42, y: 0.12, w: 0.4, h: 0.82 },
+  overlayAnchor: 'top',
+});
 
 /* --------------------------------------------------------------- Dialogue */
 

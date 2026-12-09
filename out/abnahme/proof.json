@@ -1,6 +1,6 @@
 {
   "format": "agent-factory.abnahme-proof/1",
-  "generatedAt": "2026-12-09T01:17:33.679Z",
+  "generatedAt": "2026-12-09T01:33:07.785Z",
   "source": "out/abnahme/report.json + page files + contracts",
   "report": "out/abnahme/report.json",
   "status": "PASS",
@@ -19,7 +19,7 @@
     },
     "artwork-hd": {
       "ok": true,
-      "detail": "{\"id\":\"ABN-ART-01\",\"file\":\"pages/00-artwork-hd.jpg\",\"scene\":\"artwork\",\"rhythm\":\"peak\",\"width\":1600,\"height\":2200,\"hash\":\"352879c9817aa1a66c8c645c43f59aaa36a28118b43da37037dd5a58b85554b8\",\"sourceHash\":\"f172756152dbf4f54d81bb41bcfc366e85962740912578ad7df6203384627212\",\"meanAbsDiff\":6.412,\"maxDelta\":61,\"changedPixels\":3444881,\"changedRatio\":0.9787,\"layout\":{\"format\":\"agent-factory.layout/1\",\"width\":1600,\"height\":2200,\"text\":[{\"kind\":\"cover-kicker\",\"box\":{\"x\":88,\"y\":103,\"w\":403,\"h\":30}},{\"kind\":\"cover-title\",\"box\":{\"x\":88,\"y\":148,\"w\":1110,\"h\":139}},{\"kind\":\"cover-subtitle\",\"box\":{\"x\":88,\"y\":1954,\"w\":625,\"h\":44}},{\"kind\":\"cover-credits\",\"box\":{\"x\":88,\"y\":2082,\"w\":365,\"h\":23}}],\"actors\":[{\"src\":\"assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png\",\"file\":\"vannon-stand-wary.png\",\"character\":\"vannon\",\"variant\":\"vannon-stand-wary\",\"slot\":\"action\",\"rect\":{\"x\":0.03,\"y\":0.4,\"w\":0.32,\"h\":0.47},\"mirror\":false,\"box\":{\"x\":48,\"y\":401,\"w\":512,\"h\":1513},\"source\":{\"w\":400,\"h\":1182},\"scale\":1.28,\"face\":{\"x\":304,\"y\":598,\"r\":106}},{\"src\":\"assets/chapter01/v2/cast/cutouts/lillith-challenge.png\",\"file\":\"lillith-challenge.png\",\"character\":\"lillith\",\"variant\":\"lillith-challenge\",\"slot\":\"action\",\"rect\":{\"x\":0.3,\"y\":0.17,\"w\":0.64,\"h\":0.75},\"mirror\":false,\"box\":{\"x\":480,\"y\":307,\"w\":1024,\"h\":1717},\"source\":{\"w\":681,\"h\":1142},\"scale\":1.5037,\"face\":{\"x\":992,\"y\":582,\"r\":120}}],\"plates\":[{\"src\":\"assets/chapter01/stairwell.jpg\",\"file\":\"stairwell.jpg\",\"kind\":\"image\",\"source\":{\"w\":880,\"h\":1184},\"box\":{\"x\":0,\"y\":0,\"w\":1600,\"h\":2200},\"scale\":1.9324}]}}"
+      "detail": "{\"id\":\"ABN-ART-01\",\"file\":\"pages/00-artwork-hd.jpg\",\"scene\":\"artwork\",\"rhythm\":\"peak\",\"width\":1600,\"height\":2200,\"hash\":\"352879c9817aa1a66c8c645c43f59aaa36a28118b43da37037dd5a58b85554b8\",\"sourceHash\":\"f172756152dbf4f54d81bb41bcfc366e85962740912578ad7df6203384627212\",\"meanAbsDiff\":6.412,\"maxDelta\":61,\"changedPixels\":3444881,\"changedRatio\":0.9787,\"layoutKind\":null,\"layout\":{\"format\":\"agent-factory.layout/1\",\"width\":1600,\"height\":2200,\"text\":[{\"kind\":\"cover-kicker\",\"box\":{\"x\":88,\"y\":103,\"w\":403,\"h\":30}},{\"kind\":\"cover-title\",\"box\":{\"x\":88,\"y\":148,\"w\":1110,\"h\":139}},{\"kind\":\"cover-subtitle\",\"box\":{\"x\":88,\"y\":1954,\"w\":625,\"h\":44}},{\"kind\":\"cover-credits\",\"box\":{\"x\":88,\"y\":2082,\"w\":365,\"h\":23}}],\"actors\":[{\"src\":\"assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png\",\"file\":\"vannon-stand-wary.png\",\"character\":\"vannon\",\"variant\":\"vannon-stand-wary\",\"slot\":\"action\",\"rect\":{\"x\":0.03,\"y\":0.4,\"w\":0.32,\"h\":0.47},\"mirror\":false,\"box\":{\"x\":48,\"y\":401,\"w\":512,\"h\":1513},\"source\":{\"w\":400,\"h\":1182},\"scale\":1.28,\"face\":{\"x\":304,\"y\":598,\"r\":106}},{\"src\":\"assets/chapter01/v2/cast/cutouts/lillith-challenge.png\",\"file\":\"lillith-challenge.png\",\"character\":\"lillith\",\"variant\":\"lillith-challenge\",\"slot\":\"action\",\"rect\":{\"x\":0.3,\"y\":0.17,\"w\":0.64,\"h\":0.75},\"mirror\":false,\"box\":{\"x\":480,\"y\":307,\"w\":1024,\"h\":1717},\"source\":{\"w\":681,\"h\":1142},\"scale\":1.5037,\"face\":{\"x\":992,\"y\":582,\"r\":120}}],\"plates\":[{\"src\":\"assets/chapter01/stairwell.jpg\",\"file\":\"stairwell.jpg\",\"kind\":\"image\",\"source\":{\"w\":880,\"h\":1184},\"box\":{\"x\":0,\"y\":0,\"w\":1600,\"h\":2200},\"scale\":1.9324}]}}"
     },
     "action-five": {
       "ok": true,
@@ -159,7 +159,7 @@
     },
     "quality-usage-caps": {
       "ok": true,
-      "detail": "18 Platzierungen, 6 Varianten"
+      "detail": "17 Platzierungen, 6 Varianten"
     },
     "quality-matte-thresholds": {
       "ok": true,
@@ -167,7 +167,7 @@
     },
     "cells-per-page": {
       "ok": true,
-      "detail": "6/6 Innenseiten mit 2+ Panels"
+      "detail": "6/6 Innenseiten mit 2+ Panels oder einer vollen Seite"
     },
     "layout-record-fresh": {
       "ok": true,
@@ -186,13 +186,12 @@
     "ok": true,
     "metrics": {
       "postPages": 7,
-      "usagePlacements": 18,
+      "usagePlacements": 17,
       "usageVariants": 6,
       "matteRatioAfter": 0.0006
     },
     "warnings": [
-      "action: topShare 0.4167 over target 0.4 (lillith-challenge)",
-      "action/lillith-challenge: 5 over target 2",
+      "action/lillith-challenge: 4 over target 2",
       "action/vannon-stand-wary: 4 over target 1"
     ]
   },
@@ -251,7 +250,7 @@
       "file": "pages/01-action-02.jpg",
       "width": 1080,
       "height": 1600,
-      "hash": "cbcc2c664e01dc73aca6e44405d9a86416d85ced2d995f013437dfadc6caef5e"
+      "hash": "abe00ed27db78fdc7a4c324c16ef1daee3fe2a664da7b550396084314d2aac1d"
     },
     {
       "id": "ABN-ACT-03",
@@ -272,7 +271,7 @@
       "file": "pages/01-action-05.jpg",
       "width": 1080,
       "height": 1600,
-      "hash": "c4e366474f293d30a8e02003dba487b1b62f1d96a428a8f6c3fc508c29ea25f6"
+      "hash": "6133eecfe6d0a8bd29ff18c5502f5a73b0f968f289b145f0dc860ce14e111c76"
     },
     {
       "id": "ABN-DLG-01",

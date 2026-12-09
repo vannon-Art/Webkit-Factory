@@ -8,6 +8,7 @@ import { drawEffect, effectSource, cutoutBox } from './effects.mjs';
 import { edgeBlendConfig, buildEdgeTexture } from './edge-blend.mjs';
 import { finishCutout } from './matte-finish.mjs';
 import { loadCast } from './cast.mjs';
+import { drawShade, drawTornCorner, drawTornDivider, tearBand } from './page-dressing.mjs';
 
 export const LAYOUT_FORMAT = 'agent-factory.layout/1';
 
@@ -849,6 +850,7 @@ export function applyLayers(ctx, panelOrLayers, W, H) {
       case 'grain': drawGrain(ctx, layer, W, H); break;
       case 'effect': drawEffect(ctx, layer, W, H, imageCache.get(effectSource(layer))); break;
       case 'text': drawTextLayer(ctx, layer, W, H); break;
+      case 'shade': drawShade(ctx, { x: 0, y: 0, w: W, h: H }, layer.alpha ?? 0.45, layer.color); break;
       case 'overlay': throw new Error('Overlay-Layer ist nur als baked Metadata erlaubt');
       default: throw new Error(`Unbekannter Layer-Typ: ${layer.type}`);
     }
@@ -1162,13 +1164,27 @@ export async function composePanel(panel, { width = 1080 } = {}) {
     ctx.clip();
     ctx.drawImage(sub, x, y);
     ctx.restore();
-    if (cell.border !== false) {
+    // On a torn page the sheet has no frames: the tear is the only border.
+    if (!panel.break && cell.border !== false) {
       ctx.save();
       ctx.strokeStyle = 'rgba(2,4,8,0.92)';
       ctx.lineWidth = 3;
       rr(ctx, x + 1.5, y + 1.5, cw - 3, ch - 3, cell.radius ?? 2);
       ctx.stroke();
       ctx.restore();
+    }
+  }
+  if (panel.break) {
+    if (panel.break.axis === 'corner') {
+      drawTornCorner(ctx, { x: 0, y: 0, w: width, h: height, size: panel.break.at, seed: panel.break.seed });
+    } else {
+      const band = tearBand(panel.cells, panel.break);
+      if (band) {
+        drawTornDivider(ctx, {
+          x: band.x * width, y: band.y * height, w: band.w * width, h: band.h * height,
+          seed: panel.break.seed, width,
+        });
+      }
     }
   }
   return canvas;
@@ -1290,7 +1306,16 @@ export async function layoutPanel(panel, { width = 1080 } = {}) {
     const single = await layoutSingle(panel, width);
     return { ...single, width, height };
   }
-  const page = { format: LAYOUT_FORMAT, width, height, cells: [], text: [], actors: [], plates: [] };
+  const page = { format: LAYOUT_FORMAT, width, height, kind: panel.layoutKind || 'panels', cells: [], text: [], actors: [], plates: [] };
+  if (panel.overlay) page.overlay = panel.overlay;
+  if (Number.isFinite(panel.shade)) page.shade = panel.shade;
+  if (panel.break) {
+    const band = tearBand(panel.cells, panel.break);
+    page.break = {
+      axis: panel.break.axis || 'y', at: panel.break.at, seed: panel.break.seed,
+      band: band ? { x: Math.round(band.x * width), y: Math.round(band.y * height), w: Math.round(band.w * width), h: Math.round(band.h * height) } : null,
+    };
+  }
   for (const cell of panel.cells) {
     const r = cell.rect;
     const cw = Math.max(1, Math.round(r.w * width));
