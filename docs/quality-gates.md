@@ -84,6 +84,16 @@ the reviewed page IDs. `abnahme:check` fails when the file is missing, when a fi
 empty, or when the page list does not match the seven pages in `report.json`. A rebuild
 preserves the file; a review is not a build product.
 
+Sign it without editing JSON by hand:
+
+```bash
+npm run review:sign -- "vannon"
+```
+
+The command writes the reviewer, the current local date and the seven page IDs from
+`out/abnahme/proof.json` to `out/abnahme/review.json`. An existing `role` and `note`
+are kept. Run `npm run abnahme:check` afterwards to refresh the proof and README.
+
 ```json
 {
   "format": "agent-factory.abnahme-review/1",

@@ -10,6 +10,8 @@
     "scenes:build": "node scripts/build-scenes.mjs",
     "scenes:check": "node scripts/build-scenes.mjs --check",
     "abnahme:check": "node scripts/acceptance-proof.mjs && node scripts/golden-check.mjs && node scripts/repo-size.mjs --check && node scripts/sync-docs.mjs --check",
+    "review:sign": "node scripts/review-sign.mjs",
+    "review:test": "node --test scripts/review-sign.test.mjs",
     "cast:check": "node chapter01/v2/build-cast.mjs --check",
     "cast:sheet": "node chapter01/v2/build-cast.mjs",
     "post:test": "node --test chapter01/post-production.test.mjs",
@@ -25,7 +27,7 @@
     "story:status": "node story/cli.mjs",
     "story:test": "node --test story/schema.test.mjs story/engine.test.mjs story/registry.test.mjs story/deterministic.test.mjs",
     "preflight": "node scripts/preflight.mjs",
-    "test": "node scripts/preflight.mjs && npm run story:test && npm run post:test && npm run matte:test && npm run quality:test && npm run layout:test && npm run layouts:test && npm run dressing:test && npm run test:budget",
+    "test": "node scripts/preflight.mjs && npm run story:test && npm run review:test && npm run post:test && npm run matte:test && npm run quality:test && npm run layout:test && npm run layouts:test && npm run dressing:test && npm run test:budget",
     "readme:update": "node scripts/update-readme-results.mjs",
     "docs:sync": "node scripts/sync-docs.mjs --write",
     "docs:check": "node scripts/sync-docs.mjs --check",
@@ -33,7 +35,7 @@
     "layout:check": "node scripts/layout-check.mjs --check",
     "repo:size": "node scripts/repo-size.mjs",
     "repo:size:check": "node scripts/repo-size.mjs --check",
-    "verify": "node scripts/preflight.mjs && npm run scenes:check && npm run layouts:check && npm run layouts:test && npm run abnahme:check && npm run layout:check && npm run test:budget"
+    "verify": "node scripts/preflight.mjs && npm run scenes:check && npm run layouts:check && npm run layouts:test && npm run review:test && npm run abnahme:check && npm run layout:check && npm run test:budget"
   },
   "keywords": [
     "webtoon",
