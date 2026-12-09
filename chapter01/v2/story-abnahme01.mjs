@@ -37,6 +37,9 @@ const grain = (seed, strength = 0.12) => ({ id: 'grain', type: 'grain', strength
 const terminal = (rect, lines, title = 'SESSION 000 / ABNAHME') => ({
   id: 'terminal', type: 'terminal', rect, title, lines, color: '#38bdf8', z: -50,
 });
+const glints = (seed, points) => ({
+  id: 'terminal-glints', type: 'effect', effect: 'mechanical', seed, color: '#7dd3fc', blend: 'screen', points, z: 18,
+});
 
 const tiers = (heights, { margin = 0.028, gutter = 0.012 } = {}) => {
   const cells = [];
@@ -308,6 +311,10 @@ const A5 = page('ABN-ACT-05', 1600, sceneMeta({
       bg('workshop-wide', { focus: [0.5, 0.55], zoom: 1.02 }),
       glow(0.7, 0.36, 0.46, '#38bdf8', 0.2),
       terminal({ x: 0.6, y: 0.12, w: 0.34, h: 0.42 }, ['cast: 4 / 4', 'state: unresolved']),
+      glints('A5-1', [
+        { x: 0.925, y: 0.24, length: 0.05, angle: 90, width: 2.2, alpha: 0.3 },
+        { x: 0.9, y: 0.5, length: 0.05, angle: 8, width: 2.2, alpha: 0.22 },
+      ]),
       plate('vannon-desk-guarded', { x: 0.02, y: 0.3, w: 0.34, h: 0.66 }, { id: 'vannon', anchor: 'bottom' }),
       plate('lillith-challenge', { x: 0.7, y: 0.38, w: 0.18, h: 0.58 }, { id: 'lillith', anchor: 'bottom' }),
       rim('lillith-challenge', { x: 0.7, y: 0.38, w: 0.18, h: 0.58 }, { side: 'left', color: '#38bdf8', strength: 0.42 }),

@@ -39,13 +39,13 @@ Post-Finish, measured:
 
 | Page | Mean | Max delta | Changed |
 |---|---:|---:|---:|
-| ABN-ART-01 | 6.410 | 58 | 97.79% |
-| ABN-ACT-01 | 6.984 | 68 | 96.46% |
-| ABN-ACT-02 | 6.732 | 68 | 96.28% |
-| ABN-ACT-03 | 6.166 | 55 | 95.01% |
-| ABN-ACT-04 | 7.035 | 67 | 97.82% |
-| ABN-ACT-05 | 7.011 | 65 | 96.65% |
-| ABN-DLG-01 | 6.268 | 66 | 95.17% |
+| ABN-ART-01 | 6.412 | 61 | 97.87% |
+| ABN-ACT-01 | 7.101 | 69 | 95.95% |
+| ABN-ACT-02 | 6.858 | 66 | 96.59% |
+| ABN-ACT-03 | 6.811 | 60 | 97.21% |
+| ABN-ACT-04 | 6.778 | 65 | 95.27% |
+| ABN-ACT-05 | 7.094 | 63 | 97.02% |
+| ABN-DLG-01 | 7.217 | 69 | 96.46% |
 
 Known cases live in [`chapter01/layout-baseline.json`](../chapter01/layout-baseline.json) with a
 written reason. New findings fail the proof. An entry that no longer matches a finding is
