@@ -115,8 +115,10 @@ Die zwölf Regeln und ihre Tests: [`layout-guard.mjs`](chapter01/v2/layout-guard
 
 Jedes Layout ist Geometrie, kein Bild: Zellen als normalisierte Rechtecke, feste Ränder,
 feste Spalten. Die Story nennt die ID und darf nur die Gewichte verschieben, nie die
-Struktur. Volle Seiten tragen eine Silhouette über dem Raum oder einen Riss quer durch
-das Papier.
+Struktur. Zwei Action-Seiten bauen ihre Bänder schon aus `three-stack` — die Gewichte
+kommen aus dem Beat, die Seiten sind pixelgleich zu vorher. Volle Seiten beschreiben eine
+Silhouette über dem Raum oder einen Riss quer durch das Papier; der Bogen zeichnet beides,
+der Silhouette-Layer existiert im Composer, der Riss kommt mit der ersten gerissenen Seite.
 
 | Nr. | Layout | Panels | Wofür |
 |---:|---|---:|---|
@@ -137,7 +139,7 @@ das Papier.
 | 15 | `splash-silhouette` | 1 | Volle Seite, Figur über dem Raum, schattiert |
 | 16 | `splash-torn` | 1 | Volle Seite, Papier reißt quer |
 | 17 | `cutaway` | 5 | Ein Schnitt, vier Folgen |
-| 18 | `panorama` | 3 | Weiter Blick, zwei Details |
+| 18 | `triptych` | 3 | Drei senkrechte Bahnen, Mitte breiter |
 | 19 | `beat-five` | 5 | Dialog als Takt |
 | 20 | `torn-corner` | 1 | Volle Seite, eine Ecke fehlt |
 
@@ -188,7 +190,8 @@ npm install
 npm run scenes:build      # Story -> drei Contracts
 npm run scenes:check      # Contracts = Story? (Drift blockiert)
 npm run layouts:sheet     # 20 Layouts als Kontaktbogen zeichnen
-npm run layouts:test      # 20 Layouts gegen Raster, Rand und Riss prüfen
+npm run layouts:check     # Bogen = Katalog? (Drift blockiert)
+npm run layouts:test      # 20 Layouts gegen Raster, Rand, Spalt und Riss prüfen
 npm run abnahme           # sieben Seiten bauen: Contract -> Composer -> Post-Finish
 npm run abnahme:check     # Proof + Layout-Guard + Repo-Gewicht (44 Checks)
 

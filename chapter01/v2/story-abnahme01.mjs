@@ -7,6 +7,8 @@
 // medium shot, not a pair of boots. A band that carries a bubble keeps its
 // faces above the bubble line: the bubble sits 62 px above the band edge.
 
+import { pageLayout } from './page-layouts.mjs';
+
 const C = (name) => `assets/chapter01/v2/cast/cutouts/${name}.png`;
 const BG = (name) => `assets/chapter01/${name}.jpg`;
 
@@ -47,6 +49,8 @@ const tiers = (heights, { margin = 0.028, gutter = 0.012 } = {}) => {
 };
 
 const page = (id, height, meta, cells) => ({ id, height, ...meta, cells });
+// A cell is a rect plus its content. The rect comes from the layout library.
+const cellAt = (layout, index) => ({ rect: layout[index] });
 
 const sceneMeta = (over) => ({
   purpose: 'Ein Beat, ein Bild. Kein Panel ohne Aufgabe.',
@@ -105,6 +109,9 @@ const artwork = {
 
 /* ----------------------------------------------------------------- Action */
 
+// three-stack, shaped by the beat: the caption band is a little taller.
+const A1_LAYOUT = pageLayout('three-stack', { weights: [0.3, 0.3, 0.32] });
+
 const A1 = page('ABN-ACT-01', 1600, sceneMeta({
   purpose: 'Aufstellung: Der Auftrag liegt zwischen beiden, bevor jemand spricht.',
   // A stand-off, not a room tour: both figures hold their action pose.
@@ -112,7 +119,7 @@ const A1 = page('ABN-ACT-01', 1600, sceneMeta({
   emotion: { from: 'wary', to: 'alert', intensity: 0.55 },
 }), [
   {
-    ...tiers([0.3, 0.3, 0.32])[0],
+    ...cellAt(A1_LAYOUT, 0),
     caption: '03:14. Der Regen ist vorbei. Der Auftrag ist drei Stunden alt.',
     captionPos: 'bottom',
     layers: [
@@ -127,7 +134,7 @@ const A1 = page('ABN-ACT-01', 1600, sceneMeta({
     ],
   },
   {
-    ...tiers([0.3, 0.3, 0.32])[1],
+    ...cellAt(A1_LAYOUT, 1),
     dialogue: [{ speaker: 'vannon', text: 'Ich habe nichts verändert.', side: 'left' }],
     layers: [
       bg('backstreet', { focus: [0.34, 0.42], zoom: 1.2 }),
@@ -140,7 +147,7 @@ const A1 = page('ABN-ACT-01', 1600, sceneMeta({
     ],
   },
   {
-    ...tiers([0.3, 0.3, 0.32])[2],
+    ...cellAt(A1_LAYOUT, 2),
     dialogue: [{ speaker: 'lillith', text: 'Dann hast du ihn nicht gelesen.', side: 'right' }],
     layers: [
       bg('backstreet', { focus: [0.66, 0.44], zoom: 1.14 }),
@@ -155,13 +162,16 @@ const A1 = page('ABN-ACT-01', 1600, sceneMeta({
   },
 ]);
 
+// the same three-stack, shaped the other way: the first beat holds the frame.
+const A2_LAYOUT = pageLayout('three-stack', { weights: [0.34, 0.29, 0.29] });
+
 const A2 = page('ABN-ACT-02', 1600, sceneMeta({
   purpose: 'Der Riss: Sie sagt den Satz, der die Tasse fallen lässt.',
   rhythm: 'action',
   emotion: { from: 'alert', to: 'aggressive', intensity: 0.86 },
 }), [
   {
-    ...tiers([0.34, 0.29, 0.29])[0],
+    ...cellAt(A2_LAYOUT, 0),
     dialogue: [{ speaker: 'lillith', text: 'Du hast ihn ausgeführt.', side: 'right' }],
     layers: [
       bg('backstreet', { focus: [0.58, 0.46], zoom: 1.2 }),
@@ -175,7 +185,7 @@ const A2 = page('ABN-ACT-02', 1600, sceneMeta({
     ],
   },
   {
-    ...tiers([0.34, 0.29, 0.29])[1],
+    ...cellAt(A2_LAYOUT, 1),
     dialogue: [{ speaker: 'vannon', text: 'Ich habe ihn verstanden.', side: 'left' }],
     layers: [
       bg('backstreet', { focus: [0.4, 0.38], zoom: 1.24 }),
@@ -188,7 +198,7 @@ const A2 = page('ABN-ACT-02', 1600, sceneMeta({
     ],
   },
   {
-    ...tiers([0.34, 0.29, 0.29])[2],
+    ...cellAt(A2_LAYOUT, 2),
     caption: 'Die Tasse war voll. Jetzt ist sie Beweis.',
     captionPos: 'top',
     sfx: [{ text: 'KLIRR', x: 0.5, y: 0.78, size: 58, rotate: -8, color: '#fbbf24' }],

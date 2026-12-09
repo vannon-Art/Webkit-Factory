@@ -9,7 +9,7 @@
 // Every number is normalized to the page (0..1). `build` keeps the outer margin
 // and the gutters exact, so two layouts never disagree about the page.
 
-const MARGIN = 0.03;
+const MARGIN = 0.028;
 const GUTTER = 0.012;
 
 const round = (value) => Math.round(value * 10000) / 10000;
@@ -90,34 +90,40 @@ export const PAGE_LAYOUTS = Object.freeze([
   strip('spotlight', 'Spotlicht', 'Ein großes Zentrum, vier Blicke am Rand. Fokus ohne Worte.', [[0.8, [1, 1]], [2.4, [1]], [0.8, [1, 1]]]),
   strip('climax-six', 'Klimax-Sechs', 'Sechs Felder, das Zentrum doppelt so hoch. Der Peak.', [[0.7, [1, 1, 1]], [2.2, [1]], [0.7, [1, 1]]]),
   strip('speed-strip', 'Fünf Streifen', 'Fünf schmale Bänder. Bewegung, Regen, Hetze.', [[1, [1]], [1, [1]], [1, [1]], [1, [1]], [1, [1]]]),
-  strip('split-torn', 'Zerrissene Mitte', 'Zwei Zeilen, ein breiter Riss dazwischen. Zeitsprung.', [[1, [1]], [0.35, [1, 1]], [1, [1]]], { break: { axis: 'y', at: 0.426, style: 'torn', seed: 11 } }),
+  strip('split-torn', 'Zerrissene Mitte', 'Zwei Zeilen, ein breiter Riss dazwischen. Zeitsprung.', [[1, [1]], [0.35, [1, 1]], [1, [1]]], { break: { axis: 'y', at: 0.426, seed: 11 } }),
   splash('splash-silhouette', 'Volle Seite, Silhouette', 'Eine Figur über dem Raum, schattiert. Kein Text außer dem Satz.', { overlay: 'silhouette', shade: 0.55 }),
-  splash('splash-torn', 'Volle Seite, Riss', 'Ein Bild, das Papier reißt quer. Der Schnitt ist die Pointe.', { break: { axis: 'y', at: 0.62, style: 'torn', seed: 23 } }),
+  splash('splash-torn', 'Volle Seite, Riss', 'Ein Bild, das Papier reißt quer. Der Schnitt ist die Pointe.', { break: { axis: 'y', at: 0.62, seed: 23 } }),
   column('cutaway', 'Schnitt links', 'Ein großer Schnitt, vier kleine Folgen. Ursache und Wirkung.', [[2.1, [1]], [1, [1, 1, 1, 1]]]),
-  strip('panorama', 'Panorama', 'Ein weiter Blick, zwei Details. Landschaft plus Figur.', [[1.8, [1]], [1, [1, 1]]]),
+  column('triptych', 'Triptychon', 'Drei senkrechte Bahnen, die Mitte breiter. Ein Ort, drei Zeiten.', [[1, [1]], [1.3, [1]], [1, [1]]]),
   strip('beat-five', 'Fünf Beats', 'Fünf Zeilen, fünf Blicke. Der Dialog als Takt.', [[1.2, [1]], [1, [1]], [1, [1]], [1, [1]], [1, [1]]]),
-  splash('torn-corner', 'Ecke gerissen', 'Volle Seite, eine Ecke fehlt. Das Bild behauptet, es sei Papier.', { break: { axis: 'corner', at: 0.18, style: 'torn', seed: 41 }, shade: 0.35 }),
+  splash('torn-corner', 'Ecke gerissen', 'Volle Seite, eine Ecke fehlt. Das Bild behauptet, es sei Papier.', { break: { axis: 'corner', at: 0.18, seed: 41 }, shade: 0.35 }),
 ].map((layout) => Object.freeze(layout)));
 
 export const PAGE_LAYOUT_IDS = PAGE_LAYOUTS.map((layout) => layout.id);
 
-// Resolve a layout to cells. Weights may be scaled by the story; structure may not.
-export function pageLayout(id, { margin = MARGIN, gutter = GUTTER, weights } = {}) {
+// Resolve a layout to cells. Weights may be scaled by the story; structure may
+// not, and margin/gutter come from the library — a fixed page stays fixed.
+export function pageLayout(id, options = {}) {
+  const unknown = Object.keys(options).filter((key) => key !== 'weights');
+  if (unknown.length) throw new Error(`page-layouts: ${id} nimmt keine Optionen außer weights (${unknown.join(', ')})`);
+  const { weights } = options;
   const layout = PAGE_LAYOUTS.find((entry) => entry.id === id);
   if (!layout) throw new Error(`page-layouts: unbekanntes Layout ${id}`);
-  if (!weights) return layout.cells.map((cell) => ({ ...cell }));
   if (layout.rows) {
+    if (!weights) return layout.cells.map((cell) => ({ ...cell }));
     if (weights.length !== layout.rows.length) throw new Error(`page-layouts: ${id} braucht ${layout.rows.length} Höhen`);
     const rows = layout.rows.map(([height, widths], index) => [weights[index] ?? height, widths]);
-    return rowsToCells(rows, { margin, gutter });
+    return rowsToCells(rows);
   }
   if (layout.cols) {
+    if (!weights) return layout.cells.map((cell) => ({ ...cell }));
     if (weights.length !== layout.cols.length) throw new Error(`page-layouts: ${id} braucht ${layout.cols.length} Breiten`);
     const cols = layout.cols.map(([width, heights], index) => [weights[index] ?? width, heights]);
-    return colsToCells(cols, { margin, gutter });
+    return colsToCells(cols);
   }
-  if (weights.length !== 1) throw new Error(`page-layouts: ${id} ist eine volle Seite`);
-  return [{ x: 0, y: 0, w: 1, h: 1 }];
+  if (weights) throw new Error(`page-layouts: ${id} hat ein festes Raster und nimmt keine Gewichte`);
+  return layout.cells.map((cell) => ({ ...cell }));
 }
 
 export const LAYOUT_LIMITS = Object.freeze({ margin: MARGIN, gutter: GUTTER, minCells: 3, maxCells: 6 });
+export const PAGE_SHEET = 'out/layouts/20-layouts.jpg';

@@ -2,12 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PAGE_LAYOUTS, PAGE_LAYOUT_IDS, pageLayout, LAYOUT_LIMITS } from './page-layouts.mjs';
 
-const inside = (cell) => cell.x >= 0 && cell.y >= 0 && cell.x + cell.w <= 1.0001 && cell.y + cell.h <= 1.0001;
-const overlap = (a, b) => {
-  const x = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
-  const y = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
-  return x > 0.0002 && y > 0.0002;
-};
+const EPS = 0.0002;
+const inside = (cell) => cell.x >= -EPS && cell.y >= -EPS && cell.x + cell.w <= 1 + EPS && cell.y + cell.h <= 1 + EPS;
+
+// Normalized overlap and gaps on the real axes. A pair that shares a vertical
+// band is side by side; a pair that shares a horizontal band is stacked.
+const xOverlap = (a, b) => Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+const yOverlap = (a, b) => Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+const gap = (a, b) => Math.max(a.x + a.w, b.x + b.w) - Math.min(a.x, b.x) - 0 - (Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x));
+
+const horizontalGap = (a, b) => (a.x + a.w <= b.x ? b.x - (a.x + a.w) : b.x + b.w <= a.x ? a.x - (b.x + b.w) : -1);
+const verticalGap = (a, b) => (a.y + a.h <= b.y ? b.y - (a.y + a.h) : b.y + b.h <= a.y ? a.y - (b.y + b.h) : -1);
 
 test('there are exactly 20 layouts with unique ids', () => {
   assert.equal(PAGE_LAYOUTS.length, 20);
@@ -15,6 +20,7 @@ test('there are exactly 20 layouts with unique ids', () => {
 });
 
 test('every layout is a legal page: 1 splash or 3–6 panels inside the margins', () => {
+  const m = LAYOUT_LIMITS.margin;
   for (const layout of PAGE_LAYOUTS) {
     if (layout.kind === 'splash') {
       assert.equal(layout.cells.length, 1, `${layout.id}: splash braucht eine Zelle`);
@@ -25,6 +31,8 @@ test('every layout is a legal page: 1 splash or 3–6 panels inside the margins'
     assert.ok(layout.cells.length <= LAYOUT_LIMITS.maxCells, `${layout.id}: zu viele Panels`);
     for (const cell of layout.cells) {
       assert.ok(inside(cell), `${layout.id}: Zelle ${JSON.stringify(cell)} verlässt die Seite`);
+      assert.ok(cell.x >= m - EPS && cell.y >= m - EPS, `${layout.id}: Zelle ${JSON.stringify(cell)} liegt im Beschnitt`);
+      assert.ok(cell.x + cell.w <= 1 - m + EPS && cell.y + cell.h <= 1 - m + EPS, `${layout.id}: Zelle ${JSON.stringify(cell)} verlässt den Satzspiegel`);
       assert.ok(cell.w > 0.1 && cell.h > 0.06, `${layout.id}: Zelle zu klein ${JSON.stringify(cell)}`);
     }
   }
@@ -34,26 +42,40 @@ test('no two panels of a layout overlap', () => {
   for (const layout of PAGE_LAYOUTS.filter((entry) => entry.kind === 'strip')) {
     for (let i = 0; i < layout.cells.length; i += 1) {
       for (let j = i + 1; j < layout.cells.length; j += 1) {
-        assert.equal(overlap(layout.cells[i], layout.cells[j]), false, `${layout.id}: Panel ${i + 1} und ${j + 1} überlappen`);
+        assert.ok(xOverlap(layout.cells[i], layout.cells[j]) <= EPS || yOverlap(layout.cells[i], layout.cells[j]) <= EPS,
+          `${layout.id}: Panel ${i + 1} und ${j + 1} überlappen`);
       }
     }
   }
 });
 
-test('a layout keeps a real gutter between neighbours', () => {
+test('neighbours keep the real gutter on the axis that separates them', () => {
+  const g = LAYOUT_LIMITS.gutter;
   for (const layout of PAGE_LAYOUTS.filter((entry) => entry.kind === 'strip')) {
     for (let i = 0; i < layout.cells.length; i += 1) {
       for (let j = i + 1; j < layout.cells.length; j += 1) {
         const a = layout.cells[i];
         const b = layout.cells[j];
-        const gapX = Math.min(Math.abs(a.x + a.w - b.x), Math.abs(b.x + b.w - a.x));
-        const gapY = Math.min(Math.abs(a.y + a.h - b.y), Math.abs(b.y + b.h - a.y));
-        const touchesX = gapX < 0.0002;
-        const touchesY = gapY < 0.0002;
-        if (!touchesX && !touchesY) continue;
-        if (touchesX) assert.ok(gapY >= LAYOUT_LIMITS.gutter - 0.0002, `${layout.id}: horizontaler Spalt zu klein`);
-        if (touchesY) assert.ok(gapX >= LAYOUT_LIMITS.gutter - 0.0002, `${layout.id}: vertikaler Spalt zu klein`);
+        const sharesRow = yOverlap(a, b) > EPS; // side by side
+        const sharesColumn = xOverlap(a, b) > EPS; // stacked
+        if (sharesRow && !sharesColumn) {
+          const d = horizontalGap(a, b);
+          assert.ok(d >= g - EPS, `${layout.id}: Abstand ${i + 1}/${j + 1} ist ${d.toFixed(4)}, erwartet ${g}`);
+        }
+        if (sharesColumn && !sharesRow) {
+          const d = verticalGap(a, b);
+          assert.ok(d >= g - EPS, `${layout.id}: Abstand ${i + 1}/${j + 1} ist ${d.toFixed(4)}, erwartet ${g}`);
+        }
       }
+    }
+  }
+});
+
+test('a page is made of inside cells only: no cell touches the page edge', () => {
+  for (const layout of PAGE_LAYOUTS.filter((entry) => entry.kind === 'strip')) {
+    for (const cell of layout.cells) {
+      assert.ok(cell.x > 0 && cell.y > 0, `${layout.id}: Zelle am Rand ${JSON.stringify(cell)}`);
+      assert.ok(cell.x + cell.w < 1 && cell.y + cell.h < 1, `${layout.id}: Zelle am Rand ${JSON.stringify(cell)}`);
     }
   }
 });
@@ -67,11 +89,16 @@ test('weights reshape a layout without changing its panel count', () => {
   assert.ok(Math.abs(shaped[2].y + shaped[2].h - (base[2].y + base[2].h)) < 0.0002, 'die Seite endet an derselben Kante');
 });
 
-test('a splash ignores weights and an unknown id throws', () => {
+test('a fixed grid refuses weights and an unknown id throws', () => {
   assert.equal(pageLayout('splash-silhouette').length, 1);
-  assert.throws(() => pageLayout('splash-silhouette', { weights: [1, 1] }), /volle Seite/);
+  assert.throws(() => pageLayout('splash-silhouette', { weights: [1, 1] }), /nimmt keine Gewichte/);
+  assert.throws(() => pageLayout('staircase', { weights: [1, 2] }), /nimmt keine Gewichte/);
   assert.throws(() => pageLayout('nope'), /unbekanntes Layout/);
   assert.throws(() => pageLayout('four-grid', { weights: [1] }), /braucht 2/);
+});
+
+test('margin and gutter come from the library, not from the caller', () => {
+  assert.throws(() => pageLayout('three-stack', { margin: 0.1 }), /nimmt keine Optionen/);
 });
 
 test('the torn layouts name a break with a seed, so the tear is reproducible', () => {

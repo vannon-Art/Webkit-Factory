@@ -3,6 +3,7 @@
 // their ids, their panel counts, their tears and their silhouettes.
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { PAGE_LAYOUTS } from '../chapter01/v2/page-layouts.mjs';
@@ -244,11 +245,37 @@ ctx.fillStyle = '#55647c';
 ctx.font = '15px "Courier Prime"';
 ctx.fillText('npm run layouts:sheet · Geometrie ist die Quelle, nicht das Bild', PAD, H - 22);
 
+// The catalog is the data. rows/cols are the source form, not part of the
+// catalog, and the sheet hash pins the drawing to the geometry.
+const layout = PAGE_LAYOUTS.map(({ rows, cols, ...rest }) => rest);
+const jpeg = canvas.toBuffer('image/jpeg', 92);
+const digest = crypto.createHash('sha256').update(jpeg).digest('hex');
+const catalog = {
+  format: 'agent-factory.page-layouts/1',
+  count: PAGE_LAYOUTS.length,
+  sheet: { file: '20-layouts.jpg', width: W, height: H, bytes: jpeg.length, sha256: digest },
+  layouts: layout,
+};
+const catalogPath = path.join(OUT, 'layouts.json');
+const next = `${JSON.stringify(catalog, null, 2)}\n`;
+
+if (process.argv.includes('--check')) {
+  const current = fs.existsSync(catalogPath) ? JSON.parse(fs.readFileSync(catalogPath, 'utf8')) : null;
+  if (!current) {
+    console.error('LAYOUTS FAIL: out/layouts/layouts.json fehlt (npm run layouts:sheet)');
+    process.exit(1);
+  }
+  const drift = JSON.stringify(current.layouts) !== JSON.stringify(layout);
+  const staleSheet = current.sheet?.sha256 !== digest;
+  if (drift || staleSheet) {
+    console.error(`LAYOUTS FAIL: ${drift ? 'Katalog weicht von page-layouts.mjs ab' : ''} ${staleSheet ? 'Bogen ist nicht der Katalog (neu zeichnen)' : ''}`.trim());
+    process.exit(1);
+  }
+  console.log(`LAYOUTS PASS: ${PAGE_LAYOUTS.length} Layouts, Bogen = Katalog`);
+  process.exit(0);
+}
+
 fs.mkdirSync(OUT, { recursive: true });
-const file = path.join(OUT, '20-layouts.jpg');
-fs.writeFileSync(file, canvas.toBuffer('image/jpeg', 92));
-fs.writeFileSync(
-  path.join(OUT, 'layouts.json'),
-  `${JSON.stringify({ format: 'agent-factory.page-layouts/1', count: PAGE_LAYOUTS.length, layouts: PAGE_LAYOUTS }, null, 2)}\n`,
-);
-console.log(`sheet: ${file} (${W}x${H}) · ${PAGE_LAYOUTS.length} layouts`);
+fs.writeFileSync(path.join(OUT, '20-layouts.jpg'), jpeg);
+fs.writeFileSync(catalogPath, next);
+console.log(`sheet: ${path.join(OUT, '20-layouts.jpg')} (${W}x${H}) · ${PAGE_LAYOUTS.length} layouts`);
