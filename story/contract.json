@@ -1,0 +1,57 @@
+{
+  "format": "agent-factory.story-contract/1",
+  "chapter": "SESSION ZERO / ABNAHME 01",
+  "premise": "Zwei Menschen streiten über einen Auftrag, den beide gelesen haben — und keiner kann beweisen, was er getan hat.",
+  "note": "Der Kapitelvertrag: Größe, Fadenentscheidung und Ausgangszustand. Er ist die Eingabe für den Compiler, keine Zusammenfassung. Jeder Faden bekommt genau eine Entscheidung: beantwortet, nach Kapitel 02 vertagt, oder mit Grund offen gelassen.",
+  "budget": {
+    "beats": [18, 22],
+    "pages": [14, 18]
+  },
+  "promises": [
+    {
+      "thread": "thread:wer-hat-die-sitzung-gestartet",
+      "status": "carried",
+      "to": "chapter-02",
+      "reason": "Das ungefragte Terminal ist die Drohung des Intros. Der Payoff gehört in Kapitel 02, nicht in eine Erklärung."
+    },
+    {
+      "thread": "thread:was-ist-der-test",
+      "status": "carried",
+      "to": "chapter-02",
+      "reason": "Die Definition des Tests ist der Bogen des Kapitels. Die Abnahme beantwortet sie nicht, sie verschärft sie."
+    },
+    {
+      "thread": "thread:warum-funktioniert-es-nicht",
+      "status": "open",
+      "reason": "Lilliths Gegenbeweis bleibt bis zum letzten Beat unbeantwortet. Das ist die Reibung, nicht ein vergessener Payoff."
+    },
+    {
+      "thread": "thread:casting-oder-story",
+      "status": "carried",
+      "to": "chapter-02",
+      "reason": "Die Frage ist die These des Kapitels. Vannon antwortet mit einer Regel, nicht mit einem Beweis."
+    },
+    {
+      "thread": "thread:wer-hat-den-auftrag-veraendert",
+      "status": "answered",
+      "by": "B19"
+    },
+    {
+      "thread": "thread:hat-vannon-den-auftrag-ausgefuehrt",
+      "status": "open",
+      "reason": "Vannon sagt, er habe den Auftrag verstanden, nicht ob er ihn ausgeführt hat. Diese Lücke ist der Kern des Streits."
+    },
+    {
+      "thread": "thread:tuer-als-ausweg",
+      "status": "open",
+      "reason": "Die Tür bleibt offen und niemand geht. Das ist das Bild des Endes; die Frage „Wer geht zuerst?“ bleibt bewusst stehen."
+    }
+  ],
+  "exit": [
+    "fact:auftrag-weicht-ab",
+    "fact:erste-regel",
+    "fact:lillith-hat-auftrag-veraendert",
+    "fact:tuer-offen",
+    "knows:vannon:auftrag-veraendert"
+  ]
+}

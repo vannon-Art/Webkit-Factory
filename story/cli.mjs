@@ -113,6 +113,26 @@ if (report.bands) {
   console.log('');
 }
 
+if (report.contract) {
+  const { contract } = report;
+  console.log('KAPITELVERTRAG (was das Kapitel verspricht)');
+  console.log(`  Prämisse: ${contract.premise}`);
+  console.log(
+    `  Budget: ${plural(report.counts.beats, 'Beat', 'Beats')} / ${contract.budget.beats[0]}-${contract.budget.beats[1]} · `
+    + `${plural(report.counts.pages, 'Seite', 'Seiten')} / ${contract.budget.pages[0]}-${contract.budget.pages[1]}`,
+  );
+  console.log(
+    `  Fäden: ${contract.counts.answered} beantwortet · ${contract.counts.carried} vertagt · `
+    + `${contract.counts.open} offen · ${contract.counts.promises} entschieden`,
+  );
+  const achieved = contract.exit.required - contract.exit.unmet.length - contract.exit.inherited.length;
+  console.log(
+    `  Ausgang: ${achieved}/${contract.exit.required} erreicht`
+    + (contract.exit.inherited.length ? ` · ${contract.exit.inherited.length} nicht erarbeitet` : ''),
+  );
+  console.log('');
+}
+
 console.log('FÄDEN (Schuld = Gewicht × Alter)');
 for (const thread of byDebt) {
   const mark = !thread.open ? 'zu' : thread.accepted ? 'akzeptiert' : 'offen';

@@ -10,6 +10,8 @@
 
 import { BEATS_FORMAT_V2, DENSITY, REPORT_FORMAT, isRequirement, normalizeBeat } from './schema.mjs';
 import { bandIssues } from './bands.mjs';
+import { contractIssues } from './contract.mjs';
+import { requirementLabel, whoLabel } from './keys.mjs';
 import { registryIssues } from './registry.mjs';
 
 export const RULE_DEFAULTS = {
@@ -88,16 +90,6 @@ function producerMap(story) {
   });
   for (const list of map.values()) list.sort((a, b) => a.index - b.index);
   return map;
-}
-
-const whoLabel = (who) => who.charAt(0).toUpperCase() + who.slice(1);
-
-function requirementLabel(requirement) {
-  if (requirement.startsWith('knows:')) {
-    const { who, fact } = splitKnowledge(requirement);
-    return `Wissen: ${whoLabel(who)} kennt „${fact}“`;
-  }
-  return `Fakt „${requirement.slice(5)}“`;
 }
 
 function requirementAction(requirement, beforeBeat) {
@@ -489,7 +481,17 @@ export function evaluateStory(story, options = {}) {
   const sourceFormat = story.beatFormat ?? story.formats?.beats ?? null;
   const bandBeats = sourceFormat === BEATS_FORMAT_V2 ? beats : beats.map((beat) => normalizeBeat(beat, sourceFormat));
   const bands = bandIssues(bandBeats, story.bands ?? null);
-  findings.push(...threadFindings, ...evaluatePacing(story, opts), ...evaluateDangling(story), ...bands.findings);
+  const contract = contractIssues(story, ledger, {
+    beats,
+    hasRequirement: (key) => hasRequirement(state, key),
+  });
+  findings.push(
+    ...threadFindings,
+    ...evaluatePacing(story, opts),
+    ...evaluateDangling(story),
+    ...bands.findings,
+    ...contract.findings,
+  );
   if (story.registry) findings.push(...registryIssues(story));
 
   const allowed = applyAllow(findings, story.allow, today);
@@ -575,6 +577,7 @@ export function evaluateStory(story, options = {}) {
     bands: story.bands
       ? { format: story.bands.format, sections: bands.sections, coverage: bands.coverage }
       : null,
+    contract: contract.view,
     hottest: hottest
       ? { id: hottest.id, question: hottest.question, weight: hottest.weight, age: hottest.age, debt: hottest.debt }
       : null,
