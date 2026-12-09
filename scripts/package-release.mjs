@@ -3,7 +3,10 @@
 // Release artifacts contain ONLY three formats — pdf, html, jpg:
 //   dist/release/<slug>/
 //     zero-01.jpg … zero-04.jpg   ZERO v0.01 pages (primary story)
-//     pages/*.jpg                 Abnahme 01 pages (frozen golden cut)
+//     *.jpg (flat names)          Abnahme 01 pages (frozen golden cut);
+//                                 flat because GitHub Release assets lose
+//                                 folders — index.html must resolve after
+//                                 downloading every asset into one folder.
 //     zero-contact-sheet.jpg      ZERO preview sheet
 //     contact-sheet.jpg           Abnahme preview sheet
 //     19-layouts.jpg              layout catalog sheet
@@ -74,7 +77,7 @@ for (const [index, page] of report.pages.entries()) {
   pageEntries.push({
     order: index + 1, id: page.id, scene: page.scene ?? null, rhythm: page.rhythm ?? null,
     width: meta.width ?? page.width ?? null, height: meta.height ?? page.height ?? null,
-    source: rel(src), file: `pages/${path.basename(src)}`,
+    source: rel(src), file: path.basename(src),
   });
 }
 const totalBytes = [...pageEntries.map((p) => fs.statSync(path.join(ROOT, p.source)).size),
@@ -128,7 +131,7 @@ ZERO — v0.01 · ${CHAPTER.title} · ${pageEntries.length} Abnahme-Seiten${hasZ
 Von oben nach unten lesen: \`index.html\` ist die Scroll-Ansicht (ZERO zuerst, dann der eingefrorene Abnahme-01-Schnitt), die PDFs sind die Kapitel als ein Dokument, die JPGs die einzelnen Seiten.
 
 - ZERO v0.01: \`zero-01.jpg\` … \`zero-04.jpg\`, \`zero.pdf\`, \`zero-contact-sheet.jpg\` — Vorstellung, zufällige Begegnung Shinon × Vannon im Forum, mysteriöser Evil Twin, harte Cuts, offenes Ende.
-- Abnahme 01 (Golden, unverändert): \`pages/*.jpg\`, \`${identity.slug}.pdf\`, \`contact-sheet.jpg\`, \`19-layouts.jpg\`.
+- Abnahme 01 (Golden, unverändert): die flachen Seiten-JPGs (\`00-artwork-hd.jpg\` … \`06-dialogue.jpg\`), \`${identity.slug}.pdf\`, \`contact-sheet.jpg\`, \`19-layouts.jpg\`.
 - Gebaut aus dem Repo-Commit, nicht von Hand zusammengestellt.
 - Agent Factory (Daemon/Swarm): https://github.com/vannon091118/agent-factory.git — dieses Repo ist das Manhwa-Kit dazu (Webkit Factory).
 `;
@@ -142,7 +145,7 @@ if (DRY) {
   console.log('  + index.html (Scroll-Ansicht); Notes: dist/' + `${identity.slug}-notes.md (wird nicht hochgeladen)`);
 } else {
   fs.rmSync(DIST, { recursive: true, force: true });
-  fs.mkdirSync(path.join(DIST, 'pages'), { recursive: true });
+  fs.mkdirSync(DIST, { recursive: true });
   for (const asset of assets) {
     const target = path.join(DIST, asset.to);
     fs.mkdirSync(path.dirname(target), { recursive: true });
