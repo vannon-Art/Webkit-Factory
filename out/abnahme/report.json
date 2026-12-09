@@ -1,6 +1,6 @@
 {
   "format": "agent-factory.abnahme/1",
-  "generatedAt": "2026-12-09T01:38:17.947Z",
+  "generatedAt": "2026-12-09T01:46:22.605Z",
   "source": "chapter01/v2/scene-abnahme-*.json",
   "status": "PASS",
   "scenes": [
@@ -802,12 +802,12 @@
       "rhythm": "action",
       "width": 1080,
       "height": 1600,
-      "hash": "c64df9d778a6bb9fc9b5e3b6a09eb021a8385f11c640ee0725148cc36bdd6abd",
-      "sourceHash": "5b476238e8044543176eac8739c9cd870d91690b7d7ddc2460c9af274a5773f0",
-      "meanAbsDiff": 7.205,
+      "hash": "d492016e607f3609bcdf2e1b006814fdd07349064b2e56c7abb3154484b55d37",
+      "sourceHash": "c61d57c0aa471dfd6b5b31b19da8ac6fd97c4aa3c26225883cb94e6baa48d6b0",
+      "meanAbsDiff": 7.267,
       "maxDelta": 66,
-      "changedPixels": 1659192,
-      "changedRatio": 0.9602,
+      "changedPixels": 1666508,
+      "changedRatio": 0.9644,
       "layoutKind": "strip",
       "layout": {
         "format": "agent-factory.layout/1",
@@ -1543,12 +1543,12 @@
       "rhythm": "rest",
       "width": 1080,
       "height": 1600,
-      "hash": "6c56eb4cb001d3cc46cf8e711e1ba5ee5f99648dd6cc3cb78c3f14426cd3865f",
-      "sourceHash": "54cb9bcf36dfd7acc4a809e2830a1deb1fd3da54a824e3cb45ffcea2fc32c38a",
-      "meanAbsDiff": 6.777,
+      "hash": "9675d4dc16fa29c6f602111832a922c6c4e50b73e88bfc7c817ec295214457b7",
+      "sourceHash": "aa8e91f8d15acb8c576b0735b823835a3e6309c4bca0998562e4a37182f8cefd",
+      "meanAbsDiff": 6.751,
       "maxDelta": 63,
-      "changedPixels": 1706219,
-      "changedRatio": 0.9874,
+      "changedPixels": 1706069,
+      "changedRatio": 0.9873,
       "layoutKind": "splash",
       "layout": {
         "format": "agent-factory.layout/1",
@@ -2052,7 +2052,7 @@
       "sourceUnchanged": true,
       "dimensionsPreserved": true,
       "allChanged": true,
-      "meanAbsDiff": 6.9,
+      "meanAbsDiff": 6.905,
       "maxDelta": 69
     },
     "checks": {

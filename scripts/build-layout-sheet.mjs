@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { PAGE_LAYOUTS } from '../chapter01/v2/page-layouts.mjs';
-import { drawShade, drawSilhouetteFigure, drawTornCorner, drawTornDivider, tearBand } from '../chapter01/v2/page-dressing.mjs';
+import { drawShade, drawSilhouetteGlyph, drawTornCorner, drawTornDivider, tearBand } from '../chapter01/v2/page-dressing.mjs';
 
 const require = createRequire(import.meta.url);
 const { createCanvas, GlobalFonts } = require('@napi-rs/canvas');
@@ -112,7 +112,7 @@ PAGE_LAYOUTS.forEach((layout, index) => {
 
   if (layout.overlay === 'silhouette') {
     drawShade(ctx, { x: px, y: py, w: pw, h: ph }, layout.shade ?? 0.5);
-    drawSilhouetteFigure(ctx, { x: px + pw * 0.42, y: py + ph * 0.24, w: pw * 0.46, h: ph * 0.62 });
+    drawSilhouetteGlyph(ctx, { x: px + pw * 0.42, y: py + ph * 0.24, w: pw * 0.46, h: ph * 0.62 });
   } else if (layout.shade) {
     drawShade(ctx, { x: px, y: py, w: pw, h: ph }, layout.shade);
   }
@@ -122,7 +122,7 @@ PAGE_LAYOUTS.forEach((layout, index) => {
     if (band) {
       drawTornDivider(ctx, {
         x: px + band.x * pw, y: py + band.y * ph, w: band.w * pw, h: band.h * ph,
-        seed: layout.break.seed, width: pw,
+        seed: layout.break.seed,
       });
     } else {
       drawTornCorner(ctx, { x: px, y: py, w: pw, h: ph, size: layout.break.at, seed: layout.break.seed });

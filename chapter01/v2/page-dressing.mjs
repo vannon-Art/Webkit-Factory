@@ -5,14 +5,19 @@ import { mulberry32, hashString } from './random.mjs';
 
 const seedOf = (seed) => (typeof seed === 'string' ? hashString(seed) : (seed >>> 0));
 
-// A jagged line from x to x+w. The same seed gives the same tear, always.
-export function tearPoints({ x, y, w, seed, steps = 18, jitter = 8 }) {
+// A torn line from x to x+w, built from two frequencies: a slow wander and a
+// fine grain. The amplitude tapers at both page edges, so the tear meets the
+// trim instead of starting mid-air. The same seed gives the same tear, always.
+export function tearPoints({ x, y, w, seed, steps = 48, jitter = 8, wander = 2.2 }) {
   const rnd = mulberry32(seedOf(seed));
+  const phase = rnd() * Math.PI * 2;
   const points = [];
   for (let i = 0; i <= steps; i += 1) {
-    const edge = i === 0 || i === steps;
-    const offset = edge ? 0 : (rnd() - 0.5) * 2 * jitter;
-    points.push({ x: x + (w * i) / steps, y: y + offset });
+    const f = i / steps;
+    const window = Math.pow(Math.sin(Math.PI * f), 0.35);
+    const low = Math.sin(f * Math.PI * 2 * wander + phase) * jitter * 0.55;
+    const grain = (rnd() - 0.5) * jitter * 0.55;
+    points.push({ x: x + w * f, y: y + (low + grain) * window });
   }
   return points;
 }
@@ -44,42 +49,44 @@ export function tearBand(cells, { axis = 'y', at = 0.5, gap = 0.03 } = {}) {
 
 // Draw the tear inside a pixel band. Both paper lips stay inside the band, so
 // no panel art is painted over: the gap itself is the drawing.
-export function drawTornDivider(ctx, { x, y, w, h, seed, ink = '#05070d', paper = '#f2efe6', width = 1080 }) {
+export function drawTornDivider(ctx, { x, y, w, h, seed, ink = '#05070d', paper = '#f2efe6' }) {
   if (!(w > 0 && h > 2)) return;
   const rnd = mulberry32(seedOf(seed));
-  const lip = Math.max(2.4, Math.min(4.5, width / 300));
-  const jitter = Math.max(2, h * 0.34);
-  const steps = Math.max(12, Math.round(w / 18));
+  // Everything scales with the band, so a 300 px tile and a 1080 px page show
+  // the same paper edge.
+  const body = Math.max(3, Math.min(9, h * 0.17));
+  const jitter = Math.max(1.5, h * 0.2);
+  const steps = Math.max(14, Math.round(w / 14));
 
   ctx.save();
-  // The void behind the sheet. A vertical falloff at both lips gives it depth
-  // instead of a flat bar.
   ctx.fillStyle = ink;
   ctx.fillRect(x, y, w, h);
-  const depth = ctx.createLinearGradient(0, y, 0, y + h);
-  depth.addColorStop(0, 'rgba(0,0,0,0.85)');
-  depth.addColorStop(0.5, 'rgba(0,0,0,0.35)');
-  depth.addColorStop(1, 'rgba(0,0,0,0.85)');
-  ctx.fillStyle = depth;
-  ctx.fillRect(x, y, w, h);
 
-  // Each half keeps its own torn edge, fully inside the band.
-  for (const [edgeY, dir] of [[y + lip, 1], [y + h - lip, -1]]) {
+  // Each half keeps its own torn edge, fully inside the band: the sheet's cut
+  // face is a wedge of paper that fades into the void, not a hairline.
+  for (const [edgeY, dir] of [[y + 1.2, 1], [y + h - 1.2, -1]]) {
     const points = tearPoints({ x, y: edgeY, w, seed: seed + dir * 7, steps, jitter });
-    // the paper body behind the lip
+    const last = points.length - 1;
     ctx.beginPath();
     points.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
-    ctx.strokeStyle = 'rgba(0,0,0,0.8)';
-    ctx.lineWidth = lip * 2.2;
-    ctx.stroke();
+    for (let i = last; i >= 0; i -= 1) {
+      const p = points[i];
+      // the cut face is widest mid-page and runs out at both trim edges
+      const fade = Math.pow(Math.sin((Math.PI * i) / last), 0.5);
+      ctx.lineTo(p.x, p.y + dir * body * fade);
+    }
+    ctx.closePath();
+    const face = ctx.createLinearGradient(0, edgeY, 0, edgeY + dir * body);
+    face.addColorStop(0, paper);
+    face.addColorStop(0.42, 'rgba(214,209,197,0.9)');
+    face.addColorStop(1, 'rgba(120,112,98,0.35)');
+    ctx.fillStyle = face;
+    ctx.fill();
     // the lit edge of the sheet
-    ctx.strokeStyle = paper;
-    ctx.lineWidth = lip;
-    ctx.stroke();
-    ctx.strokeStyle = 'rgba(120,110,96,0.55)';
-    ctx.lineWidth = Math.max(1, lip * 0.35);
     ctx.beginPath();
-    points.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y + dir * lip * 0.55) : ctx.moveTo(p.x, p.y + dir * lip * 0.55)));
+    points.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+    ctx.strokeStyle = 'rgba(255,253,247,0.95)';
+    ctx.lineWidth = Math.max(1, h * 0.03);
     ctx.stroke();
   }
 
@@ -90,10 +97,10 @@ export function drawTornDivider(ctx, { x, y, w, h, seed, ink = '#05070d', paper 
   for (let i = 0; i < fibers; i += 1) {
     const fx = x + rnd() * w;
     const fromTop = rnd() > 0.5;
-    const fy = fromTop ? y + lip + rnd() * h * 0.22 : y + h - lip - rnd() * h * 0.22;
+    const fy = fromTop ? y + body : y + h - body;
     ctx.beginPath();
     ctx.moveTo(fx, fy);
-    ctx.lineTo(fx + (rnd() - 0.5) * 10, fy + (fromTop ? 1 : -1) * (2 + rnd() * h * 0.16));
+    ctx.lineTo(fx + (rnd() - 0.5) * 10, fy + (fromTop ? 1 : -1) * (2 + rnd() * h * 0.14));
     ctx.stroke();
   }
   ctx.restore();
@@ -115,7 +122,8 @@ export function dressPanel(panel) {
       src: `assets/chapter01/v2/cast/cutouts/${panel.overlayVariant}.png`,
       rect: panel.overlayRect || { x: 0.4, y: 0.08, w: 0.5, h: 0.86 },
       anchor: panel.overlayAnchor || 'top', z: 12,
-      color: '#05080f', opacity: 0.86, edgeBlend: false,
+      // near-solid: a shadow, not a veil. The room stays readable around it.
+      color: '#05080f', opacity: 0.94, edgeBlend: false,
     });
   }
   if (!extra.length) return panel;
@@ -162,9 +170,10 @@ export function drawShade(ctx, rect, alpha = 0.45, color = '4,6,12') {
   ctx.restore();
 }
 
-// Wireframe figure for the catalog sheet: head, neck, coat. The composer does
-// not need it — it has real cutouts and uses the silhouette layer type.
-export function drawSilhouetteFigure(ctx, { x, y, w, h, fill = 'rgba(3,5,10,0.95)', rim = 'rgba(232,121,249,0.7)' }) {
+// The catalog glyph: the sheet has no room art, so it draws a standing figure.
+// Chapter pages never use it — they dress a real cutout as a silhouette layer
+// through `dressPanel`, and both keep the same shape language.
+export function drawSilhouetteGlyph(ctx, { x, y, w, h, fill = 'rgba(3,5,10,0.95)', rim = 'rgba(232,121,249,0.7)' }) {
   const cx = x + w / 2;
   const headY = y + h * 0.2;
   const headR = w * 0.12;

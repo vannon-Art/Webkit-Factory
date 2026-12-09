@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { drawShade, drawTornDivider, tearBand, tearPoints } from './page-dressing.mjs';
+import { dressPanel, drawShade, drawTornDivider, tearBand, tearPoints } from './page-dressing.mjs';
 import { pageLayoutSpec } from './page-layouts.mjs';
 
 const near = (a, b, eps = 0.0001) => Math.abs(a - b) <= eps;
@@ -42,6 +42,34 @@ test('a splash tear falls back to the named line', () => {
   assert.ok(near(band.h, 0.03, 0.0001));
 });
 
+test('the band matches the declared gap on every torn layout', () => {
+  for (const id of ['split-torn', 'splash-torn']) {
+    const spec = pageLayoutSpec(id);
+    const band = tearBand(spec.cells, spec.break);
+    assert.ok(near(band.h, spec.break.gap, 1e-9), `${id}: Band ${band.h} statt ${spec.break.gap}`);
+  }
+});
+
+test('dressPanel injects shade below and silhouette above a plate', () => {
+  const panel = dressPanel({
+    id: 'T', overlay: 'silhouette', shade: 0.4, overlayVariant: 'x',
+    overlayRect: { x: 0.4, y: 0.1, w: 0.4, h: 0.8 }, overlayAnchor: 'top',
+    cells: [{ rect: { x: 0, y: 0, w: 1, h: 1 }, layers: [{ id: 'plate', type: 'cutout', z: 10 }] }],
+  });
+  const layers = panel.cells[0].layers;
+  assert.equal(layers.length, 3);
+  assert.equal(layers[1].type, 'shade');
+  assert.equal(layers[1].alpha, 0.4);
+  assert.equal(layers[2].type, 'silhouette');
+  assert.ok(layers[2].z > 10, 'Silhouette liegt über der Platte');
+  assert.equal(layers[2].opacity, 0.94);
+});
+
+test('dressPanel refuses an unknown overlay and a multi-cell page', () => {
+  assert.throws(() => dressPanel({ overlay: 'bloom' }), /unbekanntes Overlay/);
+  assert.throws(() => dressPanel({ overlay: 'silhouette', shade: 0.3, cells: [{}, {}] }), /einer vollen Seite/);
+});
+
 test('a corner tear has no band', () => {
   assert.equal(tearBand(pageLayoutSpec('torn-corner').cells, { axis: 'corner', at: 0.18 }), null);
 });
@@ -52,11 +80,11 @@ test('drawTornDivider paints only inside the band', () => {
     save() {}, restore() {},
     fillRect(x, y, w, h) { calls.push({ x, y, w, h }); },
     createLinearGradient() { return { addColorStop() {} }; },
-    beginPath() {}, moveTo() {}, lineTo() {}, stroke() {},
+    beginPath() {}, closePath() {}, moveTo() {}, lineTo() {}, stroke() {}, fill() {},
     set fillStyle(v) {}, set strokeStyle(v) {}, set lineWidth(v) {},
   };
   drawTornDivider(ctx, { x: 0, y: 200, w: 1080, h: 48, seed: 5, width: 1080 });
-  assert.ok(calls.length >= 2);
+  assert.ok(calls.length >= 1);
   for (const rect of calls) {
     assert.equal(rect.x, 0);
     assert.equal(rect.y, 200);

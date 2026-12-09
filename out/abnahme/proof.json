@@ -1,6 +1,6 @@
 {
   "format": "agent-factory.abnahme-proof/1",
-  "generatedAt": "2026-12-09T01:38:56.731Z",
+  "generatedAt": "2026-12-09T01:47:05.642Z",
   "source": "out/abnahme/report.json + page files + contracts",
   "report": "out/abnahme/report.json",
   "status": "PASS",
@@ -250,7 +250,7 @@
       "file": "pages/01-action-02.jpg",
       "width": 1080,
       "height": 1600,
-      "hash": "c64df9d778a6bb9fc9b5e3b6a09eb021a8385f11c640ee0725148cc36bdd6abd"
+      "hash": "d492016e607f3609bcdf2e1b006814fdd07349064b2e56c7abb3154484b55d37"
     },
     {
       "id": "ABN-ACT-03",
@@ -271,7 +271,7 @@
       "file": "pages/01-action-05.jpg",
       "width": 1080,
       "height": 1600,
-      "hash": "6c56eb4cb001d3cc46cf8e711e1ba5ee5f99648dd6cc3cb78c3f14426cd3865f"
+      "hash": "9675d4dc16fa29c6f602111832a922c6c4e50b73e88bfc7c817ec295214457b7"
     },
     {
       "id": "ABN-DLG-01",

@@ -125,8 +125,9 @@ Gerissen wird in [`page-dressing.mjs`](chapter01/v2/page-dressing.mjs) — der B
 Seiten rufen dieselbe Funktion, es gibt keine zweite Zeichenlogik.
 
 Seite [03](out/abnahme/pages/01-action-02.jpg) und Seite
-[06](out/abnahme/pages/01-action-05.jpg) sind die Belege: dieselbe Signatur, 48 px Riss
-bei 1080 px Breite, ein Schatten mit Gesicht statt eines Aufklebers.
+[06](out/abnahme/pages/01-action-05.jpg) sind die Belege: 0,03 der Seitenhöhe als Gap
+(48 px bei 1600 px) mit Papierkante und Fasern, daneben ein Schatten mit Gesicht statt
+eines Aufklebers.
 
 | Nr. | Layout | Panels | Wofür |
 |---:|---|---:|---|
