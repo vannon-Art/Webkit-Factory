@@ -4,10 +4,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import path from 'node:path';
-import { layoutPanel, ROOT } from './composer.mjs';
+import { CHAPTER, abs } from '../../chapter.config.mjs';
+import { layoutPanel } from './composer.mjs';
 
-const contract = JSON.parse(fs.readFileSync(path.join(ROOT, 'chapter01/v2/scene-abnahme-artwork.json'), 'utf8'));
+const artworkScene = CHAPTER.scenes.find((scene) => scene.id === 'artwork');
+const contract = JSON.parse(fs.readFileSync(abs(artworkScene.contract), 'utf8'));
 const panel = contract.panels[0];
 const width = contract.width;
 const near = (actual, expected, tolerance = 1) => Math.abs(actual - expected) <= tolerance;
@@ -15,8 +16,8 @@ const near = (actual, expected, tolerance = 1) => Math.abs(actual - expected) <=
 test('layoutPanel reports the artwork page at contract size', async () => {
   const layout = await layoutPanel(panel, { width });
   assert.equal(layout.format, 'agent-factory.layout/1');
-  assert.equal(layout.width, 1600);
-  assert.equal(layout.height, 2200);
+  assert.equal(layout.width, artworkScene.width);
+  assert.equal(layout.height, artworkScene.height);
   assert.ok(layout.actors.length >= 2);
 });
 
@@ -26,13 +27,13 @@ test('the cover plate is reported as a 1.93x upscale of an 880 px source', async
   assert.equal(plate.file, 'stairwell.jpg');
   assert.equal(plate.source.w, 880);
   assert.equal(plate.scale, 1.9324);
-  assert.deepEqual(plate.box, { x: 0, y: 0, w: 1600, h: 2200 });
+  assert.deepEqual(plate.box, { x: 0, y: 0, w: artworkScene.width, h: artworkScene.height });
 });
 
 test('the Lillith cutout box matches rect, aspect and anchor math', async () => {
   const layout = await layoutPanel(panel, { width });
   const actor = layout.actors.find((entry) => entry.file === 'lillith-challenge.png');
-  // rect { x .3, y .17, w .64, h .75 } on 1600x2200, anchor bottom:
+  // rect { x .3, y .17, w .64, h .75 } on the chapter page, anchor bottom:
   // box 480x1650, the 681x1142 art is fit to width (1024) and cropped at the feet.
   assert.equal(actor.box.x, 480);
   assert.equal(actor.box.w, 1024);

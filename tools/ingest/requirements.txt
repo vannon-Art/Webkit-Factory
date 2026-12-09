@@ -1,0 +1,5 @@
+# Python 3.12. The model files go to tools/ingest/.models via U2NET_HOME.
+pillow==13.0.0
+numpy==2.5.5
+rembg==2.0.90
+onnxruntime==1.32.0

@@ -12,17 +12,16 @@ geprüft wurde, steht das dabei.
 
 - **Zweck:** ein Produktionsnachweis, kein Kapitel. Eine Render-Pipeline für sieben
   Seiten plus ein Prüfapparat, der beweist, was der Build getan hat.
-- **Ergebnis:** 7 Seiten, 43/43 Proof, 7/7 Post-Finish. Der Build ist byte-reproduzierbar:
+- **Ergebnis:** 7 Seiten, 45/45 Proof, 7/7 Post-Finish. Der Build ist byte-reproduzierbar:
   alle sieben JPEGs kommen identisch wieder heraus (7/7 `cmp`, zwei Läufe).
 - **Der eigentliche Gewinn ist nicht das Bild, sondern der Guard.** Der Renderer meldet
   seine Geometrie, `chapter01/v2/layout-guard.mjs` prüft sie gegen zwölf Regel-IDs, und ein
-  neuer Fehler dieser Klassen blockiert den Proof. Die 14 bekannten Fälle stehen mit
-  Begründung, Besitzer und Ablaufdatum im Baseline; die Decke `maxAccepted: 14` darf nur
+  neuer Fehler dieser Klassen blockiert den Proof. Die 3 bekannten Fälle stehen mit
+  Begründung, Besitzer und Ablaufdatum im Baseline; die Decke `maxAccepted: 3` darf nur
   sinken, und ein veralteter Eintrag fällt durch.
-- **Was der Guard sofort gefunden hat:** 7 Upgrades über der Schärfegrenze, 1 doppelter
-  Shot, 1 Gesicht, das 211 px aus dem Panel ragt, 1 Pose, die 57 % der Action trägt,
-  4 Fälle „Rhythm sagt establishing, gezeichnet wird action". Das ist die Pose-Schleife —
-  jetzt als Zahl, nicht als Meinung.
+- **Was der Guard heute findet:** 3 akzeptierte Cover-Upscales, 0 neue Findings. Die
+  drei Einträge sind Quellenauflösung, nicht Geschmack; sie stehen mit Grund, Besitzer
+  und Ablaufdatum im Baseline und blockieren jede neue Abweichung.
 - **Gewicht:** 290,69 MiB versioniert, 93,0 % davon Altlast (`archive/`); dazu 130,40 MiB
   ZIP-Müll im Pack und 90,99 MiB byte-identische Doppel. Die Mauer dagegen ist
   `npm run repo:size:check`.
@@ -37,7 +36,8 @@ Ein Lauf, drei Stufen, ein Ordner:
 chapter01/v2/scene-abnahme-{artwork,action,dialogue}.json
         │
         ├─ validateCastMatrix()            chapter01/v2/cast-matrix.mjs
-        ├─ composePanel() → Layer-Plan      chapter01/v2/composer.mjs  (1.197 Zeilen)
+        ├─ composePanel() → Layer-Plan      chapter01/v2/composer.mjs  (634 Zeilen)
+        │                                   chapter01/v2/composer-layers.mjs (722 Zeilen)
         │     image · camera · effect · cutout · rim · glow · rain ·
         │     scanlines · vignette · grain · terminal · Text (z zuletzt)
         ├─ layoutPanel()                    dieselben Helfer, nur Geometrie: Text-,
@@ -45,7 +45,7 @@ chapter01/v2/scene-abnahme-{artwork,action,dialogue}.json
         ├─ processTarget()                  chapter01/post-production.mjs (.build/…)
         └─ build-acceptance kopiert         out/abnahme/pages/*.jpg + abnahme.pdf + report.json
                 │
-                ├─ acceptance-proof.mjs     → proof.json (43 Checks, inkl. Layout-Guard)
+                ├─ acceptance-proof.mjs     → proof.json (45 Checks, inkl. Layout-Guard)
                 └─ layout-check.mjs         → Findings vs. chapter01/layout-baseline.json
 ```
 
@@ -54,12 +54,15 @@ chapter01/v2/scene-abnahme-{artwork,action,dialogue}.json
   haben keine Datenposition (siehe §7).
 - Determinismus: kein `Math.random` im Renderer; alle Zufallspfade laufen über
   `mulberry32(hashString(seed))`. **Selbst geprüft:** zwei Builds, 7/7 Seiten byte-gleich.
-- Nicht reproduzierbar: `abnahme.pdf` (drei verschiedene Blobs in der Historie) und
-  `report.json` (`generatedAt`). Jeder Rebuild macht das Repo schmutzig, obwohl am Bild
-  nichts anders ist.
-- Tests: 31 Tests in 5 Dateien, alle grün (18 davon für den Guard). **Keine** davon
-  importiert `composer.mjs` — der Renderer selbst bleibt ungetestet; die Pixelgarantie
-  kommt aus dem Byte-Vergleich zweier Builds.
+- Reproduzierbar: `report.json` und `proof.json` tragen ein festes `generatedAt` aus
+  `chapter.config.mjs` (`SOURCE_DATE_EPOCH` überschreibt es). `chapter01/golden/abnahme01.json`
+  friert die sieben Seiten-Hashes, den Report ohne `generatedAt` und den Proof ein;
+  `npm run golden:check` blockiert jede Abweichung.
+- Nicht reproduzierbar: `abnahme.pdf` (drei verschiedene Blobs in der Historie) —
+  pdf-lib schreibt einen eigenen Zeitstempel. Der Golden-Snapshot prüft das PDF nicht.
+- Tests: 109 Tests in 12 Dateien, alle grün (19 davon für den Guard). Der Renderer
+  selbst wird nur indirekt geprüft: `layout-panel.test.mjs` importiert `layoutPanel`,
+  die Pixelgarantie kommt aus dem Byte-Vergleich zweier Builds.
 - Keine CI. Das lokale Gate ist `npm run verify` (Proof + Repo-Gewicht).
 
 ---
@@ -116,17 +119,17 @@ Vier Dinge machen daraus ein Gate und keine Dekoration:
    umgebaut, nicht kopiert. Beweis, dass sich am Bild nichts änderte: **7/7 JPEGs
    byte-identisch** vor und nach dem Umbau (`cmp`).
 2. **Neue Findings blockieren.** `acceptance-proof.mjs` prüft die Guard-Ausgabe; der
-   Proof steht jetzt bei **43/43**. Ohne Baseline wäre er rot — genau das ist der Punkt.
-3. **Der Baseline ist eine Arbeitsliste, keine Erlaubnis.** Jeder der 14 Einträge in
+   Proof steht jetzt bei **45/45**. Ohne Baseline wäre er rot — genau das ist der Punkt.
+3. **Der Baseline ist eine Arbeitsliste, keine Erlaubnis.** Jeder der 3 Einträge in
    `chapter01/layout-baseline.json` braucht Grund (mindestens 8 Zeichen), **Besitzer und
-   Ablaufdatum**; `maxAccepted: 14` ist eine Decke, die nur sinken darf. Ein Eintrag, der
+   Ablaufdatum**; `maxAccepted: 3` ist eine Decke, die nur sinken darf. Ein Eintrag, der
    kein Finding mehr trifft, ist **veraltet** und blockiert ebenfalls. Getestet: einen
    Eintrag entfernt → `layout:check` exit 1; ein Eintrag ohne `owner` oder mit
    Ablaufdatum in der Vergangenheit → Proof rot.
 
 4. **Der Proof glaubt dem Report nicht.** Er rechnet die Geometrie aus den drei Contracts
    neu (`layoutPanel`) und vergleicht sie mit `report.json`. Getestet: eine Box im Report
-   um 400 px verschoben → `layout-record-fresh` FAIL, exit 1, 42/43.
+   um 400 px verschoben → `layout-record-fresh` FAIL, exit 1, 44/45.
 
 Was der Guard **nicht** kann, und was weiterhin Auge und Handarbeit braucht: Schatten
 und Licht, Kontrast, „sieht aus wie eine Collage", Schrift-Überlauf innerhalb einer Box,
@@ -137,7 +140,7 @@ die Fehlerklasse, nicht den Geschmack.
 
 ## 4. Der Proof misst, was er messen kann
 
-`npm run abnahme:check` → **43/43 PASS** (selbst ausgeführt). Die ursprünglichen 40
+`npm run abnahme:check` → **45/45 PASS** (selbst ausgeführt). Die ursprünglichen 40
 Checks, nach Aussage:
 
 | Art | Anzahl | Aussage |
@@ -161,8 +164,9 @@ exakt auf dem Ist-Wert (7 Platzierungen / Cap 7, `lillith-challenge` 4/4 …). N
 `action.maxVariantShare` hat Luft: 0,5714 gegen 0,58. Die drei Warnungen sind eine
 Share-Warnung und zwei Varianten-Ziel-Warnungen.
 
-Der strengste Validator des Repos, `chapter01/v2/validate.mjs` (8,5 KB), ist **nicht
-verdrahtet** und lehnt jede heutige Seite ab. Selbst ausgeführt:
+Der strengste Validator des Repos, `chapter01/v2/validate.mjs` (8,5 KB), war **nicht
+verdrahtet** und lehnte jede heutige Seite ab. In Phase 0 wurde er entfernt. Vorher
+ausgeführt:
 
 ```
 artwork  ok=false  17 errors   "Szene muss exakt 10 Panels haben, gefunden: 1"
@@ -247,7 +251,7 @@ keine neue Altlast und legalisiert die alte nicht.
 2. **Ein Template braucht einen Verbraucher, bevor es generiert wird.** 6 Figuren ×
    3 Looks × 3 Hintergründe = 54 Bilder für einen Cast, der nie eine Szene erreicht hat.
 3. **Jedes Contract-Feld braucht einen Leser.** `acting`, `continuity`, `assets`,
-   `referenceLock` liest keine Produktionsdatei — nur der tote `validate.mjs`.
+   `referenceLock` liest keine Produktionsdatei — nur der inzwischen entfernte `validate.mjs`.
 
 **Was das Gate nicht kann:** Es misst den Tree, nicht das Pack. Eine Datei aus HEAD zu
 löschen verkleinert den ausgecheckten Baum, aber nicht den Download — ein frischer Clone
@@ -312,7 +316,7 @@ versioniert — es ist der Zweck des Repos, nicht sein Müll.
 |---|---|---:|---|
 | Portrait-Matrix: 6 Figuren × 3 Looks × 3 Hintergründe | `archive/.../out/portraits` | **54 JPG, 22,15 MiB** | **nein** — `rin`, `kessler`, `yuki`, `marlene`, `toma`, `emi` kommen in keiner Live-Datei vor |
 | Repair-Varianten als Vollkopie | `archive/.../out/chapter01-v2/p05-repair` | 179 Dateien, 20,66 MiB | **nein** — **57 von 90** Seiten-JPEGs sind byte-identisch mit dem Basis-Render, die 30 Post-Kopien 30/30 |
-| 10-Panel-Regelbuch `scene/2` | `chapter01/v2/validate.mjs` | 8,5 KB Code, **64 Fehler** gegen den Live-Contract | **nein**, liegt aber im Produktionsbaum |
+| 10-Panel-Regelbuch `scene/2` | `chapter01/v2/validate.mjs` | 8,5 KB Code, **64 Fehler** gegen den Live-Contract | **nein**, in Phase 0 entfernt |
 | 10-Panel-Intro-Storyboard | `chapter01/v2/intro/` | 53 KB live + 11,22 MiB Archiv | **nein** — Builder nur im Archiv |
 | Cast-Matrix „3 Slots pro Figur" | `assets/chapter01/v2/cast/cast.json` | 9,1 MiB | **als Inventar ja, als Komposition nein:** `slot` wird validiert und von keiner Render-Funktion gelesen. ART-01 und ACT-01 sagen `establishing`, zeichnen `action`; ACT-03 sagt `reaction` und benutzt die `dialogue`-Variante |
 | Live-Contracts als Stempel | `chapter01/v2/scene-abnahme-*.json` | 25 KB | **ja** — 7 Seiten aus 7 Layer-Signaturen (6, wenn man `mirror` ignoriert), 3 Hintergründen, 4 Cutouts; ACT-02 ≡ ACT-04 |
@@ -336,7 +340,7 @@ den Ist-Zustand und blockiert neue Fälle.
 | Behauptung | Realität |
 |---|---|
 | „Der Produktionsstand enthält nur Code, Docs, das Archiv und `out/abnahme/`" | `assets/` = 12,35 MiB, ohne die der Build nicht läuft |
-| README-Tabelle: „40/40, unabhängig nach dem Build geprüft" | jetzt 43/43: Datei-Integrität, Geometrie und eine Neuberechnung aus den Contracts — aber keine Bildqualität |
+| README-Tabelle: „40/40, unabhängig nach dem Build geprüft" | jetzt 45/45: Datei-Integrität, Geometrie und eine Neuberechnung aus den Contracts — aber keine Bildqualität |
 | „genau ein Grain-Pass" | Contract-Grain + Post-Grain = 2, Vignette ebenfalls 2 |
 | `LICENSE.md`: Code „MIT", lizenziert `dossier/render.mjs`, `kit/*.mjs`, `index.html`, `kit/serve.mjs` | `package.json`: **ISC**; alle vier Pfade existieren nicht; `chapter01/**` und `scripts/**` sind gar nicht erwähnt |
 | `LICENSE.md` nennt Libre Baskerville, nicht Bangers | umgekehrt: `composer.mjs` registriert Bangers, Libre Baskerville wird nie geladen |
@@ -369,12 +373,12 @@ die grüne Tabelle **und** den Bericht sehen, der sie einschränkt.
 1. **Gewicht:** §7 Schritte 1–3 ausführen (−98,66 MiB Tree, kein Code betroffen), danach
    das Repo-Budget auf den neuen Ist-Wert senken.
 2. **Ehrlichkeit:** die README-/LICENSE-Sätze aus §9 korrigieren, `post-polish-perspectives.md`
-   verlinken, `validate.mjs` und `feather-cast.mjs` löschen (0 Importeure,
-   `feather-cast` schreibt Cutouts in place).
-3. **Bild:** die 14 Baseline-Einträge abarbeiten, bis der Baseline leer ist. Das ist der
+   verlinken, `feather-cast.mjs` löschen (0 Importeure, schreibt Cutouts in place);
+   `validate.mjs` ist in Phase 0 entfernt.
+3. **Bild:** die 3 Baseline-Einträge abarbeiten, bis der Baseline leer ist. Das ist der
    einzige Weg, der Guard und Bild zugleich schärft — und der Grund, warum die Einträge
    einen Grund brauchen.
 
-**Kürzester echter Fortschritt:** die Quellen der sieben Cutouts neu erzeugen (≥1600 px)
-— das entfernt 7 der 14 Einträge an der Wurzel. Eine zweite Lillith-Action-Pose entfernt
-zwei weitere. Erst danach lohnt es, über die Schwellen zu reden.
+**Kürzester echter Fortschritt:** die Quellen der drei Cover-Upscales neu erzeugen
+(≥1600 px) — das entfernt die drei Baseline-Einträge an der Wurzel. Erst danach lohnt
+es, über die Schwellen zu reden.

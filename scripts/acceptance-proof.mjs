@@ -6,21 +6,28 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import sharp from 'sharp';
-import { ROOT } from '../chapter01/v2/hash.mjs';
-import { validateCastMatrix } from '../chapter01/v2/cast-matrix.mjs';
-import { loadCast } from '../chapter01/v2/cast.mjs';
-import { validateQuality } from '../chapter01/v2/quality-gate.mjs';
-import { guardLayout } from '../chapter01/v2/layout-guard.mjs';
-import { layoutPanel } from '../chapter01/v2/composer.mjs';
+import { CHAPTER, ROOT, abs } from '../chapter.config.mjs';
+import { generatedAt } from './generated-at.mjs';
+import { loadChapterModule } from './chapter-modules.mjs';
 
-const OUT = path.join(ROOT, 'out/abnahme');
+const { validateCastMatrix } = await loadChapterModule('castMatrix');
+const { loadCast } = await loadChapterModule('cast');
+const { validateQuality } = await loadChapterModule('qualityGate');
+const { guardLayout } = await loadChapterModule('layoutGuard');
+const { layoutPanel } = await loadChapterModule('composer');
+
+const OUT = abs(CHAPTER.out);
+const artworkScene = CHAPTER.scenes.find((scene) => scene.id === 'artwork');
+const actionScene = CHAPTER.scenes.find((scene) => scene.id === 'action');
+const dialogueScene = CHAPTER.scenes.find((scene) => scene.id === 'dialogue');
+const expectedActionPages = actionScene.panels;
 const REPORT = path.join(OUT, 'report.json');
 const PROOF = path.join(OUT, 'proof.json');
 const sha = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 
 if (!fs.existsSync(REPORT)) {
-  console.error('acceptance-proof: out/abnahme/report.json fehlt. Zuerst npm run abnahme.');
+  console.error(`acceptance-proof: ${CHAPTER.out}/report.json fehlt. Zuerst npm run abnahme.`);
   process.exit(1);
 }
 const report = read(REPORT);
@@ -33,14 +40,15 @@ const assert = (name, ok, detail) => {
 
 assert('report-format', report.format === 'agent-factory.abnahme/1', report.format);
 assert('report-pass', report.status === 'PASS', report.status);
-assert('page-count', report.pages?.length === 7, `${report.pages?.length || 0}/7`);
-assert('artwork-hd', report.pages?.[0]?.width === 1600 && report.pages?.[0]?.height === 2200, JSON.stringify(report.pages?.[0]));
-assert('action-five', report.pages?.filter((page) => page.id.startsWith('ABN-ACT-')).length === 5, 'ABN-ACT pages');
-assert('dialogue-four-lines', report.scenes?.find((scene) => scene.id === 'dialogue')?.dialogueLines === 4, 'dialogue count');
+assert('page-count', report.pages?.length === CHAPTER.pages, `${report.pages?.length || 0}/${CHAPTER.pages}`);
+const artworkPage = report.pages?.find((page) => page.scene === artworkScene.id);
+assert('artwork-hd', artworkPage?.width === artworkScene.width && artworkPage?.height === artworkScene.height, JSON.stringify(artworkPage));
+assert('action-five', report.pages?.filter((page) => page.scene === actionScene.id).length === expectedActionPages, 'ABN-ACT pages');
+assert('dialogue-four-lines', report.scenes?.find((scene) => scene.id === dialogueScene.id)?.dialogueLines === dialogueScene.dialogueLines, 'dialogue count');
 assert('post-source-unchanged', report.post?.checks?.sourceUnchanged === true, 'post source hash');
 assert('post-dimensions', report.post?.checks?.dimensionsPreserved === true, 'post dimensions');
 assert('post-changed', report.post?.checks?.allChanged === true, 'post pixels');
-assert('post-page-count', report.post?.summary?.total === 7, `${report.post?.summary?.total || 0}/7`);
+assert('post-page-count', report.post?.summary?.total === CHAPTER.pages, `${report.post?.summary?.total || 0}/${CHAPTER.pages}`);
 const matte = report.matte || {};
 assert('matte-cutouts', matte.cutouts >= 4, `${matte.cutouts || 0} cutouts`);
 assert('matte-clean', matte.clean === true && matte.ratioAfter < 0.01, `bright edge after=${matte.ratioAfter}, before=${matte.ratioBefore}`);
@@ -64,24 +72,27 @@ for (const page of report.pages || []) {
 
 const pdf = path.join(OUT, 'abnahme.pdf');
 const pdfOk = fs.existsSync(pdf) && fs.readFileSync(pdf).subarray(0, 4).toString() === '%PDF';
-assert('pdf', pdfOk, 'out/abnahme/abnahme.pdf');
-assert('contact-sheet', fs.existsSync(path.join(OUT, 'contact-sheet.jpg')), 'out/abnahme/contact-sheet.jpg');
+assert('pdf', pdfOk, `${CHAPTER.out}/abnahme.pdf`);
+assert('contact-sheet', fs.existsSync(path.join(OUT, 'contact-sheet.jpg')), `${CHAPTER.out}/contact-sheet.jpg`);
 
 const cast = loadCast();
 const matrix = await validateCastMatrix(cast);
 assert('cast-matrix', matrix.ok, matrix.errors.join(' | ') || `${matrix.metrics.variants} variants`);
 assert('cast-slots', JSON.stringify(matrix.metrics.slots) === JSON.stringify(['establishing', 'action', 'dialogue']), 'fixed slots');
-assert('cast-count', matrix.metrics.characters === 4 && matrix.metrics.variants === 12, JSON.stringify(matrix.metrics));
+const castCharacters = cast.characters?.length || 0;
+const castVariants = (cast.characters || []).reduce((n, character) => n + (character.variants?.length || 0), 0);
+assert('cast-count', matrix.metrics.characters === castCharacters && matrix.metrics.variants === castVariants, JSON.stringify(matrix.metrics));
 
-const action = read(path.join(ROOT, 'chapter01/v2/scene-abnahme-action.json'));
-assert('action-contract', action.panels?.length === 5, `${action.panels?.length || 0}/5`);
-const dialogue = read(path.join(ROOT, 'chapter01/v2/scene-abnahme-dialogue.json'));
+const sceneContract = (id) => read(abs(CHAPTER.scenes.find((scene) => scene.id === id).contract));
+const action = sceneContract(actionScene.id);
+assert('action-contract', action.panels?.length === expectedActionPages, `${action.panels?.length || 0}/${expectedActionPages}`);
+const dialogue = sceneContract(dialogueScene.id);
 const lines = (panel) => (panel.dialogue?.length || 0) + (panel.cells || []).reduce((n, cell) => n + (cell.dialogue?.length || 0), 0);
-assert('dialogue-contract', dialogue.panels?.reduce((n, panel) => n + lines(panel), 0) === 4, 'four dialogue lines');
-const artwork = read(path.join(ROOT, 'chapter01/v2/scene-abnahme-artwork.json'));
-assert('artwork-contract', artwork.width === 1600 && artwork.panels?.[0]?.height === 2200, '1600x2200');
+assert('dialogue-contract', dialogue.panels?.reduce((n, panel) => n + lines(panel), 0) === dialogueScene.dialogueLines, 'four dialogue lines');
+const artwork = sceneContract(artworkScene.id);
+assert('artwork-contract', artwork.width === artworkScene.width && artwork.panels?.[0]?.height === artworkScene.height, `${artworkScene.width}x${artworkScene.height}`);
 
-const budget = read(path.join(ROOT, 'chapter01/quality-budget.json'));
+const budget = read(abs(CHAPTER.qualityBudget));
 const quality = validateQuality(report, budget);
 for (const [name, check] of Object.entries(quality.checks)) {
   assert(`quality-${name}`, check.ok, check.detail);
@@ -89,14 +100,9 @@ for (const [name, check] of Object.entries(quality.checks)) {
 
 // Re-derive the geometry from the contracts. The proof must not trust the
 // build's own claim: a hand-edited report.json would otherwise pass.
-const SCENE_FILES = {
-  artwork: 'chapter01/v2/scene-abnahme-artwork.json',
-  action: 'chapter01/v2/scene-abnahme-action.json',
-  dialogue: 'chapter01/v2/scene-abnahme-dialogue.json',
-};
 const derived = new Map();
-for (const file of Object.values(SCENE_FILES)) {
-  const contract = read(path.join(ROOT, file));
+for (const scene of CHAPTER.scenes) {
+  const contract = read(abs(scene.contract));
   for (const panel of contract.panels || []) {
     derived.set(panel.id, await layoutPanel(panel, { width: contract.width || 1080 }));
   }
@@ -107,14 +113,32 @@ const drifted = (report.pages || []).filter(
 const interior = (report.pages || []).filter((page) => page.scene !== 'artwork');
 // A full page is a declared layout, not an accident: splash pages are exempt.
 const multiPanel = interior.filter((page) => page.layoutKind === 'splash' || (page.layout?.cells || []).length >= 2).length;
-assert('cells-per-page', interior.length === 6 && multiPanel === interior.length, `${multiPanel}/${interior.length} Innenseiten mit 2+ Panels oder einer vollen Seite`);
+const expectedInterior = CHAPTER.pages - artworkScene.panels;
+assert('cells-per-page', interior.length === expectedInterior && multiPanel === interior.length, `${multiPanel}/${interior.length} Innenseiten mit 2+ Panels oder einer vollen Seite`);
 
 assert('layout-record-fresh',
   drifted.length === 0 && derived.size === (report.pages || []).length,
   drifted.length ? `Record weicht ab: ${drifted.map((page) => page.id).join(', ')}` : `${derived.size} Panels aus den Contracts neu berechnet`,
 );
 
-const baselineFile = path.join(ROOT, 'chapter01/layout-baseline.json');
+const REVIEW = path.join(OUT, 'review.json');
+const review = fs.existsSync(REVIEW) ? read(REVIEW) : null;
+const reviewPages = report.pages?.map((page) => page.id) || [];
+const reviewOk = Boolean(
+  review
+  && review.format === 'agent-factory.abnahme-review/1'
+  && typeof review.reviewer === 'string'
+  && review.reviewer.trim().length > 0
+  && typeof review.date === 'string'
+  && /^\d{4}-\d{2}-\d{2}$/.test(review.date)
+  && !Number.isNaN(Date.parse(review.date))
+  && Array.isArray(review.pages)
+  && review.pages.length === reviewPages.length
+  && reviewPages.every((id) => review.pages.includes(id)),
+);
+assert('review', reviewOk, reviewOk ? `${review.reviewer} / ${review.date} / ${review.pages.length} Seiten` : `${CHAPTER.out}/review.json fehlt oder ist unvollständig`);
+
+const baselineFile = abs(CHAPTER.baseline);
 const guard = guardLayout({
   pages: (report.pages || []).map((page) => ({ ...page, layout: derived.get(page.id) || null })),
   baseline: fs.existsSync(baselineFile) ? read(baselineFile) : null,
@@ -132,8 +156,8 @@ assert(
 
 const proof = {
   format: 'agent-factory.abnahme-proof/1',
-  generatedAt: new Date().toISOString(),
-  source: 'out/abnahme/report.json + page files + contracts',
+  generatedAt: generatedAt(),
+  source: `${CHAPTER.out}/report.json + page files + contracts`,
   report: path.relative(ROOT, REPORT),
   status: errors.length ? 'FAIL' : 'PASS',
   checks,

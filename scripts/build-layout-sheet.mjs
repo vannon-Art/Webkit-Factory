@@ -5,14 +5,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
-import { PAGE_LAYOUTS } from '../chapter01/v2/page-layouts.mjs';
-import { drawShade, drawTornDivider, pageDressing } from '../chapter01/v2/page-dressing.mjs';
+import { CHAPTER, ROOT } from '../chapter.config.mjs';
+import { loadChapterModule } from './chapter-modules.mjs';
+
+const { PAGE_LAYOUTS } = await loadChapterModule('pageLayouts');
+const { drawShade, drawTornDivider, pageDressing } = await loadChapterModule('pageDressing');
 
 const require = createRequire(import.meta.url);
 const { createCanvas, GlobalFonts } = require('@napi-rs/canvas');
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'out/layouts');
 
 for (const [file, alias] of [
@@ -58,7 +59,7 @@ ctx.font = '21px Barlow';
 ctx.fillText('3–6 Panels · eine volle Seite mit Silhouette und Schatten · gerissenes Papier als Trennung', PAD, 112);
 ctx.fillStyle = '#55647c';
 ctx.font = '15px "Courier Prime"';
-ctx.fillText('chapter01/v2/page-layouts.mjs', PAD, 138);
+ctx.fillText(`${CHAPTER.v2}/page-layouts.mjs`, PAD, 138);
 
 PAGE_LAYOUTS.forEach((layout, index) => {
   const col = index % COLUMNS;

@@ -1,0 +1,263 @@
+{
+  "format": "agent-factory.story/1",
+  "chapter": "FIXTURE V2",
+  "asOf": "2026-12-09",
+  "note": "Frozen interface fixture, not chapter canon. It proves all v2 beat fields and the rename ledger; the live 19 beats stay v1 and are normalized by the CLI.",
+  "formats": {
+    "world": "agent-factory.story-world/1",
+    "beats": "agent-factory.story-beats/2",
+    "threads": "agent-factory.story-threads/1",
+    "ideas": "agent-factory.story-ideas/1"
+  },
+  "world": {
+    "format": "agent-factory.story-world/1",
+    "at": "02:17",
+    "cast": [
+      "vannon",
+      "lillith"
+    ],
+    "facts": [
+      {
+        "id": "fact:auftrag-existiert",
+        "note": "Der Auftrag liegt seit 00:14 in der Welt."
+      }
+    ],
+    "knowledge": {
+      "vannon": [],
+      "lillith": []
+    },
+    "relations": {
+      "trust.vannon.lillith": 0
+    },
+    "places": {
+      "vannon": "werkstatt",
+      "lillith": "werkstatt"
+    }
+  },
+  "threads": [
+    {
+      "id": "thread:wer-hat-recht",
+      "kind": "question",
+      "weight": 3,
+      "question": "Wer hat den Auftrag geändert?"
+    }
+  ],
+  "beats": [
+    {
+      "id": "B01",
+      "kind": "setup",
+      "pace": "establishing",
+      "pov": "vannon",
+      "status": "rendered",
+      "title": "Das ist nicht dasselbe.",
+      "pages": [
+        "FIX-01"
+      ],
+      "requires": [],
+      "because": [],
+      "opens": [
+        "thread:wer-hat-recht"
+      ],
+      "closes": [],
+      "changes": {
+        "fact:auftrag-existiert": true
+      },
+      "note": "Fixture beat. All fields are present and non-null.",
+      "characters": [
+        "vannon",
+        "lillith"
+      ],
+      "continuity": {
+        "time": "02:17",
+        "place": "werkstatt",
+        "weather": "Regen"
+      },
+      "emotion": {
+        "from": "ruhig",
+        "to": "misstrauisch",
+        "intensity": 2
+      },
+      "g": 4,
+      "dialogue": [
+        {
+          "who": "vannon",
+          "text": "Das ist nicht dasselbe.",
+          "g": 4
+        }
+      ],
+      "caption": [
+        "Die Sitzung ist älter als der Auftrag."
+      ],
+      "sfx": [
+        "KLICK"
+      ],
+      "wall": [
+        {
+          "kind": "meta",
+          "ref": "joke:drei-becher",
+          "style": "eye-contact",
+          "g": 2
+        }
+      ],
+      "state": [
+        {
+          "character": "vannon",
+          "axis": "outfit",
+          "from": "Jacke geschlossen",
+          "to": "Jacke offen",
+          "reason": "Er kommt aus dem Regen."
+        }
+      ],
+      "expression": [
+        {
+          "character": "lillith",
+          "from": "ruhig",
+          "to": "wach"
+        }
+      ],
+      "payloadStatus": "complete"
+    },
+    {
+      "id": "B02",
+      "kind": "decision",
+      "pace": "peak",
+      "pov": "lillith",
+      "status": "rendered",
+      "title": "Du hast ihn verändert.",
+      "pages": [
+        "FIX-02"
+      ],
+      "requires": [
+        "fact:auftrag-existiert"
+      ],
+      "because": [
+        "B01"
+      ],
+      "opens": [],
+      "closes": [
+        "thread:wer-hat-recht"
+      ],
+      "changes": {},
+      "note": "Fixture beat. The decision cites the beat that creates its prerequisite.",
+      "characters": [
+        "lillith",
+        "vannon"
+      ],
+      "continuity": {
+        "time": "02:18",
+        "place": "werkstatt",
+        "weather": "Regen"
+      },
+      "emotion": {
+        "from": "wach",
+        "to": "siegessicher",
+        "intensity": 4
+      },
+      "g": 6,
+      "dialogue": [
+        {
+          "who": "lillith",
+          "text": "Du hast ihn verändert.",
+          "g": 6
+        }
+      ],
+      "caption": [],
+      "sfx": [
+        "TASSE"
+      ],
+      "wall": [
+        {
+          "kind": "fourth-wall",
+          "style": "torn-page",
+          "g": 3
+        }
+      ],
+      "state": [
+        {
+          "character": "lillith",
+          "axis": "eyes",
+          "from": "violett",
+          "to": "violett glühend"
+        }
+      ],
+      "expression": [
+        {
+          "character": "lillith",
+          "from": "wach",
+          "to": "siegessicher"
+        }
+      ],
+      "payloadStatus": "complete"
+    }
+  ],
+  "ideas": [],
+  "allow": null,
+  "registry": {
+    "format": "agent-factory.story-registry/1",
+    "asOf": "2026-12-09",
+    "note": "Frozen registry fixture. canon is the reference image; features are search tags.",
+    "characters": [
+      {
+        "id": "vannon",
+        "name": "Vannon",
+        "canon": "assets/chapter01/vannon-desk-2.jpg",
+        "features": [
+          "dark-brown-hair",
+          "amber-eyes",
+          "brown-techwear-jacket"
+        ],
+        "formerNames": [],
+        "pronouns": [
+          "er"
+        ],
+        "gender": "m",
+        "perChapter": {
+          "FIXTURE V2": {
+            "pronouns": [
+              "er"
+            ],
+            "gender": "m"
+          }
+        },
+        "registeredName": "Vannon"
+      },
+      {
+        "id": "lillith",
+        "name": "Lillith",
+        "canon": "assets/portraits/lillith.jpg",
+        "features": [
+          "magenta-violet-hair",
+          "violet-eyes",
+          "black-asymmetric-coat"
+        ],
+        "formerNames": [
+          "Die Reviewerin"
+        ],
+        "pronouns": [
+          "sie"
+        ],
+        "gender": "w",
+        "perChapter": {
+          "FIXTURE V2": {
+            "pronouns": [
+              "sie"
+            ],
+            "gender": "w"
+          }
+        },
+        "registeredName": "Die Reviewerin"
+      }
+    ],
+    "renames": [
+      {
+        "id": "rename:lillith-die-reviewerin",
+        "character": "lillith",
+        "from": "Die Reviewerin",
+        "to": "Lillith",
+        "chapter": "FIXTURE V2",
+        "reason": "Der alte Arbeitstitel war zu lang.",
+        "at": "2026-12-09"
+      }
+    ]
+  }
+}

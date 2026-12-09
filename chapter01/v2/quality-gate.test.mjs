@@ -1,15 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import path from 'node:path';
+import { CHAPTER, abs } from '../../chapter.config.mjs';
 import { loadCast } from './cast.mjs';
 import { summarizeUsage } from './usage.mjs';
 import { validateQuality } from './quality-gate.mjs';
 
-const ROOT = path.resolve(import.meta.dirname, '../..');
 // Finish thresholds are production truth. Usage caps are fixed here on purpose:
 // this test proves the rule, so it must not move when the chapter adds panels.
-const production = JSON.parse(fs.readFileSync(path.join(ROOT, 'chapter01/quality-budget.json'), 'utf8'));
+const production = JSON.parse(fs.readFileSync(abs(CHAPTER.qualityBudget), 'utf8'));
 const budget = {
   ...production,
   usage: {
@@ -28,12 +27,13 @@ const budget = {
   },
 };
 const cast = loadCast();
-const lillith = 'assets/chapter01/v2/cast/cutouts/lillith-challenge.png';
-const lillithClose = 'assets/chapter01/v2/cast/cutouts/lillith-close-amused.png';
-const lillithLean = 'assets/chapter01/v2/cast/cutouts/lillith-lean-smirk.png';
-const vannonStand = 'assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png';
-const vannonClose = 'assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png';
-const vannonDesk = 'assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png';
+const cutout = (name) => `${CHAPTER.cast.cutouts}${name}.png`;
+const lillith = cutout('lillith-challenge');
+const lillithClose = cutout('lillith-close-amused');
+const lillithLean = cutout('lillith-lean-smirk');
+const vannonStand = cutout('vannon-stand-wary');
+const vannonClose = cutout('vannon-close-defensive');
+const vannonDesk = cutout('vannon-desk-guarded');
 const cut = (src) => ({ type: 'cutout', src });
 
 function fixture() {

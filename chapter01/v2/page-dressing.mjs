@@ -1,6 +1,7 @@
 // Page dressing: the torn divider and the shade wash. One implementation, two
 // readers: the page composer draws chapter pages with it, the catalog sheet
 // draws its wireframes with it. No second tear exists.
+import { CHAPTER } from '../../chapter.config.mjs';
 import { mulberry32, hashString } from './random.mjs';
 
 const seedOf = (seed) => (typeof seed === 'string' ? hashString(seed) : (seed >>> 0));
@@ -144,7 +145,7 @@ export function dressPanel(panel) {
     if (!panel.overlayRect) throw new Error('page-dressing: overlayRect fehlt im Contract');
     extra.push({
       id: 'layout-silhouette', type: 'silhouette',
-      src: `assets/chapter01/v2/cast/cutouts/${panel.overlayVariant}.png`,
+      src: `${CHAPTER.cast.cutouts}${panel.overlayVariant}.png`,
       rect: panel.overlayRect,
       anchor: panel.overlayAnchor || 'top', z: 12,
       // near-solid: a shadow, not a veil. The room stays readable around it.

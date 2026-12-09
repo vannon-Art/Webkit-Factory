@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Standalone layout gate. Reads the geometry the build wrote into
-// out/abnahme/report.json, judges it against chapter01/layout-baseline.json
+// the chapter out report, judges it against the chapter baseline
 // and fails on any finding that is not accepted with a reason.
 //
 //   node scripts/layout-check.mjs            report
@@ -8,14 +8,15 @@
 //   node scripts/layout-check.mjs --json     print the findings as JSON
 import fs from 'node:fs';
 import path from 'node:path';
-import { guardLayout } from '../chapter01/v2/layout-guard.mjs';
+import { CHAPTER, abs } from '../chapter.config.mjs';
+import { loadChapterModule } from './chapter-modules.mjs';
 
-const ROOT = path.resolve(import.meta.dirname, '..');
-const REPORT = path.join(ROOT, 'out/abnahme/report.json');
-const BASELINE = path.join(ROOT, 'chapter01/layout-baseline.json');
+const { guardLayout } = await loadChapterModule('layoutGuard');
+const REPORT = path.join(abs(CHAPTER.out), 'report.json');
+const BASELINE = abs(CHAPTER.baseline);
 
 if (!fs.existsSync(REPORT)) {
-  console.error('layout-check: out/abnahme/report.json fehlt. Erst `npm run abnahme`.');
+  console.error(`layout-check: ${CHAPTER.out}/report.json fehlt. Erst \`npm run abnahme\`.`);
   process.exit(2);
 }
 const report = JSON.parse(fs.readFileSync(REPORT, 'utf8'));
@@ -46,7 +47,7 @@ if (process.argv.includes('--json')) {
     console.log('\nBASELINE FEHLER:');
     for (const error of result.errors) console.log(`  ${error}`);
   }
-  if (!baseline) console.log('\nHinweis: chapter01/layout-baseline.json fehlt, jedes Finding ist neu.');
+  if (!baseline) console.log(`\nHinweis: ${CHAPTER.baseline} fehlt, jedes Finding ist neu.`);
 }
 
 if (process.argv.includes('--check') && !result.ok) {

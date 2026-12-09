@@ -1,0 +1,884 @@
+{
+  "format": "agent-factory.story-beats/2",
+  "chapter": "SESSION ZERO / ABNAHME 01",
+  "asOf": "2026-12-09",
+  "note": "Ein Beat ist eine Absicht, keine Seite. Ein Beat kann mehrere Seiten tragen, mehrere Beats können auf einer Seite liegen. because ist der Grund, requires die Voraussetzung, changes die Wirkung.",
+  "beats": [
+    {
+      "id": "B01",
+      "kind": "setup",
+      "pace": "establishing",
+      "pov": "vannon",
+      "status": "rendered",
+      "title": "02:17. Das Terminal ist schon an.",
+      "pages": [
+        "P00-01"
+      ],
+      "requires": [],
+      "because": [],
+      "opens": [
+        "thread:wer-hat-die-sitzung-gestartet"
+      ],
+      "closes": [],
+      "changes": {
+        "fact:sitzung-unangefordert": true,
+        "place:vannon": "werkstatt"
+      },
+      "note": "Der erste Beat braucht keine Voraussetzung, aber einen Zustand. Der ungefragte Terminalstart ist die Waffe an der Wand.",
+      "characters": [
+        "vannon"
+      ],
+      "continuity": {
+        "time": null,
+        "place": null,
+        "weather": null
+      },
+      "emotion": {
+        "from": null,
+        "to": null,
+        "intensity": null
+      },
+      "g": null,
+      "dialogue": [],
+      "caption": [],
+      "sfx": [],
+      "wall": [],
+      "state": [],
+      "expression": [],
+      "payloadStatus": "partial"
+    },
+    {
+      "id": "B02",
+      "kind": "interaction",
+      "pace": "interaction",
+      "pov": "shinon",
+      "status": "rendered",
+      "title": "Shinon verlangt eine Definition.",
+      "pages": [
+        "P00-02"
+      ],
+      "requires": [
+        "fact:sitzung-unangefordert"
+      ],
+      "because": [
+        "B01"
+      ],
+      "opens": [
+        "thread:was-ist-der-test"
+      ],
+      "closes": [],
+      "changes": {
+        "fact:definition-verlangt": true,
+        "trust.vannon.shinon": 1
+      },
+      "note": "Vannons 'Nur ein Test' wird nicht angenommen. Die Frage nach dem Test bleibt bis zum Ende offen.",
+      "characters": [
+        "shinon"
+      ],
+      "continuity": {
+        "time": null,
+        "place": null,
+        "weather": null
+      },
+      "emotion": {
+        "from": null,
+        "to": null,
+        "intensity": null
+      },
+      "g": null,
+      "dialogue": [],
+      "caption": [],
+      "sfx": [],
+      "wall": [],
+      "state": [],
+      "expression": [],
+      "payloadStatus": "partial"
+    },
+    {
+      "id": "B03",
+      "kind": "interaction",
+      "pace": "interaction",
+      "pov": "lhytaria",
+      "status": "rendered",
+      "title": "Lhytaria zieht die Qualitätsgrenze.",
+      "pages": [
+        "P00-03"
+      ],
+      "requires": [
+        "fact:definition-verlangt"
+      ],
+      "because": [
+        "B02"
+      ],
+      "opens": [],
+      "closes": [],
+      "changes": {
+        "fact:qualitaetsgrenze": true
+      },
+      "note": "Besser, nicht nur anders. Der Stift ist ihre Waffe, nicht ihre Hand.",
+      "characters": [
+        "lhytaria"
+      ],
+      "continuity": {
+        "time": null,
+        "place": null,
+        "weather": null
+      },
+      "emotion": {
+        "from": null,
+        "to": null,
+        "intensity": null
+      },
+      "g": null,
+      "dialogue": [],
+      "caption": [],
+      "sfx": [],
+      "wall": [],
+      "state": [],
+      "expression": [],
+      "payloadStatus": "partial"
+    },
+    {
+      "id": "B04",
+      "kind": "reveal",
+      "pace": "reaction",
+      "pov": "lillith",
+      "status": "rendered",
+      "title": "Lillith fordert den Gegenbeweis.",
+      "pages": [
+        "P00-04"
+      ],
+      "requires": [
+        "fact:qualitaetsgrenze"
+      ],
+      "because": [
+        "B03"
+      ],
+      "opens": [
+        "thread:warum-funktioniert-es-nicht"
+      ],
+      "closes": [],
+      "changes": {
+        "fact:gegenbeweis-gefordert": true,
+        "trust.vannon.lillith": -1
+      },
+      "note": "Sie lobt das Bild und verlangt sofort den Beweis, dass es nicht funktioniert. Diese Frage beantwortet kein späterer Beat.",
+      "characters": [
+        "lillith"
+      ],
+      "continuity": {
+        "time": null,
+        "place": null,
+        "weather": null
+      },
+      "emotion": {
+        "from": null,
+        "to": null,
+        "intensity": null
+      },
+      "g": null,
+      "dialogue": [],
+      "caption": [],
+      "sfx": [],
+      "wall": [],
+      "state": [],
+      "expression": [],
+      "payloadStatus": "partial"
+    },
+    {
+      "id": "B05",
+      "kind": "interaction",
+      "pace": "action",
+      "pov": "vannon",
+      "status": "rendered",
+      "title": "Die Behauptung: vier Rollen.",
+      "pages": [
+        "P00-05"
+      ],
+      "requires": [
+        "fact:definition-verlangt",
+        "fact:qualitaetsgrenze",
+        "fact:gegenbeweis-gefordert"
+      ],
+      "because": [
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "opens": [],
+      "closes": [],
+      "changes": {
+        "fact:besetzung-behauptet": true
+      },
+      "note": "Kein neues Argument, nur die sichtbare Besetzung. Der Beat behauptet, was die drei Übergaben versprochen haben.",
+      "characters": [
+        "vannon"
+      ],
+      "continuity": {
+        "time": null,
+        "place": null,
+        "weather": null
+      },
+      "emotion": {
+        "from": null,
+        "to": null,
+        "intensity": null
+      },
+      "g": null,
+      "dialogue": [],
+      "caption": [],
+      "sfx": [],
+      "wall": [],
+      "state": [],
+      "expression": [],
+      "payloadStatus": "partial"
+    },
+    {
+      "id": "B06",
+      "kind": "reveal",
+      "pace": "peak",
+      "pov": "lillith",
+      "status": "rendered",
+      "title": "Das ist kein Intro. Das ist ein Casting.",
+      "pages": [
+        "P00-06"
+      ],
+      "requires": [
+        "fact:besetzung-behauptet"
+      ],
+      "because": [
+        "B05"
+      ],
+      "opens": [
+        "thread:casting-oder-story"
+      ],
+      "closes": [],
+      "changes": {
+        "fact:lillith-nennt-es-casting": true,
+        "trust.vannon.lillith": -1
+      },
+      "note": "Sie benennt die Behauptung. Vannon bestätigt sie, statt sie zu entkräften.",
+      "characters": [
+        "lillith"
+      ],
+      "continuity": {
+        "time": null,
+        "place": null,
+        "weather": null
+      },
+      "emotion": {
+        "from": null,
+        "to": null,
+        "intensity": null
+      },
+      "g": null,
+      "dialogue": [],
+      "caption": [],
+      "sfx": [],
+      "wall": [],
+      "state": [],
+      "expression": [],
+      "payloadStatus": "partial"
+    },
+    {
+      "id": "B07",
+      "kind": "decision",
+      "pace": "reaction",
+      "pov": "vannon",
+      "status": "rendered",
+      "title": "Die Regel: Nichts gilt, bis es getestet ist.",
+      "pages": [
+        "P00-07"
+      ],
+      "requires": [
+        "fact:lillith-nennt-es-casting"
+      ],
+      "because": [
+        "B06",
+        "B04"
+      ],
+      "opens": [],
+      "closes": [],
+      "changes": {
+        "fact:erste-regel": true,
+        "trust.vannon.lillith": 1
+      },
+      "note": "Eine Entscheidung mit Motiv: Lilliths Angriff in B06 macht die Regel nötig. Sie beantwortet die Definition aus B02 nicht.",
+      "characters": [
+        "vannon"
+      ],
+      "continuity": {
+        "time": null,
+        "place": null,
+        "weather": null
+      },
+      "emotion": {
+        "from": null,
+        "to": null,
+        "intensity": null
+      },
+      "g": null,
+      "dialogue": [],
+      "caption": [],
+      "sfx": [],
+      "wall": [],
+      "state": [],
+      "expression": [],
+      "payloadStatus": "partial"
+    },
+    {
+      "id": "B08",
+      "kind": "rest",
+      "pace": "rest",
+      "pov": "vannon",
+      "status": "rendered",
+      "title": "Der leere Stuhl.",
+      "pages": [
+        "P00-08"
+      ],
+      "requires": [
+        "fact:erste-regel"
+      ],
+      "because": [
+        "B07"
+      ],
+      "opens": [],
+      "closes": [],
+      "changes": {},
+      "note": "Kein Gesicht, keine Sprechblase. Der Beat ändert keinen Zustand, er hält ihn an.",
+      "characters": [
+        "vannon"
+      ],
+      "continuity": {
+        "time": null,
+        "place": null,
+        "weather": null
+      },
+      "emotion": {
+        "from": null,
+        "to": null,
+        "intensity": null
+      },
+      "g": null,
+      "dialogue": [],
+      "caption": [],
+      "sfx": [],
+      "wall": [],
+      "state": [],
+      "expression": [],
+      "payloadStatus": "partial"
+    },
+    {
+      "id": "B09",
+      "kind": "transition",
+      "pace": "transition",
+      "pov": "vannon",
+      "status": "rendered",
+      "title": "Vannon verlässt die Sitzung.",
+      "pages": [
+        "P00-09"
+      ],
+      "requires": [
+        "fact:erste-regel"
+      ],
+      "because": [
+        "B08"
+      ],
+      "opens": [],
+      "closes": [],
+      "changes": {
+        "fact:erste-uebergabe-beginnt": true,
+        "place:vannon": "treppe"
+      },
+      "note": "Die Sitzung bleibt zurück. Der Beat stellt die Brücke zur Abnahme her, aber nicht den Auftrag.",
+      "characters": [
+        "vannon"
+      ],
+      "continuity": {
+        "time": null,
+        "place": null,
+        "weather": null
+      },
+      "emotion": {
+        "from": null,
+        "to": null,
+        "intensity": null
+      },
+      "g": null,
+      "dialogue": [],
+      "caption": [],
+      "sfx": [],
+      "wall": [],
+      "state": [],
+      "expression": [],
+      "payloadStatus": "partial"
+    },
+    {
+      "id": "B10",
+      "kind": "transition",
+      "pace": "transition",
+      "pov": "vannon",
+      "status": "rendered",
+      "title": "Titelkarte und Übergabe an Kapitel 01.",
+      "pages": [
+        "P00-10"
+      ],
+      "requires": [
+        "fact:erste-uebergabe-beginnt"
+      ],
+      "because": [
+        "B09"
+      ],
+      "opens": [],
+      "closes": [],
+      "changes": {},
+      "note": "Ein Versprechen, keine Zusammenfassung. Der Zeitsprung 02:18 auf 03:14 liegt zwischen B10 und B11.",
+      "characters": [
+        "vannon"
+      ],
+      "continuity": {
+        "time": null,
+        "place": null,
+        "weather": null
+      },
+      "emotion": {
+        "from": null,
+        "to": null,
+        "intensity": null
+      },
+      "g": null,
+      "dialogue": [],
+      "caption": [],
+      "sfx": [],
+      "wall": [],
+      "state": [],
+      "expression": [],
+      "payloadStatus": "partial"
+    },
+    {
+      "id": "B11",
+      "kind": "setup",
+      "pace": "establishing",
+      "pov": "vannon",
+      "status": "rendered",
+      "title": "03:14. Der Auftrag liegt zwischen beiden.",
+      "pages": [
+        "ABN-ACT-01"
+      ],
+      "requires": [
+        "fact:erste-uebergabe-beginnt",
+        "fact:auftrag-existiert",
+        "knows:vannon:auftrag-inhalt",
+        "knows:lillith:auftrag-inhalt"
+      ],
+      "because": [
+        "B09"
+      ],
+      "opens": [],
+      "closes": [],
+      "changes": {
+        "fact:auftrag-bei-beiden": true,
+        "place:vannon": "hinterhof",
+        "place:lillith": "hinterhof"
+      },
+      "note": "Beide reden über einen Auftrag, den kein Beat sie lesen lässt. Genau hier hängt die Kausalkette.",
+      "characters": [
+        "vannon"
+      ],
+      "continuity": {
+        "time": null,
+        "place": null,
+        "weather": null
+      },
+      "emotion": {
+        "from": null,
+        "to": null,
+        "intensity": null
+      },
+      "g": null,
+      "dialogue": [],
+      "caption": [],
+      "sfx": [],
+      "wall": [],
+      "state": [],
+      "expression": [],
+      "payloadStatus": "partial"
+    },
+    {
+      "id": "B12",
+      "kind": "interaction",
+      "pace": "interaction",
+      "pov": "vannon",
+      "status": "rendered",
+      "title": "\"Ich habe nichts verändert.\"",
+      "pages": [
+        "ABN-ACT-01"
+      ],
+      "requires": [
+        "fact:auftrag-bei-beiden"
+      ],
+      "because": [
+        "B11"
+      ],
+      "opens": [
+        "thread:wer-hat-den-auftrag-veraendert"
+      ],
+      "closes": [],
+      "changes": {
+        "fact:vannon-bestreitet-aenderung": true,
+        "trust.vannon.lillith": -1
+      },
+      "note": "Er verteidigt sich gegen einen Vorwurf, den niemand ausgesprochen hat. Der Faden beginnt mit seiner Abwehr.",
+      "characters": [
+        "vannon"
+      ],
+      "continuity": {
+        "time": null,
+        "place": null,
+        "weather": null
+      },
+      "emotion": {
+        "from": null,
+        "to": null,
+        "intensity": null
+      },
+      "g": null,
+      "dialogue": [],
+      "caption": [],
+      "sfx": [],
+      "wall": [],
+      "state": [],
+      "expression": [],
+      "payloadStatus": "partial"
+    },
+    {
+      "id": "B13",
+      "kind": "reveal",
+      "pace": "interaction",
+      "pov": "lillith",
+      "status": "rendered",
+      "title": "\"Dann hast du ihn nicht gelesen.\"",
+      "pages": [
+        "ABN-ACT-01"
+      ],
+      "requires": [
+        "fact:vannon-bestreitet-aenderung",
+        "knows:lillith:auftrag-inhalt"
+      ],
+      "because": [
+        "B12"
+      ],
+      "opens": [],
+      "closes": [],
+      "changes": {
+        "fact:auftrag-weicht-ab": true,
+        "trust.vannon.lillith": -1
+      },
+      "note": "Sie weiß mehr als er. Das Wissen ist die Voraussetzung ihres Satzes, nicht seine Folge.",
+      "characters": [
+        "lillith"
+      ],
+      "continuity": {
+        "time": null,
+        "place": null,
+        "weather": null
+      },
+      "emotion": {
+        "from": null,
+        "to": null,
+        "intensity": null
+      },
+      "g": null,
+      "dialogue": [],
+      "caption": [],
+      "sfx": [],
+      "wall": [],
+      "state": [],
+      "expression": [],
+      "payloadStatus": "partial"
+    },
+    {
+      "id": "B14",
+      "kind": "reveal",
+      "pace": "action",
+      "pov": "lillith",
+      "status": "rendered",
+      "title": "\"Du hast ihn ausgeführt.\" Die Tasse fällt.",
+      "pages": [
+        "ABN-ACT-02"
+      ],
+      "requires": [
+        "fact:auftrag-weicht-ab"
+      ],
+      "because": [
+        "B13"
+      ],
+      "opens": [
+        "thread:hat-vannon-den-auftrag-ausgefuehrt"
+      ],
+      "closes": [],
+      "changes": {
+        "fact:ausfuehrung-behauptet": true,
+        "fact:tasse-gefallen": true,
+        "trust.vannon.lillith": -2
+      },
+      "note": "Der Satz ist der Einschlag. Die Tasse ist der Beweis, dass der Beat sitzt.",
+      "characters": [
+        "lillith"
+      ],
+      "continuity": {
+        "time": null,
+        "place": null,
+        "weather": null
+      },
+      "emotion": {
+        "from": null,
+        "to": null,
+        "intensity": null
+      },
+      "g": null,
+      "dialogue": [],
+      "caption": [],
+      "sfx": [],
+      "wall": [],
+      "state": [],
+      "expression": [],
+      "payloadStatus": "partial"
+    },
+    {
+      "id": "B15",
+      "kind": "decision",
+      "pace": "reaction",
+      "pov": "vannon",
+      "status": "rendered",
+      "title": "Vannon antwortet mit Verstehen, nicht mit Nein.",
+      "pages": [
+        "ABN-ACT-02"
+      ],
+      "requires": [
+        "fact:ausfuehrung-behauptet"
+      ],
+      "because": [
+        "B14"
+      ],
+      "opens": [],
+      "closes": [],
+      "changes": {
+        "fact:vannon-antwortet-mit-verstehen": true
+      },
+      "note": "Eine Entscheidung: Er bestreitet die Ausführung nicht, er verschiebt den Streit auf die Bedeutung.",
+      "characters": [
+        "vannon"
+      ],
+      "continuity": {
+        "time": null,
+        "place": null,
+        "weather": null
+      },
+      "emotion": {
+        "from": null,
+        "to": null,
+        "intensity": null
+      },
+      "g": null,
+      "dialogue": [],
+      "caption": [],
+      "sfx": [],
+      "wall": [],
+      "state": [],
+      "expression": [],
+      "payloadStatus": "partial"
+    },
+    {
+      "id": "B16",
+      "kind": "reaction",
+      "pace": "reaction",
+      "pov": "vannon",
+      "status": "rendered",
+      "title": "\"NEIN.\" Das Terminal sagt: unresolved.",
+      "pages": [
+        "ABN-ACT-03"
+      ],
+      "requires": [
+        "fact:vannon-antwortet-mit-verstehen"
+      ],
+      "because": [
+        "B15"
+      ],
+      "opens": [],
+      "closes": [],
+      "changes": {
+        "fact:terminal-unresolved": true
+      },
+      "note": "Die dritte Person im Streit ist ein Statusfeld. Es bleibt bis zum letzten Beat unresolved.",
+      "characters": [
+        "vannon"
+      ],
+      "continuity": {
+        "time": null,
+        "place": null,
+        "weather": null
+      },
+      "emotion": {
+        "from": null,
+        "to": null,
+        "intensity": null
+      },
+      "g": null,
+      "dialogue": [],
+      "caption": [],
+      "sfx": [],
+      "wall": [],
+      "state": [],
+      "expression": [],
+      "payloadStatus": "partial"
+    },
+    {
+      "id": "B17",
+      "kind": "interaction",
+      "pace": "action",
+      "pov": "lillith",
+      "status": "rendered",
+      "title": "Die offene Tür: \"Nicht hier.\" / \"Genau hier.\"",
+      "pages": [
+        "ABN-ACT-04"
+      ],
+      "requires": [
+        "fact:terminal-unresolved"
+      ],
+      "because": [
+        "B16"
+      ],
+      "opens": [
+        "thread:tuer-als-ausweg"
+      ],
+      "closes": [],
+      "changes": {
+        "fact:tuer-offen": true,
+        "place:vannon": "tuer",
+        "place:lillith": "tuer",
+        "trust.vannon.lillith": -1
+      },
+      "note": "Die Tür war zu. Jetzt ist sie offen, und niemand hat sie geöffnet. Der Faden ist eine Waffe.",
+      "characters": [
+        "lillith"
+      ],
+      "continuity": {
+        "time": null,
+        "place": null,
+        "weather": null
+      },
+      "emotion": {
+        "from": null,
+        "to": null,
+        "intensity": null
+      },
+      "g": null,
+      "dialogue": [],
+      "caption": [],
+      "sfx": [],
+      "wall": [],
+      "state": [],
+      "expression": [],
+      "payloadStatus": "partial"
+    },
+    {
+      "id": "B18",
+      "kind": "reveal",
+      "pace": "rest",
+      "pov": "vannon",
+      "status": "rendered",
+      "title": "\"Du hast es gewusst.\"",
+      "pages": [
+        "ABN-ACT-05"
+      ],
+      "requires": [
+        "fact:tuer-offen",
+        "fact:ausfuehrung-behauptet"
+      ],
+      "because": [
+        "B17",
+        "B14"
+      ],
+      "opens": [],
+      "closes": [],
+      "changes": {
+        "knows:vannon:auftrag-veraendert": true,
+        "place:vannon": "werkstatt",
+        "place:lillith": "werkstatt"
+      },
+      "note": "Der ruhige Beat vor dem Peak. Vannon weiß jetzt, dass sie es wusste. Das ist das Motiv für seine Anklage in B19.",
+      "characters": [
+        "vannon"
+      ],
+      "continuity": {
+        "time": null,
+        "place": null,
+        "weather": null
+      },
+      "emotion": {
+        "from": null,
+        "to": null,
+        "intensity": null
+      },
+      "g": null,
+      "dialogue": [],
+      "caption": [],
+      "sfx": [],
+      "wall": [],
+      "state": [],
+      "expression": [],
+      "payloadStatus": "partial"
+    },
+    {
+      "id": "B19",
+      "kind": "decision",
+      "pace": "peak",
+      "pov": "lillith",
+      "status": "rendered",
+      "title": "\"Du hast den Auftrag verändert.\" / \"Ich habe ihn verstanden.\"",
+      "pages": [
+        "ABN-DLG-01"
+      ],
+      "requires": [
+        "fact:auftrag-weicht-ab",
+        "knows:vannon:auftrag-veraendert",
+        "knows:lillith:auftrag-inhalt"
+      ],
+      "because": [
+        "B18",
+        "B14"
+      ],
+      "opens": [],
+      "closes": [
+        "thread:wer-hat-den-auftrag-veraendert"
+      ],
+      "changes": {
+        "fact:lillith-hat-auftrag-veraendert": true,
+        "trust.vannon.lillith": -1
+      },
+      "note": "Sie entscheidet sich, das Ändern als Verstehen zu framing. Die Antwort schließt den Wer-Faden, nicht den Schuld-Faden.",
+      "characters": [
+        "lillith"
+      ],
+      "continuity": {
+        "time": null,
+        "place": null,
+        "weather": null
+      },
+      "emotion": {
+        "from": null,
+        "to": null,
+        "intensity": null
+      },
+      "g": null,
+      "dialogue": [],
+      "caption": [],
+      "sfx": [],
+      "wall": [],
+      "state": [],
+      "expression": [],
+      "payloadStatus": "partial"
+    }
+  ]
+}
