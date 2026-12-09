@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="out/abnahme/contact-sheet.jpg" alt="Abnahme 01 — sieben fertige Seiten: Key Art, fünf Action-Seiten und eine Dialogseite" width="100%">
+  <img src="https://github.com/vannon-Art/agent-factory-manhwa-kit/releases/download/kapitel-01-teil-01/contact-sheet.jpg" alt="Abnahme 01 — sieben fertige Seiten: Key Art, fünf Action-Seiten und eine Dialogseite" width="100%">
 </p>
 
 <h1 align="center">DIE STADT SCHLÄFT NICHT</h1>
@@ -17,8 +17,8 @@
 > Kein Bild wurde für diese Abnahme neu generiert.
 
 <p align="center">
-  <img src="out/abnahme/pages/00-artwork-hd.jpg" alt="Key Art: Vannon und Lillith im Treppenhaus, 03:14" width="46%">
-  <img src="out/abnahme/pages/06-dialogue.jpg" alt="Dialogseite: vier Zeilen, vier Blicke" width="46%">
+  <img src="https://github.com/vannon-Art/agent-factory-manhwa-kit/releases/download/kapitel-01-teil-01/00-artwork-hd.jpg" alt="Key Art: Vannon und Lillith im Treppenhaus, 03:14" width="46%">
+  <img src="https://github.com/vannon-Art/agent-factory-manhwa-kit/releases/download/kapitel-01-teil-01/06-dialogue.jpg" alt="Dialogseite: vier Zeilen, vier Blicke" width="46%">
 </p>
 
 ---
@@ -27,13 +27,13 @@
 
 | Seite | Beat | Was sie leistet |
 |---|---|---|
-| [01](out/abnahme/pages/00-artwork-hd.jpg) | Key Art | Titel, zwei Figuren, ein Ausgang. Verkauf des Kapitels in einem Bild. |
-| [02](out/abnahme/pages/01-action-01.jpg) | Aufstellung | Weiter Hof, kleine Figur, Caption: Zeit, Ort, Auftrag. Der Satz fällt. |
-| [03](out/abnahme/pages/01-action-02.jpg) | Der Riss | Ihr Satz, das Papier reißt, sein Gesicht, die Tasse — die Antwort fällt erst auf der leeren Gasse. |
-| [04](out/abnahme/pages/01-action-03.jpg) | Reaktion | Vannons Gesicht, dann das Terminal: die dritte Person im Streit. |
-| [05](out/abnahme/pages/01-action-04.jpg) | Die Tür | Weite, Insert, Nahaufnahme. Sie nimmt ihm den Fluchtweg. |
-| [06](out/abnahme/pages/01-action-05.jpg) | Nachhall | Werkstatt, eine Rechnung, Lillith als Schatten über dem Raum. |
-| [07](out/abnahme/pages/06-dialogue.jpg) | Der Peak | Vier Zeilen, zwei Gesichter, kein Ausweg. |
+| [01](https://github.com/vannon-Art/agent-factory-manhwa-kit/releases/download/kapitel-01-teil-01/00-artwork-hd.jpg) | Key Art | Titel, zwei Figuren, ein Ausgang. Verkauf des Kapitels in einem Bild. |
+| [02](https://github.com/vannon-Art/agent-factory-manhwa-kit/releases/download/kapitel-01-teil-01/01-action-01.jpg) | Aufstellung | Weiter Hof, kleine Figur, Caption: Zeit, Ort, Auftrag. Der Satz fällt. |
+| [03](https://github.com/vannon-Art/agent-factory-manhwa-kit/releases/download/kapitel-01-teil-01/01-action-02.jpg) | Der Riss | Ihr Satz, das Papier reißt, sein Gesicht, die Tasse — die Antwort fällt erst auf der leeren Gasse. |
+| [04](https://github.com/vannon-Art/agent-factory-manhwa-kit/releases/download/kapitel-01-teil-01/01-action-03.jpg) | Reaktion | Vannons Gesicht, dann das Terminal: die dritte Person im Streit. |
+| [05](https://github.com/vannon-Art/agent-factory-manhwa-kit/releases/download/kapitel-01-teil-01/01-action-04.jpg) | Die Tür | Weite, Insert, Nahaufnahme. Sie nimmt ihm den Fluchtweg. |
+| [06](https://github.com/vannon-Art/agent-factory-manhwa-kit/releases/download/kapitel-01-teil-01/01-action-05.jpg) | Nachhall | Werkstatt, eine Rechnung, Lillith als Schatten über dem Raum. |
+| [07](https://github.com/vannon-Art/agent-factory-manhwa-kit/releases/download/kapitel-01-teil-01/06-dialogue.jpg) | Der Peak | Vier Zeilen, zwei Gesichter, kein Ausweg. |
 
 Die Story liegt in [`chapter01/v2/story-abnahme01.mjs`](chapter01/v2/story-abnahme01.mjs):
 Bänder als Daten, Texte als Daten, Figuren als benannte Plates. `npm run scenes:build`
@@ -52,7 +52,7 @@ Abnahme 01.
 <!-- LATEST-RESULTS:START -->
 ### Abnahme 01 · 7 Seiten
 
-_Automatisch aus out/abnahme/report.json und out/abnahme/proof.json erzeugt. Ein grüner Abnahme-Proof aktualisiert diesen Block._
+_Automatisch aus out/abnahme/report.json und out/abnahme/proof.json erzeugt. Ein grüner Abnahme-Proof aktualisiert diesen Block. Die gebauten Seiten liegen im Release „Kapitel 01 Teil 01“ (lokale Vorschau: npm run preview)._
 
 | Ergebnis | Wert | Beleg |
 |---|---:|---|
@@ -69,9 +69,9 @@ _Automatisch aus out/abnahme/report.json und out/abnahme/proof.json erzeugt. Ein
 | **Action** | **5 Seiten · 13 Panels** | ein Contract, jede Seite Guard-geprüft |
 | **Dialog** | **4 Zeilen** | emotionale Reibung, kein Info-Dump |
 
-[![Abnahme 01 contact sheet](out/abnahme/contact-sheet.jpg)](out/abnahme/contact-sheet.jpg)
+[![Abnahme 01 contact sheet](https://github.com/vannon-Art/agent-factory-manhwa-kit/releases/download/kapitel-01-teil-01/contact-sheet.jpg)](https://github.com/vannon-Art/agent-factory-manhwa-kit/releases/download/kapitel-01-teil-01/contact-sheet.jpg)
 
-[PDF öffnen](out/abnahme/abnahme.pdf) · [Report](out/abnahme/report.json) · [Proof](out/abnahme/proof.json)
+[PDF öffnen](https://github.com/vannon-Art/agent-factory-manhwa-kit/releases/download/kapitel-01-teil-01/kapitel-01-teil-01.pdf) · [Report](https://github.com/vannon-Art/agent-factory-manhwa-kit/releases/download/kapitel-01-teil-01/report.json) · [Proof](https://github.com/vannon-Art/agent-factory-manhwa-kit/releases/download/kapitel-01-teil-01/proof.json) · [Alle Teile](https://github.com/vannon-Art/agent-factory-manhwa-kit/releases)
 <!-- LATEST-RESULTS:END -->
 
 ## Warum das kein Einzelbild-Ordner ist
@@ -119,7 +119,7 @@ Die zwölf Regeln und ihre Tests: [`layout-guard.mjs`](chapter01/v2/layout-guard
 ## 19 feste Seiten-Layouts
 
 <p align="center">
-  <a href="out/layouts/19-layouts.jpg"><img src="out/layouts/19-layouts.jpg" alt="19 feste Seiten-Layouts als Kontaktbogen: 17 Panel-Raster, 2 volle Seiten mit Riss oder Silhouette" width="100%"></a>
+  <a href="https://github.com/vannon-Art/agent-factory-manhwa-kit/releases/download/kapitel-01-teil-01/19-layouts.jpg"><img src="https://github.com/vannon-Art/agent-factory-manhwa-kit/releases/download/kapitel-01-teil-01/19-layouts.jpg" alt="19 feste Seiten-Layouts als Kontaktbogen: 17 Panel-Raster, 2 volle Seiten mit Riss oder Silhouette" width="100%"></a>
 </p>
 
 Jedes Layout ist Geometrie, kein Bild: Zellen als normalisierte Rechtecke, feste Ränder,
@@ -138,8 +138,8 @@ die einzige Stelle, die aus `break` ein Band rechnet (normalisiert und in Pixeln
 Renderer malt es, `layoutPanel` schreibt es. Die Silhouette markiert der Bogen als
 Fläche, die Seite füllt sie mit einer echten Figur.
 
-Seite [03](out/abnahme/pages/01-action-02.jpg) und Seite
-[06](out/abnahme/pages/01-action-05.jpg) sind die Belege: 0,03 der Seitenhöhe als Gap
+Seite [03](https://github.com/vannon-Art/agent-factory-manhwa-kit/releases/download/kapitel-01-teil-01/01-action-02.jpg) und Seite
+[06](https://github.com/vannon-Art/agent-factory-manhwa-kit/releases/download/kapitel-01-teil-01/01-action-05.jpg) sind die Belege: 0,03 der Seitenhöhe als Gap
 (48 px bei 1600 px) mit Papierkante und Fasern, daneben ein Schatten mit Gesicht statt
 eines Aufklebers.
 
@@ -224,10 +224,11 @@ npm run golden:freeze     # Fixture bewusst neu einfrieren (nur mit gewolltem Di
 npm run layout:check      # nur die Geometrie gegen Baseline
 npm run repo:size:check   # nur das Repo-Gewicht
 npm run readme:update     # Ergebnisblock in dieser README neu schreiben
+npm run preview           # lokale Vorschau (Prebuild) unter dist/release/
 npm run verify            # alle Gates in einem Lauf
 ```
 
-Es gibt keine GitHub-CI. `npm run verify` ist das lokale Gate.
+Es gibt GitHub-CI: `.github/workflows/release.yml` baut bei jedem Push auf `main` (Build → `npm run verify` → Packaging) und veröffentlicht das Ergebnis als Release „Kapitel X Teil Y“. Lokal erzeugt `npm run preview` dieselbe Vorschau unter `dist/release/<slug>/index.html`. `npm run verify` bleibt das lokale Gate.
 
 Der Build schreibt `report.json` und `proof.json` mit einem festen `generatedAt`
 (`chapter.config.mjs`; `SOURCE_DATE_EPOCH` kann es überschreiben). Die sieben Seiten-Hashes,
@@ -250,7 +251,7 @@ Auf GitHub liegen **das Kapitel und die Fabrik**, nicht die Altlasten:
 
 | Pfad | Inhalt |
 |---|---|
-| `out/abnahme/` | die sieben fertigen Seiten, PDF, Kontaktbogen, Report, Proof |
+| Releases („Kapitel X Teil Y“) | die sieben fertigen Seiten, PDF, Kontaktbogen, Report, Proof — gebaut von CI, nicht getrackt |
 | `chapter01/v2/` | Story, Contracts, Composer, Cast, Guard, Tests |
 | `chapter01/post-production.mjs` | gemeinsame Finish-Stage |
 | `assets/chapter01/` | Hintergründe, Cast-Cutouts, Rohbilder, Fonts |
@@ -259,7 +260,9 @@ Auf GitHub liegen **das Kapitel und die Fabrik**, nicht die Altlasten:
 
 Das Archiv bleibt auf der Platte, damit nichts verloren geht. Es ist nicht Teil des
 Produktionspfads und nicht Teil des öffentlichen Stands. Wer das Kapitel sehen will,
-öffnet `out/abnahme/`; wer es nachbauen will, liest die Story-Datei.
+öffnet das neueste Release „Kapitel X Teil Y“ (Seiten von oben nach unten wie ein Manga);
+wer es lokal sehen will, startet `npm run preview` und öffnet `dist/release/<slug>/index.html`;
+wer es nachbauen will, liest die Story-Datei.
 
 ## Stand
 

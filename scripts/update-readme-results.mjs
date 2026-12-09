@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { CHAPTER, ROOT } from '../chapter.config.mjs';
+import { releaseIdentity } from './release-config.mjs';
 
 const README = path.join(ROOT, 'README.md');
 const START = '<!-- LATEST-RESULTS:START -->';
@@ -54,16 +55,18 @@ const table = [
   ...rows.map(([gate, result, detail]) => `| **${gate}** | **${result}** | ${detail} |`),
 ].join('\n');
 
+const release = releaseIdentity();
+const RELEASE_BASE = `https://github.com/vannon-Art/agent-factory-manhwa-kit/releases/download/${release.tag}`;
 const block = `${START}
 ### ${CHAPTER.title} · ${CHAPTER.pages} Seiten
 
-_Automatisch aus ${CHAPTER.out}/report.json und ${CHAPTER.out}/proof.json erzeugt. Ein grüner Abnahme-Proof aktualisiert diesen Block._
+_Automatisch aus ${CHAPTER.out}/report.json und ${CHAPTER.out}/proof.json erzeugt. Ein grüner Abnahme-Proof aktualisiert diesen Block. Die gebauten Seiten liegen im Release „${release.title}“ (lokale Vorschau: npm run preview)._
 
 ${table}
 
-[![Abnahme 01 contact sheet](${CHAPTER.out}/contact-sheet.jpg)](${CHAPTER.out}/contact-sheet.jpg)
+[![Abnahme 01 contact sheet](${RELEASE_BASE}/contact-sheet.jpg)](${RELEASE_BASE}/contact-sheet.jpg)
 
-[PDF öffnen](${CHAPTER.out}/abnahme.pdf) · [Report](${CHAPTER.out}/report.json) · [Proof](${CHAPTER.out}/proof.json)
+[PDF öffnen](${RELEASE_BASE}/${release.slug}.pdf) · [Report](${RELEASE_BASE}/report.json) · [Proof](${RELEASE_BASE}/proof.json) · [Alle Teile](${RELEASE_BASE.replace(`/download/${release.tag}`, '')})
 ${END}`;
 
 const readme = fs.readFileSync(README, 'utf8');

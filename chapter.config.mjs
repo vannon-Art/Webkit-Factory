@@ -16,6 +16,9 @@ export const CHAPTER = Object.freeze({
   title: 'Abnahme 01',
   code: 'ABNAHME',
   number: '01',
+  // Release part within this chapter ('Kapitel X Teil Y'); bump manually
+  // when a new part is published. See scripts/release-config.mjs.
+  releasePart: 1,
   time: '03:12–03:16',
   location: 'Treppenhaus / Hinterhof / Werkstatt',
   story: 'chapter01/v2/story-abnahme01.mjs',
