@@ -1,6 +1,6 @@
 {
   "format": "agent-factory.abnahme/1",
-  "generatedAt": "2026-12-09T01:46:22.605Z",
+  "generatedAt": "2026-12-09T02:01:18.161Z",
   "source": "chapter01/v2/scene-abnahme-*.json",
   "status": "PASS",
   "scenes": [
@@ -802,12 +802,12 @@
       "rhythm": "action",
       "width": 1080,
       "height": 1600,
-      "hash": "d492016e607f3609bcdf2e1b006814fdd07349064b2e56c7abb3154484b55d37",
-      "sourceHash": "c61d57c0aa471dfd6b5b31b19da8ac6fd97c4aa3c26225883cb94e6baa48d6b0",
-      "meanAbsDiff": 7.267,
+      "hash": "b407530d8148f1431e48b801c6a639ce49c2b0f6c53f051297495125447c3b59",
+      "sourceHash": "4fd8d189ab7c007f468779f6c892124ba7c8e946e37948391a9e8c6cef76b971",
+      "meanAbsDiff": 7.254,
       "maxDelta": 66,
-      "changedPixels": 1666508,
-      "changedRatio": 0.9644,
+      "changedPixels": 1661787,
+      "changedRatio": 0.9617,
       "layoutKind": "strip",
       "layout": {
         "format": "agent-factory.layout/1",
@@ -2052,7 +2052,7 @@
       "sourceUnchanged": true,
       "dimensionsPreserved": true,
       "allChanged": true,
-      "meanAbsDiff": 6.905,
+      "meanAbsDiff": 6.903,
       "maxDelta": 69
     },
     "checks": {

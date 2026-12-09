@@ -1,12 +1,12 @@
 {
   "format": "agent-factory.page-layouts/1",
-  "count": 20,
+  "count": 19,
   "sheet": {
-    "file": "20-layouts.jpg",
+    "file": "19-layouts.jpg",
     "width": 1800,
     "height": 2240,
-    "bytes": 338290,
-    "sha256": "9ea1dba41d694933ed0e6a97d18f87b02baa45370c550bb5f55b978713a9e6bc"
+    "bytes": 332292,
+    "sha256": "fceeaa4b1f07acb4a0f8c0ba7f24b9d568c72ea7bae34c1d8e6df57ace35fe24"
   },
   "layouts": [
     {
@@ -507,7 +507,13 @@
         }
       ],
       "overlay": "silhouette",
-      "shade": 0.55
+      "shade": 0.55,
+      "overlayRect": {
+        "x": 0.42,
+        "y": 0.12,
+        "w": 0.4,
+        "h": 0.82
+      }
     },
     {
       "id": "splash-torn",
@@ -630,26 +636,6 @@
           "h": 0.1723
         }
       ]
-    },
-    {
-      "id": "torn-corner",
-      "name": "Ecke gerissen",
-      "intent": "Volle Seite, eine Ecke fehlt. Das Bild behauptet, es sei Papier.",
-      "kind": "splash",
-      "cells": [
-        {
-          "x": 0,
-          "y": 0,
-          "w": 1,
-          "h": 1
-        }
-      ],
-      "break": {
-        "axis": "corner",
-        "at": 0.18,
-        "seed": 41
-      },
-      "shade": 0.35
     }
   ]
 }

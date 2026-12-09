@@ -14,9 +14,9 @@ const gap = (a, b) => Math.max(a.x + a.w, b.x + b.w) - Math.min(a.x, b.x) - 0 - 
 const horizontalGap = (a, b) => (a.x + a.w <= b.x ? b.x - (a.x + a.w) : b.x + b.w <= a.x ? a.x - (b.x + b.w) : -1);
 const verticalGap = (a, b) => (a.y + a.h <= b.y ? b.y - (a.y + a.h) : b.y + b.h <= a.y ? a.y - (b.y + b.h) : -1);
 
-test('there are exactly 20 layouts with unique ids', () => {
-  assert.equal(PAGE_LAYOUTS.length, 20);
-  assert.equal(new Set(PAGE_LAYOUT_IDS).size, 20);
+test('there are exactly 19 layouts with unique ids', () => {
+  assert.equal(PAGE_LAYOUTS.length, 19);
+  assert.equal(new Set(PAGE_LAYOUT_IDS).size, 19);
 });
 
 test('every layout is a legal page: 1 splash or 3–6 panels inside the margins', () => {
@@ -103,9 +103,9 @@ test('margin and gutter come from the library, not from the caller', () => {
 
 test('the torn layouts name a break with a seed, so the tear is reproducible', () => {
   const torn = PAGE_LAYOUTS.filter((layout) => layout.break);
-  assert.ok(torn.length >= 3);
+  assert.ok(torn.length >= 2);
   for (const layout of torn) {
-    assert.ok(['y', 'x', 'corner'].includes(layout.break.axis), `${layout.id}: unbekannte Riss-Achse`);
+    assert.ok(['y', 'x'].includes(layout.break.axis), `${layout.id}: unbekannte Riss-Achse`);
     assert.ok(Number.isInteger(layout.break.seed), `${layout.id}: Riss ohne Seed`);
   }
 });

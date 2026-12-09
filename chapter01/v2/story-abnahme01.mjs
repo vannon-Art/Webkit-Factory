@@ -360,7 +360,6 @@ const A5_BASE = page('ABN-ACT-05', 1600, sceneMeta({
 const A5 = withLayout(A5_BASE, {
   ...A5_SPEC,
   overlayVariant: 'lillith-lean-smirk',
-  overlayRect: { x: 0.42, y: 0.12, w: 0.4, h: 0.82 },
   overlayAnchor: 'top',
 });
 

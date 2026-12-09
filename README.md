@@ -108,10 +108,10 @@ Die zwölf Regeln und ihre Tests: [`layout-guard.mjs`](chapter01/v2/layout-guard
    Nutzung, Finish, Matte-Metrik und Geometrie. Die Geometrie wird aus den Contracts
    neu berechnet, nicht aus dem Report übernommen.
 
-## 20 feste Seiten-Layouts
+## 19 feste Seiten-Layouts
 
 <p align="center">
-  <a href="out/layouts/20-layouts.jpg"><img src="out/layouts/20-layouts.jpg" alt="20 feste Seiten-Layouts als Kontaktbogen: 17 Panel-Raster, 3 volle Seiten mit Riss oder Silhouette" width="100%"></a>
+  <a href="out/layouts/19-layouts.jpg"><img src="out/layouts/19-layouts.jpg" alt="19 feste Seiten-Layouts als Kontaktbogen: 17 Panel-Raster, 2 volle Seiten mit Riss oder Silhouette" width="100%"></a>
 </p>
 
 Jedes Layout ist Geometrie, kein Bild: Zellen als normalisierte Rechtecke, feste Ränder,
@@ -122,7 +122,10 @@ Silhouette über dem Raum oder einen Riss quer durch das Papier. Der Composer li
 dieselben Felder: `break` (Achse, Position, Seed, 0,03 Gap) schneidet die Seite mit einem
 gezackten, seeded Riss, `overlay` + `shade` legen die Figur als Silhouette über den Raum.
 Gerissen wird in [`page-dressing.mjs`](chapter01/v2/page-dressing.mjs) — der Bogen und die
-Seiten rufen dieselbe Funktion, es gibt keine zweite Zeichenlogik.
+Seiten rufen dieselbe Funktion, es gibt keine zweite Zeichenlogik. `pageDressing()` ist
+die einzige Stelle, die aus `break` ein Band rechnet (normalisiert und in Pixeln); der
+Renderer malt es, `layoutPanel` schreibt es. Die Silhouette markiert der Bogen als
+Fläche, die Seite füllt sie mit einer echten Figur.
 
 Seite [03](out/abnahme/pages/01-action-02.jpg) und Seite
 [06](out/abnahme/pages/01-action-05.jpg) sind die Belege: 0,03 der Seitenhöhe als Gap
@@ -150,11 +153,10 @@ eines Aufklebers.
 | 17 | `cutaway` | 5 | Ein Schnitt, vier Folgen |
 | 18 | `triptych` | 3 | Drei senkrechte Bahnen, Mitte breiter |
 | 19 | `beat-five` | 5 | Dialog als Takt |
-| 20 | `torn-corner` | 1 | Volle Seite, eine Ecke fehlt |
 
 Der Bogen ist aus derselben Datei gezeichnet, aus der die Seiten kommen:
 [`page-layouts.mjs`](chapter01/v2/page-layouts.mjs) → `npm run layouts:sheet`.
-Die Tests prüfen 20 IDs, 3–6 Panels oder eine volle Seite, Ränder, Spalten und Risse:
+Die Tests prüfen 19 IDs, 3–6 Panels oder eine volle Seite, Ränder, Spalten und Risse:
 `npm run layouts:test`.
 
 ## V1 ist eine kleine Ergänzung, kein Neubau
@@ -198,9 +200,9 @@ npm install
 
 npm run scenes:build      # Story -> drei Contracts
 npm run scenes:check      # Contracts = Story? (Drift blockiert)
-npm run layouts:sheet     # 20 Layouts als Kontaktbogen zeichnen
+npm run layouts:sheet     # 19 Layouts als Kontaktbogen zeichnen
 npm run layouts:check     # Bogen = Katalog? (Drift blockiert)
-npm run layouts:test      # 20 Layouts gegen Raster, Rand, Spalt und Riss prüfen
+npm run layouts:test      # 19 Layouts gegen Raster, Rand, Spalt und Riss prüfen
 npm run dressing:test     # Riss seeded und im Band, Schatten begrenzt, Silhouette
 npm run abnahme           # sieben Seiten bauen: Contract -> Composer -> Post-Finish
 npm run abnahme:check     # Proof + Layout-Guard + Repo-Gewicht (44 Checks)
@@ -242,7 +244,7 @@ Produktionspfads und nicht Teil des öffentlichen Stands. Wer das Kapitel sehen 
 
 **Fertig:** 7 Seiten mit 16 Panels, 44/44 Proof, 0 neue Layout-Findings, 3 begründete
 Cover-Upscales im Baseline, 7/7 Post-Finish, sechs genutzte Cast-Varianten, ein
-Ausgabeordner, Story als einzige Quelle für die Contracts, 20 feste Seiten-Layouts
+Ausgabeordner, Story als einzige Quelle für die Contracts, 19 feste Seiten-Layouts
 mit Kontaktbogen und Tests. Riss und Silhouette sind keine Zeichnungen im Katalog
 mehr: zwei Kapitelseiten rendern sie aus `pageLayout()`-Daten.
 

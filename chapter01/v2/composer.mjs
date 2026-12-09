@@ -8,7 +8,7 @@ import { drawEffect, effectSource, cutoutBox } from './effects.mjs';
 import { edgeBlendConfig, buildEdgeTexture } from './edge-blend.mjs';
 import { finishCutout } from './matte-finish.mjs';
 import { loadCast } from './cast.mjs';
-import { drawShade, drawTornCorner, drawTornDivider, tearBand } from './page-dressing.mjs';
+import { drawShade, drawTornDivider, pageDressing } from './page-dressing.mjs';
 
 export const LAYOUT_FORMAT = 'agent-factory.layout/1';
 
@@ -1175,19 +1175,9 @@ export async function composePanel(panel, { width = 1080 } = {}) {
       ctx.restore();
     }
   }
-  if (panel.break) {
-    if (panel.break.axis === 'corner') {
-      drawTornCorner(ctx, { x: 0, y: 0, w: width, h: height, size: panel.break.at, seed: panel.break.seed });
-    } else {
-      const band = tearBand(panel.cells, panel.break);
-      if (band) {
-        drawTornDivider(ctx, {
-          x: band.x * width, y: band.y * height, w: band.w * width, h: band.h * height,
-          seed: panel.break.seed, width,
-        });
-      }
-    }
-  }
+  // Both the pixels and the layout record come from this one dressing.
+  const dressing = pageDressing(panel, { width, height });
+  if (dressing?.rect) drawTornDivider(ctx, { ...dressing.rect, seed: dressing.seed });
   return canvas;
 }
 
@@ -1310,11 +1300,13 @@ export async function layoutPanel(panel, { width = 1080 } = {}) {
   const page = { format: LAYOUT_FORMAT, width, height, kind: panel.layoutKind || 'panels', cells: [], text: [], actors: [], plates: [] };
   if (panel.overlay) page.overlay = panel.overlay;
   if (Number.isFinite(panel.shade)) page.shade = panel.shade;
-  if (panel.break) {
-    const band = tearBand(panel.cells, panel.break);
+  const dressing = pageDressing(panel, { width, height });
+  if (dressing) {
     page.break = {
-      axis: panel.break.axis || 'y', at: panel.break.at, seed: panel.break.seed,
-      band: band ? { x: Math.round(band.x * width), y: Math.round(band.y * height), w: Math.round(band.w * width), h: Math.round(band.h * height) } : null,
+      axis: dressing.axis, at: dressing.at, seed: dressing.seed,
+      band: dressing.rect
+        ? { x: Math.round(dressing.rect.x), y: Math.round(dressing.rect.y), w: Math.round(dressing.rect.w), h: Math.round(dressing.rect.h) }
+        : null,
     };
   }
   for (const cell of panel.cells) {

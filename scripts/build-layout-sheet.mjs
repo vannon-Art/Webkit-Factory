@@ -1,13 +1,13 @@
-// Draws the 20 fixed page layouts as a contact sheet, from the same geometry
-// the storyboard uses. The sheet is the visible catalog: 20 wireframes with
-// their ids, their panel counts, their tears and their silhouettes.
+// Draws the fixed page layouts as a contact sheet, from the same geometry the
+// storyboard uses. The sheet is the visible catalog: wireframes with their ids,
+// their panel counts and their tears.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { PAGE_LAYOUTS } from '../chapter01/v2/page-layouts.mjs';
-import { drawShade, drawSilhouetteGlyph, drawTornCorner, drawTornDivider, tearBand } from '../chapter01/v2/page-dressing.mjs';
+import { drawShade, drawTornDivider, tearBand } from '../chapter01/v2/page-dressing.mjs';
 
 const require = createRequire(import.meta.url);
 const { createCanvas, GlobalFonts } = require('@napi-rs/canvas');
@@ -27,6 +27,9 @@ for (const [file, alias] of [
 const COLUMNS = 5;
 const TILE_W = 300;
 const TILE_H = 420;
+// A chapter page: dressings are drawn at this size, then scaled into a tile.
+const PAGE_W = 1080;
+const PAGE_H = 1600;
 const GAP_X = 46;
 const GAP_Y = 92;
 const PAD = 58;
@@ -49,7 +52,7 @@ ctx.fillRect(0, 0, W, H);
 
 ctx.fillStyle = '#f8fafc';
 ctx.font = '46px "Barlow Condensed"';
-ctx.fillText('20 FESTE SEITEN-LAYOUTS', PAD, 76);
+ctx.fillText(`${PAGE_LAYOUTS.length} FESTE SEITEN-LAYOUTS`, PAD, 76);
 ctx.fillStyle = '#8ea0bb';
 ctx.font = '21px Barlow';
 ctx.fillText('3–6 Panels · eine volle Seite mit Silhouette und Schatten · gerissenes Papier als Trennung', PAD, 112);
@@ -112,7 +115,15 @@ PAGE_LAYOUTS.forEach((layout, index) => {
 
   if (layout.overlay === 'silhouette') {
     drawShade(ctx, { x: px, y: py, w: pw, h: ph }, layout.shade ?? 0.5);
-    drawSilhouetteGlyph(ctx, { x: px + pw * 0.42, y: py + ph * 0.24, w: pw * 0.46, h: ph * 0.62 });
+    // Wireframe, not a figure: the catalog marks the area, the page fills it
+    // with a real cutout. No second silhouette drawing exists.
+    const area = layout.overlayRect || { x: 0.42, y: 0.12, w: 0.4, h: 0.82 };
+    ctx.save();
+    ctx.setLineDash([6, 5]);
+    ctx.strokeStyle = 'rgba(232,121,249,0.6)';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(px + area.x * pw, py + area.y * ph, area.w * pw, area.h * ph);
+    ctx.restore();
   } else if (layout.shade) {
     drawShade(ctx, { x: px, y: py, w: pw, h: ph }, layout.shade);
   }
@@ -120,12 +131,13 @@ PAGE_LAYOUTS.forEach((layout, index) => {
   if (layout.break) {
     const band = tearBand(layout.cells, layout.break);
     if (band) {
-      drawTornDivider(ctx, {
-        x: px + band.x * pw, y: py + band.y * ph, w: band.w * pw, h: band.h * ph,
-        seed: layout.break.seed,
-      });
-    } else {
-      drawTornCorner(ctx, { x: px, y: py, w: pw, h: ph, size: layout.break.at, seed: layout.break.seed });
+      // Render the tear at page resolution and scale it down. The tile shows
+      // the same paper edge as the finished page, not an icon of it.
+      const bw = Math.max(2, Math.round(band.w * PAGE_W));
+      const bh = Math.max(2, Math.round(band.h * PAGE_H));
+      const tmp = createCanvas(bw, bh);
+      drawTornDivider(tmp.getContext('2d'), { x: 0, y: 0, w: bw, h: bh, seed: layout.break.seed });
+      ctx.drawImage(tmp, px + band.x * pw, py + band.y * ph, band.w * pw, band.h * ph);
     }
   }
 
@@ -164,7 +176,7 @@ const digest = crypto.createHash('sha256').update(jpeg).digest('hex');
 const catalog = {
   format: 'agent-factory.page-layouts/1',
   count: PAGE_LAYOUTS.length,
-  sheet: { file: '20-layouts.jpg', width: W, height: H, bytes: jpeg.length, sha256: digest },
+  sheet: { file: `${PAGE_LAYOUTS.length}-layouts.jpg`, width: W, height: H, bytes: jpeg.length, sha256: digest },
   layouts: layout,
 };
 const catalogPath = path.join(OUT, 'layouts.json');
@@ -187,6 +199,6 @@ if (process.argv.includes('--check')) {
 }
 
 fs.mkdirSync(OUT, { recursive: true });
-fs.writeFileSync(path.join(OUT, '20-layouts.jpg'), jpeg);
+fs.writeFileSync(path.join(OUT, `${PAGE_LAYOUTS.length}-layouts.jpg`), jpeg);
 fs.writeFileSync(catalogPath, next);
-console.log(`sheet: ${path.join(OUT, '20-layouts.jpg')} (${W}x${H}) · ${PAGE_LAYOUTS.length} layouts`);
+console.log(`sheet: ${path.join(OUT, `${PAGE_LAYOUTS.length}-layouts.jpg`)} (${W}x${H}) · ${PAGE_LAYOUTS.length} layouts`);

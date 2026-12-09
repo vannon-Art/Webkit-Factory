@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { dressPanel, drawShade, drawTornDivider, tearBand, tearPoints } from './page-dressing.mjs';
+import { dressPanel, drawShade, drawTornDivider, pageDressing, tearBand, tearPoints } from './page-dressing.mjs';
 import { pageLayoutSpec } from './page-layouts.mjs';
 
 const near = (a, b, eps = 0.0001) => Math.abs(a - b) <= eps;
@@ -70,27 +70,52 @@ test('dressPanel refuses an unknown overlay and a multi-cell page', () => {
   assert.throws(() => dressPanel({ overlay: 'silhouette', shade: 0.3, cells: [{}, {}] }), /einer vollen Seite/);
 });
 
-test('a corner tear has no band', () => {
-  assert.equal(tearBand(pageLayoutSpec('torn-corner').cells, { axis: 'corner', at: 0.18 }), null);
-});
-
-test('drawTornDivider paints only inside the band', () => {
-  const calls = [];
+test('every stroke of the tear stays inside the band', () => {
+  const path = [];
+  const rects = [];
   const ctx = {
-    save() {}, restore() {},
-    fillRect(x, y, w, h) { calls.push({ x, y, w, h }); },
+    save() {}, restore() {}, beginPath() {}, closePath() {}, fill() {}, stroke() {},
+    rect() {}, clip() {},
+    moveTo(x, y) { path.push([x, y]); },
+    lineTo(x, y) { path.push([x, y]); },
+    fillRect(x, y, w, h) { rects.push([x, y, w, h]); },
     createLinearGradient() { return { addColorStop() {} }; },
-    beginPath() {}, closePath() {}, moveTo() {}, lineTo() {}, stroke() {}, fill() {},
     set fillStyle(v) {}, set strokeStyle(v) {}, set lineWidth(v) {},
   };
-  drawTornDivider(ctx, { x: 0, y: 200, w: 1080, h: 48, seed: 5, width: 1080 });
-  assert.ok(calls.length >= 1);
-  for (const rect of calls) {
-    assert.equal(rect.x, 0);
-    assert.equal(rect.y, 200);
-    assert.equal(rect.w, 1080);
-    assert.equal(rect.h, 48);
+  for (const seed of [5, 41, 'A2']) {
+    path.length = 0;
+    drawTornDivider(ctx, { x: 0, y: 200, w: 1080, h: 48, seed });
+    assert.ok(path.length > 40, `Seed ${seed}: Pfade gezeichnet`);
+    for (const [px, py] of path) {
+      assert.ok(px >= 0 && px <= 1080, `x ${px} verlässt das Band`);
+      assert.ok(py >= 200 && py <= 248, `y ${py} verlässt das Band`);
+    }
   }
+  assert.equal(rects.length, 3, 'ein Void-Fill pro Seed');
+  for (const rect of rects) assert.deepEqual(rect, [0, 200, 1080, 48]);
+});
+
+test('pageDressing turns a parsed break into band and pixels', () => {
+  const spec = pageLayoutSpec('split-torn');
+  const dressing = pageDressing({ cells: spec.cells, break: spec.break }, { width: 1080, height: 1600 });
+  assert.equal(dressing.axis, 'y');
+  assert.equal(dressing.seed, spec.break.seed);
+  assert.ok(near(dressing.band.h, 0.03, 1e-9));
+  assert.ok(near(dressing.rect.y, dressing.band.y * 1600, 1e-9));
+  assert.ok(near(dressing.rect.h, 48, 1e-9));
+  assert.ok(near(dressing.rect.w, 1080, 1e-9));
+});
+
+test('a gap the cells do not hold is an error, not a silent move', () => {
+  const cells = [{ x: 0, y: 0, w: 1, h: 0.4 }, { x: 0, y: 0.412, w: 1, h: 0.588 }];
+  assert.throws(
+    () => pageDressing({ cells, break: { axis: 'y', at: 0.406, gap: 0.03, seed: 1 } }, { width: 1080, height: 1600 }),
+    /Gap/,
+  );
+});
+
+test('a page without a break has no dressing', () => {
+  assert.equal(pageDressing({ cells: [] }, { width: 1080, height: 1600 }), null);
 });
 
 test('the shade stays between clear and black', () => {

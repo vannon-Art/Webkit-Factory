@@ -1,4 +1,4 @@
-// 20 fixed page layouts for the V0 chapter. A layout is a page partition, not a
+// 19 fixed page layouts for the V0 chapter. A layout is a page partition, not a
 // picture: the cells carry no content. The storyboard picks a layout by id and
 // may move the weights, never the structure.
 //
@@ -98,12 +98,11 @@ export const PAGE_LAYOUTS = Object.freeze([
     { x: 0.503, y: 0.398, w: 0.467, h: 0.19 },
     { x: 0.028, y: 0.6, w: 0.944, h: 0.37 },
   ], { break: { axis: 'y', at: 0.383, seed: 11, gap: 0.03 } }),
-  splash('splash-silhouette', 'Volle Seite, Silhouette', 'Eine Figur über dem Raum, schattiert. Kein Text außer dem Satz.', { overlay: 'silhouette', shade: 0.55 }),
+  splash('splash-silhouette', 'Volle Seite, Silhouette', 'Eine Figur über dem Raum, schattiert. Kein Text außer dem Satz.', { overlay: 'silhouette', shade: 0.55, overlayRect: { x: 0.42, y: 0.12, w: 0.4, h: 0.82 } }),
   splash('splash-torn', 'Volle Seite, Riss', 'Ein Bild, das Papier reißt quer. Der Schnitt ist die Pointe.', { break: { axis: 'y', at: 0.62, seed: 23, gap: 0.03 } }),
   column('cutaway', 'Schnitt links', 'Ein großer Schnitt, vier kleine Folgen. Ursache und Wirkung.', [[2.1, [1]], [1, [1, 1, 1, 1]]]),
   column('triptych', 'Triptychon', 'Drei senkrechte Bahnen, die Mitte breiter. Ein Ort, drei Zeiten.', [[1, [1]], [1.3, [1]], [1, [1]]]),
   strip('beat-five', 'Fünf Beats', 'Fünf Zeilen, fünf Blicke. Der Dialog als Takt.', [[1.2, [1]], [1, [1]], [1, [1]], [1, [1]], [1, [1]]]),
-  splash('torn-corner', 'Ecke gerissen', 'Volle Seite, eine Ecke fehlt. Das Bild behauptet, es sei Papier.', { break: { axis: 'corner', at: 0.18, seed: 41 }, shade: 0.35 }),
 ].map((layout) => Object.freeze(layout)));
 
 export const PAGE_LAYOUT_IDS = PAGE_LAYOUTS.map((layout) => layout.id);
@@ -140,4 +139,4 @@ export function pageLayout(id, options = {}) {
 }
 
 export const LAYOUT_LIMITS = Object.freeze({ margin: MARGIN, gutter: GUTTER, minCells: 3, maxCells: 6 });
-export const PAGE_SHEET = 'out/layouts/20-layouts.jpg';
+export const PAGE_SHEET = 'out/layouts/19-layouts.jpg';
