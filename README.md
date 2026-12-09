@@ -46,7 +46,7 @@ Der Produktionsgraph ist absichtlich klein:
 
 1. **Contracts** — drei Szenen: Key Art, fünf Action-Panels, ein Dialog.
 2. **Cast-Matrix** — vier Figuren, je drei feste Slots: `establishing`, `action`, `dialogue`.
-3. **Layer-Composer** — Hintergrund, Cutout mit Alpha/Soft-Light-Saum, prozedurale Effekte, Terminal/Kamera/Props, Text als letzter Layer.
+3. **Layer-Composer** — Hintergrund, Cutout mit Alpha/Soft-Light-Saum, prozedurale Effekte, Terminal/Kamera/Props, Sprechblasen mit geclippter Schattierung, Text als letzter Layer.
 4. **Matte-Finish** — entfernt den hellen, halbtransparenten Cutout-Saum vor dem Compositing. Alpha-Bytes und Silhouette bleiben unverändert.
 5. **Post-Finish** — Grade, Unsharp, Vignette und genau ein Grain-Pass. Die Quellen bleiben unverändert.
 6. **Quality-Gate** — Nutzungszähler, harte Caps und Finish-Schwellen je Szene und Seite aus [`chapter01/quality-budget.json`](chapter01/quality-budget.json).
@@ -107,6 +107,8 @@ npm run quality:test
 Es gibt in diesem Repository keine GitHub-CI. `npm run abnahme:check` ist das lokale Gate.
 
 Der Gate prüft harte Caps und Zielwerte. Für Action liegen Caps und Ziele jetzt auf demselben sauberen Stand: 0 offene Ziele. Eine neue Überschreitung failt den Proof. Details: [Quality Gates](docs/quality-gates.md).
+
+**Prozedurale Effekte:** `speedlines`, `wind` mit variabler Strichbreite, `bulb`, `rim`, `mechanical` für kurze Linsenreflexe aus Contract-Punkten und `silhouette` als gefüllte Alpha-Form. Jeder Effekt wird im Renderer aus dem Contract gebaut; Seed und Geometrie bleiben im Layer-Plan.
 
 ## Produktion und Archiv
 
