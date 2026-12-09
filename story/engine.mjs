@@ -9,6 +9,7 @@
 // expiry. Hard findings cannot.
 
 import { BEATS_FORMAT_V2, DENSITY, REPORT_FORMAT, isRequirement, normalizeBeat } from './schema.mjs';
+import { bandIssues } from './bands.mjs';
 import { registryIssues } from './registry.mjs';
 
 export const RULE_DEFAULTS = {
@@ -483,7 +484,12 @@ export function evaluateStory(story, options = {}) {
   }
 
   const { ledger, findings: threadFindings } = evaluateThreads(story, lifecycles, opts);
-  findings.push(...threadFindings, ...evaluatePacing(story, opts), ...evaluateDangling(story));
+  // A v1 beat has no declared g. Normalize before the band check, so a stray
+  // field cannot become a weight the report does not show.
+  const sourceFormat = story.beatFormat ?? story.formats?.beats ?? null;
+  const bandBeats = sourceFormat === BEATS_FORMAT_V2 ? beats : beats.map((beat) => normalizeBeat(beat, sourceFormat));
+  const bands = bandIssues(bandBeats, story.bands ?? null);
+  findings.push(...threadFindings, ...evaluatePacing(story, opts), ...evaluateDangling(story), ...bands.findings);
   if (story.registry) findings.push(...registryIssues(story));
 
   const allowed = applyAllow(findings, story.allow, today);
@@ -502,8 +508,6 @@ export function evaluateStory(story, options = {}) {
   const hottest = openThreads.length
     ? openThreads.reduce((best, thread) => (thread.debt > best.debt ? thread : best), openThreads[0])
     : null;
-  const sourceFormat = story.beatFormat ?? story.formats?.beats ?? null;
-
   return {
     format: REPORT_FORMAT,
     beatFormat: BEATS_FORMAT_V2,
@@ -567,6 +571,9 @@ export function evaluateStory(story, options = {}) {
         })),
         renames: story.registry.renames ?? [],
       }
+      : null,
+    bands: story.bands
+      ? { format: story.bands.format, sections: bands.sections, coverage: bands.coverage }
       : null,
     hottest: hottest
       ? { id: hottest.id, question: hottest.question, weight: hottest.weight, age: hottest.age, debt: hottest.debt }
