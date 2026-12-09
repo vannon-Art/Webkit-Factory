@@ -1,0 +1,48 @@
+{
+  "format": "agent-factory.story-threads/1",
+  "note": "Das Ledger der offenen Fäden. Frage, Versprechen oder Waffe an der Wand. Gewicht 1-5. Geöffnet und geschlossen wird nur in beats.json.",
+  "threads": [
+    {
+      "id": "thread:wer-hat-die-sitzung-gestartet",
+      "kind": "gun",
+      "weight": 4,
+      "question": "Wer hat die Sitzung gestartet, wenn niemand sie angefordert hat?"
+    },
+    {
+      "id": "thread:was-ist-der-test",
+      "kind": "question",
+      "weight": 3,
+      "question": "Shinon verlangt eine Definition: was genau wird getestet?"
+    },
+    {
+      "id": "thread:warum-funktioniert-es-nicht",
+      "kind": "question",
+      "weight": 3,
+      "question": "Lillith verlangt den Beweis, dass das Bild nicht funktioniert."
+    },
+    {
+      "id": "thread:casting-oder-story",
+      "kind": "question",
+      "weight": 2,
+      "question": "Ist das ein Casting oder eine Story? Vannon antwortet mit einer Regel."
+    },
+    {
+      "id": "thread:wer-hat-den-auftrag-veraendert",
+      "kind": "question",
+      "weight": 5,
+      "question": "Wer hat den Auftrag verändert, den Vannon ausgeführt haben soll?"
+    },
+    {
+      "id": "thread:hat-vannon-den-auftrag-ausgefuehrt",
+      "kind": "question",
+      "weight": 5,
+      "question": "Hat Vannon den Auftrag ausgeführt? Er sagt nur, dass er ihn verstanden hat."
+    },
+    {
+      "id": "thread:tuer-als-ausweg",
+      "kind": "gun",
+      "weight": 3,
+      "question": "Die Tür steht offen. Sie war es nicht. Wer geht zuerst?"
+    }
+  ]
+}

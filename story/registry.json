@@ -1,0 +1,83 @@
+{
+  "format": "agent-factory.story-registry/1",
+  "asOf": "2026-12-09",
+  "note": "Kanon ist das gewählte Referenzbild, nicht der Text im referenceLock. features sind Suchmerkmale, keine zweite Identitätssperre. formerNames und perChapter bleiben leer, solange das Kapitel sie nicht belegt.",
+  "characters": [
+    {
+      "id": "vannon",
+      "name": "Vannon",
+      "canon": "assets/chapter01/vannon-desk-2.jpg",
+      "features": [
+        "dark-brown-hair",
+        "messy-hair",
+        "amber-eyes",
+        "stubble",
+        "headphones",
+        "brown-techwear-jacket",
+        "dark-pants",
+        "black-boots"
+      ],
+      "formerNames": [],
+      "pronouns": null,
+      "gender": null,
+      "perChapter": {},
+      "registeredName": "Vannon"
+    },
+    {
+      "id": "shinon",
+      "name": "Shinon",
+      "canon": "assets/portraits/shinon.jpg",
+      "features": [
+        "silver-white-hair",
+        "high-bun",
+        "loose-side-strands",
+        "blue-eyes",
+        "black-tactical-suit",
+        "cyan-trim"
+      ],
+      "formerNames": [],
+      "pronouns": null,
+      "gender": null,
+      "perChapter": {},
+      "registeredName": "Shinon"
+    },
+    {
+      "id": "lhytaria",
+      "name": "Lhytaria",
+      "canon": "assets/portraits/lhytaria.jpg",
+      "features": [
+        "dark-navy-hair",
+        "violet-highlights",
+        "long-hair",
+        "violet-eyes",
+        "black-editor-suit",
+        "silver-clasps",
+        "fingerless-gloves"
+      ],
+      "formerNames": [],
+      "pronouns": null,
+      "gender": null,
+      "perChapter": {},
+      "registeredName": "Lhytaria"
+    },
+    {
+      "id": "lillith",
+      "name": "Lillith",
+      "canon": "assets/portraits/lillith.jpg",
+      "features": [
+        "magenta-violet-hair",
+        "long-hair",
+        "violet-eyes",
+        "black-asymmetric-coat",
+        "violet-lining",
+        "silver-chain"
+      ],
+      "formerNames": [],
+      "pronouns": null,
+      "gender": null,
+      "perChapter": {},
+      "registeredName": "Lillith"
+    }
+  ],
+  "renames": []
+}

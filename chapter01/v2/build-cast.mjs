@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createCanvas, loadImage, GlobalFonts } from '@napi-rs/canvas';
-import { ROOT } from './hash.mjs';
+import { CHAPTER, ROOT, abs } from '../../chapter.config.mjs';
 import { CAST_PATH, loadCast, validateCast } from './cast.mjs';
 import { validateCastMatrix } from './cast-matrix.mjs';
 
@@ -40,7 +40,7 @@ ctx.fillStyle = '#080d15';
 ctx.fillRect(0, 0, width, height);
 ctx.fillStyle = '#f4efe3';
 ctx.font = '24px "Barlow SemiBold"';
-ctx.fillText('CAST BASIS / 4 FIGUREN × 3 SLOTS', gap, 38);
+ctx.fillText(`CAST BASIS / ${cast.characters.length} FIGUREN × ${cast.matrix.slots.length} SLOTS`, gap, 38);
 ctx.fillStyle = '#7dd3fc';
 ctx.font = '13px "Courier Prime"';
 ctx.fillText('cutouts · transparent · 1080px webtoon scale', gap, 56);
@@ -82,6 +82,6 @@ for (const [row, character] of cast.characters.entries()) {
     ctx.fillText(`${variant.slot} · ${variant.pose} · ${variant.emotion}`, x + 14, y + cellH - 22, cellW - 28);
   }
 }
-const target = path.join(ROOT, 'assets/chapter01/v2/cast/contact-sheet.jpg');
+const target = abs(CHAPTER.cast.contactSheet);
 fs.writeFileSync(target, canvas.toBuffer('image/jpeg', 90));
 console.log(`contact sheet: ${path.relative(ROOT, target)}`);

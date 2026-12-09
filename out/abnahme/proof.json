@@ -1,6 +1,6 @@
 {
   "format": "agent-factory.abnahme-proof/1",
-  "generatedAt": "2026-12-09T02:19:04.452Z",
+  "generatedAt": "2026-12-09T00:00:00.000Z",
   "source": "out/abnahme/report.json + page files + contracts",
   "report": "out/abnahme/report.json",
   "status": "PASS",
@@ -172,6 +172,10 @@
     "layout-record-fresh": {
       "ok": true,
       "detail": "7 Panels aus den Contracts neu berechnet"
+    },
+    "review": {
+      "ok": true,
+      "detail": "vannon / 2026-12-09 / 7 Seiten"
     },
     "layout-no-new-findings": {
       "ok": true,

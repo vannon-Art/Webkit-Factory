@@ -1,21 +1,19 @@
 #!/usr/bin/env node
-// Compile the storyboard (chapter01/v2/story-abnahme01.mjs) into the three
-// scene contracts. The contracts are generated: edit the story, not the JSON.
+// Compile the storyboard into the three scene contracts. The contracts are
+// generated: edit the story, not the JSON.
 //
 //   node scripts/build-scenes.mjs           write the contracts
 //   node scripts/build-scenes.mjs --check   fail when disk and story differ
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { scenes } from '../chapter01/v2/story-abnahme01.mjs';
-import { dressPanel } from '../chapter01/v2/page-dressing.mjs';
+import { CHAPTER, ROOT } from '../chapter.config.mjs';
+import { loadChapterModule } from './chapter-modules.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const FILES = {
-  artwork: 'chapter01/v2/scene-abnahme-artwork.json',
-  action: 'chapter01/v2/scene-abnahme-action.json',
-  dialogue: 'chapter01/v2/scene-abnahme-dialogue.json',
-};
+// The story file, the module paths and the contracts come from the chapter
+// config, not from this script.
+const { scenes } = await loadChapterModule('story');
+const { dressPanel } = await loadChapterModule('pageDressing');
+const FILES = Object.fromEntries(CHAPTER.scenes.map((scene) => [scene.id, scene.contract]));
 const CHECK = process.argv.includes('--check');
 
 // The layout library's overlay and shade become real layers here, once, so the

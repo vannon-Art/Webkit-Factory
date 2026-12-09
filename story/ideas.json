@@ -1,0 +1,62 @@
+{
+  "format": "agent-factory.story-ideas/1",
+  "note": "Geparkte Ideen mit Preisschild. Die Engine rechnet Voraussetzungen, Platzierung und Konflikte. Sie entscheidet nicht.",
+  "ideas": [
+    {
+      "id": "idea:lillith-kennt-den-auftrag",
+      "title": "Lillith hat den Auftrag vor der Sitzung gelesen",
+      "status": "parked",
+      "claim": "Sie kennt den Auftrag seit 00:14, lange bevor Vannon um 02:17 die Sitzung startet.",
+      "requires": ["fact:auftrag-existiert"],
+      "provides": ["knows:lillith:auftrag-inhalt"],
+      "breaks": [],
+      "closes": [],
+      "before": "B04",
+      "mode": "rewrite",
+      "value": 5,
+      "note": "Macht aus ihrem Gegenbeweis in B13 und B19 eine Erinnerung statt eines Tricks. Kostet keinen neuen Beat."
+    },
+    {
+      "id": "idea:vannon-liest-den-auftrag",
+      "title": "Vannon liest den Auftrag, bevor er die Sitzung startet",
+      "status": "parked",
+      "claim": "Ein stiller Beat vor B01: der Auftrag liegt schon da, Vannon überfliegt ihn und startet trotzdem die Sitzung.",
+      "requires": ["fact:auftrag-existiert", "fact:terminal-an"],
+      "provides": ["knows:vannon:auftrag-inhalt"],
+      "breaks": [],
+      "closes": [],
+      "before": "B01",
+      "mode": "insert",
+      "value": 5,
+      "note": "Der Widerspruch wird sichtbar: er liest den Auftrag und redet danach zehn Beats lang über das Casting."
+    },
+    {
+      "id": "idea:lillith-startet-die-sitzung",
+      "title": "Lillith hat die Sitzung gestartet",
+      "status": "parked",
+      "claim": "Das ungefragte Terminal in P00-01 ist ihre Vorbereitung, nicht ein Zufall.",
+      "requires": ["knows:lillith:auftrag-inhalt"],
+      "provides": ["fact:sitzung-von-lillith-gestartet"],
+      "breaks": [],
+      "closes": ["thread:wer-hat-die-sitzung-gestartet"],
+      "before": "B01",
+      "mode": "rewrite",
+      "value": 4,
+      "note": "Schließt den Faden aus P00-01 mit einer Zeile. Hängt an der Idee, dass Lillith den Auftrag kennt."
+    },
+    {
+      "id": "idea:auftrag-verbrennen",
+      "title": "Vannon verbrennt den Auftrag",
+      "status": "parked",
+      "claim": "Am Peak legt Vannon den Auftrag ins Feuer. Damit ist der Beweis weg, nicht die Frage.",
+      "requires": ["fact:auftrag-existiert"],
+      "provides": ["fact:auftrag-verbrannt"],
+      "breaks": ["fact:auftrag-existiert"],
+      "closes": [],
+      "before": "B19",
+      "mode": "insert",
+      "value": 2,
+      "note": "Ein echtes Ende für den Streit, aber es reißt B11 und B19 den Boden weg. Die Engine nennt den Preis, sie entscheidet nicht."
+    }
+  ]
+}

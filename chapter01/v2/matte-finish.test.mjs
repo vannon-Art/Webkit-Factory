@@ -1,11 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import path from 'node:path';
 import sharp from 'sharp';
+import { CHAPTER, abs } from '../../chapter.config.mjs';
 import { finishCutout, matteSha256 } from './matte-finish.mjs';
-
-const ROOT = path.resolve(import.meta.dirname, '../..');
 
 function syntheticCutout(width = 48, height = 48) {
   const data = Buffer.alloc(width * height * 4);
@@ -52,7 +50,7 @@ test('matte finish is deterministic for the same input', async () => {
 });
 
 test('real Lillith cutout has no bright fringe and keeps alpha', async () => {
-  const file = path.join(ROOT, 'assets/chapter01/v2/cast/cutouts/lillith-challenge.png');
+  const file = abs(`${CHAPTER.cast.cutouts}lillith-challenge.png`);
   const source = fs.readFileSync(file);
   const before = matteSha256(source);
   const result = await finishCutout(source);

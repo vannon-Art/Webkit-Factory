@@ -1,0 +1,239 @@
+# Story-Schicht
+
+Ein Beat ist eine Absicht, keine Seite. Diese Schicht steht über dem Storyboard: sie
+entscheidet, **warum** eine Seite existiert, nicht wie sie aussieht. Sie rendert nichts,
+sie ruft kein Modell, sie ist reine Regelarbeit. Derselbe Input und dasselbe Datum geben
+denselben Report; das Datum zählt nur für Ablaufdaten in `allow.json` und steht als `asOf`
+im Report.
+
+| Schicht | Inhalt | Status |
+|---|---|---|
+| **Story-Graph** | Beats, Fäden, Weltzustand, Ideen | **neu, hier** |
+| Compiler | Beat → Seiten-Rezept (Layout, Slots, Licht) | fehlt, Schritt 2 |
+| Render | Composer, Guard, Post-Finish | steht in `chapter01/v2` |
+
+Die Storyboard-Datei [`story-abnahme01.mjs`](../chapter01/v2/story-abnahme01.mjs) bleibt
+unangetastet. Sie beschreibt Bänder, Layer und Cutouts. Diese Schicht beschreibt die
+Kausalität davor.
+
+## Dateien
+
+| Datei | Inhalt |
+|---|---|
+| [`world.json`](world.json) | Zustand vor B01: Fakten, Wissen, Beziehungen, Orte, Cast |
+| [`threads.json`](threads.json) | Ledger der Fäden: Frage, Versprechen oder Waffe, Gewicht 1–5 |
+| [`beats.json`](beats.json) | Die Kausalkette in Lesereihenfolge, live `story-beats/2` |
+| [`ideas.json`](ideas.json) | Geparkte Ideen mit Voraussetzungen, Wirkung und Preis |
+| [`allow.json`](allow.json) | Akzeptierte **weiche** Schuld, mit Grund, Besitzer und Ablaufdatum |
+| [`registry.json`](registry.json) | Kanon-Bilder, Merkmale, Rename-Ledger und optionale Pronomen |
+| [`schema.mjs`](schema.mjs) | Der ausführbare Vertrag: Laden und Prüfen |
+| [`registry.mjs`](registry.mjs) | Registry-Prüfung, Merkmalsabgleich und Rename-Findings |
+| [`engine.mjs`](engine.mjs) | Der Evaluator: Findings, Rangliste, Ledger, Ideenrechnung |
+| [`cli.mjs`](cli.mjs) | `npm run story:status` |
+| [`INTERFACE.md`](INTERFACE.md) | Pfad, Version und Beat-Felder für die Comic-Seite |
+| [`fixtures/story-v2.json`](fixtures/story-v2.json) | Eingefrorene v2-Fixture mit allen Pflichtfeldern |
+
+Es gibt bewusst kein zweites JSON-Schema-Dokument. `schema.mjs` ist der Vertrag; eine
+Kopie in JSON würde driften und niemand würde sie prüfen.
+
+## Ein Beat
+
+```json
+{
+  "id": "B07",
+  "kind": "decision",
+  "pov": "vannon",
+  "status": "rendered",
+  "title": "Die Regel: Nichts gilt, bis es getestet ist.",
+  "pages": ["P00-07"],
+  "requires": ["fact:lillith-nennt-es-casting"],
+  "because": ["B06", "B04"],
+  "opens": [],
+  "closes": [],
+  "changes": { "fact:erste-regel": true, "trust.vannon.lillith": 1 },
+  "pace": "reaction"
+}
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `kind` | `setup`, `interaction`, `decision`, `reaction`, `reveal`, `rest`, `transition` |
+| `pace` | Das bestehende Vokabular: `establishing`, `interaction`, `reaction`, `action`, `peak`, `rest`, `transition` |
+| `requires` | Fakten oder Wissen, die **vor** dem Beat gelten müssen |
+| `because` | Frühere Beats, die den Beat verursachen. Ein Entscheidungs-Beat braucht hier ein Motiv |
+| `opens` / `closes` | Fäden, die dieser Beat öffnet oder schließt |
+| `changes` | Wirkung: `fact:…` (bool), `knows:<figur>:…` (bool), `trust.<a>.<b>` (Zahl), `place:<figur>` (Ort) |
+| `pages` | Welche Seiten den Beat tragen. Mehrere Beats dürfen auf einer Seite liegen |
+
+IDs sind ASCII-kebab (`fact:tuer-offen`). Umlaute gehören in den Text, nicht in eine ID.
+Der Report nennt unter `hottest` den Faden mit der höchsten Schuld — die maschinenlesbare
+Antwort auf „welcher Faden brennt?“.
+
+Ein Beat ist keine Seite: B11, B12 und B13 liegen alle auf `ABN-ACT-01`. Die Key-Art
+`ABN-ART-01` ist kein Beat und zählt nicht als Story-Seite (16 statt 17 Seiten).
+
+### v2-Nutzlast
+
+Die 19 Live-Beats sind auf `story-beats/2` migriert. `characters`, `continuity`,
+`emotion`, `g`, `dialogue`, `caption`, `sfx`, `wall`, `state` und `expression` sind
+immer vorhanden. Wo die Quelle nichts belegt, stehen `null` oder `[]`; sie werden
+nicht erfunden. `characters` enthält mindestens den POV. Die vollständige
+v2-Fixture steht in [`fixtures/story-v2.json`](fixtures/story-v2.json). Das alte
+`story-beats/1` bleibt als Kompatibilitätsformat im Loader und wird von den alten
+Tests weiter geprüft. Die Felder, Enums und die Registry stehen in
+[`INTERFACE.md`](INTERFACE.md).
+
+## Registry
+
+[`registry.json`](registry.json) führt pro Figur das Kanon-Bild, Suchmerkmale und
+alte Namen. Kanon ist das Referenzbild, nicht der Text im `referenceLock`.
+`formerNames` ohne Eintrag im Rename-Ledger sind ein hartes Finding. Eine unbekannte
+Cast-ID in `world.cast` ist ebenfalls hart und kein toter Verweis. Die vier IDs
+müssen mit `assets/chapter01/v2/cast/cast.json` übereinstimmen; ein Test liest die
+Datei nur. `state` (Outfit, Augen) und `expression` sind getrennte Achsen.
+
+## Der Weltzustand
+
+`world.json` ist der Zustand **vor** B01. Nur was die Seiten zeigen oder die Zeitrechnung
+belegt, steht dort. Angedeutetes Wissen ist kein hergestellter Fakt. Die Engine faltet die
+Beats der Reihe nach: erst `requires` prüfen, dann `changes` anwenden. Ein Beat kann seine
+eigene Voraussetzung deshalb nicht selbst erfüllen.
+
+## Die Regeln
+
+**Hart** heißt: die Kausalkette rechnet nicht. Hart blockiert immer und ist nicht
+akzeptierbar.
+
+| Regel | Prüfung |
+|---|---|
+| `requirement-unmet` | Ein `requires` gilt beim Beat nicht. Produziert es kein Beat, ist es eine Lücke. Kommt es später, ist es zu spät. Ein Finding pro fehlender Voraussetzung, mit allen Verbrauchern |
+| `decision-unmotivated` | Ein `decision`-Beat zitiert keinen Beat, der eine seiner Voraussetzungen herstellt |
+| `beat-orphan` | Ein Beat nach dem ersten hat weder `requires` noch `because` |
+| `close-without-open` | Ein Beat schließt einen Faden, der nicht offen ist |
+
+**Weich** heißt: Geschmack. Weich ist eine Warnung mit Zahl und darf im Experimentierlauf
+durch.
+
+| Regel | Prüfung |
+|---|---|
+| `thread-overdue` | Ein offener Faden ist älter als 5 Beats oder 10 Seiten, oder er hat die höchste Schuld im Ledger (Gewicht × Alter, Untergrenze 6) |
+| `pacing-debt` | Drei Beats gleicher Dichte hintereinander ohne `rest` oder `peak`. Dichte: low = establishing/transition/rest, mid = interaction/reaction, high = action/peak |
+| `effect-dangling` | Ein Fakt oder Wissen wird gesetzt, aber kein späterer Beat braucht oder ändert es |
+
+Jedes Finding trägt zusätzlich `urgency` 1–6 (weich 1–3, hart 4–5). Ein
+Strukturbruch ist ein Schemafehler und bricht die Validierung mit Exit 2; er wird
+kein Finding.
+
+Die Engine prüft die **deklarierte** Kette, nicht ob die Deklaration wahr ist. Ein `because`
+kann eine Seite als Ursache verkleiden; ein `requires` kann eine Behauptung sein. Der Report
+zeigt Widersprüche in der Deklaration, keine Wahrheit über die Figuren.
+
+Ein Motiv ist mechanisch definiert: mindestens ein `because`-Beat setzt einen Fakt oder ein
+Wissen, das die Entscheidung in `requires` nennt. `trust.` und `place.` werden im Weltzustand
+geführt, sind aber keine Voraussetzungen und zählen nicht als Motiv. Wer Beziehungen prüfen
+will, braucht eine neue Regel und einen neuen Test.
+
+Die Schwellen stehen in `RULE_DEFAULTS` in [`engine.mjs`](engine.mjs). Wer eine Regel
+ändert, ändert ihren Test in [`engine.test.mjs`](engine.test.mjs).
+
+## Zwei Strenge-Stufen
+
+- **Report** (`npm run story:status`): zeigt alles, Exit 0. Der Experimentmodus. Weiche
+  Findings dürfen hier stehen bleiben.
+- **Gate** (`npm run story:status -- --strict`): Exit 1, solange ein Finding offen ist.
+  Jedes akzeptierte Finding braucht einen Eintrag in `allow.json`.
+
+`allow.json` folgt dem Muster der Layout-Baseline: `reason`, `owner`, `expires`,
+`maxAccepted` als Decke. Harte Findings sind dort nicht akzeptierbar — eine fehlende
+Voraussetzung ist keine Geschmacksfrage. Ein abgelaufener oder verwaister Eintrag ist ein
+Fehler (Exit 2), kein stiller Pass. Die Decke ist eine Obergrenze; sie zu senken ist eine
+Entscheidung, kein Automatismus.
+
+## Ideen und Rückwärtsplanung
+
+Eine geparkte Idee blockiert nichts. Sie bekommt einen Platz mit Preisschild:
+
+```json
+{
+  "id": "idea:lillith-kennt-den-auftrag",
+  "status": "parked",
+  "requires": ["fact:auftrag-existiert"],
+  "provides": ["knows:lillith:auftrag-inhalt"],
+  "before": "B04",
+  "mode": "rewrite",
+  "value": 5
+}
+```
+
+- `mode: rewrite` kostet keinen neuen Beat, nur eine Änderung im Zielbeat (0 Beats, die Seite des Ziels).
+- `mode: insert` kostet einen neuen Beat und verschiebt alle folgenden: „19 Beats · 16 Seiten“.
+- `unblocks` zählt nur Verbraucher, die **nach** dem Platz der Idee liegen. Eine Idee nach
+einem Beat repariert diesen Beat nicht.
+- `requires` darf auf einer anderen geparkten Idee stehen. Dann sagt die Engine: „braucht
+  `idea:…` (parked)“ statt „kein Beat stellt es her“. Steht eine Idee auf sich selbst, ist
+  sie zirkulär, nicht leer.
+- `breaks` nennt Fakten, die die Idee zerstört. Die Engine nennt die Beats, die sie danach
+  brauchen, und die Ideen, die darauf stehen. Sie entscheidet nicht.
+
+## Das echte Kapitel
+
+Testdaten sind Intro P00 und Abnahme 01: **19 Beats, 16 Story-Seiten, 7 Fäden**
+(6 offen, 1 geschlossen), **4 geparkte Ideen**. Der Report vom aktuellen Stand:
+
+```
+STORY-STATUS · SESSION ZERO / ABNAHME 01
+19 Beats · 16 Seiten · 6 offene Fäden · 1 geschlossener Faden · 4 Ideen (4 geparkt)
+2 hart · 3 weich offen · 3 akzeptiert (Decke 3)
+```
+
+Die zwei harten Lücken sind echt und unangenehm:
+
+1. **Lillith weiß den Auftrag, bevor ein Beat ihn zeigt.** B11, B13 und B19 brauchen
+   `knows:lillith:auftrag-inhalt`. Kein Beat stellt das her.
+2. **Dasselbe für Vannon.** B11 braucht `knows:vannon:auftrag-inhalt`. Kein Beat stellt das her.
+
+Die Zeitrechnung macht es schärfer: Um 03:14 ist der Auftrag drei Stunden alt, also seit
+00:14 in der Welt — zwei Stunden **vor** der Sitzung um 02:17. Zehn Intro-Seiten lang
+existiert der Auftrag und niemand liest ihn. Die Abnahme streitet dann über seinen Inhalt.
+Das ist keine Kleinigkeit, das ist die fehlende erste Kausalkette des Kapitels.
+
+Dazu kommen drei weiche Findings: Lilliths Gegenbeweis-Frage aus B04 bleibt 15 Beats offen;
+B02–B04 sind drei Mid-Beats in Folge; die fallende Tasse aus B14 hat keine Folge. Drei
+Kapitel-öffnende Fäden sind mit Grund und Ablaufdatum akzeptiert (Sitzungsstart, Test-
+Definition, Casting-oder-Story), nicht versteckt.
+
+Die Ideen zeigen den Preis der Reparatur:
+
+| Idee | Status | Preis |
+|---|---|---|
+| `idea:lillith-kennt-den-auftrag` | bereit | rewrite vor B04 · 0 Beats · P00-04 · entlastet B11/B13/B19 |
+| `idea:vannon-liest-den-auftrag` | bereit | insert vor B01 · 19 Beats · 16 Seiten |
+| `idea:lillith-startet-die-sitzung` | blockiert | hängt an der Lillith-Idee; schließt den Sitzungs-Faden (Schuld 72) |
+| `idea:auftrag-verbrennen` | Konflikt | zerstört `fact:auftrag-existiert`, auf dem zwei andere Ideen stehen |
+
+Wenn dir das zu streng ist: ändere den Beat oder die Regel, nicht die Anzeige.
+
+## Benutzen
+
+```bash
+npm run story:status                 # Rangliste: was die Story jetzt braucht
+npm run story:status -- --json       # vollständiger v2-Report, festes asOf
+npm run story:status -- --strict     # Gate: Exit 1 bei offenem Finding
+npm run story:test                   # Schema, Engine, Registry, Determinismus
+```
+
+`beats.json` trägt `asOf: "2026-12-09"`. Der CLI-Report liest die Systemzeit nicht.
+Zwei Läufe mit verschiedener TZ und verschiedenem Datum sind byte-identisch; der
+Test `deterministic.test.mjs` beweist das.
+
+Einen Beat anlegen: neuen Eintrag in `beats.json` an die Leseposition setzen, `requires`
+und `because` auf existierende IDs zeigen lassen, `npm run story:status`. Die Engine sagt,
+ob die Kette rechnet. Seiten-IDs kommen aus dem vorhandenen Storyboard; diese Schicht
+erfindet keine Seiten.
+
+## Was hier nicht steht
+
+Der Parser und die Marker, die Sweet-Spot-Bänder, der Kapitelvertrag, der Compiler
+(Beat → Seiten-Rezept → die drei Contracts), die Rezeptbibliothek, das Recycle-Ledger
+mit Ähnlichkeit und Abklingzeit, der Agent-Loop. Diese Schicht liefert die Eingabe
+dafür: eine Rangliste, ein Ledger und eine stabile Beat-Nutzlast, keine Behauptung.

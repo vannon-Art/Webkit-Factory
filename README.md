@@ -40,6 +40,11 @@ Bänder als Daten, Texte als Daten, Figuren als benannte Plates. `npm run scenes
 schreibt daraus die drei Contracts. Wer die Story ändert, baut das Kapitel neu, ohne
 in JSON zu greifen.
 
+Die Schicht darüber liegt in [`story/`](story/README.md): Beats, offene Fäden, Weltzustand und
+geparkte Ideen als JSON. `npm run story:status` sagt, was die Story als Nächstes braucht —
+deterministisch, ohne Modell und ohne Renderer. Testdaten sind dieses Kapitel: Intro P00 und
+Abnahme 01.
+
 ## Neueste Ergebnisse
 
 <!-- LATEST-RESULTS:START -->
@@ -50,11 +55,12 @@ _Automatisch aus out/abnahme/report.json und out/abnahme/proof.json erzeugt. Ein
 | Ergebnis | Wert | Beleg |
 |---|---:|---|
 | **Abnahme-Seiten** | **7/7** | fertig, post-finished, hash-geprüft |
-| **Abnahme-Proof** | **44/44 PASS** | separat nach dem Build geprüft: Dateien + Geometrie |
+| **Abnahme-Proof** | **45/45 PASS** | separat nach dem Build geprüft: Dateien + Geometrie |
 | **Post-Finish** | **7/7 PASS** | eine globale Finish-Stage, Quellen unverändert |
 | **Matte-Finish** | **6 Cutouts** | 23.9% → 0.1% heller Saum |
 | **Nutzung** | **17 Platzierungen** | 6 Varianten · Caps im Budget |
 | **Quality-Gate** | **PASS** | 2 offene Ziele |
+| **Freigabe** | **vannon · 2026-12-09** | 7 Seiten im Review-Record |
 | **Layout-Guard** | **0 neu / 3 akzeptiert** | 3 Findings im Baseline |
 | **Cast-Matrix** | **4 × 3 = 12** | establishing / action / dialogue |
 | **Artwork** | **1600 × 2200** | 3 Upscale-Findings im Baseline |
@@ -87,7 +93,7 @@ Vier Dinge waren die häufigsten Fehler in V0 und sind jetzt Regeln:
    Silhouette.
 
 Die zwölf Regeln und ihre Tests: [`layout-guard.mjs`](chapter01/v2/layout-guard.mjs) ·
-[`layout-guard.test.mjs`](chapter01/v2/layout-guard.test.mjs) (18 Tests).
+[`layout-guard.test.mjs`](chapter01/v2/layout-guard.test.mjs) (19 Tests).
 
 ## Die Pipeline
 
@@ -104,7 +110,7 @@ Die zwölf Regeln und ihre Tests: [`layout-guard.mjs`](chapter01/v2/layout-guard
    Silhouette bleiben unverändert.
 6. **Post-Finish** — Grade, Unsharp, Vignette, ein globaler Grain-Pass. Quellen bleiben unverändert.
 7. **Quality-Gate** — Nutzungszähler, harte Caps, Finish-Schwellen je Szene und Seite.
-8. **Layout-Guard + Proof** — 44 Checks auf Dateien, Hashes, Dimensionen, Verträge,
+8. **Layout-Guard + Proof** — 45 Checks auf Dateien, Hashes, Dimensionen, Verträge,
    Nutzung, Finish, Matte-Metrik und Geometrie. Die Geometrie wird aus den Contracts
    neu berechnet, nicht aus dem Report übernommen.
 
@@ -208,7 +214,9 @@ npm run layouts:check     # Bogen = Katalog? (Drift blockiert)
 npm run layouts:test      # 19 Layouts gegen Raster, Rand, Spalt und Riss prüfen
 npm run dressing:test     # Riss seeded und im Band, Schatten begrenzt, Silhouette
 npm run abnahme           # sieben Seiten bauen: Contract -> Composer -> Post-Finish
-npm run abnahme:check     # Proof + Layout-Guard + Repo-Gewicht (44 Checks)
+npm run abnahme:check     # Proof + Golden-Snapshot + Repo-Gewicht + Docs (45 Checks)
+npm run golden:check      # Seiten-Hashes, Report und Proof gegen die Fixture
+npm run golden:freeze     # Fixture bewusst neu einfrieren (nur mit gewolltem Diff)
 
 npm run layout:check      # nur die Geometrie gegen Baseline
 npm run repo:size:check   # nur das Repo-Gewicht
@@ -217,6 +225,13 @@ npm run verify            # alle Gates in einem Lauf
 ```
 
 Es gibt keine GitHub-CI. `npm run verify` ist das lokale Gate.
+
+Der Build schreibt `report.json` und `proof.json` mit einem festen `generatedAt`
+(`chapter.config.mjs`; `SOURCE_DATE_EPOCH` kann es überschreiben). Die sieben Seiten-Hashes,
+der Report ohne `generatedAt` und der Proof liegen eingefroren in
+[`chapter01/golden/abnahme01.json`](chapter01/golden/abnahme01.json). `npm run golden:check`
+blockiert jede Abweichung; `npm run golden:freeze` setzt die Fixture bewusst neu.
+Kapitel-Datenpfade stehen in [`chapter.config.mjs`](chapter.config.mjs), nicht in den Skripten.
 
 Der Layout-Guard prüft Geometrie, nicht Geschmack: derselbe Shot zweimal, ein Cutout
 über 1,25× skaliert, Text auf einem Gesicht, Text außerhalb der Seite, ein Rhythm ohne
@@ -245,7 +260,7 @@ Produktionspfads und nicht Teil des öffentlichen Stands. Wer das Kapitel sehen 
 
 ## Stand
 
-**Fertig:** 7 Seiten mit 16 Panels, 44/44 Proof, 0 neue Layout-Findings, 3 begründete
+**Fertig:** 7 Seiten mit 16 Panels, 45/45 Proof, 0 neue Layout-Findings, 3 begründete
 Cover-Upscales im Baseline, 7/7 Post-Finish, sechs genutzte Cast-Varianten, ein
 Ausgabeordner, Story als einzige Quelle für die Contracts, 19 feste Seiten-Layouts
 mit Kontaktbogen und Tests. Riss und Silhouette sind keine Zeichnungen im Katalog

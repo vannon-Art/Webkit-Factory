@@ -3,11 +3,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { ROOT } from './hash.mjs';
+import { CHAPTER, ROOT, abs } from '../../chapter.config.mjs';
 
-export const CAST_PATH = path.join(ROOT, 'assets/chapter01/v2/cast/cast.json');
+export const CAST_PATH = abs(CHAPTER.cast.catalog);
 export const CAST_FORMAT = 'agent-factory.cast/1';
-export const CAST_FILE_PREFIX = 'assets/chapter01/v2/cast/cutouts/';
+export const CAST_FILE_PREFIX = CHAPTER.cast.cutouts;
 export const ANCHOR_NAMES = ['face', 'leftShoulder', 'rightShoulder'];
 
 export function loadCast(file = CAST_PATH) {
