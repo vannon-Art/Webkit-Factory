@@ -35,6 +35,18 @@ pixels. Twelve rule IDs:
 | `layout-format` | a foreign layout record |
 | `layout-missing` | a page without a layout record |
 
+Post-Finish, measured:
+
+| Page | Mean | Max delta | Changed |
+|---|---:|---:|---:|
+| ABN-ART-01 | 6.410 | 58 | 97.79% |
+| ABN-ACT-01 | 6.984 | 68 | 96.46% |
+| ABN-ACT-02 | 6.732 | 68 | 96.28% |
+| ABN-ACT-03 | 6.166 | 55 | 95.01% |
+| ABN-ACT-04 | 7.035 | 67 | 97.82% |
+| ABN-ACT-05 | 7.011 | 65 | 96.65% |
+| ABN-DLG-01 | 6.268 | 66 | 95.17% |
+
 Known cases live in [`chapter01/layout-baseline.json`](../chapter01/layout-baseline.json) with a
 written reason. New findings fail the proof. An entry that no longer matches a finding is
 stale and fails too, so a fixed defect cannot keep its permission. The ceiling

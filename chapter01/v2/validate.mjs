@@ -3,7 +3,7 @@ import path from 'node:path';
 
 export const ROOT = path.resolve(import.meta.dirname, '../..');
 export const KNOWN_LAYER_TYPES = new Set(['plate', 'image', 'cutout', 'silhouette', 'camera', 'terminal', 'diagram', 'prop', 'glow', 'linear', 'rain', 'scanlines', 'vignette', 'grain', 'effect', 'text', 'overlay']);
-export const KNOWN_EFFECTS = new Set(['speedlines', 'wind', 'bulb', 'rim']);
+export const KNOWN_EFFECTS = new Set(['speedlines', 'wind', 'bulb', 'rim', 'mechanical']);
 const REQUIRED_FIELDS = ['purpose', 'emotion', 'acting', 'camera', 'composition', 'continuity', 'assets', 'layers', 'transition'];
 
 function nonEmpty(v) {
@@ -21,6 +21,9 @@ function checkLayer(layer, errors, warnings) {
     if (!KNOWN_EFFECTS.has(layer.effect)) errors.push(`Layer ${layer.id}: unbekannter Effekt ${layer.effect}`);
     if (layer.effect === 'rim' && !layer.src && (!layer.character || !layer.variant)) {
       errors.push(`Layer ${layer.id}: Rim braucht src oder character/variant`);
+    }
+    if (layer.effect === 'mechanical' && (!Array.isArray(layer.points) || layer.points.length === 0)) {
+      errors.push(`Layer ${layer.id}: Mechanical braucht points`);
     }
     if (layer.src && !fs.existsSync(path.join(ROOT, layer.src))) errors.push(`Layer ${layer.id}: Effekt-Asset fehlt: ${layer.src}`);
   }

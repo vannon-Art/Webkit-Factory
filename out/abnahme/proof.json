@@ -1,6 +1,6 @@
 {
   "format": "agent-factory.abnahme-proof/1",
-  "generatedAt": "2026-12-09T01:15:45.750Z",
+  "generatedAt": "2026-12-09T01:17:33.679Z",
   "source": "out/abnahme/report.json + page files + contracts",
   "report": "out/abnahme/report.json",
   "status": "PASS",
@@ -244,14 +244,14 @@
       "file": "pages/01-action-01.jpg",
       "width": 1080,
       "height": 1600,
-      "hash": "f38f7d057382224a583d74aa228f83cd0fa4d1d9b3b089f7bc74553949833817"
+      "hash": "5bb7b1a69e0cf8c4ebb37fca42772c05c696a01997089c57fa3ff94814e13ca9"
     },
     {
       "id": "ABN-ACT-02",
       "file": "pages/01-action-02.jpg",
       "width": 1080,
       "height": 1600,
-      "hash": "ec2dfcd9625969deb2725b09a2ca09516d3cf45f4e48c8f64fc90b1c9b268462"
+      "hash": "cbcc2c664e01dc73aca6e44405d9a86416d85ced2d995f013437dfadc6caef5e"
     },
     {
       "id": "ABN-ACT-03",
@@ -265,21 +265,21 @@
       "file": "pages/01-action-04.jpg",
       "width": 1080,
       "height": 1600,
-      "hash": "5a4288610586e8d1efeed0445eb84ec621fc85d43d3666d1ed8791244967d06e"
+      "hash": "619321ac2afa655f0285dea1e79e4c0b73d6358efffa6624fd3c5407d8bd15ee"
     },
     {
       "id": "ABN-ACT-05",
       "file": "pages/01-action-05.jpg",
       "width": 1080,
       "height": 1600,
-      "hash": "148396c305b7236bfb217c3371d9e631edfd0a2b3cf81cd5892a412003a0992b"
+      "hash": "c4e366474f293d30a8e02003dba487b1b62f1d96a428a8f6c3fc508c29ea25f6"
     },
     {
       "id": "ABN-DLG-01",
       "file": "pages/06-dialogue.jpg",
       "width": 1080,
       "height": 1600,
-      "hash": "e261b88dd31440ea2285ac262b8bf1717175784a88d30bf0bbe7fc7205eeb6eb"
+      "hash": "7328417b8744eedf594e32158709e8a33774feb420540644c1ce11fc64415c98"
     }
   ]
 }
