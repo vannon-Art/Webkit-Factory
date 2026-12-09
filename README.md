@@ -122,9 +122,10 @@ Silhouette über dem Raum oder einen Riss quer durch das Papier. Der Composer li
 dieselben Felder: `break` (Achse, Position, Seed, 0,03 Gap) schneidet die Seite mit einem
 gezackten, seeded Riss, `overlay` + `shade` legen die Figur als Silhouette über den Raum.
 Gerissen wird in [`page-dressing.mjs`](chapter01/v2/page-dressing.mjs) — der Bogen und die
-Seiten rufen dieselbe Funktion, es gibt keine zweite Zeichenlogik. Der Bogen malt den
-Riss in Seitenauflösung und skaliert ihn in die Kachel; im Kachelmaßstab bleibt davon
-ein Papierrand von rund zwei Pixeln. `pageDressing()` ist
+Seiten rufen dieselbe Funktion, es gibt keine zweite Zeichenlogik. Der Bogen zeichnet
+den Riss in Seitenauflösung (1080 × 48) und tastet ihn ohne Glättung in die Kachel ab:
+derselbe Seed, dieselbe Zacke, rund zwei Pixel Papier pro Kante statt acht. Faserlagen
+und Papierkorn zeigt nur die Seite. `pageDressing()` ist
 die einzige Stelle, die aus `break` ein Band rechnet (normalisiert und in Pixeln); der
 Renderer malt es, `layoutPanel` schreibt es. Die Silhouette markiert der Bogen als
 Fläche, die Seite füllt sie mit einer echten Figur.

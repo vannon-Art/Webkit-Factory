@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { PAGE_LAYOUTS } from '../chapter01/v2/page-layouts.mjs';
-import { drawShade, drawTornDivider, tearBand } from '../chapter01/v2/page-dressing.mjs';
+import { drawShade, drawTornDivider, pageDressing } from '../chapter01/v2/page-dressing.mjs';
 
 const require = createRequire(import.meta.url);
 const { createCanvas, GlobalFonts } = require('@napi-rs/canvas');
@@ -129,15 +129,25 @@ PAGE_LAYOUTS.forEach((layout, index) => {
   }
 
   if (layout.break) {
-    const band = tearBand(layout.cells, layout.break);
-    if (band) {
-      // Render the tear at page resolution and scale it down. The tile shows
-      // the same paper edge as the finished page, not an icon of it.
-      const bw = Math.max(2, Math.round(band.w * PAGE_W));
-      const bh = Math.max(2, Math.round(band.h * PAGE_H));
+    // Same door as the page: the sheet asks `pageDressing` for the band.
+    const dressing = pageDressing({ cells: layout.cells, break: layout.break }, { width: PAGE_W, height: PAGE_H });
+    if (dressing?.rect) {
+      // Same function, same seed, drawn at page size and point-sampled into the
+      // tile: the paper-to-void ratio survives the shrink instead of blurring.
+      const bw = Math.max(6, Math.round(dressing.rect.w));
+      const bh = Math.max(6, Math.round(dressing.rect.h));
       const tmp = createCanvas(bw, bh);
-      drawTornDivider(tmp.getContext('2d'), { x: 0, y: 0, w: bw, h: bh, seed: layout.break.seed });
-      ctx.drawImage(tmp, px + band.x * pw, py + band.y * ph, band.w * pw, band.h * ph);
+      drawTornDivider(tmp.getContext('2d'), { x: 0, y: 0, w: bw, h: bh, seed: dressing.seed });
+      ctx.save();
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(
+        tmp,
+        px + (dressing.rect.x / PAGE_W) * pw,
+        py + (dressing.rect.y / PAGE_H) * ph,
+        (dressing.rect.w / PAGE_W) * pw,
+        (dressing.rect.h / PAGE_H) * ph,
+      );
+      ctx.restore();
     }
   }
 

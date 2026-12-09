@@ -23,8 +23,9 @@ export function tearPoints({ x, y, w, seed, steps = 48, jitter = 8, wander = 2.2
 }
 
 // The band between two panels that the tear separates. For a splash page there
-// is no gap, so the band sits on the named line.
-export function tearBand(cells, { axis = 'y', at = 0.5, gap = 0.03 } = {}) {
+// is no gap, so the band sits on the named line. Module-private on purpose:
+// `pageDressing` is the only door to a band.
+function tearBand(cells, { axis = 'y', at = 0.5, gap = 0.03 } = {}) {
   if (axis !== 'y') throw new Error(`page-dressing: Riss-Achse ${axis} wird nicht gezeichnet`);
   const pairs = [];
   for (let i = 0; i < (cells || []).length; i += 1) {

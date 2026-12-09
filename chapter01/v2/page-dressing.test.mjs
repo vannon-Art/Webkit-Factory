@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { dressPanel, drawShade, drawTornDivider, pageDressing, tearBand, tearPoints } from './page-dressing.mjs';
+import { dressPanel, drawShade, drawTornDivider, pageDressing, tearPoints } from './page-dressing.mjs';
 import { pageLayoutSpec } from './page-layouts.mjs';
 
 const near = (a, b, eps = 0.0001) => Math.abs(a - b) <= eps;
@@ -24,7 +24,7 @@ test('a tear spans its width and stays inside its band', () => {
 
 test('the torn layout leaves a 0.03 gap and the tear sits in it', () => {
   const spec = pageLayoutSpec('split-torn');
-  const band = tearBand(spec.cells, spec.break);
+  const band = pageDressing({ cells: spec.cells, break: spec.break }, { width: 1080, height: 1600 }).band;
   assert.ok(band, 'Band gefunden');
   assert.ok(near(band.h, 0.03, 0.001), `Bandhöhe ${band.h}`);
   assert.ok(near(band.y + band.h / 2, spec.break.at, 0.02), 'Band liegt am Riss');
@@ -36,7 +36,7 @@ test('the torn layout leaves a 0.03 gap and the tear sits in it', () => {
 
 test('a splash tear falls back to the named line', () => {
   const spec = pageLayoutSpec('splash-torn');
-  const band = tearBand(spec.cells, spec.break);
+  const band = pageDressing({ cells: spec.cells, break: spec.break }, { width: 1080, height: 1600 }).band;
   assert.ok(band, 'Band vorhanden');
   assert.equal(band.y + band.h / 2, spec.break.at);
   assert.ok(near(band.h, 0.03, 0.0001));
@@ -45,7 +45,7 @@ test('a splash tear falls back to the named line', () => {
 test('the band matches the declared gap on every torn layout', () => {
   for (const id of ['split-torn', 'splash-torn']) {
     const spec = pageLayoutSpec(id);
-    const band = tearBand(spec.cells, spec.break);
+    const band = pageDressing({ cells: spec.cells, break: spec.break }, { width: 1080, height: 1600 }).band;
     assert.ok(near(band.h, spec.break.gap, 1e-9), `${id}: Band ${band.h} statt ${spec.break.gap}`);
   }
 });
