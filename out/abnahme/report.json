@@ -1,6 +1,6 @@
 {
   "format": "agent-factory.abnahme/1",
-  "generatedAt": "2026-12-09T01:10:36.508Z",
+  "generatedAt": "2026-12-09T01:20:48.527Z",
   "source": "chapter01/v2/scene-abnahme-*.json",
   "status": "PASS",
   "scenes": [
@@ -445,12 +445,12 @@
       "scene": "action",
       "width": 1080,
       "height": 1100,
-      "hash": "7cb102ceed94e8addabcede9862977ab6f88d288bd495f78eaba979cd5550877",
-      "sourceHash": "27711a4cdb45b93ec034a70734d6c5a97f453eca1218d3c8a4ec6454925e7dec",
+      "hash": "42d023d08d7537dfbee44ff53ebef16b1ba7db1543cbdf88648dc39a3061e774",
+      "sourceHash": "aba99b0953322f2472c3e4fc48b2a6d508fb60b1b90d42b9adaa5d14d2b9c599",
       "meanAbsDiff": 7.011,
-      "maxDelta": 65,
-      "changedPixels": 1148160,
-      "changedRatio": 0.9665
+      "maxDelta": 66,
+      "changedPixels": 1148124,
+      "changedRatio": 0.9664
     },
     {
       "id": "ABN-DLG-01",
@@ -458,12 +458,12 @@
       "scene": "dialogue",
       "width": 1080,
       "height": 1600,
-      "hash": "e5176795b43347f7c030b8b2663c0811bd70b19b391e00b72413a5ffcd03cfc5",
-      "sourceHash": "e79e27a8cecb4aa22a39a00a866597ef59edc1565cf4d1e48dd9bcd390f18c50",
-      "meanAbsDiff": 6.268,
-      "maxDelta": 66,
-      "changedPixels": 1644584,
-      "changedRatio": 0.9517
+      "hash": "134a09754fdb25f7921de17f826a9b4d3cf3525439b7fecb5c14db499a5136a2",
+      "sourceHash": "3f98ce78369bcc145c9d0b4ba6312715d3ac751283393f6f469a0e9ad488c2e3",
+      "meanAbsDiff": 6.269,
+      "maxDelta": 68,
+      "changedPixels": 1644722,
+      "changedRatio": 0.9518
     }
   ],
   "post": {

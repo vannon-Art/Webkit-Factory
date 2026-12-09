@@ -108,7 +108,7 @@ Es gibt in diesem Repository keine GitHub-CI. `npm run abnahme:check` ist das lo
 
 Der Gate prüft harte Caps und Zielwerte. Für Action liegen Caps und Ziele jetzt auf demselben sauberen Stand: 0 offene Ziele. Eine neue Überschreitung failt den Proof. Details: [Quality Gates](docs/quality-gates.md).
 
-**Prozedurale Effekte:** `speedlines`, `wind` mit variabler Strichbreite, `bulb`, `rim`, `mechanical` für kurze Linsenreflexe aus Contract-Punkten und `silhouette` als gefüllte Alpha-Form. Jeder Effekt wird im Renderer aus dem Contract gebaut; Seed und Geometrie bleiben im Layer-Plan.
+**Prozedurale Effekte:** `speedlines`, `wind` mit variabler Strichbreite, `bulb`, `rim`, `mechanical` für kurze Linsenreflexe aus Contract-Punkten und `silhouette` als gefüllte Alpha-Form. Jeder Effekt wird im Renderer aus dem Contract gebaut; Geometrie und Seed, wo der Effekt Zufall nutzt, bleiben im Layer-Plan.
 
 ## Produktion und Archiv
 

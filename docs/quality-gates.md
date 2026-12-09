@@ -25,8 +25,8 @@ Current values:
 | ABN-ACT-02 | 6.732 | 68 | 96.28% |
 | ABN-ACT-03 | 6.166 | 55 | 95.01% |
 | ABN-ACT-04 | 7.035 | 67 | 97.82% |
-| ABN-ACT-05 | 7.011 | 65 | 96.65% |
-| ABN-DLG-01 | 6.268 | 66 | 95.17% |
+| ABN-ACT-05 | 7.011 | 66 | 96.64% |
+| ABN-DLG-01 | 6.269 | 68 | 95.18% |
 
 ### 2. Cast usage tracking and caps
 
