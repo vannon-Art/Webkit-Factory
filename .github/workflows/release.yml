@@ -48,6 +48,12 @@ jobs:
           npm run scenes:build
           npm run abnahme
           npm run layouts:sheet
+          # ZERO v0.01 is the primary story shipped in the same release;
+          # the Abnahme 01 build above stays the frozen golden cut.
+          node scripts/build-zero.mjs
+
+      - name: Check ZERO v0.01
+        run: node scripts/build-zero.mjs --check
 
       - name: Verify (tests, contracts, golden, layout, budget)
         run: npm run verify

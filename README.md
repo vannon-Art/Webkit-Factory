@@ -2,19 +2,23 @@
   <img src="https://github.com/vannon-Art/Webkit-Factory/releases/download/kapitel-01-teil-01/contact-sheet.jpg" alt="Abnahme 01 — sieben fertige Seiten: Key Art, fünf Action-Seiten und eine Dialogseite" width="100%">
 </p>
 
-<h1 align="center">DIE STADT SCHLÄFT NICHT</h1>
-<p align="center"><strong>Abnahme 01 · Production Cut</strong> · ein farbiges Manga-Kapitel und die Fabrik, die es baut</p>
-<p align="center">Vannon / <a href="https://github.com/vannon-Art">vannon-Art</a></p>
+<h1 align="center">ZERO — v0.01</h1>
+<p align="center"><strong>ZERO · v0.01</strong> · neue Story, harte Cuts, offenes Ende — und die Fabrik, die es baut</p>
+<p align="center">Vannon / <a href="https://github.com/vannon-Art">vannon-Art</a> · Webkit Factory (Manhwa-Kit zu <a href="https://github.com/vannon091118/agent-factory.git"><strong>Agent Factory</strong></a>)</p>
 
-> **Sieben Seiten. Sechzehn Panels. Ein Kapitel mit Story.**
+> **Agent Factory:** <https://github.com/vannon091118/agent-factory.git> — der Daemon/Swarm, zu dem dieses Repo das Manga-Kit ist. Klare Benennung: **Agent Factory** dort, **Webkit Factory / ZERO v0.01** hier.
+
+> **Vier Seiten. Ein Forum. Eine Kopie, die es nicht geben dürfte.**
 >
-> 03:14, ein Hinterhof nach dem Regen. Vannon und Lillith streiten über einen
-> Auftrag, den beide gelesen haben. Vier Sätze, die nicht zusammenpassen. Kein
-> Filler, keine Einzelpanel-Seite: jede Seite trägt eine eigene Aufgabe, jede
-> Figur steht, wo die Kamera sie braucht.
+> 03:00, Serverraum. Shinon steht schon im Forum. Vannon stolpert zufällig
+> herein — und der Thread zählt drei Teilnehmer, obwohl nur zwei da sind.
+> Vorstellung des Evil Twin: dieselbe Silhouette, gespiegelt, ohne Namen.
+> Harte Cuts statt Überblendungen, offenes Ende statt Urteil.
 >
-> Alles, was hier zu sehen ist, entsteht aus drei Contracts und einer Story-Datei.
-> Kein Bild wurde für diese Abnahme neu generiert.
+> ZERO ist der neue Standard (v0.01). Der eingefrorene Abnahme-01-Schnitt
+> bleibt als Golden-Fixture im selben Release erhalten, unverändert.
+> Kein Bild wurde neu generiert — nur die 12 offiziellen Cast-Cutouts,
+> mechanisch komponiert.
 
 <p align="center">
   <img src="https://github.com/vannon-Art/Webkit-Factory/releases/download/kapitel-01-teil-01/00-artwork-hd.jpg" alt="Key Art: Vannon und Lillith im Treppenhaus, 03:14" width="46%">
@@ -23,7 +27,25 @@
 
 ---
 
-## Das Kapitel
+## Das Kapitel — ZERO v0.01 (neu)
+
+ZERO liegt als Primärartefakt im Release „Kapitel 01 Teil 01“ (`zero.pdf`,
+`zero-contact-sheet.jpg`, `zero-report.json`, `zero-proof.json`); der
+Scroll-`index.html` des Releases zeigt weiterhin den Abnahme-01-Schnitt.
+Lokal: `node scripts/build-zero.mjs` → `out/zero/`.
+
+| Seite | Beat | Was sie leistet |
+|---|---|---|
+| ZERO-ART-01 | Vorstellung | Cover: Shinon und Vannon im Forum, leere Mitte für die Kopie. |
+| ZERO-FOR-01 | Zufällige Begegnung | Vannon öffnet das Forum, Shinon war nie weg. Thread zählt 3. |
+| ZERO-TWN-01 | Evil Twin | `splash-silhouette`: echte Shinon (`shinon-command`) links, die Kopie (`shinon-terminal-neutral`) als Schatten rechts. |
+| ZERO-END-01 | Offenes Ende | `split-torn`: Riss, gespiegelte Shinon als Frage. „Der Thread bleibt offen.“ |
+
+Story: [`chapter01/v2/story-zero.mjs`](chapter01/v2/story-zero.mjs) · Build:
+`scripts/build-zero.mjs` (`npm run zero` / `npm run zero:check`). Guard:
+0 Findings. 12 Platzierungen, 6 Varianten, 1 Spiegelung (die Kopie unter dem Riss).
+
+## Das Kapitel — Abnahme 01 (eingefroren, Golden)
 
 | Seite | Beat | Was sie leistet |
 |---|---|---|
@@ -35,10 +57,10 @@
 | [06](https://github.com/vannon-Art/Webkit-Factory/releases/download/kapitel-01-teil-01/01-action-05.jpg) | Nachhall | Werkstatt, eine Rechnung, Lillith als Schatten über dem Raum. |
 | [07](https://github.com/vannon-Art/Webkit-Factory/releases/download/kapitel-01-teil-01/06-dialogue.jpg) | Der Peak | Vier Zeilen, zwei Gesichter, kein Ausweg. |
 
-Die Story liegt in [`chapter01/v2/story-abnahme01.mjs`](chapter01/v2/story-abnahme01.mjs):
+Die Abnahme-Story liegt in [`chapter01/v2/story-abnahme01.mjs`](chapter01/v2/story-abnahme01.mjs):
 Bänder als Daten, Texte als Daten, Figuren als benannte Plates. `npm run scenes:build`
 schreibt daraus die drei Contracts. Wer die Story ändert, baut das Kapitel neu, ohne
-in JSON zu greifen.
+in JSON zu greifen. ZERO daneben: [`chapter01/v2/story-zero.mjs`](chapter01/v2/story-zero.mjs) → `npm run zero`.
 
 Die Schicht darüber liegt in [`story/`](story/README.md): Beats, offene Fäden, Weltzustand und
 geparkte Ideen als JSON. `npm run story:status` sagt, was die Story als Nächstes braucht —
@@ -225,7 +247,9 @@ npm run golden:freeze     # Fixture bewusst neu einfrieren (nur mit gewolltem Di
 npm run layout:check      # nur die Geometrie gegen Baseline
 npm run repo:size:check   # nur das Repo-Gewicht
 npm run readme:update     # Ergebnisblock in dieser README neu schreiben
-npm run preview           # lokale Vorschau (Prebuild) unter dist/release/
+npm run preview           # lokale Vorschau (Prebuild) unter dist/release/ (inkl. ZERO)
+npm run zero              # ZERO v0.01 bauen -> out/zero/
+npm run zero:check        # ZERO-Geometrie + Hashes neu ableiten (Proof)
 npm run verify            # alle Gates in einem Lauf
 ```
 
@@ -252,7 +276,7 @@ Auf GitHub liegen **das Kapitel und die Fabrik**, nicht die Altlasten:
 
 | Pfad | Inhalt |
 |---|---|
-| Releases („Kapitel X Teil Y“) | die sieben fertigen Seiten, PDF, Kontaktbogen, Report, Proof — gebaut von CI, nicht getrackt |
+| Releases („Kapitel X Teil Y“) | ZERO v0.01 als Primärartefakt (`zero.pdf` usw.) + die sieben Abnahme-Seiten, PDF, Kontaktbogen, Report, Proof — gebaut von CI, nicht getrackt |
 | `chapter01/v2/` | Story, Contracts, Composer, Cast, Guard, Tests |
 | `chapter01/post-production.mjs` | gemeinsame Finish-Stage |
 | `assets/chapter01/` | Hintergründe, Cast-Cutouts, Rohbilder, Fonts |
@@ -267,7 +291,14 @@ wer es nachbauen will, liest die Story-Datei.
 
 ## Stand
 
-**Fertig:** 7 Seiten mit 16 Panels, 45/45 Proof, 0 neue Layout-Findings, 3 begründete
+**ZERO v0.01 (neu, Standard):** 4 Seiten (`ZERO-ART-01` Cover, `ZERO-FOR-01`
+Forum-Begegnung, `ZERO-TWN-01` Evil Twin als `splash-silhouette`,
+`ZERO-END-01` offenes Ende per `split-torn`), Guard 0 Findings, 12
+Platzierungen / 6 Varianten / 1 Spiegelung, Matte 6 Cutouts clean.
+Story `chapter01/v2/story-zero.mjs`, Build `scripts/build-zero.mjs`
+(`npm run zero`), Proof `out/zero/proof.json`. Kein neues Artwork.
+
+**Fertig (Abnahme 01, eingefroren):** 7 Seiten mit 16 Panels, 45/45 Proof, 0 neue Layout-Findings, 3 begründete
 Cover-Upscales im Baseline, 7/7 Post-Finish, sechs genutzte Cast-Varianten, ein
 Ausgabeordner, Story als einzige Quelle für die Contracts, 19 feste Seiten-Layouts
 mit Kontaktbogen und Tests. Riss und Silhouette sind keine Zeichnungen im Katalog
@@ -275,3 +306,4 @@ mehr: zwei Kapitelseiten rendern sie aus `pageLayout()`-Daten.
 
 **Nächster Ausbau:** Seite 8 und 9 als echte Fortsetzung — dieselbe Story-Datei, dieselben
 Slots. Neue Assets nur, wenn eine Szene mit den zwölf Varianten nicht erzählbar ist.
+Für ZERO als Nächstes: die offene Session auflösen (wer kopiert hat) — oder bewusst offen lassen.

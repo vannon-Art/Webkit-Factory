@@ -48,6 +48,17 @@ const contactPath = requireFile(path.join(OUT, 'contact-sheet.jpg'), 'Kontaktbog
 const reviewPath = abs(CHAPTER.review);
 const layoutsJson = path.join(ROOT, 'out/layouts/layouts.json');
 const layoutsSheet = path.join(ROOT, 'out/layouts/19-layouts.jpg');
+// ZERO v0.01 is the primary story of this release (built by
+// scripts/build-zero.mjs in CI/local preview). The frozen Abnahme 01 pages
+// above stay in the same release as the golden acceptance cut — same slug,
+// no second tag. ZERO files are optional here so an Abnahme-only local
+// package still works; CI builds ZERO first, so they are present there.
+const zeroDir = path.join(ROOT, 'out/zero');
+const zeroReportPath = path.join(zeroDir, 'report.json');
+const zeroProofPath = path.join(zeroDir, 'proof.json');
+const zeroPdfPath = path.join(zeroDir, 'zero.pdf');
+const zeroContactPath = path.join(zeroDir, 'contact-sheet.jpg');
+const hasZero = fs.existsSync(zeroReportPath) && fs.existsSync(zeroPdfPath);
 
 const pageEntries = [];
 for (const [index, page] of report.pages.entries()) {
@@ -76,6 +87,8 @@ const manifest = {
   part: identity.part,
   chapterTitle: CHAPTER.title,
   source: CHAPTER.id,
+  version: hasZero ? '0.01' : null,
+  primaryStory: hasZero ? 'ZERO' : null,
   generatedAt: report.generatedAt ?? null,
   pages: pageEntries,
   files: [],
@@ -91,6 +104,15 @@ const extras = [
   ...(fs.existsSync(reviewPath) ? [{ from: reviewPath, to: 'review.json', role: 'human review record' }] : []),
   ...(fs.existsSync(layoutsJson) ? [{ from: layoutsJson, to: 'layouts.json', role: 'layout catalog' }] : []),
   ...(fs.existsSync(layoutsSheet) ? [{ from: layoutsSheet, to: '19-layouts.jpg', role: 'layout contact sheet' }] : []),
+  // ZERO v0.01 primary artifacts (present after `node scripts/build-zero.mjs`).
+  ...(hasZero
+    ? [
+        { from: zeroPdfPath, to: 'zero.pdf', role: 'ZERO v0.01 chapter pdf (primary)' },
+        ...(fs.existsSync(zeroContactPath) ? [{ from: zeroContactPath, to: 'zero-contact-sheet.jpg', role: 'ZERO v0.01 preview / contact sheet' }] : []),
+        { from: zeroReportPath, to: 'zero-report.json', role: 'ZERO v0.01 build report' },
+        ...(fs.existsSync(zeroProofPath) ? [{ from: zeroProofPath, to: 'zero-proof.json', role: 'ZERO v0.01 proof' }] : []),
+      ]
+    : []),
 ];
 for (const extra of extras) {
   manifest.files.push({
@@ -126,7 +148,7 @@ ${pageEntries.map((p) => `  <figure><img src="${p.file}" alt="${p.id}" loading="
 const readme = `# ${identity.title}
 
 ${CHAPTER.title} · ${pageEntries.length} Seiten · ${CHAPTER.location} · ${CHAPTER.time}
-
+${hasZero ? '\n**Primär: ZERO — v0.01** (`zero.pdf`, `zero-contact-sheet.jpg`, `zero-report.json`, `zero-proof.json`): die neue Story — Vorstellung, zufällige Begegnung Shinon × Vannon im Forum, mysteriöser Evil Twin, harte Cuts, offenes Ende. Die Seiten unten sind der eingefrorene Abnahme-01-Schnitt (Golden, unverändert).\n' : ''}
 Von oben nach unten lesen — die Seiten stehen im \`pages/\`-Ordner in Lesereihenfolge,
 \`index.html\` zeigt dieselbe Reihenfolge als Scroll-Ansicht, die PDF ist das ganze Teil in einem Dokument.
 
@@ -137,6 +159,7 @@ ${pageEntries.map((p) => `| ${String(p.order).padStart(2, '0')} | ${p.id} | ${p.
 - Beweis: \`proof.json\` (Abnahme-Checks) und \`report.json\` (Build-Report mit Hashes je Seite).
 - Quelle: \`manifest.json\` führt jede Datei mit SHA-256 und Lesereihenfolge.
 - Gebaut aus dem Repo-Commit, nicht von Hand zusammengestellt.
+- Agent Factory (Daemon/Swarm): https://github.com/vannon091118/agent-factory.git — dieses Repo ist das Manhwa-Kit dazu (Webkit Factory).
 `;
 
 if (DRY) {
