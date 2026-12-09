@@ -1146,7 +1146,11 @@ export async function composeLayerPlan(layers, { width = 1080, height } = {}) {
 export async function composePanel(panel, { width = 1080 } = {}) {
   const height = panel.height;
   if (!Number.isFinite(height)) throw new Error('composePanel benötigt height');
-  if (!panel.cells?.length) return composeLayerPlan(compilePanelLayers(panel), { width, height });
+  if (!panel.cells?.length) {
+    // A tear needs a page split; a single-layer page would drop it silently.
+    if (panel.break) throw new Error(`${panel.id}: break auf einer Seite ohne Zellen`);
+    return composeLayerPlan(compilePanelLayers(panel), { width, height });
+  }
   // A manga page is a stack of clipped panels, not one poster. Each cell is
   // rendered on its own canvas at cell size and then placed in the page.
   const canvas = createCanvas(width, height);
@@ -1294,6 +1298,7 @@ export async function layoutPanel(panel, { width = 1080 } = {}) {
   const height = panel.height;
   if (!Number.isFinite(height)) throw new Error('layoutPanel benötigt height');
   if (!panel.cells?.length) {
+    if (panel.break) throw new Error(`${panel.id}: break auf einer Seite ohne Zellen`);
     const single = await layoutSingle(panel, width);
     return { ...single, width, height };
   }

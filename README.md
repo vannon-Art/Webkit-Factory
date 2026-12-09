@@ -116,13 +116,15 @@ Die zwölf Regeln und ihre Tests: [`layout-guard.mjs`](chapter01/v2/layout-guard
 
 Jedes Layout ist Geometrie, kein Bild: Zellen als normalisierte Rechtecke, feste Ränder,
 feste Spalten. Die Story nennt die ID und darf nur die Gewichte verschieben, nie die
-Struktur. Zwei Action-Seiten bauen ihre Bänder schon aus `three-stack` — die Gewichte
-kommen aus dem Beat, die Seiten sind pixelgleich zu vorher. Volle Seiten beschreiben eine
+Struktur. Eine Action-Seite baut ihre Bänder schon aus `three-stack` — die Gewichte
+kommen aus dem Beat, die Seite ist pixelgleich zu vorher. Volle Seiten beschreiben eine
 Silhouette über dem Raum oder einen Riss quer durch das Papier. Der Composer liest
 dieselben Felder: `break` (Achse, Position, Seed, 0,03 Gap) schneidet die Seite mit einem
 gezackten, seeded Riss, `overlay` + `shade` legen die Figur als Silhouette über den Raum.
 Gerissen wird in [`page-dressing.mjs`](chapter01/v2/page-dressing.mjs) — der Bogen und die
-Seiten rufen dieselbe Funktion, es gibt keine zweite Zeichenlogik. `pageDressing()` ist
+Seiten rufen dieselbe Funktion, es gibt keine zweite Zeichenlogik. Der Bogen malt den
+Riss in Seitenauflösung und skaliert ihn in die Kachel; im Kachelmaßstab bleibt davon
+ein Papierrand von rund zwei Pixeln. `pageDressing()` ist
 die einzige Stelle, die aus `break` ein Band rechnet (normalisiert und in Pixeln); der
 Renderer malt es, `layoutPanel` schreibt es. Die Silhouette markiert der Bogen als
 Fläche, die Seite füllt sie mit einer echten Figur.

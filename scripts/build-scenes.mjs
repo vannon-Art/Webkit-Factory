@@ -30,6 +30,13 @@ for (const [key, rel] of Object.entries(FILES)) {
   if (!scene?.panels?.length) problems.push(`${rel}: keine Panels in der Story`);
   for (const panel of scene.panels || []) {
     if (!Number.isFinite(panel.height)) problems.push(`${panel.id}: height fehlt`);
+    // The compiler, not the page, must inject the dressing: a page that
+    // declares an overlay without a silhouette layer is a broken contract.
+    if (panel.overlay) {
+      const dressed = (panel.cells || []).some((cell) =>
+        (cell.layers || []).some((layer) => layer.type === 'silhouette'));
+      if (!dressed) problems.push(`${panel.id}: overlay ${panel.overlay} ohne silhouette-Layer`);
+    }
     for (const [index, cell] of (panel.cells || []).entries()) {
       const { x, y, w, h } = cell.rect || {};
       if (![x, y, w, h].every(Number.isFinite)) problems.push(`${panel.id} cell ${index + 1}: rect unvollständig`);

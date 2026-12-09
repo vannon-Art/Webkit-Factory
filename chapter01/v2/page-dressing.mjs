@@ -40,7 +40,8 @@ export function tearBand(cells, { axis = 'y', at = 0.5, gap = 0.03 } = {}) {
   if (pairs.length) {
     pairs.sort((p, q) => Math.abs(p.center - at) - Math.abs(q.center - at));
     const best = pairs[0];
-    if (best.h < 0.006) return null;
+    // No floor: a gap the cells hold is the gap the tear draws, however thin.
+    // `pageDressing` compares it with the declared gap and throws on a mismatch.
     return { x: 0, y: best.y, w: 1, h: best.h };
   }
   return { x: 0, y: Math.max(0, at - gap / 2), w: 1, h: gap };
@@ -54,7 +55,6 @@ export function pageDressing(page, { width, height }) {
   const brk = page && page.break;
   if (!brk) return null;
   const band = tearBand(page.cells, brk);
-  if (!band) return { axis: brk.axis || 'y', at: brk.at, seed: brk.seed, band: null, rect: null };
   if (Number.isFinite(brk.gap) && Math.abs(band.h - brk.gap) > 0.001) {
     throw new Error(
       `page-dressing: Zellen lassen ${band.h.toFixed(4)} Gap, deklariert sind ${brk.gap}`,
@@ -138,10 +138,13 @@ export function dressPanel(panel) {
     extra.push({ id: 'layout-shade', type: 'shade', alpha: panel.shade, color: '4,6,12', z: 6 });
   }
   if (panel.overlayVariant) {
+    // The layout owns the placement; a missing rect is a data error, not a
+    // second default that silently disagrees with the catalog.
+    if (!panel.overlayRect) throw new Error('page-dressing: overlayRect fehlt im Contract');
     extra.push({
       id: 'layout-silhouette', type: 'silhouette',
       src: `assets/chapter01/v2/cast/cutouts/${panel.overlayVariant}.png`,
-      rect: panel.overlayRect || { x: 0.4, y: 0.08, w: 0.5, h: 0.86 },
+      rect: panel.overlayRect,
       anchor: panel.overlayAnchor || 'top', z: 12,
       // near-solid: a shadow, not a veil. The room stays readable around it.
       color: '#05080f', opacity: 0.94, edgeBlend: false,

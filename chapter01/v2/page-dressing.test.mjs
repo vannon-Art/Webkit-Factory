@@ -67,7 +67,15 @@ test('dressPanel injects shade below and silhouette above a plate', () => {
 
 test('dressPanel refuses an unknown overlay and a multi-cell page', () => {
   assert.throws(() => dressPanel({ overlay: 'bloom' }), /unbekanntes Overlay/);
-  assert.throws(() => dressPanel({ overlay: 'silhouette', shade: 0.3, cells: [{}, {}] }), /einer vollen Seite/);
+  const rect = { x: 0.4, y: 0.1, w: 0.4, h: 0.8 };
+  assert.throws(
+    () => dressPanel({ overlay: 'silhouette', shade: 0.3, overlayVariant: 'x', overlayRect: rect, cells: [{}, {}] }),
+    /einer vollen Seite/,
+  );
+  assert.throws(
+    () => dressPanel({ overlay: 'silhouette', overlayVariant: 'x', cells: [{}] }),
+    /overlayRect fehlt/,
+  );
 });
 
 test('every stroke of the tear stays inside the band', () => {
@@ -112,6 +120,16 @@ test('a gap the cells do not hold is an error, not a silent move', () => {
     () => pageDressing({ cells, break: { axis: 'y', at: 0.406, gap: 0.03, seed: 1 } }, { width: 1080, height: 1600 }),
     /Gap/,
   );
+});
+
+test('a gap below the old floor is still a mismatch', () => {
+  const cells = [{ x: 0, y: 0, w: 1, h: 0.4 }, { x: 0, y: 0.404, w: 1, h: 0.596 }];
+  assert.throws(
+    () => pageDressing({ cells, break: { axis: 'y', at: 0.402, gap: 0.03, seed: 1 } }, { width: 1080, height: 1600 }),
+    /Gap/,
+  );
+  const thin = pageDressing({ cells, break: { axis: 'y', at: 0.402, gap: 0.004, seed: 1 } }, { width: 1080, height: 1600 });
+  assert.ok(near(thin.band.h, 0.004, 1e-9), 'ein passender dünner Gap wird gezeichnet');
 });
 
 test('a page without a break has no dressing', () => {
