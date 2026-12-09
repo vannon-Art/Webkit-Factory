@@ -37,6 +37,9 @@ const grain = (seed, strength = 0.12) => ({ id: 'grain', type: 'grain', strength
 const terminal = (rect, lines, title = 'SESSION 000 / ABNAHME') => ({
   id: 'terminal', type: 'terminal', rect, title, lines, color: '#38bdf8', z: -50,
 });
+const glints = (seed, points) => ({
+  id: 'terminal-glints', type: 'effect', effect: 'mechanical', seed, color: '#7dd3fc', blend: 'screen', points, z: 18,
+});
 
 const tiers = (heights, { margin = 0.028, gutter = 0.012 } = {}) => {
   const cells = [];
@@ -342,6 +345,10 @@ const A5_BASE = page('ABN-ACT-05', 1600, sceneMeta({
       { id: 'bg', type: 'image', src: BG('workshop-wide'), rect: { x: 0, y: 0, w: 1, h: 0.66 }, focus: [0.5, 0.5], zoom: 1, z: -100 },
       glow(0.7, 0.36, 0.46, '#38bdf8', 0.2),
       glow(0.42, 0.86, 0.5, '#0b1220', 0.5),
+      glints('A5-1', [
+        { x: 0.925, y: 0.24, length: 0.05, angle: 90, width: 2.2, alpha: 0.3 },
+        { x: 0.9, y: 0.5, length: 0.05, angle: 8, width: 2.2, alpha: 0.22 },
+      ]),
       plate('vannon-desk-guarded', { x: 0.02, y: 0.3, w: 0.34, h: 0.66 }, { id: 'vannon', anchor: 'bottom' }),
       rain('A5-1', 0.12),
       vig(0.36),

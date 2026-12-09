@@ -218,7 +218,7 @@ passenden Slot, eine Variante über 50 % einer Szene. Neue Fälle blockieren. Be
 Fälle stehen mit Grund, Besitzer und Ablaufdatum in
 [`chapter01/layout-baseline.json`](chapter01/layout-baseline.json); die Decke darf nur sinken.
 
-**Prozedurale Effekte:** `speedlines`, `wind` mit variabler Strichbreite, `bulb`, `rim`, `mechanical` für kurze Linsenreflexe aus Contract-Punkten und `silhouette` als gefüllte Alpha-Form. Jeder Effekt wird im Renderer aus dem Contract gebaut; Seed und Geometrie bleiben im Layer-Plan.
+**Prozedurale Effekte:** `speedlines`, `wind` mit variabler Strichbreite, `bulb`, `rim`, `mechanical` für kurze Linsenreflexe aus Contract-Punkten und `silhouette` als gefüllte Alpha-Form. Jeder Effekt wird im Renderer aus dem Contract gebaut; Geometrie und Seed, wo der Effekt Zufall nutzt, bleiben im Layer-Plan.
 
 ## Was auf GitHub liegt
 

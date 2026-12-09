@@ -1,6 +1,6 @@
 {
   "format": "agent-factory.abnahme/1",
-  "generatedAt": "2026-12-09T01:32:32.791Z",
+  "generatedAt": "2026-12-09T01:38:17.947Z",
   "source": "chapter01/v2/scene-abnahme-*.json",
   "status": "PASS",
   "scenes": [
@@ -528,12 +528,12 @@
       "rhythm": "action",
       "width": 1080,
       "height": 1600,
-      "hash": "5bb7b1a69e0cf8c4ebb37fca42772c05c696a01997089c57fa3ff94814e13ca9",
-      "sourceHash": "86c73e977bc730fae52d07a67dde19e71764041f35d16a4c5500ec5d321baec2",
-      "meanAbsDiff": 7.102,
-      "maxDelta": 67,
-      "changedPixels": 1659165,
-      "changedRatio": 0.9602,
+      "hash": "4227e3c0cb3865c469347b0e73d20f54326e123bfe946eec00f8ea027bd5e661",
+      "sourceHash": "2bacd0c10202934560861c43e3f530ced3731f1d1bb36a2f0d6c5e5306c4e028",
+      "meanAbsDiff": 7.101,
+      "maxDelta": 69,
+      "changedPixels": 1658072,
+      "changedRatio": 0.9595,
       "layoutKind": null,
       "layout": {
         "format": "agent-factory.layout/1",
@@ -802,12 +802,12 @@
       "rhythm": "action",
       "width": 1080,
       "height": 1600,
-      "hash": "abe00ed27db78fdc7a4c324c16ef1daee3fe2a664da7b550396084314d2aac1d",
-      "sourceHash": "1139cc2934c8f1edf19c1c35f0aadb4d0ac952459db122201394bf8e9ee4357e",
-      "meanAbsDiff": 7.204,
-      "maxDelta": 67,
-      "changedPixels": 1659407,
-      "changedRatio": 0.9603,
+      "hash": "c64df9d778a6bb9fc9b5e3b6a09eb021a8385f11c640ee0725148cc36bdd6abd",
+      "sourceHash": "5b476238e8044543176eac8739c9cd870d91690b7d7ddc2460c9af274a5773f0",
+      "meanAbsDiff": 7.205,
+      "maxDelta": 66,
+      "changedPixels": 1659192,
+      "changedRatio": 0.9602,
       "layoutKind": "strip",
       "layout": {
         "format": "agent-factory.layout/1",
@@ -1253,12 +1253,12 @@
       "rhythm": "action",
       "width": 1080,
       "height": 1600,
-      "hash": "619321ac2afa655f0285dea1e79e4c0b73d6358efffa6624fd3c5407d8bd15ee",
-      "sourceHash": "381633c95ed1dd94ba8b2917c807b51747fb7643737051b014753d70fd1c56f3",
-      "meanAbsDiff": 6.779,
-      "maxDelta": 66,
-      "changedPixels": 1646889,
-      "changedRatio": 0.9531,
+      "hash": "b7d7e3b8654675d4800e12675a1e6304f53ae4d53d26ecc02fff7406d868ece6",
+      "sourceHash": "1b653038c83ebc4985de58ded825ee9d5d1a9f9533927dac26277586f46dac6d",
+      "meanAbsDiff": 6.778,
+      "maxDelta": 65,
+      "changedPixels": 1646229,
+      "changedRatio": 0.9527,
       "layoutKind": null,
       "layout": {
         "format": "agent-factory.layout/1",
@@ -1543,12 +1543,12 @@
       "rhythm": "rest",
       "width": 1080,
       "height": 1600,
-      "hash": "6133eecfe6d0a8bd29ff18c5502f5a73b0f968f289b145f0dc860ce14e111c76",
-      "sourceHash": "b48283e9c2064da9f4004728063153b8e7e44622e4d18f76bef21ff8110b8c72",
-      "meanAbsDiff": 6.778,
-      "maxDelta": 64,
-      "changedPixels": 1705846,
-      "changedRatio": 0.9872,
+      "hash": "6c56eb4cb001d3cc46cf8e711e1ba5ee5f99648dd6cc3cb78c3f14426cd3865f",
+      "sourceHash": "54cb9bcf36dfd7acc4a809e2830a1deb1fd3da54a824e3cb45ffcea2fc32c38a",
+      "meanAbsDiff": 6.777,
+      "maxDelta": 63,
+      "changedPixels": 1706219,
+      "changedRatio": 0.9874,
       "layoutKind": "splash",
       "layout": {
         "format": "agent-factory.layout/1",
@@ -1585,7 +1585,7 @@
             "box": {
               "x": 42,
               "y": 1465,
-              "w": 510,
+              "w": 486,
               "h": 101
             },
             "clip": {
@@ -1599,9 +1599,9 @@
             "kind": "dialogue",
             "speaker": "lillith",
             "box": {
-              "x": 528,
+              "x": 552,
               "y": 1468,
-              "w": 510,
+              "w": 486,
               "h": 98
             },
             "clip": {
@@ -1723,12 +1723,12 @@
       "rhythm": "peak",
       "width": 1080,
       "height": 1600,
-      "hash": "7328417b8744eedf594e32158709e8a33774feb420540644c1ce11fc64415c98",
-      "sourceHash": "3c42e45e1db6a2abfb20e152a1ea537296f27083f4abab2a1a32ad417dc4bfca",
-      "meanAbsDiff": 7.215,
+      "hash": "6009a4eeecb1ca9b0f9349d8d5eb42f3121e0da2374d206bcba287bd0695ade6",
+      "sourceHash": "5f04e54c2d84122aa7609e45fcabcc11db8dc67862bdb829560194fdb1864386",
+      "meanAbsDiff": 7.217,
       "maxDelta": 69,
-      "changedPixels": 1665336,
-      "changedRatio": 0.9637,
+      "changedPixels": 1666757,
+      "changedRatio": 0.9646,
       "layoutKind": null,
       "layout": {
         "format": "agent-factory.layout/1",
@@ -1794,7 +1794,7 @@
             "box": {
               "x": 72,
               "y": 1420,
-              "w": 510,
+              "w": 456,
               "h": 101
             },
             "clip": {
@@ -1808,9 +1808,9 @@
             "kind": "dialogue",
             "speaker": "lillith",
             "box": {
-              "x": 498,
+              "x": 552,
               "y": 1423,
-              "w": 510,
+              "w": 456,
               "h": 98
             },
             "clip": {

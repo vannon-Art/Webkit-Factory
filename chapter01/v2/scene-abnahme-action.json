@@ -1383,6 +1383,33 @@
               "z": -60
             },
             {
+              "id": "terminal-glints",
+              "type": "effect",
+              "effect": "mechanical",
+              "seed": "A5-1",
+              "color": "#7dd3fc",
+              "blend": "screen",
+              "points": [
+                {
+                  "x": 0.925,
+                  "y": 0.24,
+                  "length": 0.05,
+                  "angle": 90,
+                  "width": 2.2,
+                  "alpha": 0.3
+                },
+                {
+                  "x": 0.9,
+                  "y": 0.5,
+                  "length": 0.05,
+                  "angle": 8,
+                  "width": 2.2,
+                  "alpha": 0.22
+                }
+              ],
+              "z": 18
+            },
+            {
               "id": "vannon",
               "type": "cutout",
               "src": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",

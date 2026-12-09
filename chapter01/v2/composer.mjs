@@ -769,7 +769,9 @@ function dialoguePlacements(ctx, lines, W, H) {
   }
   const left = lines.filter((l) => l.side === 'left');
   const right = lines.filter((l) => l.side !== 'left');
-  const maxW = lines.length > 2 ? 470 : 510;
+  const sides = Number(left.length > 0) + Number(right.length > 0);
+  const halfCell = Math.floor((W - 84 - 24) / Math.max(sides, 1));
+  const maxW = Math.min(lines.length > 2 ? 470 : 510, halfCell);
   const out = [];
   const place = (arr, side) => {
     let y = H - 54;
@@ -916,7 +918,29 @@ function fillIsDark(fill) {
   return (r * 0.299 + g * 0.587 + b * 0.114) < 96;
 }
 
-function bubbleShade(ctx, x, y, w, h, fill) {
+function bubblePath(ctx, x, y, w, h) {
+  const r = 13;
+  const tailLeft = x + 36;
+  const tailRight = x + 56;
+  const tipX = x + 20;
+  const tipY = y + h + 20;
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.arcTo(x + w, y, x + w, y + r, r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+  ctx.lineTo(tailRight, y + h);
+  ctx.lineTo(tipX, tipY);
+  ctx.lineTo(tailLeft, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.arcTo(x, y + h, x, y + h - r, r);
+  ctx.lineTo(x, y + r);
+  ctx.arcTo(x, y, x + r, y, r);
+  ctx.closePath();
+}
+
+function bubbleShade(ctx, x, y, w, h, fill, tailDrop = 24) {
   const dark = fillIsDark(fill);
   const gradient = ctx.createLinearGradient(0, y, 0, y + h);
   if (dark) {
@@ -931,7 +955,7 @@ function bubbleShade(ctx, x, y, w, h, fill) {
     gradient.addColorStop(1, 'rgba(12,7,18,0.10)');
   }
   ctx.fillStyle = gradient;
-  ctx.fillRect(x, y, w, h);
+  ctx.fillRect(x, y, w, h + tailDrop);
 }
 
 function drawBubble(ctx, x, y, line, m) {
@@ -946,39 +970,16 @@ function drawBubble(ctx, x, y, line, m) {
   ctx.fillStyle = fill;
   ctx.strokeStyle = style.border;
   ctx.lineWidth = line.speaker === 'shinon' ? 2 : 3;
-  rr(ctx, x, y, m.w, m.h, 13);
+  ctx.lineJoin = 'round';
+  bubblePath(ctx, x, y, m.w, m.h);
   ctx.fill();
   ctx.shadowColor = 'transparent';
   ctx.save();
-  rr(ctx, x, y, m.w, m.h, 13);
+  bubblePath(ctx, x, y, m.w, m.h);
   ctx.clip();
   bubbleShade(ctx, x, y, m.w, m.h, fill);
   ctx.restore();
-  rr(ctx, x, y, m.w, m.h, 13);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(x + 34, y + m.h - 1);
-  ctx.lineTo(x + 20, y + m.h + 20);
-  ctx.lineTo(x + 54, y + m.h - 1);
-  ctx.closePath();
-  ctx.fillStyle = fill;
-  ctx.fill();
-  ctx.save();
-  ctx.beginPath();
-  ctx.moveTo(x + 34, y + m.h - 1);
-  ctx.lineTo(x + 20, y + m.h + 20);
-  ctx.lineTo(x + 54, y + m.h - 1);
-  ctx.closePath();
-  ctx.clip();
-  ctx.fillStyle = 'rgba(12,7,18,0.08)';
-  ctx.fillRect(x, y + m.h - 1, m.w, 22);
-  ctx.restore();
-  ctx.beginPath();
-  ctx.moveTo(x + 34, y + m.h - 1);
-  ctx.lineTo(x + 20, y + m.h + 20);
-  ctx.lineTo(x + 54, y + m.h - 1);
-  ctx.closePath();
-  ctx.strokeStyle = style.border;
+  bubblePath(ctx, x, y, m.w, m.h);
   ctx.stroke();
   ctx.textAlign = 'left';
   ctx.font = '11px BarlowSemi';
