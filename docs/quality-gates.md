@@ -60,7 +60,7 @@ stale and fails too, so a fixed defect cannot keep its permission. The ceiling
 These need a composition or cast pass, not a numeric gate:
 
 - `lillith-close-amused` identity drift against `lillith-challenge`; the `lillith-lean-smirk` hand artefact remains visible.
-- Missing contact shadows and light direction.
+- Terminal and other non-text layers are not in the layout record: `text-over-face` only judges text-layer boxes, so a terminal window can cover a face unjudged (see `docs/schichtkuchen-pruefung.md`).
 - Native HD: the key art is still upscaled.
 - Vannon's expression mismatch.
 - PDF labels below print-safe size.
@@ -68,7 +68,9 @@ These need a composition or cast pass, not a numeric gate:
 
 Three items that used to sit in this list are now detected and baselined by the layout
 guard (section 4): repeated poses and the mirrored action 4, the upscaled key art, and
-the missing text box edges.
+the missing text box edges. Contact shadows are drawn (floor shadow in
+`drawCutoutLayer`); a light direction per figure is not modelled. Fog does not exist
+as a layer.
 
 ## Why this is a ratchet
 

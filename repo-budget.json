@@ -1,9 +1,9 @@
 {
   "format": "agent-factory.repo-budget/1",
-  "note": "Hard caps for git-tracked bytes. production = code, docs, assets; output = out/; archive = the old state. The archive and the duplicate surplus are frozen at the current value: they may shrink, never grow. Do not raise a cap to make a build pass. See docs/repo-audit.md.",
-  "measuredAt": "2026-12-08",
+  "note": "Hard caps for git-tracked bytes. production = code, docs, assets; output = out/; archive = the old state. The archive and the duplicate surplus are frozen at the current value: they may shrink, never grow. Production cap was raised 2026-12-09 by explicit user order (templates must ship tracked on GitHub, retrievable from any device): measured 13.28 MiB existing production + 24.61 MiB assets/templates (192 slots + ambiente/effects + shared 30-cast reference pack) + scripts/docs = 37.92 MiB projected, cap set to 40 MiB with headroom. Do not raise further without re-measuring. See docs/repo-audit.md and assets/templates/SORTIERUNG.md.",
+  "measuredAt": "2026-12-09",
   "production": {
-    "maxBytes": 16777216
+    "maxBytes": 41943040
   },
   "output": {
     "maxBytes": 10485760
