@@ -28,3 +28,11 @@ out/chapter01-v2/*/recompose/
 
 # Legacy stays local, never on GitHub.
 archive/
+
+# Example chapter: only the newest version (v2) ships as code + analysis.
+# Older versions and all rendered/raw images stay local and are regenerable
+# with scripts/build-beispiel.mjs. The out/ budget (10 MiB) cannot hold the
+# page images without raising the cap, which the budget forbids.
+out/beispiel02/v1/
+out/beispiel02/*/raw/
+out/beispiel02/*/pages/
