@@ -28,7 +28,7 @@ os.environ.setdefault("U2NET_HOME", str(HERE / ".models"))
 from colors import compare_regions, fingerprint  # noqa: E402
 from edges import fringe_metrics  # noqa: E402
 from imgutil import load_rgba, save_json  # noqa: E402
-from sheets import SheetError, slice_sheet  # noqa: E402
+from sheets import SheetError, slice_grid, slice_sheet  # noqa: E402
 
 
 def resolve(value: str) -> Path:
@@ -66,6 +66,27 @@ def cmd_slice(args) -> dict:
         lines.append(f"  {strip['index']:02d}  {strip['width']}×{strip['height']}  {strip['file'] or '(dry run)'}")
     if manifest["mode"] == "auto" and manifest["confidence"] < 0.5:
         lines.append("  Hinweis: schwache Erkennung. regions-Datei prüfen.")
+    emit(manifest, args.json, "\n".join(lines))
+    return manifest
+
+
+def cmd_grid(args) -> dict:
+    manifest = slice_grid(
+        resolve(args.sheet),
+        args.out,
+        cols=args.cols,
+        rows=args.rows,
+        bleed=args.bleed,
+        regions=resolve(args.regions) if args.regions else None,
+        min_cell=args.min_cell,
+        dry_run=args.dry_run,
+    )
+    lines = [
+        f"{len(manifest['cells'])} Zellen ({manifest['cols']}x{manifest['rows']}) · {manifest['mode']} · "
+        f"xCuts {manifest['xCuts']} yCuts {manifest['yCuts']} · confidence {manifest['confidence']:.2f}",
+    ]
+    for cell in manifest["cells"][:16]:
+        lines.append(f"  r{cell['row']}c{cell['col']}  {cell['width']}x{cell['height']}  {cell['file'] or '(dry run)'}")
     emit(manifest, args.json, "\n".join(lines))
     return manifest
 
@@ -211,6 +232,17 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--min-strip", type=int, default=64)
     p.add_argument("--dry-run", action="store_true")
     p.set_defaults(func=cmd_slice)
+
+    p = common(sub.add_parser("grid", help="2D-Sheet (z. B. 4x4) in Zellen schneiden"))
+    p.add_argument("sheet")
+    p.add_argument("--out", default=str(HERE / "out" / "grid"))
+    p.add_argument("--cols", type=int, default=None)
+    p.add_argument("--rows", type=int, default=None)
+    p.add_argument("--bleed", type=int, default=2)
+    p.add_argument("--regions")
+    p.add_argument("--min-cell", type=int, default=64)
+    p.add_argument("--dry-run", action="store_true")
+    p.set_defaults(func=cmd_grid)
 
     p = common(sub.add_parser("matte", help="freistellen und Rand korrigieren"))
     p.add_argument("image")

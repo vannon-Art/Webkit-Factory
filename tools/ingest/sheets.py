@@ -143,6 +143,19 @@ def read_regions(path: str | Path) -> dict:
     return data
 
 
+def read_grid_regions(path: str | Path) -> dict:
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    if data.get("format") != "agent-factory.ingest-grid-regions/1":
+        raise SheetError(f"{path}: format erwartet agent-factory.ingest-grid-regions/1")
+    for key in ("xCuts", "yCuts"):
+        cuts = data.get(key)
+        if not isinstance(cuts, list) or not all(isinstance(c, int) and not isinstance(c, bool) for c in cuts):
+            raise SheetError(f"{path}: {key} muss eine Liste ganzer Zahlen sein")
+        if sorted(cuts) != cuts or len(set(cuts)) != len(cuts):
+            raise SheetError(f"{path}: {key} müssen aufsteigend und eindeutig sein")
+    return data
+
+
 def resolve_layout(kind: str | None, expected: int | None, regions: dict | None) -> tuple[str, int]:
     regions_kind = regions.get("kind") if regions else None
     if kind and regions_kind and kind != regions_kind:
@@ -173,6 +186,99 @@ def boxes(length: int, cuts: list[int], bleed: int) -> list[tuple[int, int]]:
             raise SheetError(f"Streifen {index + 1} ist nach bleed leer ({start}..{end})")
         spans.append((start, end))
     return spans
+
+
+def slice_grid(
+    path: str | Path,
+    out_dir: str | Path,
+    cols: int | None = None,
+    rows: int | None = None,
+    bleed: int = 2,
+    regions: str | Path | None = None,
+    min_cell: int = 64,
+    dry_run: bool = False,
+) -> dict:
+    """Cut a 2D contact sheet (e.g. 4x4) into named cells.
+
+    Auto mode detects the separator lines on both axes with the same
+    scoring as the strip slicer and refuses to guess when too few lines
+    are found (regions file instead). Equal-grid mode (--cols/--rows with
+    explicit counts and no regions) cuts at exact fractions only when the
+    caller asserts the sheet is a true equal grid via ``equal=True``.
+    """
+    source = Path(path)
+    image = load_rgb(source)
+    data = read_grid_regions(regions) if regions else None
+    if min_cell < 8:
+        raise SheetError("min_cell muss mindestens 8 px sein")
+
+    if data:
+        x_cuts = [int(c) for c in data["xCuts"]]
+        y_cuts = [int(c) for c in data["yCuts"]]
+        bleed = int(data.get("bleed", bleed))
+        cols = len(x_cuts) + 1
+        rows = len(y_cuts) + 1
+        mode = "regions"
+        scored_x = [Candidate(position=c, score=1.0, width=1) for c in x_cuts]
+        scored_y = [Candidate(position=c, score=1.0, width=1) for c in y_cuts]
+        confidence = 1.0
+    else:
+        if not cols or not rows:
+            raise SheetError("slice_grid braucht cols+rows (auto) oder eine grid-regions-Datei")
+        if cols < 2 or rows < 2:
+            raise SheetError("cols/rows müssen mindestens 2 sein")
+        scored_x = detect_candidates(image, axis="x")
+        scored_y = detect_candidates(image, axis="y")
+        chosen_x = _select_cuts(scored_x, image.width, cols, min_cell)
+        chosen_y = _select_cuts(scored_y, image.height, rows, min_cell)
+        x_cuts = [c.position for c in chosen_x]
+        y_cuts = [c.position for c in chosen_y]
+        mode = "auto"
+        confidence = round(min(_confidence(image, chosen_x, "x"), _confidence(image, chosen_y, "y")), 4)
+
+    x_spans = boxes(image.width, x_cuts, bleed)
+    y_spans = boxes(image.height, y_cuts, bleed)
+    out_root = Path(out_dir)
+    if not dry_run:
+        out_root.mkdir(parents=True, exist_ok=True)
+    cells = []
+    for r, (top, bottom) in enumerate(y_spans):
+        for c, (left, right) in enumerate(x_spans):
+            box = (left, top, right, bottom)
+            cell_img = image.crop(box)
+            name = f"{source.stem}-r{r + 1}c{c + 1}.png"
+            target = out_root / name
+            if not dry_run:
+                cell_img.save(target)
+            cells.append(
+                {
+                    "index": r * cols + c + 1,
+                    "row": r + 1,
+                    "col": c + 1,
+                    "file": None if dry_run else str(target),
+                    "box": list(box),
+                    "width": cell_img.width,
+                    "height": cell_img.height,
+                }
+            )
+    manifest = {
+        "format": "agent-factory.ingest-grid/1",
+        "source": str(source),
+        "cols": cols,
+        "rows": rows,
+        "mode": mode,
+        "xCuts": x_cuts,
+        "yCuts": y_cuts,
+        "bleed": bleed,
+        "confidence": confidence,
+        "candidatesX": [c.__dict__ for c in scored_x],
+        "candidatesY": [c.__dict__ for c in scored_y],
+        "cells": cells,
+        "dryRun": dry_run,
+    }
+    if not dry_run:
+        save_json(out_root / f"{source.stem}.grid.json", manifest)
+    return manifest
 
 
 def slice_sheet(
