@@ -10,6 +10,8 @@ import { ROOT } from '../chapter01/v2/hash.mjs';
 import { validateCastMatrix } from '../chapter01/v2/cast-matrix.mjs';
 import { loadCast } from '../chapter01/v2/cast.mjs';
 import { validateQuality } from '../chapter01/v2/quality-gate.mjs';
+import { guardLayout } from '../chapter01/v2/layout-guard.mjs';
+import { layoutPanel } from '../chapter01/v2/composer.mjs';
 
 const OUT = path.join(ROOT, 'out/abnahme');
 const REPORT = path.join(OUT, 'report.json');
@@ -55,7 +57,8 @@ for (const page of report.pages || []) {
     continue;
   }
   const meta = await sharp(file).metadata();
-  assert(`page-${page.id}-dimensions`, meta.width === page.width && meta.height === page.height, `${meta.width}x${meta.height} != ${page.width}x${page.height}`);
+  const sized = meta.width === page.width && meta.height === page.height;
+  assert(`page-${page.id}-dimensions`, sized, sized ? `${meta.width}x${meta.height}` : `${meta.width}x${meta.height} != ${page.width}x${page.height}`);
   assert(`page-${page.id}-hash`, sha(file) === page.hash, 'sha256');
 }
 
@@ -73,7 +76,8 @@ assert('cast-count', matrix.metrics.characters === 4 && matrix.metrics.variants 
 const action = read(path.join(ROOT, 'chapter01/v2/scene-abnahme-action.json'));
 assert('action-contract', action.panels?.length === 5, `${action.panels?.length || 0}/5`);
 const dialogue = read(path.join(ROOT, 'chapter01/v2/scene-abnahme-dialogue.json'));
-assert('dialogue-contract', dialogue.panels?.reduce((n, panel) => n + (panel.dialogue?.length || 0), 0) === 4, 'four dialogue lines');
+const lines = (panel) => (panel.dialogue?.length || 0) + (panel.cells || []).reduce((n, cell) => n + (cell.dialogue?.length || 0), 0);
+assert('dialogue-contract', dialogue.panels?.reduce((n, panel) => n + lines(panel), 0) === 4, 'four dialogue lines');
 const artwork = read(path.join(ROOT, 'chapter01/v2/scene-abnahme-artwork.json'));
 assert('artwork-contract', artwork.width === 1600 && artwork.panels?.[0]?.height === 2200, '1600x2200');
 
@@ -83,6 +87,48 @@ for (const [name, check] of Object.entries(quality.checks)) {
   assert(`quality-${name}`, check.ok, check.detail);
 }
 
+// Re-derive the geometry from the contracts. The proof must not trust the
+// build's own claim: a hand-edited report.json would otherwise pass.
+const SCENE_FILES = {
+  artwork: 'chapter01/v2/scene-abnahme-artwork.json',
+  action: 'chapter01/v2/scene-abnahme-action.json',
+  dialogue: 'chapter01/v2/scene-abnahme-dialogue.json',
+};
+const derived = new Map();
+for (const file of Object.values(SCENE_FILES)) {
+  const contract = read(path.join(ROOT, file));
+  for (const panel of contract.panels || []) {
+    derived.set(panel.id, await layoutPanel(panel, { width: contract.width || 1080 }));
+  }
+}
+const drifted = (report.pages || []).filter(
+  (page) => JSON.stringify(page.layout || null) !== JSON.stringify(derived.get(page.id) || null),
+);
+const interior = (report.pages || []).filter((page) => page.scene !== 'artwork');
+const multiPanel = interior.filter((page) => (page.layout?.cells || []).length >= 2).length;
+assert('cells-per-page', interior.length === 6 && multiPanel === interior.length, `${multiPanel}/${interior.length} Innenseiten mit 2+ Panels`);
+
+assert('layout-record-fresh',
+  drifted.length === 0 && derived.size === (report.pages || []).length,
+  drifted.length ? `Record weicht ab: ${drifted.map((page) => page.id).join(', ')}` : `${derived.size} Panels aus den Contracts neu berechnet`,
+);
+
+const baselineFile = path.join(ROOT, 'chapter01/layout-baseline.json');
+const guard = guardLayout({
+  pages: (report.pages || []).map((page) => ({ ...page, layout: derived.get(page.id) || null })),
+  baseline: fs.existsSync(baselineFile) ? read(baselineFile) : null,
+});
+assert(
+  'layout-no-new-findings',
+  guard.fresh.length === 0,
+  guard.fresh.length ? guard.fresh.map((finding) => finding.id).join(' | ') : `${guard.findings.length} Findings, alle im Baseline`,
+);
+assert(
+  'layout-baseline-sound',
+  guard.errors.length === 0 && guard.stale.length === 0,
+  [...guard.errors, ...guard.stale.map((id) => `stale ${id}`)].join(' | ') || 'Baseline aktuell',
+);
+
 const proof = {
   format: 'agent-factory.abnahme-proof/1',
   generatedAt: new Date().toISOString(),
@@ -91,6 +137,14 @@ const proof = {
   status: errors.length ? 'FAIL' : 'PASS',
   checks,
   quality: { ok: quality.ok, metrics: quality.metrics, warnings: quality.warnings },
+  layout: {
+    ok: guard.ok,
+    summary: guard.summary,
+    fresh: guard.fresh.map((finding) => finding.id),
+    accepted: guard.accepted,
+    stale: guard.stale,
+    errors: guard.errors,
+  },
   errors,
   pages: (report.pages || []).map(({ id, file, width, height, hash }) => ({ id, file, width, height, hash })),
 };

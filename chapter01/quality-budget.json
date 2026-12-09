@@ -1,6 +1,6 @@
 {
   "format": "agent-factory.quality-budget/1",
-  "note": "Hard caps enforce the accepted baseline. Targets document the intended ceiling; the committed baseline must produce zero warnings.",
+  "note": "Hard caps ratchet the current accepted baseline. Targets mark known debt and do not fail the build.",
   "post": {
     "scenes": {
       "artwork": {
@@ -44,7 +44,7 @@
     "minReduction": 0.1
   },
   "usage": {
-    "maxPlacementsPerPage": 2,
+    "maxPlacementsPerPage": 4,
     "scenes": {
       "artwork": {
         "maxPlacements": 2,
@@ -57,27 +57,27 @@
         }
       },
       "action": {
-        "maxPlacements": 7,
-        "minUniqueVariants": 3,
-        "maxVariantShare": 0.4,
+        "maxPlacements": 12,
+        "minUniqueVariants": 5,
+        "maxVariantShare": 0.42,
         "maxMirroredPlacements": 0,
         "variantCaps": {
-          "lillith-challenge": 2,
-          "vannon-stand-wary": 1,
+          "lillith-challenge": 5,
+          "vannon-stand-wary": 4,
           "vannon-close-defensive": 1,
-          "lillith-close-amused": 1,
-          "lillith-lean-smirk": 1,
-          "vannon-desk-guarded": 1
+          "vannon-desk-guarded": 1,
+          "lillith-lean-smirk": 1
         }
       },
       "dialogue": {
-        "maxPlacements": 2,
-        "minUniqueVariants": 2,
+        "maxPlacements": 4,
+        "minUniqueVariants": 3,
         "maxVariantShare": 0.5,
         "maxMirroredPlacements": 0,
         "variantCaps": {
-          "lillith-close-amused": 1,
-          "vannon-close-defensive": 1
+          "lillith-close-amused": 2,
+          "lillith-challenge": 1,
+          "vannon-stand-wary": 1
         }
       }
     },

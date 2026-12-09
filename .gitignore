@@ -25,3 +25,6 @@ build/
 
 # Re-compose pages are regenerated evidence; keep the reports, not duplicate JPEGs.
 out/chapter01-v2/*/recompose/
+
+# Legacy stays local, never on GitHub.
+archive/

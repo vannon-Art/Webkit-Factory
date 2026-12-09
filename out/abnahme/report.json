@@ -1,6 +1,6 @@
 {
   "format": "agent-factory.abnahme/1",
-  "generatedAt": "2026-12-09T01:20:48.527Z",
+  "generatedAt": "2026-12-09T01:29:43.186Z",
   "source": "chapter01/v2/scene-abnahme-*.json",
   "status": "PASS",
   "scenes": [
@@ -10,15 +10,17 @@
       "title": "Die Stadt schläft nicht",
       "width": 1600,
       "panels": 1,
-      "dialogueLines": 0
+      "dialogueLines": 0,
+      "cells": 0
     },
     {
       "id": "action",
       "contract": "chapter01/v2/scene-abnahme-action.json",
-      "title": "Fünf Panel, ein Bruch",
+      "title": "Der Auftrag, der Riss, die Tür",
       "width": 1080,
       "panels": 5,
-      "dialogueLines": 2
+      "dialogueLines": 8,
+      "cells": 13
     },
     {
       "id": "dialogue",
@@ -26,7 +28,8 @@
       "title": "Das ist nicht dasselbe",
       "width": 1080,
       "panels": 1,
-      "dialogueLines": 4
+      "dialogueLines": 4,
+      "cells": 3
     }
   ],
   "cast": {
@@ -46,24 +49,23 @@
   },
   "usage": {
     "format": "agent-factory.usage/1",
-    "totalPlacements": 11,
+    "totalPlacements": 18,
     "uniqueVariants": 6,
     "mirroredPlacements": 0,
     "byScene": {
       "action": {
-        "placements": 7,
-        "uniqueVariants": 6,
+        "placements": 12,
+        "uniqueVariants": 5,
         "mirroredPlacements": 0,
         "topVariant": "lillith-challenge",
-        "topUses": 2,
-        "topShare": 0.2857,
+        "topUses": 5,
+        "topShare": 0.4167,
         "variants": {
-          "lillith-challenge": 2,
-          "lillith-close-amused": 1,
+          "lillith-challenge": 5,
+          "vannon-stand-wary": 4,
           "lillith-lean-smirk": 1,
           "vannon-close-defensive": 1,
-          "vannon-desk-guarded": 1,
-          "vannon-stand-wary": 1
+          "vannon-desk-guarded": 1
         },
         "pages": [
           "ABN-ACT-01",
@@ -89,15 +91,16 @@
         ]
       },
       "dialogue": {
-        "placements": 2,
-        "uniqueVariants": 2,
+        "placements": 4,
+        "uniqueVariants": 3,
         "mirroredPlacements": 0,
         "topVariant": "lillith-close-amused",
-        "topUses": 1,
+        "topUses": 2,
         "topShare": 0.5,
         "variants": {
-          "lillith-close-amused": 1,
-          "vannon-close-defensive": 1
+          "lillith-close-amused": 2,
+          "lillith-challenge": 1,
+          "vannon-stand-wary": 1
         },
         "pages": [
           "ABN-DLG-01"
@@ -107,16 +110,20 @@
     "byVariant": {
       "lillith-challenge": {
         "character": "lillith",
-        "uses": 3,
+        "uses": 7,
         "mirrored": 0,
         "scenes": {
-          "action": 2,
-          "artwork": 1
+          "action": 5,
+          "artwork": 1,
+          "dialogue": 1
         },
         "pages": [
           "ABN-ACT-01",
           "ABN-ACT-02",
-          "ABN-ART-01"
+          "ABN-ACT-04",
+          "ABN-ACT-05",
+          "ABN-ART-01",
+          "ABN-DLG-01"
         ]
       },
       "lillith-close-amused": {
@@ -124,11 +131,9 @@
         "uses": 2,
         "mirrored": 0,
         "scenes": {
-          "action": 1,
-          "dialogue": 1
+          "dialogue": 2
         },
         "pages": [
-          "ABN-ACT-04",
           "ABN-DLG-01"
         ]
       },
@@ -145,15 +150,13 @@
       },
       "vannon-close-defensive": {
         "character": "vannon",
-        "uses": 2,
+        "uses": 1,
         "mirrored": 0,
         "scenes": {
-          "action": 1,
-          "dialogue": 1
+          "action": 1
         },
         "pages": [
-          "ABN-ACT-03",
-          "ABN-DLG-01"
+          "ABN-ACT-03"
         ]
       },
       "vannon-desk-guarded": {
@@ -169,34 +172,39 @@
       },
       "vannon-stand-wary": {
         "character": "vannon",
-        "uses": 2,
+        "uses": 6,
         "mirrored": 0,
         "scenes": {
-          "action": 1,
-          "artwork": 1
+          "action": 4,
+          "artwork": 1,
+          "dialogue": 1
         },
         "pages": [
           "ABN-ACT-01",
-          "ABN-ART-01"
+          "ABN-ACT-02",
+          "ABN-ACT-04",
+          "ABN-ART-01",
+          "ABN-DLG-01"
         ]
       }
     },
     "pages": {
       "ABN-ACT-01": {
         "scene": "action",
+        "placements": 3,
+        "mirrored": 0,
+        "variants": {
+          "lillith-challenge": 1,
+          "vannon-stand-wary": 2
+        }
+      },
+      "ABN-ACT-02": {
+        "scene": "action",
         "placements": 2,
         "mirrored": 0,
         "variants": {
           "lillith-challenge": 1,
           "vannon-stand-wary": 1
-        }
-      },
-      "ABN-ACT-02": {
-        "scene": "action",
-        "placements": 1,
-        "mirrored": 0,
-        "variants": {
-          "lillith-challenge": 1
         }
       },
       "ABN-ACT-03": {
@@ -209,17 +217,19 @@
       },
       "ABN-ACT-04": {
         "scene": "action",
-        "placements": 1,
+        "placements": 3,
         "mirrored": 0,
         "variants": {
-          "lillith-close-amused": 1
+          "lillith-challenge": 2,
+          "vannon-stand-wary": 1
         }
       },
       "ABN-ACT-05": {
         "scene": "action",
-        "placements": 2,
+        "placements": 3,
         "mirrored": 0,
         "variants": {
+          "lillith-challenge": 1,
           "lillith-lean-smirk": 1,
           "vannon-desk-guarded": 1
         }
@@ -235,11 +245,12 @@
       },
       "ABN-DLG-01": {
         "scene": "dialogue",
-        "placements": 2,
+        "placements": 4,
         "mirrored": 0,
         "variants": {
-          "lillith-close-amused": 1,
-          "vannon-close-defensive": 1
+          "lillith-challenge": 1,
+          "lillith-close-amused": 2,
+          "vannon-stand-wary": 1
         }
       }
     }
@@ -378,92 +389,1671 @@
       "id": "ABN-ART-01",
       "file": "pages/00-artwork-hd.jpg",
       "scene": "artwork",
+      "rhythm": "peak",
       "width": 1600,
       "height": 2200,
-      "hash": "07d759d9302a018b028dbefcfc1853f31e2d7928eae591da667a215f283d4023",
-      "sourceHash": "bb331833a4cf32db21be9fa3ef5d9c41a7028b15da6862d1bb8acfa22816ad9f",
-      "meanAbsDiff": 6.41,
-      "maxDelta": 58,
-      "changedPixels": 3442119,
-      "changedRatio": 0.9779
+      "hash": "352879c9817aa1a66c8c645c43f59aaa36a28118b43da37037dd5a58b85554b8",
+      "sourceHash": "f172756152dbf4f54d81bb41bcfc366e85962740912578ad7df6203384627212",
+      "meanAbsDiff": 6.412,
+      "maxDelta": 61,
+      "changedPixels": 3444881,
+      "changedRatio": 0.9787,
+      "layout": {
+        "format": "agent-factory.layout/1",
+        "width": 1600,
+        "height": 2200,
+        "text": [
+          {
+            "kind": "cover-kicker",
+            "box": {
+              "x": 88,
+              "y": 103,
+              "w": 403,
+              "h": 30
+            }
+          },
+          {
+            "kind": "cover-title",
+            "box": {
+              "x": 88,
+              "y": 148,
+              "w": 1110,
+              "h": 139
+            }
+          },
+          {
+            "kind": "cover-subtitle",
+            "box": {
+              "x": 88,
+              "y": 1954,
+              "w": 625,
+              "h": 44
+            }
+          },
+          {
+            "kind": "cover-credits",
+            "box": {
+              "x": 88,
+              "y": 2082,
+              "w": 365,
+              "h": 23
+            }
+          }
+        ],
+        "actors": [
+          {
+            "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+            "file": "vannon-stand-wary.png",
+            "character": "vannon",
+            "variant": "vannon-stand-wary",
+            "slot": "action",
+            "rect": {
+              "x": 0.03,
+              "y": 0.4,
+              "w": 0.32,
+              "h": 0.47
+            },
+            "mirror": false,
+            "box": {
+              "x": 48,
+              "y": 401,
+              "w": 512,
+              "h": 1513
+            },
+            "source": {
+              "w": 400,
+              "h": 1182
+            },
+            "scale": 1.28,
+            "face": {
+              "x": 304,
+              "y": 598,
+              "r": 106
+            }
+          },
+          {
+            "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+            "file": "lillith-challenge.png",
+            "character": "lillith",
+            "variant": "lillith-challenge",
+            "slot": "action",
+            "rect": {
+              "x": 0.3,
+              "y": 0.17,
+              "w": 0.64,
+              "h": 0.75
+            },
+            "mirror": false,
+            "box": {
+              "x": 480,
+              "y": 307,
+              "w": 1024,
+              "h": 1717
+            },
+            "source": {
+              "w": 681,
+              "h": 1142
+            },
+            "scale": 1.5037,
+            "face": {
+              "x": 992,
+              "y": 582,
+              "r": 120
+            }
+          }
+        ],
+        "plates": [
+          {
+            "src": "assets/chapter01/stairwell.jpg",
+            "file": "stairwell.jpg",
+            "kind": "image",
+            "source": {
+              "w": 880,
+              "h": 1184
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": 1600,
+              "h": 2200
+            },
+            "scale": 1.9324
+          }
+        ]
+      }
     },
     {
       "id": "ABN-ACT-01",
       "file": "pages/01-action-01.jpg",
       "scene": "action",
+      "rhythm": "action",
       "width": 1080,
-      "height": 1000,
-      "hash": "ec0241905ea2b00af58a73439885830679566b148b0bde38334b057c3ddb0b8d",
-      "sourceHash": "73dee6d5d57a440cb19a2d6a2d7156644601a455133075bc48aaf8d8905797a8",
-      "meanAbsDiff": 6.984,
-      "maxDelta": 68,
-      "changedPixels": 1041781,
-      "changedRatio": 0.9646
+      "height": 1600,
+      "hash": "4227e3c0cb3865c469347b0e73d20f54326e123bfe946eec00f8ea027bd5e661",
+      "sourceHash": "2bacd0c10202934560861c43e3f530ced3731f1d1bb36a2f0d6c5e5306c4e028",
+      "meanAbsDiff": 7.101,
+      "maxDelta": 69,
+      "changedPixels": 1658072,
+      "changedRatio": 0.9595,
+      "layout": {
+        "format": "agent-factory.layout/1",
+        "width": 1080,
+        "height": 1600,
+        "cells": [
+          {
+            "x": 30,
+            "y": 45,
+            "w": 1020,
+            "h": 480
+          },
+          {
+            "x": 30,
+            "y": 544,
+            "w": 1020,
+            "h": 480
+          },
+          {
+            "x": 30,
+            "y": 1043,
+            "w": 1020,
+            "h": 512
+          }
+        ],
+        "text": [
+          {
+            "kind": "caption",
+            "box": {
+              "x": 72,
+              "y": 406,
+              "w": 760,
+              "h": 71
+            },
+            "clip": {
+              "x": 30,
+              "y": 45,
+              "w": 1020,
+              "h": 480
+            }
+          },
+          {
+            "kind": "dialogue",
+            "speaker": "vannon",
+            "box": {
+              "x": 72,
+              "y": 889,
+              "w": 510,
+              "h": 101
+            },
+            "clip": {
+              "x": 30,
+              "y": 544,
+              "w": 1020,
+              "h": 480
+            }
+          },
+          {
+            "kind": "dialogue",
+            "speaker": "lillith",
+            "box": {
+              "x": 498,
+              "y": 1423,
+              "w": 510,
+              "h": 98
+            },
+            "clip": {
+              "x": 30,
+              "y": 1043,
+              "w": 1020,
+              "h": 512
+            }
+          }
+        ],
+        "actors": [
+          {
+            "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+            "file": "vannon-stand-wary.png",
+            "character": "vannon",
+            "variant": "vannon-stand-wary",
+            "slot": "action",
+            "rect": {
+              "x": 0.04,
+              "y": 0.28,
+              "w": 0.14,
+              "h": 0.62
+            },
+            "mirror": false,
+            "box": {
+              "x": 71,
+              "y": 55,
+              "w": 143,
+              "h": 422
+            },
+            "source": {
+              "w": 400,
+              "h": 1182
+            },
+            "scale": 0.357,
+            "face": {
+              "x": 142,
+              "y": 110,
+              "r": 30
+            },
+            "clip": {
+              "x": 30,
+              "y": 45,
+              "w": 1020,
+              "h": 480
+            }
+          },
+          {
+            "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+            "file": "vannon-stand-wary.png",
+            "character": "vannon",
+            "variant": "vannon-stand-wary",
+            "slot": "action",
+            "rect": {
+              "x": 0.24,
+              "y": 0,
+              "w": 0.42,
+              "h": 1
+            },
+            "mirror": false,
+            "box": {
+              "x": 275,
+              "y": 544,
+              "w": 428,
+              "h": 1266
+            },
+            "source": {
+              "w": 400,
+              "h": 1182
+            },
+            "scale": 1.071,
+            "face": {
+              "x": 489,
+              "y": 709,
+              "r": 89
+            },
+            "clip": {
+              "x": 30,
+              "y": 544,
+              "w": 1020,
+              "h": 480
+            }
+          },
+          {
+            "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+            "file": "lillith-challenge.png",
+            "character": "lillith",
+            "variant": "lillith-challenge",
+            "slot": "action",
+            "rect": {
+              "x": 0.22,
+              "y": 0,
+              "w": 0.46,
+              "h": 1
+            },
+            "mirror": false,
+            "box": {
+              "x": 254,
+              "y": 1043,
+              "w": 469,
+              "h": 787
+            },
+            "source": {
+              "w": 681,
+              "h": 1142
+            },
+            "scale": 0.689,
+            "face": {
+              "x": 489,
+              "y": 1169,
+              "r": 55
+            },
+            "clip": {
+              "x": 30,
+              "y": 1043,
+              "w": 1020,
+              "h": 512
+            }
+          }
+        ],
+        "plates": [
+          {
+            "src": "assets/chapter01/backstreet.jpg",
+            "file": "backstreet.jpg",
+            "kind": "image",
+            "source": {
+              "w": 880,
+              "h": 1184
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": 1020,
+              "h": 480
+            },
+            "scale": 1.1823,
+            "x": 30,
+            "y": 45,
+            "clip": {
+              "x": 30,
+              "y": 45,
+              "w": 1020,
+              "h": 480
+            }
+          },
+          {
+            "src": "assets/chapter01/backstreet.jpg",
+            "file": "backstreet.jpg",
+            "kind": "image",
+            "source": {
+              "w": 880,
+              "h": 1184
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": 1020,
+              "h": 480
+            },
+            "scale": 1.3909,
+            "x": 30,
+            "y": 544,
+            "clip": {
+              "x": 30,
+              "y": 544,
+              "w": 1020,
+              "h": 480
+            }
+          },
+          {
+            "src": "assets/chapter01/backstreet.jpg",
+            "file": "backstreet.jpg",
+            "kind": "image",
+            "source": {
+              "w": 880,
+              "h": 1184
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": 1020,
+              "h": 512
+            },
+            "scale": 1.3214,
+            "x": 30,
+            "y": 1043,
+            "clip": {
+              "x": 30,
+              "y": 1043,
+              "w": 1020,
+              "h": 512
+            }
+          }
+        ]
+      }
     },
     {
       "id": "ABN-ACT-02",
       "file": "pages/01-action-02.jpg",
       "scene": "action",
+      "rhythm": "action",
       "width": 1080,
-      "height": 800,
-      "hash": "e06b0f6a9a997a55a1bd0ccfdba54245e1f894e751b60447c10a8e6c464be6a5",
-      "sourceHash": "ebe613c9e02d9b5a7a9987173bfd4ca14bec94182afd5ec503df8c8c1c923e29",
-      "meanAbsDiff": 6.732,
-      "maxDelta": 68,
-      "changedPixels": 831843,
-      "changedRatio": 0.9628
+      "height": 1600,
+      "hash": "68bfbdc6f22f22f3cd52dd66f462638b0bf7b00db12c5a9de34ce5c40c05c70a",
+      "sourceHash": "219f8b2263100806b9a01f6c91a0a626a2228376ea99fe33241cd963cb0db0ce",
+      "meanAbsDiff": 6.858,
+      "maxDelta": 66,
+      "changedPixels": 1669140,
+      "changedRatio": 0.9659,
+      "layout": {
+        "format": "agent-factory.layout/1",
+        "width": 1080,
+        "height": 1600,
+        "cells": [
+          {
+            "x": 30,
+            "y": 45,
+            "w": 1020,
+            "h": 544
+          },
+          {
+            "x": 30,
+            "y": 608,
+            "w": 1020,
+            "h": 464
+          },
+          {
+            "x": 30,
+            "y": 1091,
+            "w": 1020,
+            "h": 464
+          }
+        ],
+        "text": [
+          {
+            "kind": "dialogue",
+            "speaker": "lillith",
+            "box": {
+              "x": 498,
+              "y": 457,
+              "w": 510,
+              "h": 98
+            },
+            "clip": {
+              "x": 30,
+              "y": 45,
+              "w": 1020,
+              "h": 544
+            }
+          },
+          {
+            "kind": "dialogue",
+            "speaker": "vannon",
+            "box": {
+              "x": 72,
+              "y": 937,
+              "w": 510,
+              "h": 101
+            },
+            "clip": {
+              "x": 30,
+              "y": 608,
+              "w": 1020,
+              "h": 464
+            }
+          },
+          {
+            "kind": "caption",
+            "box": {
+              "x": 72,
+              "y": 1183,
+              "w": 760,
+              "h": 71
+            },
+            "clip": {
+              "x": 30,
+              "y": 1091,
+              "w": 1020,
+              "h": 464
+            }
+          },
+          {
+            "kind": "sfx",
+            "approximate": true,
+            "box": {
+              "x": 486,
+              "y": 1395,
+              "w": 107,
+              "h": 70
+            },
+            "clip": {
+              "x": 30,
+              "y": 1091,
+              "w": 1020,
+              "h": 464
+            }
+          }
+        ],
+        "actors": [
+          {
+            "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+            "file": "lillith-challenge.png",
+            "character": "lillith",
+            "variant": "lillith-challenge",
+            "slot": "action",
+            "rect": {
+              "x": 0.2,
+              "y": 0,
+              "w": 0.46,
+              "h": 1
+            },
+            "mirror": false,
+            "box": {
+              "x": 234,
+              "y": 45,
+              "w": 469,
+              "h": 787
+            },
+            "source": {
+              "w": 681,
+              "h": 1142
+            },
+            "scale": 0.689,
+            "face": {
+              "x": 469,
+              "y": 171,
+              "r": 55
+            },
+            "clip": {
+              "x": 30,
+              "y": 45,
+              "w": 1020,
+              "h": 544
+            }
+          },
+          {
+            "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+            "file": "vannon-stand-wary.png",
+            "character": "vannon",
+            "variant": "vannon-stand-wary",
+            "slot": "action",
+            "rect": {
+              "x": 0.22,
+              "y": 0,
+              "w": 0.46,
+              "h": 1
+            },
+            "mirror": false,
+            "box": {
+              "x": 254,
+              "y": 608,
+              "w": 469,
+              "h": 1386
+            },
+            "source": {
+              "w": 400,
+              "h": 1182
+            },
+            "scale": 1.173,
+            "face": {
+              "x": 489,
+              "y": 788,
+              "r": 97
+            },
+            "clip": {
+              "x": 30,
+              "y": 608,
+              "w": 1020,
+              "h": 464
+            }
+          }
+        ],
+        "plates": [
+          {
+            "src": "assets/chapter01/backstreet.jpg",
+            "file": "backstreet.jpg",
+            "kind": "image",
+            "source": {
+              "w": 880,
+              "h": 1184
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": 1020,
+              "h": 544
+            },
+            "scale": 1.3909,
+            "x": 30,
+            "y": 45,
+            "clip": {
+              "x": 30,
+              "y": 45,
+              "w": 1020,
+              "h": 544
+            }
+          },
+          {
+            "src": "assets/chapter01/backstreet.jpg",
+            "file": "backstreet.jpg",
+            "kind": "image",
+            "source": {
+              "w": 880,
+              "h": 1184
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": 1020,
+              "h": 464
+            },
+            "scale": 1.4373,
+            "x": 30,
+            "y": 608,
+            "clip": {
+              "x": 30,
+              "y": 608,
+              "w": 1020,
+              "h": 464
+            }
+          },
+          {
+            "src": "assets/chapter01/backstreet.jpg",
+            "file": "backstreet.jpg",
+            "kind": "image",
+            "source": {
+              "w": 880,
+              "h": 1184
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": 1020,
+              "h": 464
+            },
+            "scale": 1.5648,
+            "x": 30,
+            "y": 1091,
+            "clip": {
+              "x": 30,
+              "y": 1091,
+              "w": 1020,
+              "h": 464
+            }
+          }
+        ]
+      }
     },
     {
       "id": "ABN-ACT-03",
       "file": "pages/01-action-03.jpg",
       "scene": "action",
+      "rhythm": "reaction",
       "width": 1080,
-      "height": 760,
-      "hash": "ef7db13ea75c1ede5d5899056d9942cd6ecdef143a44af7f7ec5156ccbfef7c7",
-      "sourceHash": "84a51d3a6b89514a456f359b29f34a750d5c6f34c317a2aa1b0496399c631978",
-      "meanAbsDiff": 6.166,
-      "maxDelta": 55,
-      "changedPixels": 779810,
-      "changedRatio": 0.9501
+      "height": 1600,
+      "hash": "714ffe2ba49f9e7a0efedc8c91fed4e2467d212dfc7dbb81091aa644ec434d20",
+      "sourceHash": "e938f39927911ce45e97f616feb965a336bc19dda4f52ffdcaf8e6ee389f06d9",
+      "meanAbsDiff": 6.811,
+      "maxDelta": 60,
+      "changedPixels": 1679806,
+      "changedRatio": 0.9721,
+      "layout": {
+        "format": "agent-factory.layout/1",
+        "width": 1080,
+        "height": 1600,
+        "cells": [
+          {
+            "x": 30,
+            "y": 45,
+            "w": 1020,
+            "h": 896
+          },
+          {
+            "x": 30,
+            "y": 960,
+            "w": 1020,
+            "h": 624
+          }
+        ],
+        "text": [
+          {
+            "kind": "sfx",
+            "approximate": true,
+            "box": {
+              "x": 810,
+              "y": 138,
+              "w": 72,
+              "h": 60
+            },
+            "clip": {
+              "x": 30,
+              "y": 45,
+              "w": 1020,
+              "h": 896
+            }
+          },
+          {
+            "kind": "caption",
+            "box": {
+              "x": 72,
+              "y": 1465,
+              "w": 760,
+              "h": 71
+            },
+            "clip": {
+              "x": 30,
+              "y": 960,
+              "w": 1020,
+              "h": 624
+            }
+          }
+        ],
+        "actors": [
+          {
+            "src": "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png",
+            "file": "vannon-close-defensive.png",
+            "character": "vannon",
+            "variant": "vannon-close-defensive",
+            "slot": "dialogue",
+            "rect": {
+              "x": 0.1,
+              "y": 0,
+              "w": 0.78,
+              "h": 1
+            },
+            "mirror": false,
+            "box": {
+              "x": 132,
+              "y": 45,
+              "w": 796,
+              "h": 1026
+            },
+            "source": {
+              "w": 890,
+              "h": 1148
+            },
+            "scale": 0.8939,
+            "face": {
+              "x": 554,
+              "y": 384,
+              "r": 174
+            },
+            "clip": {
+              "x": 30,
+              "y": 45,
+              "w": 1020,
+              "h": 896
+            }
+          }
+        ],
+        "plates": [
+          {
+            "src": "assets/chapter01/workshop-wide.jpg",
+            "file": "workshop-wide.jpg",
+            "kind": "image",
+            "source": {
+              "w": 1392,
+              "h": 752
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": 1020,
+              "h": 896
+            },
+            "scale": 1.5489,
+            "x": 30,
+            "y": 45,
+            "clip": {
+              "x": 30,
+              "y": 45,
+              "w": 1020,
+              "h": 896
+            }
+          },
+          {
+            "src": "assets/chapter01/workshop-wide.jpg",
+            "file": "workshop-wide.jpg",
+            "kind": "image",
+            "source": {
+              "w": 1392,
+              "h": 752
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": 1020,
+              "h": 624
+            },
+            "scale": 0.9957,
+            "x": 30,
+            "y": 960,
+            "clip": {
+              "x": 30,
+              "y": 960,
+              "w": 1020,
+              "h": 624
+            }
+          }
+        ]
+      }
     },
     {
       "id": "ABN-ACT-04",
       "file": "pages/01-action-04.jpg",
       "scene": "action",
+      "rhythm": "action",
       "width": 1080,
-      "height": 820,
-      "hash": "9e6d489a19ec718884d6365aebffb7c0f21ca2a9d658be7b18cbe5f04d31e3b9",
-      "sourceHash": "0c31e1bbf867ceae3dd21b9e816357a468e7a40dd3b362cbcf572dd2338787dd",
-      "meanAbsDiff": 7.035,
-      "maxDelta": 67,
-      "changedPixels": 866331,
-      "changedRatio": 0.9782
+      "height": 1600,
+      "hash": "b7d7e3b8654675d4800e12675a1e6304f53ae4d53d26ecc02fff7406d868ece6",
+      "sourceHash": "1b653038c83ebc4985de58ded825ee9d5d1a9f9533927dac26277586f46dac6d",
+      "meanAbsDiff": 6.778,
+      "maxDelta": 65,
+      "changedPixels": 1646229,
+      "changedRatio": 0.9527,
+      "layout": {
+        "format": "agent-factory.layout/1",
+        "width": 1080,
+        "height": 1600,
+        "cells": [
+          {
+            "x": 30,
+            "y": 45,
+            "w": 1020,
+            "h": 480
+          },
+          {
+            "x": 30,
+            "y": 544,
+            "w": 1020,
+            "h": 480
+          },
+          {
+            "x": 30,
+            "y": 1043,
+            "w": 1020,
+            "h": 512
+          }
+        ],
+        "text": [
+          {
+            "kind": "dialogue",
+            "speaker": "vannon",
+            "box": {
+              "x": 72,
+              "y": 390,
+              "w": 510,
+              "h": 101
+            },
+            "clip": {
+              "x": 30,
+              "y": 45,
+              "w": 1020,
+              "h": 480
+            }
+          },
+          {
+            "kind": "caption",
+            "box": {
+              "x": 72,
+              "y": 905,
+              "w": 760,
+              "h": 71
+            },
+            "clip": {
+              "x": 30,
+              "y": 544,
+              "w": 1020,
+              "h": 480
+            }
+          },
+          {
+            "kind": "dialogue",
+            "speaker": "lillith",
+            "box": {
+              "x": 498,
+              "y": 1423,
+              "w": 510,
+              "h": 98
+            },
+            "clip": {
+              "x": 30,
+              "y": 1043,
+              "w": 1020,
+              "h": 512
+            }
+          },
+          {
+            "kind": "sfx",
+            "approximate": true,
+            "box": {
+              "x": 188,
+              "y": 1073,
+              "w": 92,
+              "h": 62
+            },
+            "clip": {
+              "x": 30,
+              "y": 1043,
+              "w": 1020,
+              "h": 512
+            }
+          }
+        ],
+        "actors": [
+          {
+            "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+            "file": "lillith-challenge.png",
+            "character": "lillith",
+            "variant": "lillith-challenge",
+            "slot": "action",
+            "rect": {
+              "x": 0.58,
+              "y": 0.22,
+              "w": 0.16,
+              "h": 0.66
+            },
+            "mirror": false,
+            "box": {
+              "x": 609,
+              "y": 151,
+              "w": 189,
+              "h": 317
+            },
+            "source": {
+              "w": 681,
+              "h": 1142
+            },
+            "scale": 0.2774,
+            "face": {
+              "x": 703,
+              "y": 201,
+              "r": 22
+            },
+            "clip": {
+              "x": 30,
+              "y": 45,
+              "w": 1020,
+              "h": 480
+            }
+          },
+          {
+            "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+            "file": "vannon-stand-wary.png",
+            "character": "vannon",
+            "variant": "vannon-stand-wary",
+            "slot": "action",
+            "rect": {
+              "x": 0.12,
+              "y": 0.26,
+              "w": 0.14,
+              "h": 0.62
+            },
+            "mirror": false,
+            "box": {
+              "x": 152,
+              "y": 45,
+              "w": 143,
+              "h": 422
+            },
+            "source": {
+              "w": 400,
+              "h": 1182
+            },
+            "scale": 0.357,
+            "face": {
+              "x": 224,
+              "y": 100,
+              "r": 30
+            },
+            "clip": {
+              "x": 30,
+              "y": 45,
+              "w": 1020,
+              "h": 480
+            }
+          },
+          {
+            "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+            "file": "lillith-challenge.png",
+            "character": "lillith",
+            "variant": "lillith-challenge",
+            "slot": "action",
+            "rect": {
+              "x": 0.17,
+              "y": 0,
+              "w": 0.5,
+              "h": 1
+            },
+            "mirror": false,
+            "box": {
+              "x": 203,
+              "y": 1043,
+              "w": 510,
+              "h": 855
+            },
+            "source": {
+              "w": 681,
+              "h": 1142
+            },
+            "scale": 0.7489,
+            "face": {
+              "x": 458,
+              "y": 1180,
+              "r": 60
+            },
+            "clip": {
+              "x": 30,
+              "y": 1043,
+              "w": 1020,
+              "h": 512
+            }
+          }
+        ],
+        "plates": [
+          {
+            "src": "assets/chapter01/backstreet.jpg",
+            "file": "backstreet.jpg",
+            "kind": "image",
+            "source": {
+              "w": 880,
+              "h": 1184
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": 1020,
+              "h": 480
+            },
+            "scale": 1.3677,
+            "x": 30,
+            "y": 45,
+            "clip": {
+              "x": 30,
+              "y": 45,
+              "w": 1020,
+              "h": 480
+            }
+          },
+          {
+            "src": "assets/chapter01/door.jpg",
+            "file": "door.jpg",
+            "kind": "image",
+            "source": {
+              "w": 880,
+              "h": 1184
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": 1020,
+              "h": 480
+            },
+            "scale": 1.3445,
+            "x": 30,
+            "y": 544,
+            "clip": {
+              "x": 30,
+              "y": 544,
+              "w": 1020,
+              "h": 480
+            }
+          },
+          {
+            "src": "assets/chapter01/backstreet.jpg",
+            "file": "backstreet.jpg",
+            "kind": "image",
+            "source": {
+              "w": 880,
+              "h": 1184
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": 1020,
+              "h": 512
+            },
+            "scale": 1.53,
+            "x": 30,
+            "y": 1043,
+            "clip": {
+              "x": 30,
+              "y": 1043,
+              "w": 1020,
+              "h": 512
+            }
+          }
+        ]
+      }
     },
     {
       "id": "ABN-ACT-05",
       "file": "pages/01-action-05.jpg",
       "scene": "action",
+      "rhythm": "rest",
       "width": 1080,
-      "height": 1100,
-      "hash": "42d023d08d7537dfbee44ff53ebef16b1ba7db1543cbdf88648dc39a3061e774",
-      "sourceHash": "aba99b0953322f2472c3e4fc48b2a6d508fb60b1b90d42b9adaa5d14d2b9c599",
-      "meanAbsDiff": 7.011,
-      "maxDelta": 66,
-      "changedPixels": 1148124,
-      "changedRatio": 0.9664
+      "height": 1600,
+      "hash": "7fa77415605c2f18642de95e49d8b678cc9cf3dd9c5e84fb567eeef44ebcfc30",
+      "sourceHash": "19ef2381045618e58b6c525a430cf17a2595bbb944528c7cd58b537f24f8d696",
+      "meanAbsDiff": 7.094,
+      "maxDelta": 63,
+      "changedPixels": 1676468,
+      "changedRatio": 0.9702,
+      "layout": {
+        "format": "agent-factory.layout/1",
+        "width": 1080,
+        "height": 1600,
+        "cells": [
+          {
+            "x": 30,
+            "y": 45,
+            "w": 1020,
+            "h": 864
+          },
+          {
+            "x": 30,
+            "y": 928,
+            "w": 1020,
+            "h": 656
+          }
+        ],
+        "text": [
+          {
+            "kind": "caption",
+            "box": {
+              "x": 72,
+              "y": 790,
+              "w": 760,
+              "h": 71
+            },
+            "clip": {
+              "x": 30,
+              "y": 45,
+              "w": 1020,
+              "h": 864
+            }
+          },
+          {
+            "kind": "dialogue",
+            "speaker": "vannon",
+            "box": {
+              "x": 72,
+              "y": 774,
+              "w": 510,
+              "h": 101
+            },
+            "clip": {
+              "x": 30,
+              "y": 45,
+              "w": 1020,
+              "h": 864
+            }
+          },
+          {
+            "kind": "dialogue",
+            "speaker": "lillith",
+            "box": {
+              "x": 498,
+              "y": 1452,
+              "w": 510,
+              "h": 98
+            },
+            "clip": {
+              "x": 30,
+              "y": 928,
+              "w": 1020,
+              "h": 656
+            }
+          }
+        ],
+        "actors": [
+          {
+            "src": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
+            "file": "vannon-desk-guarded.png",
+            "character": "vannon",
+            "variant": "vannon-desk-guarded",
+            "slot": "establishing",
+            "rect": {
+              "x": 0.02,
+              "y": 0.3,
+              "w": 0.34,
+              "h": 0.66
+            },
+            "mirror": false,
+            "box": {
+              "x": 50,
+              "y": 189,
+              "w": 347,
+              "h": 686
+            },
+            "source": {
+              "w": 588,
+              "h": 1163
+            },
+            "scale": 0.5898,
+            "face": {
+              "x": 224,
+              "y": 298,
+              "r": 48
+            },
+            "clip": {
+              "x": 30,
+              "y": 45,
+              "w": 1020,
+              "h": 864
+            }
+          },
+          {
+            "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+            "file": "lillith-challenge.png",
+            "character": "lillith",
+            "variant": "lillith-challenge",
+            "slot": "action",
+            "rect": {
+              "x": 0.7,
+              "y": 0.38,
+              "w": 0.18,
+              "h": 0.58
+            },
+            "mirror": false,
+            "box": {
+              "x": 686,
+              "y": 373,
+              "w": 299,
+              "h": 501
+            },
+            "source": {
+              "w": 681,
+              "h": 1142
+            },
+            "scale": 0.4388,
+            "face": {
+              "x": 836,
+              "y": 453,
+              "r": 35
+            },
+            "clip": {
+              "x": 30,
+              "y": 45,
+              "w": 1020,
+              "h": 864
+            }
+          },
+          {
+            "src": "assets/chapter01/v2/cast/cutouts/lillith-lean-smirk.png",
+            "file": "lillith-lean-smirk.png",
+            "character": "lillith",
+            "variant": "lillith-lean-smirk",
+            "slot": "establishing",
+            "rect": {
+              "x": 0.18,
+              "y": 0,
+              "w": 0.46,
+              "h": 1
+            },
+            "mirror": false,
+            "box": {
+              "x": 214,
+              "y": 928,
+              "w": 469,
+              "h": 1343
+            },
+            "source": {
+              "w": 408,
+              "h": 1168
+            },
+            "scale": 1.15,
+            "face": {
+              "x": 448,
+              "y": 1116,
+              "r": 94
+            },
+            "clip": {
+              "x": 30,
+              "y": 928,
+              "w": 1020,
+              "h": 656
+            }
+          }
+        ],
+        "plates": [
+          {
+            "src": "assets/chapter01/workshop-wide.jpg",
+            "file": "workshop-wide.jpg",
+            "kind": "image",
+            "source": {
+              "w": 1392,
+              "h": 752
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": 1020,
+              "h": 864
+            },
+            "scale": 1.1719,
+            "x": 30,
+            "y": 45,
+            "clip": {
+              "x": 30,
+              "y": 45,
+              "w": 1020,
+              "h": 864
+            }
+          },
+          {
+            "src": "assets/chapter01/workshop-wide.jpg",
+            "file": "workshop-wide.jpg",
+            "kind": "image",
+            "source": {
+              "w": 1392,
+              "h": 752
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": 1020,
+              "h": 656
+            },
+            "scale": 1.0817,
+            "x": 30,
+            "y": 928,
+            "clip": {
+              "x": 30,
+              "y": 928,
+              "w": 1020,
+              "h": 656
+            }
+          }
+        ]
+      }
     },
     {
       "id": "ABN-DLG-01",
       "file": "pages/06-dialogue.jpg",
       "scene": "dialogue",
+      "rhythm": "peak",
       "width": 1080,
       "height": 1600,
-      "hash": "134a09754fdb25f7921de17f826a9b4d3cf3525439b7fecb5c14db499a5136a2",
-      "sourceHash": "3f98ce78369bcc145c9d0b4ba6312715d3ac751283393f6f469a0e9ad488c2e3",
-      "meanAbsDiff": 6.269,
-      "maxDelta": 68,
-      "changedPixels": 1644722,
-      "changedRatio": 0.9518
+      "hash": "6009a4eeecb1ca9b0f9349d8d5eb42f3121e0da2374d206bcba287bd0695ade6",
+      "sourceHash": "5f04e54c2d84122aa7609e45fcabcc11db8dc67862bdb829560194fdb1864386",
+      "meanAbsDiff": 7.217,
+      "maxDelta": 69,
+      "changedPixels": 1666757,
+      "changedRatio": 0.9646,
+      "layout": {
+        "format": "agent-factory.layout/1",
+        "width": 1080,
+        "height": 1600,
+        "cells": [
+          {
+            "x": 30,
+            "y": 45,
+            "w": 1020,
+            "h": 480
+          },
+          {
+            "x": 30,
+            "y": 544,
+            "w": 1020,
+            "h": 480
+          },
+          {
+            "x": 30,
+            "y": 1043,
+            "w": 1020,
+            "h": 512
+          }
+        ],
+        "text": [
+          {
+            "kind": "dialogue",
+            "speaker": "vannon",
+            "box": {
+              "x": 72,
+              "y": 390,
+              "w": 510,
+              "h": 101
+            },
+            "clip": {
+              "x": 30,
+              "y": 45,
+              "w": 1020,
+              "h": 480
+            }
+          },
+          {
+            "kind": "dialogue",
+            "speaker": "lillith",
+            "box": {
+              "x": 498,
+              "y": 892,
+              "w": 510,
+              "h": 98
+            },
+            "clip": {
+              "x": 30,
+              "y": 544,
+              "w": 1020,
+              "h": 480
+            }
+          },
+          {
+            "kind": "dialogue",
+            "speaker": "vannon",
+            "box": {
+              "x": 72,
+              "y": 1420,
+              "w": 456,
+              "h": 101
+            },
+            "clip": {
+              "x": 30,
+              "y": 1043,
+              "w": 1020,
+              "h": 512
+            }
+          },
+          {
+            "kind": "dialogue",
+            "speaker": "lillith",
+            "box": {
+              "x": 552,
+              "y": 1423,
+              "w": 456,
+              "h": 98
+            },
+            "clip": {
+              "x": 30,
+              "y": 1043,
+              "w": 1020,
+              "h": 512
+            }
+          }
+        ],
+        "actors": [
+          {
+            "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+            "file": "vannon-stand-wary.png",
+            "character": "vannon",
+            "variant": "vannon-stand-wary",
+            "slot": "action",
+            "rect": {
+              "x": 0.06,
+              "y": 0.32,
+              "w": 0.15,
+              "h": 0.66
+            },
+            "mirror": false,
+            "box": {
+              "x": 91,
+              "y": 63,
+              "w": 153,
+              "h": 452
+            },
+            "source": {
+              "w": 400,
+              "h": 1182
+            },
+            "scale": 0.3825,
+            "face": {
+              "x": 168,
+              "y": 122,
+              "r": 32
+            },
+            "clip": {
+              "x": 30,
+              "y": 45,
+              "w": 1020,
+              "h": 480
+            }
+          },
+          {
+            "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+            "file": "lillith-challenge.png",
+            "character": "lillith",
+            "variant": "lillith-challenge",
+            "slot": "action",
+            "rect": {
+              "x": 0.7,
+              "y": 0.3,
+              "w": 0.17,
+              "h": 0.68
+            },
+            "mirror": false,
+            "box": {
+              "x": 733,
+              "y": 189,
+              "w": 195,
+              "h": 326
+            },
+            "source": {
+              "w": 681,
+              "h": 1142
+            },
+            "scale": 0.2858,
+            "face": {
+              "x": 831,
+              "y": 241,
+              "r": 23
+            },
+            "clip": {
+              "x": 30,
+              "y": 45,
+              "w": 1020,
+              "h": 480
+            }
+          },
+          {
+            "src": "assets/chapter01/v2/cast/cutouts/lillith-close-amused.png",
+            "file": "lillith-close-amused.png",
+            "character": "lillith",
+            "variant": "lillith-close-amused",
+            "slot": "dialogue",
+            "rect": {
+              "x": 0.48,
+              "y": 0,
+              "w": 0.34,
+              "h": 1
+            },
+            "mirror": false,
+            "box": {
+              "x": 519,
+              "y": 544,
+              "w": 349,
+              "h": 480
+            },
+            "source": {
+              "w": 876,
+              "h": 1206
+            },
+            "scale": 0.398,
+            "face": {
+              "x": 693,
+              "y": 707,
+              "r": 82
+            },
+            "clip": {
+              "x": 30,
+              "y": 544,
+              "w": 1020,
+              "h": 480
+            }
+          },
+          {
+            "src": "assets/chapter01/v2/cast/cutouts/lillith-close-amused.png",
+            "file": "lillith-close-amused.png",
+            "character": "lillith",
+            "variant": "lillith-close-amused",
+            "slot": "dialogue",
+            "rect": {
+              "x": 0.06,
+              "y": 0,
+              "w": 0.3,
+              "h": 1
+            },
+            "mirror": false,
+            "box": {
+              "x": 58,
+              "y": 1043,
+              "w": 372,
+              "h": 512
+            },
+            "source": {
+              "w": 876,
+              "h": 1206
+            },
+            "scale": 0.4245,
+            "face": {
+              "x": 244,
+              "y": 1217,
+              "r": 87
+            },
+            "clip": {
+              "x": 30,
+              "y": 1043,
+              "w": 1020,
+              "h": 512
+            }
+          }
+        ],
+        "plates": [
+          {
+            "src": "assets/chapter01/workshop-wide.jpg",
+            "file": "workshop-wide.jpg",
+            "kind": "image",
+            "source": {
+              "w": 1392,
+              "h": 752
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": 1020,
+              "h": 480
+            },
+            "scale": 0.7767,
+            "x": 30,
+            "y": 45,
+            "clip": {
+              "x": 30,
+              "y": 45,
+              "w": 1020,
+              "h": 480
+            }
+          },
+          {
+            "src": "assets/chapter01/workshop-wide.jpg",
+            "file": "workshop-wide.jpg",
+            "kind": "image",
+            "source": {
+              "w": 1392,
+              "h": 752
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": 1020,
+              "h": 480
+            },
+            "scale": 0.894,
+            "x": 30,
+            "y": 544,
+            "clip": {
+              "x": 30,
+              "y": 544,
+              "w": 1020,
+              "h": 480
+            }
+          },
+          {
+            "src": "assets/chapter01/workshop-wide.jpg",
+            "file": "workshop-wide.jpg",
+            "kind": "image",
+            "source": {
+              "w": 1392,
+              "h": 752
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": 1020,
+              "h": 512
+            },
+            "scale": 0.9233,
+            "x": 30,
+            "y": 1043,
+            "clip": {
+              "x": 30,
+              "y": 1043,
+              "w": 1020,
+              "h": 512
+            }
+          }
+        ]
+      }
     }
   ],
   "post": {
@@ -474,8 +2064,8 @@
       "sourceUnchanged": true,
       "dimensionsPreserved": true,
       "allChanged": true,
-      "meanAbsDiff": 6.658,
-      "maxDelta": 68
+      "meanAbsDiff": 6.896,
+      "maxDelta": 69
     },
     "checks": {
       "sourceManifestHash": true,

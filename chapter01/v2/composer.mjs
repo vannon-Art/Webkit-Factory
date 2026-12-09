@@ -7,6 +7,9 @@ import { mulberry32, hashString } from './random.mjs';
 import { drawEffect, effectSource, cutoutBox } from './effects.mjs';
 import { edgeBlendConfig, buildEdgeTexture } from './edge-blend.mjs';
 import { finishCutout } from './matte-finish.mjs';
+import { loadCast } from './cast.mjs';
+
+export const LAYOUT_FORMAT = 'agent-factory.layout/1';
 
 const require = createRequire(import.meta.url);
 const { createCanvas, GlobalFonts, loadImage } = require('@napi-rs/canvas');
@@ -751,6 +754,77 @@ export async function preloadLayers(panelOrLayers) {
   }
 }
 
+export const SCENE_LABEL_BOX = { x: 28, y: 28, w: 520, h: 42 };
+
+/* Layout ist Geometrie, nicht Geschmack. Die Zeichenfunktionen und der
+   Geometrie-Recorder (layoutPanel) benutzen dieselben Helfer, damit der Guard
+   genau das prüft, was der Renderer wirklich malt. */
+
+function dialoguePlacements(ctx, lines, W, H) {
+  if (!lines?.length) return [];
+  if (lines.length === 1 && lines[0].text.length > 80) {
+    const m = bubbleMetrics(ctx, lines[0], 850);
+    return [{ line: lines[0], x: (W - m.w) / 2, y: H - m.h - 62, m }];
+  }
+  const left = lines.filter((l) => l.side === 'left');
+  const right = lines.filter((l) => l.side !== 'left');
+  const sides = Number(left.length > 0) + Number(right.length > 0);
+  const halfCell = Math.floor((W - 84 - 24) / Math.max(sides, 1));
+  const maxW = Math.min(lines.length > 2 ? 470 : 510, halfCell);
+  const out = [];
+  const place = (arr, side) => {
+    let y = H - 54;
+    for (let i = arr.length - 1; i >= 0; i--) {
+      const m = bubbleMetrics(ctx, arr[i], maxW);
+      y -= m.h;
+      out.push({ line: arr[i], x: side === 'left' ? 42 : W - m.w - 42, y, m });
+      y -= 10;
+    }
+  };
+  place(left, 'left');
+  place(right, 'right');
+  return out;
+}
+
+function captionBox(ctx, data, W, H) {
+  const size = 22;
+  ctx.font = `${size}px BarlowItalic`;
+  const lines = wrap(ctx, data.text, 700);
+  const pad = 20;
+  const lineH = size * 1.4;
+  const h = pad * 2 + lines.length * lineH;
+  const x = 42;
+  const y = data.pos === 'bottom' ? H - h - 48 : 92;
+  return { x, y, w: 760, h, lines, size, pad, lineH };
+}
+
+function coverLayout(ctx, layer, W, H) {
+  const text = String(layer.data?.text || '').trim();
+  if (!text) return [];
+  const scale = W / 1080;
+  const items = [];
+  const push = (subtype, value, x, y, size, font) => {
+    ctx.font = `${size}px ${font}`;
+    items.push({ subtype, text: value, x, y, size, font, w: ctx.measureText(value).width });
+  };
+  if (layer.subtype === 'cover-kicker') {
+    push(layer.subtype, text.toUpperCase(), W * 0.055, H * 0.058, Math.round(17 * scale), 'BarlowSemi');
+  } else if (layer.subtype === 'cover-title') {
+    const size = Math.round(78 * scale);
+    ctx.font = `${size}px BarlowCond`;
+    wrap(ctx, text, W * 0.88).slice(0, 3).forEach((line, i) => push(layer.subtype, line, W * 0.055, H * 0.12 + i * size * 1.03, size, 'BarlowCond'));
+  } else if (layer.subtype === 'cover-subtitle') {
+    const size = Math.round(25 * scale);
+    ctx.font = `${size}px Barlow`;
+    wrap(ctx, text, W * 0.62).slice(0, 2).forEach((line, i) => push(layer.subtype, line, W * 0.055, H * 0.905 + i * 34 * scale, size, 'Barlow'));
+  } else if (layer.subtype === 'cover-tagline') {
+    push(layer.subtype, text, W * 0.055, H * 0.315, Math.round(19 * scale), 'BarlowItalic');
+  } else if (layer.subtype === 'cover-credits') {
+    push(layer.subtype, text.toUpperCase(), W * 0.055, H * 0.955, Math.round(13 * scale), 'Mono');
+  }
+  return items;
+}
+
 export function applyLayers(ctx, panelOrLayers, W, H) {
   const order = [...layerList(panelOrLayers)].sort((a, b) => (a.z ?? 0) - (b.z ?? 0));
   for (const layer of order) {
@@ -786,18 +860,19 @@ export function applyLayers(ctx, panelOrLayers, W, H) {
 
 /* --------------------------------------------------------------- text */
 
-function drawSceneLabel(ctx, data, W) {
+function drawSceneLabel(ctx, data) {
   const s = data;
   if (!s) return;
+  const box = SCENE_LABEL_BOX;
   ctx.save();
   ctx.fillStyle = 'rgba(3,8,14,0.74)';
-  rr(ctx, 28, 28, 520, 42, 4);
+  rr(ctx, box.x, box.y, box.w, box.h, 4);
   ctx.fill();
   ctx.fillStyle = PALETTE.shinon;
-  ctx.fillRect(28, 28, 3, 42);
+  ctx.fillRect(box.x, box.y, 3, box.h);
   ctx.font = '13px BarlowSemi';
   ctx.fillStyle = PALETTE.shinon;
-  ctx.fillText(`SCENE ${s.id} / ${s.time} / ${s.location}`, 44, 55);
+  ctx.fillText(`SCENE ${s.id} / ${s.time} / ${s.location}`, box.x + 16, box.y + 27);
   ctx.restore();
 }
 
@@ -915,48 +990,24 @@ function drawBubble(ctx, x, y, line, m) {
 }
 
 function drawDialogue(ctx, lines, W, H) {
-  if (!lines?.length) return;
-  if (lines.length === 1 && lines[0].text.length > 80) {
-    const m = bubbleMetrics(ctx, lines[0], 850);
-    drawBubble(ctx, (W - m.w) / 2, H - m.h - 62, lines[0], m);
-    return;
+  for (const place of dialoguePlacements(ctx, lines, W, H)) {
+    drawBubble(ctx, place.x, place.y, place.line, place.m);
   }
-  const left = lines.filter((l) => l.side === 'left');
-  const right = lines.filter((l) => l.side !== 'left');
-  const maxW = lines.length > 2 ? 470 : 510;
-  const drawSide = (arr, side) => {
-    let y = H - 54;
-    for (let i = arr.length - 1; i >= 0; i--) {
-      const m = bubbleMetrics(ctx, arr[i], maxW);
-      y -= m.h;
-      drawBubble(ctx, side === 'left' ? 42 : W - m.w - 42, y, arr[i], m);
-      y -= 10;
-    }
-  };
-  drawSide(left, 'left');
-  drawSide(right, 'right');
 }
 
 function drawCaption(ctx, data, W, H) {
   if (!data?.text) return;
-  const size = 22;
   ctx.save();
-  ctx.font = `${size}px BarlowItalic`;
-  const lines = wrap(ctx, data.text, 700);
-  const pad = 20;
-  const lineH = size * 1.4;
-  const h = pad * 2 + lines.length * lineH;
-  const x = 42;
-  const y = data.pos === 'bottom' ? H - h - 48 : 92;
+  const g = captionBox(ctx, data, W, H);
   ctx.fillStyle = 'rgba(3,8,14,0.84)';
   ctx.strokeStyle = 'rgba(255,255,255,0.14)';
-  rr(ctx, x, y, 760, h, 4);
+  rr(ctx, g.x, g.y, g.w, g.h, 4);
   ctx.fill();
   ctx.stroke();
   ctx.fillStyle = PALETTE.vannon;
-  ctx.fillRect(x, y, 4, h);
+  ctx.fillRect(g.x, g.y, 4, g.h);
   ctx.fillStyle = 'rgba(247,242,231,0.94)';
-  lines.forEach((l, i) => ctx.fillText(l, x + pad, y + pad + size + i * lineH));
+  g.lines.forEach((l, i) => ctx.fillText(l, g.x + g.pad, g.y + g.pad + g.size + i * g.lineH));
   ctx.restore();
 }
 
@@ -980,45 +1031,35 @@ function drawSfx(ctx, sfx, W, H) {
   }
 }
 
+const COVER_FILL = {
+  'cover-kicker': PALETTE.shinon,
+  'cover-title': '#f4efe3',
+  'cover-subtitle': 'rgba(244,239,227,0.86)',
+  'cover-tagline': PALETTE.vannon,
+  'cover-credits': 'rgba(244,239,227,0.6)',
+};
+
 function drawCoverText(ctx, layer, W, H) {
-  const text = String(layer.data?.text || '').trim();
-  if (!text) return;
+  const items = coverLayout(ctx, layer, W, H);
+  if (!items.length) return;
   const scale = W / 1080;
   ctx.save();
   ctx.textAlign = 'left';
   ctx.shadowColor = 'rgba(0,0,0,0.72)';
   ctx.shadowBlur = 22 * scale;
   ctx.shadowOffsetY = 5 * scale;
-  if (layer.subtype === 'cover-kicker') {
-    const x = W * 0.055;
-    const y = H * 0.058;
-    ctx.fillStyle = PALETTE.shinon;
-    ctx.fillRect(x, y - 15 * scale, 56 * scale, 3 * scale);
-    ctx.font = `${Math.round(17 * scale)}px BarlowSemi`;
-    ctx.fillStyle = PALETTE.shinon;
-    ctx.fillText(text.toUpperCase(), x, y);
-  } else if (layer.subtype === 'cover-title') {
-    const size = Math.round(78 * scale);
-    ctx.font = `${size}px BarlowCond`;
-    ctx.fillStyle = '#f4efe3';
-    const maxW = W * 0.88;
-    const lines = wrap(ctx, text, maxW);
-    lines.slice(0, 3).forEach((line, i) => ctx.fillText(line, W * 0.055, H * 0.12 + i * size * 1.03));
-  } else if (layer.subtype === 'cover-subtitle') {
-    ctx.font = `${Math.round(25 * scale)}px Barlow`;
-    ctx.fillStyle = 'rgba(244,239,227,0.86)';
-    const lines = wrap(ctx, text, W * 0.62);
-    lines.slice(0, 2).forEach((line, i) => ctx.fillText(line, W * 0.055, H * 0.905 + i * 34 * scale));
-  } else if (layer.subtype === 'cover-tagline') {
-    ctx.font = `${Math.round(19 * scale)}px BarlowItalic`;
-    ctx.fillStyle = PALETTE.vannon;
-    ctx.fillText(text, W * 0.055, H * 0.315);
-  } else if (layer.subtype === 'cover-credits') {
-    ctx.font = `${Math.round(13 * scale)}px Mono`;
-    ctx.fillStyle = 'rgba(244,239,227,0.6)';
-    ctx.fillText(text.toUpperCase(), W * 0.055, H * 0.955);
-    ctx.fillStyle = PALETTE.shinon;
-    ctx.fillRect(W * 0.055, H * 0.965, 34 * scale, 2 * scale);
+  for (const item of items) {
+    if (item.subtype === 'cover-kicker') {
+      ctx.fillStyle = PALETTE.shinon;
+      ctx.fillRect(item.x, item.y - 15 * scale, 56 * scale, 3 * scale);
+    }
+    ctx.font = `${item.size}px ${item.font}`;
+    ctx.fillStyle = COVER_FILL[item.subtype] || '#f4efe3';
+    ctx.fillText(item.text, item.x, item.y);
+    if (item.subtype === 'cover-credits') {
+      ctx.fillStyle = PALETTE.shinon;
+      ctx.fillRect(W * 0.055, H * 0.965, 34 * scale, 2 * scale);
+    }
   }
   ctx.restore();
 }
@@ -1101,5 +1142,175 @@ export async function composeLayerPlan(layers, { width = 1080, height } = {}) {
 }
 
 export async function composePanel(panel, { width = 1080 } = {}) {
-  return composeLayerPlan(compilePanelLayers(panel), { width, height: panel.height });
+  const height = panel.height;
+  if (!Number.isFinite(height)) throw new Error('composePanel benötigt height');
+  if (!panel.cells?.length) return composeLayerPlan(compilePanelLayers(panel), { width, height });
+  // A manga page is a stack of clipped panels, not one poster. Each cell is
+  // rendered on its own canvas at cell size and then placed in the page.
+  const canvas = createCanvas(width, height);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = PALETTE.ink;
+  ctx.fillRect(0, 0, width, height);
+  for (const cell of panel.cells) {
+    const r = cell.rect;
+    const cw = Math.max(1, Math.round(r.w * width));
+    const ch = Math.max(1, Math.round(r.h * height));
+    const x = Math.round(r.x * width);
+    const y = Math.round(r.y * height);
+    const sub = await composeLayerPlan(compilePanelLayers({ ...cell, height: ch }), { width: cw, height: ch });
+    ctx.save();
+    rr(ctx, x, y, cw, ch, cell.radius ?? 2);
+    ctx.clip();
+    ctx.drawImage(sub, x, y);
+    ctx.restore();
+    if (cell.border !== false) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(2,4,8,0.92)';
+      ctx.lineWidth = 3;
+      rr(ctx, x + 1.5, y + 1.5, cw - 3, ch - 3, cell.radius ?? 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+  return canvas;
+}
+
+/* ------------------------------------------------------------- geometry */
+
+// The renderer reports the boxes it draws. It never decides whether they are
+// good. layout-guard.mjs judges the record; the build copies it into
+// report.json so the proof can check it without re-rendering.
+let castIndex = null;
+function castVariantFor(src) {
+  if (!castIndex) {
+    castIndex = new Map();
+    for (const character of loadCast().characters || []) {
+      for (const variant of character.variants || []) {
+        castIndex.set(path.basename(variant.file), { ...variant, characterId: character.id });
+      }
+    }
+  }
+  return castIndex.get(path.basename(src)) || null;
+}
+
+const round4 = (value) => Math.round(value * 10000) / 10000;
+const boxOf = (x, y, w, h) => ({ x: Math.round(x), y: Math.round(y), w: Math.round(w), h: Math.round(h) });
+
+async function layoutSingle(panel, width) {
+  const height = panel.height;
+  if (!Number.isFinite(height)) throw new Error('layoutPanel benötigt height');
+  const layers = compilePanelLayers(panel);
+  await preloadLayers(layers);
+  const ctx = createCanvas(8, 8).getContext('2d');
+  const text = [];
+  const actors = [];
+  const plates = [];
+
+  for (const layer of [...layers].sort((a, b) => (a.z ?? 0) - (b.z ?? 0))) {
+    if (layer.render === false) continue;
+    if (layer.type === 'cutout' || layer.type === 'silhouette') {
+      const img = imageCache.get(matteKey(layer.src)) || imageCache.get(layer.src);
+      if (!img) continue;
+      const box = cutoutBox(img, layer, width, height);
+      const variant = castVariantFor(layer.src);
+      const face = variant?.anchors?.face;
+      // The head is a fraction of the drawn height, not of the narrower side.
+      const headRadius = variant?.framing === 'close' ? 0.17 : 0.07;
+      const anchorX = layer.mirror && Array.isArray(face) ? 1 - face[0] : face?.[0];
+      actors.push({
+        src: layer.src,
+        file: path.basename(layer.src),
+        character: variant?.characterId || null,
+        variant: variant?.id || null,
+        slot: variant?.slot || null,
+        rect: layer.rect || null,
+        mirror: Boolean(layer.mirror),
+        box: boxOf(box.dx, box.dy, box.dw, box.dh),
+        source: { w: img.width, h: img.height },
+        scale: round4(box.dw / img.width),
+        face: Array.isArray(face)
+          ? { x: Math.round(box.dx + anchorX * box.dw), y: Math.round(box.dy + face[1] * box.dh), r: Math.round(headRadius * box.dh) }
+          : null,
+      });
+      continue;
+    }
+    if (layer.type === 'plate' || layer.type === 'image') {
+      const img = imageCache.get(layer.src);
+      if (!img) continue;
+      const r = layer.rect || { x: 0, y: 0, w: 1, h: 1 };
+      const bw = r.w * width;
+      const bh = r.h * height;
+      const ir = img.width / img.height;
+      const tr = bw / bh;
+      const zoom = layer.zoom || 1;
+      const sw = ir > tr ? (img.height / zoom) * tr : img.width / zoom;
+      // drawPlateLayer stretches to W x H; image layers crop like coverDraw.
+      const scale = layer.type === 'plate' ? Math.max(width / img.width, height / img.height) : bw / sw;
+      plates.push({
+        src: layer.src,
+        file: path.basename(layer.src),
+        kind: layer.type,
+        source: { w: img.width, h: img.height },
+        box: boxOf(r.x * width, r.y * height, bw, bh),
+        scale: round4(scale),
+      });
+      continue;
+    }
+    if (layer.type !== 'text') continue;
+    if (layer.subtype === 'dialogue') {
+      for (const place of dialoguePlacements(ctx, layer.lines || [], width, height)) {
+        text.push({ kind: 'dialogue', speaker: place.line.speaker, box: boxOf(place.x, place.y, place.m.w, place.m.h + 20) });
+      }
+    } else if (layer.subtype === 'caption') {
+      const g = captionBox(ctx, layer.data, width, height);
+      text.push({ kind: 'caption', box: boxOf(g.x, g.y, g.w, g.h) });
+    } else if (layer.subtype === 'sceneLabel') {
+      text.push({ kind: 'sceneLabel', box: { ...SCENE_LABEL_BOX } });
+    } else if (layer.subtype === 'sfx') {
+      for (const s of layer.sfx || []) {
+        const size = s.size || 56;
+        ctx.font = `${size}px Bangers`;
+        const w = ctx.measureText(String(s.text).toUpperCase()).width;
+        text.push({ kind: 'sfx', approximate: true, box: boxOf((s.x ?? 0.5) * width - w / 2, (s.y ?? 0.3) * height - size, w, size * 1.2) });
+      }
+    } else if (String(layer.subtype).startsWith('cover-')) {
+      for (const item of coverLayout(ctx, layer, width, height)) {
+        text.push({ kind: item.subtype, box: boxOf(item.x, item.y - item.size, item.w, item.size * 1.2) });
+      }
+    }
+  }
+  return { format: LAYOUT_FORMAT, width, height, text, actors, plates };
+}
+
+// Page-level geometry. Cells are offset into page coordinates and carry their
+// clip rect, so the guard can tell "cropped on purpose" from "head cut off".
+export async function layoutPanel(panel, { width = 1080 } = {}) {
+  const height = panel.height;
+  if (!Number.isFinite(height)) throw new Error('layoutPanel benötigt height');
+  if (!panel.cells?.length) {
+    const single = await layoutSingle(panel, width);
+    return { ...single, width, height };
+  }
+  const page = { format: LAYOUT_FORMAT, width, height, cells: [], text: [], actors: [], plates: [] };
+  for (const cell of panel.cells) {
+    const r = cell.rect;
+    const cw = Math.max(1, Math.round(r.w * width));
+    const ch = Math.max(1, Math.round(r.h * height));
+    const x = Math.round(r.x * width);
+    const y = Math.round(r.y * height);
+    const clip = { x, y, w: cw, h: ch };
+    page.cells.push(clip);
+    const sub = await layoutSingle({ ...cell, height: ch }, cw);
+    for (const item of sub.text) page.text.push({ ...item, clip, box: { ...item.box, x: item.box.x + x, y: item.box.y + y } });
+    for (const actor of sub.actors) {
+      page.actors.push({
+        ...actor,
+        clip,
+        box: { ...actor.box, x: actor.box.x + x, y: actor.box.y + y },
+        face: actor.face ? { ...actor.face, x: actor.face.x + x, y: actor.face.y + y } : null,
+      });
+    }
+    for (const plate of sub.plates) page.plates.push({ ...plate, x, y, clip });
+  }
+  return page;
 }

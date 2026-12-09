@@ -52,7 +52,9 @@ export function cutoutBox(img, layer, W, H) {
   const by = r.y * H;
   const anchor = layer.anchor || 'bottom';
   const dx = bx + (boxW - dw) / 2;
-  const dy = anchor === 'bottom' ? by + boxH - dh : by + (boxH - dh) / 2;
+  // top/bottom crop the figure; center fits it. A wide band uses top to get a
+  // real medium shot instead of a pair of boots.
+  const dy = anchor === 'bottom' ? by + boxH - dh : anchor === 'top' ? by : by + (boxH - dh) / 2;
   return { bx, by, boxW, boxH, dx, dy, dw, dh, cx: dx + dw / 2, cy: dy + dh / 2 };
 }
 
