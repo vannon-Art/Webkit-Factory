@@ -9,6 +9,7 @@ im Report.
 | Schicht | Inhalt | Status |
 |---|---|---|
 | **Story-Graph** | Beats, Fäden, Weltzustand, Ideen | **neu, hier** |
+| **Markup-Parser** | Kapiteltext mit Markern → `story-beats/2` | **steht, hier** |
 | Compiler | Beat → Seiten-Rezept (Layout, Slots, Licht) | fehlt, Schritt 2 |
 | Render | Composer, Guard, Post-Finish | steht in `chapter01/v2` |
 
@@ -30,8 +31,11 @@ Kausalität davor.
 | [`registry.mjs`](registry.mjs) | Registry-Prüfung, Merkmalsabgleich und Rename-Findings |
 | [`engine.mjs`](engine.mjs) | Der Evaluator: Findings, Rangliste, Ledger, Ideenrechnung |
 | [`cli.mjs`](cli.mjs) | `npm run story:status` |
+| [`parser.mjs`](parser.mjs) | Markup → v2-Beats, strikt und mit Zeilennummern |
+| [`parse.mjs`](parse.mjs) | `npm run story:parse` |
 | [`INTERFACE.md`](INTERFACE.md) | Pfad, Version und Beat-Felder für die Comic-Seite |
 | [`fixtures/story-v2.json`](fixtures/story-v2.json) | Eingefrorene v2-Fixture mit allen Pflichtfeldern |
+| [`fixtures/markup-v2.md`](fixtures/markup-v2.md) | Dieselbe Fixture als Markup: der Formatbeweis |
 
 Es gibt bewusst kein zweites JSON-Schema-Dokument. `schema.mjs` ist der Vertrag; eine
 Kopie in JSON würde driften und niemand würde sie prüfen.
@@ -82,6 +86,69 @@ v2-Fixture steht in [`fixtures/story-v2.json`](fixtures/story-v2.json). Das alte
 `story-beats/1` bleibt als Kompatibilitätsformat im Loader und wird von den alten
 Tests weiter geprüft. Die Felder, Enums und die Registry stehen in
 [`INTERFACE.md`](INTERFACE.md).
+
+## Der Kapiteltext: Markup
+
+Kapiteltext darf Prosa sein. Beats stehen als Markup darin; die Prosa außerhalb
+eines Beats wird ignoriert, damit der Text lesbar bleibt. Innerhalb eines Beats
+muss jeder Satz einen Marker tragen. Ein Satz ohne Marker ist ein Fehler, keine
+stille Löschung.
+
+```text
+{{beat id=B01 kind=setup pace=establishing pov=vannon title="Das ist nicht dasselbe." pages=FIX-01 g=4}}
+{{characters vannon, lillith}}
+{{opens thread:wer-hat-recht}}
+{{change key=fact:auftrag-existiert value=true}}
+{{continuity time=02:17 place=werkstatt weather=Regen}}
+{{emotion from=ruhig to=misstrauisch intensity=2}}
+{{line who=vannon g=4}}Das ist nicht dasselbe.
+{{caption}}Die Sitzung ist älter als der Auftrag.
+{{sfx}}KLICK
+{{wall kind=meta ref=joke:drei-becher style=eye-contact g=2}}
+{{state character=vannon axis=outfit from="Jacke geschlossen" to="Jacke offen" reason="Er kommt aus dem Regen."}}
+{{expression character=lillith from=ruhig to=wach}}
+{{/beat}}
+```
+
+| Marker | Pflicht | Wirkung |
+|---|---|---|
+| `{{beat …}}` | `id`, `kind`, `pace`, `pov`, `title`, `pages` | öffnet einen Beat; `g` 1–6, `status`, `payloadStatus` optional |
+| `{{/beat}}` | — | schließt den Beat |
+| `{{characters …}}` | mindestens eine Cast-ID | sichtbare Figuren; ohne Marker `[pov]` |
+| `{{requires …}}` | `fact:…` oder `knows:…` | Voraussetzung, die vor dem Beat gilt |
+| `{{because …}}` | Beat-ID | Ursache; muss vor dem Beat liegen |
+| `{{opens …}}` / `{{closes …}}` | `thread:…` | Faden öffnen oder schließen |
+| `{{change key=… value=…}}` | `key`, `value` | `fact`/`knows` bool, `trust` Zahl, `place` Ort |
+| `{{continuity …}}` | `time`, `place`, `weather` | Text oder `null` |
+| `{{emotion …}}` | `from`, `to`, `intensity` | Text oder `null`; Intensität 1–5 oder `null` |
+| `{{line who=… g=…}}` | `who`, `g`, Text danach | Dialogzeile |
+| `{{caption}}` / `{{sfx}}` | Text danach | Caption oder SFX |
+| `{{wall kind=… style=… g=…}}` | `kind`, `style`, `g`; `ref` optional | Meta- oder vierte-Wand-Marker |
+| `{{state character=… axis=… from=… to=…}}` | `character`, `axis`, `from`, `to`; `reason` optional | Outfit oder Augen, getrennt vom Ausdruck |
+| `{{expression character=… from=… to=…}}` | `character`, `from`, `to` | Ausdruck, getrennt vom Zustand |
+| `{{note}}` | Text danach | Autorennotiz, kein Renderfeld |
+
+Beat-IDs folgen dem bestehenden Schema `B01`. Das `K2-03`-Beispiel im Briefing
+ist illustrativ; `because` verweist auf dieselben IDs.
+
+Attribute stehen als `key=value`. Werte mit Leerzeichen stehen in `"…"` oder
+`'…'`. Listen sind Komma-getrennt. `null`, `true`, `false` und Zahlen werden
+typisiert. Ein unbekannter Marker, ein unbekanntes Attribut, ein doppelter
+Eintrag und ein fehlendes Pflichtfeld sind Fehler mit Zeilennummer. `continuity`
+und `emotion` sind Singleton-Marker; ein zweiter Marker im selben Beat ist ein
+Fehler, kein stilles Überschreiben. Der Parser liest kein Systemdatum und
+erfindet keinen Wert: fehlende optionale Felder werden `null` oder `[]`,
+`payloadStatus` bleibt `partial`.
+
+```bash
+npm run story:parse -- story/fixtures/markup-v2.md
+npm run story:parse -- story/fixtures/markup-v2.md --out /tmp/beats.json
+```
+
+`--check` prüft die geparsten Beats gegen `world.json`, die **referenzierten**
+Fäden und die Registry des Live-Kapitels. Ein Teilkapitel ist erlaubt: der Check
+filtert die Fäden auf die IDs, die im Markup vorkommen. Ein Faden, den das Markup
+schließt, muss darin auch geöffnet werden. `story:status` bleibt der volle Lauf.
 
 ## Registry
 
@@ -219,7 +286,9 @@ Wenn dir das zu streng ist: ändere den Beat oder die Regel, nicht die Anzeige.
 npm run story:status                 # Rangliste: was die Story jetzt braucht
 npm run story:status -- --json       # vollständiger v2-Report, festes asOf
 npm run story:status -- --strict     # Gate: Exit 1 bei offenem Finding
-npm run story:test                   # Schema, Engine, Registry, Determinismus
+npm run story:parse -- <datei>       # Kapiteltext mit Markern -> Beats als JSON
+npm run story:parse -- <datei> --check  # gegen Live-Welt, Fäden und Registry prüfen
+npm run story:test                   # Schema, Engine, Registry, Parser, Determinismus
 ```
 
 `beats.json` trägt `asOf: "2026-12-09"`. Der CLI-Report liest die Systemzeit nicht.
@@ -233,7 +302,8 @@ erfindet keine Seiten.
 
 ## Was hier nicht steht
 
-Der Parser und die Marker, die Sweet-Spot-Bänder, der Kapitelvertrag, der Compiler
-(Beat → Seiten-Rezept → die drei Contracts), die Rezeptbibliothek, das Recycle-Ledger
-mit Ähnlichkeit und Abklingzeit, der Agent-Loop. Diese Schicht liefert die Eingabe
-dafür: eine Rangliste, ein Ledger und eine stabile Beat-Nutzlast, keine Behauptung.
+Die Sweet-Spot-Bänder, der Kapitelvertrag, der Compiler (Beat → Seiten-Rezept →
+die drei Contracts), die Rezeptbibliothek, das Recycle-Ledger mit Ähnlichkeit und
+Abklingzeit, der Agent-Loop, die Eskalationsrunde mit höchstens fünf Fragen und das
+Entscheidungsprotokoll. Diese Schicht liefert die Eingabe dafür: eine Rangliste, ein
+Ledger, eine stabile Beat-Nutzlast und einen geprüften Parser, keine Behauptung.
