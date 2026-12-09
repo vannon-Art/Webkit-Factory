@@ -44,6 +44,11 @@ test('the Lillith cutout box matches rect, aspect and anchor math', async () => 
   assert.ok(actor.face.y - actor.face.r >= 0, 'face inside the page');
 });
 
+test('a break on a page without cells is an error, not a silent drop', async () => {
+  const bare = { id: 'BARE', height: 1600, break: { axis: 'y', at: 0.5, gap: 0.03, seed: 3 }, layers: [] };
+  await assert.rejects(() => layoutPanel(bare, { width: 1080 }), /ohne Zellen/);
+});
+
 test('the cover title box starts where the renderer draws it', async () => {
   const layout = await layoutPanel(panel, { width });
   const title = layout.text.find((entry) => entry.kind === 'cover-title');

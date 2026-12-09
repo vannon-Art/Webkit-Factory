@@ -25,8 +25,8 @@ for (const [file, alias] of [
 }
 
 const COLUMNS = 5;
-const TILE_W = 300;
-const TILE_H = 420;
+const TILE_W = 340;
+const TILE_H = 476;
 // A chapter page: dressings are drawn at this size, then scaled into a tile.
 const PAGE_W = 1080;
 const PAGE_H = 1600;
