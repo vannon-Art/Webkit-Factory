@@ -75,15 +75,16 @@ jobs:
           SLUG=$(node -e "import('./scripts/release-config.mjs').then(m=>console.log(m.releaseIdentity().slug))")
           DIR="dist/release/$SLUG"
           NOTES="dist/$SLUG-notes.md"
-          # Release assets are pdf + html + jpg only. Anything else staged
-          # (or left over on an existing release from an older packaging)
-          # is removed so the release stays exactly those three formats.
+          # Release assets are pdf + html + jpg plus the two open asset
+          # packs as zip (assets-*.zip, built by the packaging step).
+          # Anything else staged (or left over on an existing release from
+          # an older packaging) is removed so the release stays clean.
           mapfile -t ALL < <(find "$DIR" -type f | sort)
           FILES=()
           for f in "${ALL[@]}"; do
             case "$f" in
-              *.pdf|*.html|*.jpg|*.jpeg) FILES+=("$f") ;;
-              *) echo "Skipping non-pdf/html/jpg asset: $f" ;;
+              *.pdf|*.html|*.jpg|*.jpeg|*.zip) FILES+=("$f") ;;
+              *) echo "Skipping non-asset file: $f" ;;
             esac
           done
           if gh release view "$TAG" >/dev/null 2>&1; then
