@@ -11,6 +11,7 @@
     "release:check": "node scripts/package-release.mjs --dry-run",
     "scenes:build": "node scripts/build-scenes.mjs",
     "scenes:check": "node scripts/build-scenes.mjs --check",
+        "abnahme": "node scripts/build-acceptance.mjs",
     "abnahme:check": "node scripts/acceptance-proof.mjs && node scripts/golden-check.mjs && node scripts/repo-size.mjs --check && node scripts/sync-docs.mjs --check",
     "review:sign": "node scripts/review-sign.mjs",
     "review:test": "node --test scripts/review-sign.test.mjs",
