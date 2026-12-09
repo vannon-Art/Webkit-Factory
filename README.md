@@ -215,6 +215,7 @@ npm run layouts:test      # 19 Layouts gegen Raster, Rand, Spalt und Riss prüfe
 npm run dressing:test     # Riss seeded und im Band, Schatten begrenzt, Silhouette
 npm run abnahme           # sieben Seiten bauen: Contract -> Composer -> Post-Finish
 npm run abnahme:check     # Proof + Golden-Snapshot + Repo-Gewicht + Docs (45 Checks)
+npm run review:sign -- "Name"  # Freigabe: Reviewer, Datum, sieben Seiten-IDs
 npm run golden:check      # Seiten-Hashes, Report und Proof gegen die Fixture
 npm run golden:freeze     # Fixture bewusst neu einfrieren (nur mit gewolltem Diff)
 
