@@ -16,7 +16,7 @@ const budget = {
     maxPlacementsPerPage: 2,
     scenes: {
       artwork: { maxPlacements: 2, minUniqueVariants: 2, maxVariantShare: 0.5, maxMirroredPlacements: 0, variantCaps: { 'lillith-challenge': 1, 'vannon-stand-wary': 1 } },
-      action: { maxPlacements: 7, minUniqueVariants: 3, maxVariantShare: 0.58, maxMirroredPlacements: 0, variantCaps: { 'lillith-challenge': 4, 'vannon-stand-wary': 2, 'vannon-close-defensive': 1 } },
+      action: { maxPlacements: 7, minUniqueVariants: 5, maxVariantShare: 0.5, maxMirroredPlacements: 0, variantCaps: { 'lillith-challenge': 3, 'vannon-stand-wary': 2, 'vannon-close-defensive': 1, 'lillith-close-amused': 1, 'vannon-desk-guarded': 1, 'lillith-lean-smirk': 1 } },
       dialogue: { maxPlacements: 2, minUniqueVariants: 2, maxVariantShare: 0.5, maxMirroredPlacements: 0, variantCaps: { 'lillith-close-amused': 1, 'vannon-close-defensive': 1 } },
     },
     targets: {
@@ -29,8 +29,10 @@ const budget = {
 const cast = loadCast();
 const lillith = 'assets/chapter01/v2/cast/cutouts/lillith-challenge.png';
 const lillithClose = 'assets/chapter01/v2/cast/cutouts/lillith-close-amused.png';
+const lillithLean = 'assets/chapter01/v2/cast/cutouts/lillith-lean-smirk.png';
 const vannonStand = 'assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png';
 const vannonClose = 'assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png';
+const vannonDesk = 'assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png';
 const cut = (src) => ({ type: 'cutout', src });
 
 function fixture() {
@@ -39,8 +41,8 @@ function fixture() {
     { scene: 'action', page: 'ABN-ACT-01', layers: [cut(lillith), cut(vannonStand)] },
     { scene: 'action', page: 'ABN-ACT-02', layers: [cut(lillith)] },
     { scene: 'action', page: 'ABN-ACT-03', layers: [cut(vannonClose)] },
-    { scene: 'action', page: 'ABN-ACT-04', layers: [cut(lillith)] },
-    { scene: 'action', page: 'ABN-ACT-05', layers: [cut(lillith), cut(vannonStand)] },
+    { scene: 'action', page: 'ABN-ACT-04', layers: [cut(lillithClose)] },
+    { scene: 'action', page: 'ABN-ACT-05', layers: [cut(vannonDesk), cut(lillithLean)] },
     { scene: 'dialogue', page: 'ABN-DLG-01', layers: [cut(vannonClose), cut(lillithClose)] },
   ];
   return {
@@ -49,12 +51,12 @@ function fixture() {
       { id: 'ABN-ACT-01', scene: 'action', meanAbsDiff: 6.9, maxDelta: 68, changedRatio: 0.96 },
       { id: 'ABN-ACT-02', scene: 'action', meanAbsDiff: 6.7, maxDelta: 68, changedRatio: 0.96 },
       { id: 'ABN-ACT-03', scene: 'action', meanAbsDiff: 6.1, maxDelta: 55, changedRatio: 0.95 },
-      { id: 'ABN-ACT-04', scene: 'action', meanAbsDiff: 6.8, maxDelta: 65, changedRatio: 0.96 },
-      { id: 'ABN-ACT-05', scene: 'action', meanAbsDiff: 6.9, maxDelta: 70, changedRatio: 0.96 },
+      { id: 'ABN-ACT-04', scene: 'action', meanAbsDiff: 7.0, maxDelta: 67, changedRatio: 0.978 },
+      { id: 'ABN-ACT-05', scene: 'action', meanAbsDiff: 7.0, maxDelta: 67, changedRatio: 0.965 },
       { id: 'ABN-DLG-01', scene: 'dialogue', meanAbsDiff: 6.2, maxDelta: 70, changedRatio: 0.94 },
     ],
     usage: summarizeUsage(entries, cast),
-    matte: { cutouts: 4, ratioBefore: 0.2325, ratioAfter: 0.0008, alphaUnchanged: true },
+    matte: { cutouts: 6, ratioBefore: 0.2386, ratioAfter: 0.0006, alphaUnchanged: true },
   };
 }
 
@@ -79,11 +81,11 @@ test('quality gate fails an under-finished page', () => {
 
 test('quality gate fails a scene variant over its cap', () => {
   const report = fixture();
-  report.usage.byScene.action.variants['lillith-challenge'] = 5;
+  report.usage.byScene.action.variants['lillith-challenge'] = 4;
   const result = validateQuality(report, budget);
   assert.equal(result.ok, false);
   assert.equal(result.checks['usage-caps'].ok, false);
-  assert.match(result.errors.join(' '), /lillith-challenge: 5 > cap 4/);
+  assert.match(result.errors.join(' '), /lillith-challenge: 4 > cap 3/);
 });
 
 test('quality gate fails a weak matte result', () => {
