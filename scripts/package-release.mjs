@@ -1,6 +1,8 @@
 // Package one built chapter part for its GitHub Release.
 //
-// Release artifacts contain ONLY three formats — pdf, html, jpg:
+// Release artifacts: pdf, html, jpg — plus two open asset packs as zip
+// (templates, cast & production; built by scripts/build-asset-zips.mjs,
+// deterministic store-zips with a SOURCE license page inside):
 //   dist/release/<slug>/
 //     zero-01.jpg … zero-04.jpg   ZERO v0.01 pages (primary story)
 //     *.jpg (flat names)          Abnahme 01 pages (frozen golden cut);
@@ -13,6 +15,8 @@
 //     zero.pdf                    ZERO chapter pdf
 //     <slug>.pdf                  Abnahme 01 chapter pdf
 //     index.html                  vertical webtoon scroll view (ZERO first)
+//     assets-templates.zip        open pack: 192 matrix + plates + refs
+//     assets-cast-production.zip  open pack: cast, portraits, fonts, catalog
 // Release notes are written next to the staging dir (dist/<slug>-notes.md),
 // never inside it, so they are not uploaded as an asset. Internal build
 // records (report.json/proof.json in out/) stay local and gate the build;
@@ -22,6 +26,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { CHAPTER, ROOT, abs } from '../chapter.config.mjs';
 import { releaseIdentity } from './release-config.mjs';
+import { writeAssetPacks } from './build-asset-zips.mjs';
 
 const DRY = process.argv.includes('--dry-run');
 const identity = releaseIdentity();
@@ -132,6 +137,7 @@ Von oben nach unten lesen: \`index.html\` ist die Scroll-Ansicht (ZERO zuerst, d
 
 - ZERO v0.01: \`zero-01.jpg\` … \`zero-04.jpg\`, \`zero.pdf\`, \`zero-contact-sheet.jpg\` — Vorstellung, zufällige Begegnung Shinon × Vannon im Forum, mysteriöser Evil Twin, harte Cuts, offenes Ende.
 - Abnahme 01 (Golden, unverändert): die flachen Seiten-JPGs (\`00-artwork-hd.jpg\` … \`06-dialogue.jpg\`), \`${identity.slug}.pdf\`, \`contact-sheet.jpg\`, \`19-layouts.jpg\`.
+- Offene Asset-Packs (ZIP, mit SOURCE-Lizenzseite): \`assets-templates.zip\` (192er-Template-Matrix, Ambiente/Effekte, Referenzpack) und \`assets-cast-production.zip\` (Cast 4×3, Porträts, Visual-Assets-Katalog, Fonts mit OFL-Texten).
 - Gebaut aus dem Repo-Commit, nicht von Hand zusammengestellt.
 - Agent Factory (Daemon/Swarm): https://github.com/vannon091118/agent-factory.git — dieses Repo ist das Manhwa-Kit dazu (Webkit Factory).
 `;
@@ -142,7 +148,8 @@ if (DRY) {
   for (const p of zeroPages) console.log(`  Z${p.id} ${p.to} ${p.width}x${p.height}`);
   for (const p of pageEntries) console.log(`  ${String(p.order).padStart(2, '0')} ${p.file} ${p.width}x${p.height}`);
   console.log(`  + ${assets.length - zeroPages.length - pageEntries.length} Dateien (PDFs, Kontaktbögen, Layouts)`);
-  console.log('  + index.html (Scroll-Ansicht); Notes: dist/' + `${identity.slug}-notes.md (wird nicht hochgeladen)`);
+  console.log('  + index.html (Scroll-Ansicht) + 2 Asset-ZIPs (templates, cast & production)');
+  console.log('  Notes: dist/' + `${identity.slug}-notes.md (wird nicht hochgeladen)`);
 } else {
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.mkdirSync(DIST, { recursive: true });
@@ -152,9 +159,11 @@ if (DRY) {
     fs.copyFileSync(asset.from, target);
   }
   fs.writeFileSync(path.join(DIST, 'index.html'), indexHtml);
+  const packs = writeAssetPacks(DIST);
+  for (const p of packs) console.log(`  ${p.file}: ${p.entries} Einträge, ${(p.bytes / 1024 / 1024).toFixed(2)} MiB`);
   fs.mkdirSync(path.dirname(NOTES), { recursive: true });
   fs.writeFileSync(NOTES, notes);
   console.log(`RELEASE ${identity.title} (${identity.tag})`);
-  console.log(`  ${assets.length} Dateien (pdf/html/jpg) → ${rel(DIST)}/`);
+  console.log(`  ${assets.length + packs.length + 1} Dateien (pdf/html/jpg + 2 Asset-ZIPs) → ${rel(DIST)}/`);
   console.log(`  Notes (nicht als Asset): ${rel(NOTES)}`);
 }
