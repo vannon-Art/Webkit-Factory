@@ -1,8 +1,8 @@
 # Story-Schicht
 
 Ein Beat ist eine Absicht, keine Seite. Diese Schicht steht über dem Storyboard: sie
-entscheidet, **warum** eine Seite existiert, nicht wie sie aussieht. Sie rendert nichts,
-sie ruft kein Modell, sie ist reine Regelarbeit. Derselbe Input und dasselbe Datum geben
+entscheidet, **warum** eine Seite existiert; der Seiten-Compiler schlägt daraus Layout,
+Slots und Licht vor. Sie rendert nichts, sie ruft kein Modell, sie ist reine Regelarbeit. Derselbe Input und dasselbe Datum geben
 denselben Report; das Datum zählt nur für Ablaufdaten in `allow.json` und steht als `asOf`
 im Report.
 
@@ -38,6 +38,7 @@ Kausalität davor.
 | [`keys.mjs`](keys.mjs) | Schlüsselgrammatik und Beschriftung: ein Owner für Schema, Engine und Vertrag |
 | [`recipe.mjs`](recipe.mjs) | Seiten-Rezept: Seite → Layout, Slots, Licht; deterministisch |
 | [`recipe-cli.mjs`](recipe-cli.mjs) | `npm run story:recipe` |
+| [`RECIPE.md`](RECIPE.md) | Rezept-Vertrag: Eingabe, Ausgabe, Regeln, Mehrseiten-Fall |
 | [`engine.mjs`](engine.mjs) | Der Evaluator: Findings, Rangliste, Ledger, Ideenrechnung |
 | [`cli.mjs`](cli.mjs) | `npm run story:status` |
 | [`parser.mjs`](parser.mjs) | Markup → v2-Beats, strikt und mit Zeilennummern |
@@ -259,9 +260,9 @@ Riss zwischen zwei Zellen; hier meint es den Zielbereich eines Kapitelabschnitts
 
 ## Der Kapitelvertrag
 
-[`contract.json`](contract.json) ist die Eingabe für den Compiler. Er ist keine
-Zusammenfassung, sondern eine Zusage. Drei Dinge stehen darin, die kein Beat allein
-beantworten kann:
+[`contract.json`](contract.json) ist der Kapitelvertrag. Die Engine prüft ihn; der
+Seiten-Compiler liest ihn nicht. Er ist keine Zusammenfassung, sondern eine Zusage.
+Vier Dinge stehen darin, die kein Beat allein beantworten kann:
 
 | Feld | Bedeutung |
 |---|---|
@@ -277,7 +278,7 @@ Eine Entscheidung ist entweder:
 - `open` mit `reason`: der Faden bleibt in diesem Kapitel bewusst offen.
 
 Jeder Faden aus `threads.json` muss genau einmal vorkommen. Fehlt einer, ist das ein
-Schemafehler (Exit 2); der Compiler kann die Lücke nicht raten. Drei Regeln prüfen
+Schemafehler (Exit 2); niemand kann die Lücke raten. Vier Regeln prüfen
 die Wahrheit:
 
 | Regel | Prüfung |
@@ -295,8 +296,9 @@ Kapitel erbt keinen davon. Deshalb erzeugt der Vertrag heute kein Finding.
 ## Der Seiten-Compiler
 
 Der erste Compiler-Schritt macht aus Beats ein **Seiten-Rezept**: Layout, Slots und
-Licht. Er rendert nichts, schreibt keinen Scene-Contract und liest keine Uhr; er
-liefert die Entscheidung, die der Comic-Teil sonst von Hand trifft.
+Licht. Er rendert nichts, schreibt keine Datei und liest keine Uhr; er liefert die
+Entscheidung, die der Comic-Teil sonst von Hand trifft. Der Vertrag des Rezepts
+steht in [`RECIPE.md`](RECIPE.md).
 
 ```bash
 npm run story:recipe -- B01          # Rezept der Seite, auf der B01 liegt
@@ -306,8 +308,11 @@ npm run story:recipe -- ABN-ACT-01   # Seite mit mehreren Beats
 Eine Seite kann mehrere Beats tragen: B11, B12 und B13 liegen auf `ABN-ACT-01`. Das
 Rezept ist deshalb **pro Seite**. Die Beats werden in Lesereihenfolge zusammengelegt;
 der schwerste **gemessene** Beat (`g`; `null` zählt nicht als 0, bei Gleichstand oder
-lauter `null` gewinnt der erste) wählt den Pace. Ein Beat allein wird über seine erste
-Seite aufgelöst; ein Beat mit mehreren Seiten zählt nur mit der ersten.
+lauter `null` gewinnt der erste) wählt den Pace. `compileBeat` und
+`story:recipe -- <beat-id>` nehmen die **erste** Seite eines Beats (`pages[0]`).
+Die Seitenform (`story:recipe -- <page-id>`) nimmt die Seite, die du nennst; ein
+Beat mit zwei Seiten kann so in zwei Rezepten stehen. Ein Lauf macht ein Rezept;
+die 19 Live-Beats nennen je eine Seite.
 
 | Pace | Layout | Shot |
 |---|---|---|
@@ -321,8 +326,8 @@ Seite aufgelöst; ein Beat mit mehreren Seiten zählt nur mit der ersten.
 
 Die Zellen kommen aus [`page-layouts.mjs`](../chapter01/v2/page-layouts.mjs): eine
 Bibliothek, kein zweiter Katalog. Die POV-Figur belegt die größte Zelle und behält den
-Shot des Pace; die anderen Figuren folgen in Lesereihenfolge. Eine Randzelle unter 15 %
-Seitenfläche bekommt `close`, sonst `medium`. Hat der Pace zu wenige Zellen, nimmt die Seite
+Shot des Pace; die anderen Figuren folgen in Lesereihenfolge. Eine Randzelle einer
+weiteren Figur unter 15 % Seitenfläche bekommt `close`, sonst `medium`. Hat der Pace zu wenige Zellen, nimmt die Seite
 `four-grid`, dann `five-classic`, dann `climax-six`; mehr als sechs Figuren sind ein
 Fehler. Dialog geht an die Zelle des Sprechers, eine Stimme ohne Slot an die erste
 Zelle. Captions liegen auf der ersten Zelle, SFX auf der POV-Zelle.
@@ -442,7 +447,7 @@ erfindet keine Seiten.
 
 ## Was hier nicht steht
 
-Der Compiler schreibt Rezepte, aber noch keine Scene-Contracts (Layer, Cutouts,
+Der Compiler erzeugt Rezepte, aber noch keine Scene-Contracts (Layer, Cutouts,
 Texturen). Es fehlen: die Rezeptbibliothek, das Recycle-Ledger mit Ähnlichkeit und
 Abklingzeit, der Agent-Loop, die Eskalationsrunde mit höchstens fünf Fragen und das
 Entscheidungsprotokoll. Diese Schicht liefert die Eingabe dafür: eine Rangliste, ein

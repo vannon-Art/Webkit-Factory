@@ -184,8 +184,15 @@ test('a page with more figures than its layout has cells takes the next larger l
   assert.equal(slotsOf(recipe).length, 4);
 });
 
+test('a multi-page beat uses its first page by beat, and the page you name by page', () => {
+  const two = beat('B78', { pages: ['P-A', 'P-B'] });
+  assert.equal(compileBeat(two).page, 'P-A');
+  const second = compilePage('P-B', [two]);
+  assert.equal(second.page, 'P-B');
+  assert.deepEqual(second.beats, ['B78']);
+});
+
 test('too many figures, an unknown pace or a missing page fail loud', () => {
-  assert.equal(compileBeat(beat('B79', { pages: ['P-A', 'P-B'] })).page, 'P-A');
   assert.throws(() => compileBeat(beat('B97', {
     pace: 'rest',
     characters: ['a', 'b', 'c', 'd', 'e', 'f', 'g'],

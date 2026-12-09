@@ -2,7 +2,7 @@
   "format": "agent-factory.story-contract/1",
   "chapter": "SESSION ZERO / ABNAHME 01",
   "premise": "Zwei Menschen streiten über einen Auftrag, den beide gelesen haben — und keiner kann beweisen, was er getan hat.",
-  "note": "Der Kapitelvertrag: Größe, Fadenentscheidung und Ausgangszustand. Er ist die Eingabe für den Compiler, keine Zusammenfassung. Jeder Faden bekommt genau eine Entscheidung: beantwortet, nach Kapitel 02 vertagt, oder mit Grund offen gelassen.",
+  "note": "Der Kapitelvertrag: Größe, Fadenentscheidung und Ausgangszustand. Die Engine prüft ihn; der Seiten-Compiler liest ihn nicht. Er ist keine Zusammenfassung. Jeder Faden bekommt genau eine Entscheidung: beantwortet, nach Kapitel 02 vertagt, oder mit Grund offen gelassen.",
   "budget": {
     "beats": [18, 22],
     "pages": [14, 18]

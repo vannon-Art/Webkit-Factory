@@ -103,10 +103,12 @@ between two cells. This band is the target range of a chapter section.
 
 ## Chapter contract
 
-[`contract.json`](contract.json) is the input for the compiler. It fixes the
-premise (one sentence), the size (`budget.beats`, `budget.pages`), one decision
-per thread (`answered`, `carried`, `open`) and the state that the chapter must
-earn before the last beat (`exit`, a list of `fact:`/`knows:` keys).
+[`contract.json`](contract.json) is the chapter contract. It is **not** an
+input of the page compiler: [`recipe.mjs`](recipe.mjs) imports no contract and
+the recipe has no thread data. The contract fixes the premise (one sentence),
+the size (`budget.beats`, `budget.pages`), one decision per thread (`answered`,
+`carried`, `open`) and the state that the chapter must earn before the last
+beat (`exit`, a list of `fact:`/`knows:` keys).
 
 The report carries `contract`: `premise`, `budget`, `promises[]` (`thread`,
 `status`, `by`, `to`), `counts` (`promises`, `answered`, `carried`, `open`) and
@@ -120,9 +122,11 @@ outside the budget is a soft finding `contract-budget:beats` or
 `contract-budget:pages`. Every thread must appear exactly once; a missing
 decision is a schema error.
 
-The page compiler does not read `promises` yet: it compiles a page, not the
-chapter's promises. The contract stays the input for the chapter-level step.
-Do not treat `carried` or `open` as `answered` when that step arrives.
+The page compiler reads only the beats and the page: `id`, `pages`, `pace`,
+`pov`, `characters`, `g`, `dialogue[].who/text/g`, `caption[]`, `sfx[]` and
+`emotion.intensity`. It returns `page`, `beats[]`, `pace`, `pov`, `layout`,
+`cells[]` and `light`. No world, no threads, no allow list, no clock. The full
+contract is [`RECIPE.md`](RECIPE.md).
 
 ## Page recipe
 
@@ -160,8 +164,11 @@ One cell of four shown.
 
 - `beats[]` is the reading order on the page. The heaviest **measured** `g`
   picks `pace` and `pov`; `null` is unmeasured, not 0. A tie, or all null, goes
-  to the first beat. A beat with several pages compiles through its first page;
-  the live beats have one page each.
+  to the first beat.
+- A multi-page beat compiles on `pages[0]` through `compileBeat` and
+  `story:recipe -- <beat-id>`. The page form (`-- <page-id>` / `compilePage`)
+  uses the page you name. One call makes one page recipe; the live beats
+  declare one page each.
 - `layout.id` comes from `page-layouts.mjs`; `layout` also carries `break`,
   `overlay` or `shade` when the chosen layout has them. `cells[].rect` is
   normalized 0..1 and is copied from that library.
@@ -236,8 +243,8 @@ test remains green.
   page layout. Use `bands.coverage.unknown` to see how much weight data is
   still missing before you trust a weight band.
 - `contract.promises` is the chapter's thread decision. `answered` needs the
-  closing beat, `carried` needs the next chapter, `open` needs a reason. The
-  compiler must not invent the missing cases.
+  closing beat, `carried` needs the next chapter, `open` needs a reason. A
+  missing decision is a schema error; do not invent it.
 - `story:recipe` is the page-level output. Use `beats[]` to know which beats the
   page carries, `cells[].slots` for the cast placement and `light` for the key,
   fill, rim, glow and camera. Do not re-derive the layout from the pace: the
