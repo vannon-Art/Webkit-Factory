@@ -12,7 +12,7 @@ im Report.
 | **Markup-Parser** | Kapiteltext mit Markern → `story-beats/2` | **steht, hier** |
 | **Sweet-Spot-Bänder** | Zielbereich je Abschnitt, gemeldet als weiches Finding | **steht, hier** |
 | **Kapitelvertrag** | Größe, Fadenentscheidung und Ausgangszustand | **steht, hier** |
-| Compiler | Beat → Seiten-Rezept (Layout, Slots, Licht) | fehlt, Schritt 2 |
+| Compiler | Beat → Seiten-Rezept (Layout, Slots, Licht) | **startet hier** |
 | Render | Composer, Guard, Post-Finish | steht in `chapter01/v2` |
 
 Die Storyboard-Datei [`story-abnahme01.mjs`](../chapter01/v2/story-abnahme01.mjs) bleibt
@@ -36,6 +36,8 @@ Kausalität davor.
 | [`bands.mjs`](bands.mjs) | Bandprüfung: Abdeckung, Abweichung, ungemessenes Gewicht |
 | [`contract.mjs`](contract.mjs) | Vertragsprüfung: Abdeckung, Wahrheit, Budget |
 | [`keys.mjs`](keys.mjs) | Schlüsselgrammatik und Beschriftung: ein Owner für Schema, Engine und Vertrag |
+| [`recipe.mjs`](recipe.mjs) | Seiten-Rezept: Seite → Layout, Slots, Licht; deterministisch |
+| [`recipe-cli.mjs`](recipe-cli.mjs) | `npm run story:recipe` |
 | [`engine.mjs`](engine.mjs) | Der Evaluator: Findings, Rangliste, Ledger, Ideenrechnung |
 | [`cli.mjs`](cli.mjs) | `npm run story:status` |
 | [`parser.mjs`](parser.mjs) | Markup → v2-Beats, strikt und mit Zeilennummern |
@@ -290,6 +292,50 @@ Der Live-Vertrag entscheidet 7 Fäden: 1 beantwortet (B19), 3 nach Kapitel 02 ve
 Alle 5 Ausgangspunkte gelten am Ende, und jeder wird von einem Beat gesetzt: das
 Kapitel erbt keinen davon. Deshalb erzeugt der Vertrag heute kein Finding.
 
+## Der Seiten-Compiler
+
+Der erste Compiler-Schritt macht aus Beats ein **Seiten-Rezept**: Layout, Slots und
+Licht. Er rendert nichts, schreibt keinen Scene-Contract und liest keine Uhr; er
+liefert die Entscheidung, die der Comic-Teil sonst von Hand trifft.
+
+```bash
+npm run story:recipe -- B01          # Rezept der Seite, auf der B01 liegt
+npm run story:recipe -- ABN-ACT-01   # Seite mit mehreren Beats
+```
+
+Eine Seite kann mehrere Beats tragen: B11, B12 und B13 liegen auf `ABN-ACT-01`. Das
+Rezept ist deshalb **pro Seite**. Die Beats werden in Lesereihenfolge zusammengelegt;
+der schwerste **gemessene** Beat (`g`; `null` zählt nicht als 0, bei Gleichstand oder
+lauter `null` gewinnt der erste) wählt den Pace. Ein Beat allein wird über seine erste
+Seite aufgelöst; ein Beat mit mehreren Seiten zählt nur mit der ersten.
+
+| Pace | Layout | Shot |
+|---|---|---|
+| `establishing` | `wide-open` | wide |
+| `interaction` | `four-grid` | medium |
+| `reaction` | `spotlight` | close |
+| `action` | `five-classic` | medium |
+| `peak` | `climax-six` | close |
+| `rest` | `three-stack` | medium |
+| `transition` | `speed-strip` | wide |
+
+Die Zellen kommen aus [`page-layouts.mjs`](../chapter01/v2/page-layouts.mjs): eine
+Bibliothek, kein zweiter Katalog. Die POV-Figur belegt die größte Zelle und behält den
+Shot des Pace; die anderen Figuren folgen in Lesereihenfolge. Eine Randzelle unter 15 %
+Seitenfläche bekommt `close`, sonst `medium`. Hat der Pace zu wenige Zellen, nimmt die Seite
+`four-grid`, dann `five-classic`, dann `climax-six`; mehr als sechs Figuren sind ein
+Fehler. Dialog geht an die Zelle des Sprechers, eine Stimme ohne Slot an die erste
+Zelle. Captions liegen auf der ersten Zelle, SFX auf der POV-Zelle.
+
+Das Licht kommt aus dem POV: Vannon blau, Lillith magenta, Shinon grün, Lhytaria
+bernstein; unbekannte IDs fallen auf grau. Der Rim nimmt die Farbe der zweiten Figur.
+Die Intensität 1–5 skaliert Key, Rim und Glow; `null` zählt als 3. Der Glow sitzt auf
+der POV-Zelle, die Kamera bleibt unten. Anker: `close` oben, sonst unten.
+
+`npm run story:recipe -- B01` gibt für `P00-01` das Layout `wide-open`, einen
+`vannon`-Slot mit Shot `wide` und den Key `#38bdf8` mit Stärke 0.34 aus. Zwei Läufe
+sind byte-identisch; `recipe.test.mjs` prüft das auch über die CLI und zwei Zeitzonen.
+
 ## Zwei Strenge-Stufen
 
 - **Report** (`npm run story:status`): zeigt alles, Exit 0. Der Experimentmodus. Weiche
@@ -381,7 +427,8 @@ npm run story:status -- --json       # vollständiger v2-Report, festes asOf
 npm run story:status -- --strict     # Gate: Exit 1 bei offenem Finding
 npm run story:parse -- <datei>       # Kapiteltext mit Markern -> Beats als JSON
 npm run story:parse -- <datei> --check  # Live-Welt, Fäden, Registry; ohne Bänder/Vertrag
-npm run story:test                   # Schema, Engine, Registry, Parser, Bänder, Vertrag, Determinismus
+npm run story:recipe -- B01          # Seiten-Rezept: Layout, Slots, Licht (JSON)
+npm run story:test                   # Schema, Engine, Registry, Parser, Bänder, Vertrag, Rezept, Determinismus
 ```
 
 `beats.json` trägt `asOf: "2026-12-09"`. Der CLI-Report liest die Systemzeit nicht.
@@ -395,8 +442,8 @@ erfindet keine Seiten.
 
 ## Was hier nicht steht
 
-Der Compiler (Beat → Seiten-Rezept →
-die drei Contracts), die Rezeptbibliothek, das Recycle-Ledger mit Ähnlichkeit und
+Der Compiler schreibt Rezepte, aber noch keine Scene-Contracts (Layer, Cutouts,
+Texturen). Es fehlen: die Rezeptbibliothek, das Recycle-Ledger mit Ähnlichkeit und
 Abklingzeit, der Agent-Loop, die Eskalationsrunde mit höchstens fünf Fragen und das
 Entscheidungsprotokoll. Diese Schicht liefert die Eingabe dafür: eine Rangliste, ein
 Ledger, eine stabile Beat-Nutzlast und einen geprüften Parser, keine Behauptung.

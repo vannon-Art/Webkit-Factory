@@ -11,6 +11,7 @@
 | Registry | [`registry.mjs`](registry.mjs) | `agent-factory.story-registry/1` |
 | Sweet-spot bands | [`bands.json`](bands.json) | `agent-factory.story-bands/1` |
 | Chapter contract | [`contract.json`](contract.json) | `agent-factory.story-contract/1` |
+| Page recipe | [`recipe.mjs`](recipe.mjs) | `agent-factory.page-recipe/1` |
 
 The live [`beats.json`](beats.json) is `agent-factory.story-beats/2`.
 `npm run story:status -- --json` reports it directly; `beatFormat` and
@@ -119,9 +120,69 @@ outside the budget is a soft finding `contract-budget:beats` or
 `contract-budget:pages`. Every thread must appear exactly once; a missing
 decision is a schema error.
 
-The compiler reads `promises` to know which thread it must pay off on the page
-and which one it must leave alone, and `exit` to know what the last page must
-establish. Do not treat `carried` or `open` as `answered`.
+The page compiler does not read `promises` yet: it compiles a page, not the
+chapter's promises. The contract stays the input for the chapter-level step.
+Do not treat `carried` or `open` as `answered` when that step arrives.
+
+## Page recipe
+
+`npm run story:recipe -- <beat|page>` prints one `agent-factory.page-recipe/1`
+document. It is the first compiler step: layout, slots and light. No renderer,
+no asset, no clock. A page can carry several beats; the recipe merges them.
+
+```json
+{
+  "format": "agent-factory.page-recipe/1",
+  "page": "P00-01",
+  "beats": ["B01"],
+  "pace": "establishing",
+  "pov": "vannon",
+  "layout": { "id": "wide-open", "kind": "strip" },
+  "cells": [
+    {
+      "index": 0,
+      "rect": { "x": 0.028, "y": 0.028, "w": 0.944, "h": 0.5868 },
+      "slots": [{ "character": "vannon", "shot": "wide", "anchor": "bottom", "side": "left" }],
+      "text": { "dialogue": [], "caption": [], "sfx": [] }
+    }
+  ],
+  "light": {
+    "key": { "color": "#38bdf8", "strength": 0.34, "side": "left" },
+    "fill": { "color": "#02070d", "strength": 0.18 },
+    "rim": { "color": "#38bdf8", "strength": 0.4 },
+    "glow": { "x": 0.5, "y": 0.321, "radius": 0.32, "color": "#38bdf8", "alpha": 0.16 },
+    "camera": { "mode": "low", "strength": 0.26 }
+  }
+}
+```
+
+One cell of four shown.
+
+- `beats[]` is the reading order on the page. The heaviest **measured** `g`
+  picks `pace` and `pov`; `null` is unmeasured, not 0. A tie, or all null, goes
+  to the first beat. A beat with several pages compiles through its first page;
+  the live beats have one page each.
+- `layout.id` comes from `page-layouts.mjs`; `layout` also carries `break`,
+  `overlay` or `shade` when the chosen layout has them. `cells[].rect` is
+  normalized 0..1 and is copied from that library.
+- `slots[]` holds one figure: `character`, `shot` (`wide`/`medium`/`close`),
+  `anchor` (`top` for close, else `bottom`) and `side`. The POV owns the
+  largest cell and keeps the pace's shot; other figures follow in reading
+  order. A non-POV cell under 15% of the page gets `close`, else `medium`.
+- `text.dialogue[]` uses the beat's `{ who, text, g }`. A speaker with a slot
+  gets that cell; an off-page speaker goes to the first cell. Captions go to
+  the first cell; SFX go to the POV cell.
+- `light.key.color` is the POV palette (`vannon` blue, `shinon` green,
+  `lhytaria` amber, `lillith` magenta, unknown slate). The rim takes the second
+  figure's colour. Intensity 1–5 scales key, rim and glow; `null` counts as 3.
+- If the page has more figures than the pace layout has cells, the compiler
+  takes `four-grid`, then `five-classic`, then `climax-six`; more than six is an
+  error.
+
+The CLI validates the live story first and exits 2 on an unknown beat or page.
+`recipe.test.mjs` compiles all 16 live pages and checks that every beat is used
+exactly once. The hand-written `story-abnahme01.mjs` and the three scene JSONs
+stay untouched.
 
 ## Registry
 
@@ -177,5 +238,9 @@ test remains green.
 - `contract.promises` is the chapter's thread decision. `answered` needs the
   closing beat, `carried` needs the next chapter, `open` needs a reason. The
   compiler must not invent the missing cases.
+- `story:recipe` is the page-level output. Use `beats[]` to know which beats the
+  page carries, `cells[].slots` for the cast placement and `light` for the key,
+  fill, rim, glow and camera. Do not re-derive the layout from the pace: the
+  recipe already names it, including a fallback for dense pages.
 - `npm run story:parse -- <file>` writes exactly the `chain` payload the comic
   side reads. Use `--check` before the file replaces anything.

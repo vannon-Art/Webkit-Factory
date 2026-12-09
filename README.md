@@ -180,7 +180,7 @@ in Releases.</sub>
 - [`chapter01/v2/story-zero.mjs`](chapter01/v2/story-zero.mjs) — ZERO als Daten
 - [`chapter01/v2/story-abnahme01.mjs`](chapter01/v2/story-abnahme01.mjs) — Abnahme 01 als Daten
 - [`docs/quality-gates.md`](docs/quality-gates.md) · [`docs/abnahme-architecture.svg`](docs/abnahme-architecture.svg)
-- [`story/`](story/README.md) — Beats, offene Fäden, Weltzustand
+- [`story/`](story/README.md) — Beats, offene Fäden, Weltzustand, Seiten-Rezepte (Layout, Slots, Licht)
 - <strong><a href="https://github.com/vannon091118/agent-factory.git">Agent Factory</a></strong> — der Daemon/Swarm zu diesem Kit
 
 <br>
