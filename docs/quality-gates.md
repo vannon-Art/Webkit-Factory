@@ -68,6 +68,26 @@ The current proof reports three target warnings.
 
 Current: 23.25% → 0.08%; alpha unchanged.
 
+### 4. Layout geometry
+
+The renderer reports the boxes it draws (`layoutPanel` in `composer.mjs`);
+[`layout-guard.mjs`](../chapter01/v2/layout-guard.mjs) judges that record. It never looks at
+pixels, so it cannot judge beauty — but it can prove that a page repeats a shot, uses too
+little source resolution or puts text where it does not belong.
+
+| Rule | Threshold | Design that fails |
+|---|---|---|
+| `duplicate-shot` | same bitmap + same rect in one scene | a mirrored copy counts as a duplicate |
+| `upscale` | cutout > 1.25×, plate > 1.6× | key art from an 880 px plate |
+| `text-over-face` | text box touches a face circle | a bubble or caption over a head |
+| `text-out-of-frame` | box leaves the canvas | caption cut by the page edge |
+| `slot-mismatch` | rhythm maps to a cast slot | page says `establishing`, draws an `action` pose |
+| `variant-share` | one variant > 50 % of a scene | one pose carries the action |
+
+Known cases live in [`chapter01/layout-baseline.json`](../chapter01/layout-baseline.json) with a
+written reason. New findings fail the proof. An entry that no longer matches a finding is
+stale and fails too, so a fixed defect cannot keep its permission.
+
 ## What is not enforced
 
 These need a composition or cast pass, not a numeric gate:
@@ -76,12 +96,14 @@ These need a composition or cast pass, not a numeric gate:
 - Action 5 dialogue-box overlap and downward tails.
 - Dialogue caption over Lillith's hair.
 - Action 2 `KLIRR` occlusion.
-- Repeated action poses and the mirrored action 4.
-- Missing contact shadows.
-- Native HD: the key art is still upscaled.
+- Missing contact shadows and light direction.
 - Vannon's expression mismatch.
 - PDF labels below print-safe size.
-- Text collision in general. The renderer does not expose text boxes and face masks to the gate.
+- Visible plate edges and hard text plates: the data does not say whether an edge is intent or defect.
+
+Three items that used to sit in this list are now detected and baselined by the layout
+guard (section 4): repeated poses and the mirrored action 4, the upscaled key art, and
+text over a face. The guard reports them; it does not fix them.
 
 ## Why this is a ratchet
 
@@ -92,5 +114,7 @@ The current pages are the accepted baseline. A cap set below the current value w
 ```bash
 npm run abnahme
 npm run abnahme:check
+npm run layout:check
 npm run quality:test
+npm run verify
 ```

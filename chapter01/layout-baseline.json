@@ -1,0 +1,10 @@
+{
+  "format": "agent-factory.layout-baseline/1",
+  "note": "Accepted layout debt for the V0 chapter. Every entry names a cause, an owner and a due date. The ceiling only goes down: it is the number of accepted entries.",
+  "maxAccepted": 3,
+  "accepted": [
+    { "id": "upscale:ABN-ART-01:stairwell.jpg", "cause": "source-resolution", "owner": "vannon", "expires": "2026-12-31", "reason": "Die Cover-Platte ist 880×1184 und wird 1600×2200 gezeichnet (1,93×). V1 braucht eine 1600×2200-Platte, keine kleinere Zahl." },
+    { "id": "upscale:ABN-ART-01:lillith-challenge.png", "cause": "source-resolution", "owner": "vannon", "expires": "2026-12-31", "reason": "681 px Quelle wird auf dem Cover 1072 px breit (1,57×). Nur das Cover, nicht die Innenseiten." },
+    { "id": "upscale:ABN-ART-01:vannon-stand-wary.png", "cause": "source-resolution", "owner": "vannon", "expires": "2026-12-31", "reason": "400 px Quelle, 1,36× auf dem Cover. Die Innenseiten bleiben unter 1,25×." }
+  ]
+}

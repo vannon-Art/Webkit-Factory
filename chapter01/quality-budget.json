@@ -44,7 +44,7 @@
     "minReduction": 0.1
   },
   "usage": {
-    "maxPlacementsPerPage": 2,
+    "maxPlacementsPerPage": 4,
     "scenes": {
       "artwork": {
         "maxPlacements": 2,
@@ -57,24 +57,27 @@
         }
       },
       "action": {
-        "maxPlacements": 7,
-        "minUniqueVariants": 3,
-        "maxVariantShare": 0.58,
-        "maxMirroredPlacements": 1,
+        "maxPlacements": 12,
+        "minUniqueVariants": 5,
+        "maxVariantShare": 0.42,
+        "maxMirroredPlacements": 0,
         "variantCaps": {
-          "lillith-challenge": 4,
-          "vannon-stand-wary": 2,
-          "vannon-close-defensive": 1
+          "lillith-challenge": 5,
+          "vannon-stand-wary": 4,
+          "vannon-close-defensive": 1,
+          "vannon-desk-guarded": 1,
+          "lillith-lean-smirk": 1
         }
       },
       "dialogue": {
-        "maxPlacements": 2,
-        "minUniqueVariants": 2,
+        "maxPlacements": 4,
+        "minUniqueVariants": 3,
         "maxVariantShare": 0.5,
         "maxMirroredPlacements": 0,
         "variantCaps": {
-          "lillith-close-amused": 1,
-          "vannon-close-defensive": 1
+          "lillith-close-amused": 2,
+          "lillith-challenge": 1,
+          "vannon-stand-wary": 1
         }
       }
     },

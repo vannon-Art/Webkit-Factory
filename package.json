@@ -6,14 +6,22 @@
   "license": "ISC",
   "type": "commonjs",
   "scripts": {
-    "abnahme": "node scripts/build-acceptance.mjs",
-    "abnahme:check": "node scripts/acceptance-proof.mjs",
+    "abnahme": "node scripts/build-scenes.mjs && node scripts/build-acceptance.mjs",
+    "scenes:build": "node scripts/build-scenes.mjs",
+    "scenes:check": "node scripts/build-scenes.mjs --check",
+    "abnahme:check": "node scripts/acceptance-proof.mjs && node scripts/repo-size.mjs --check",
     "cast:check": "node chapter01/v2/build-cast.mjs --check",
     "cast:sheet": "node chapter01/v2/build-cast.mjs",
     "post:test": "node --test chapter01/post-production.test.mjs",
     "matte:test": "node --test chapter01/v2/matte-finish.test.mjs",
     "quality:test": "node --test chapter01/v2/usage.test.mjs chapter01/v2/quality-gate.test.mjs",
-    "readme:update": "node scripts/update-readme-results.mjs"
+    "layout:test": "node --test chapter01/v2/layout-guard.test.mjs chapter01/v2/layout-panel.test.mjs",
+    "test": "npm run post:test && npm run matte:test && npm run quality:test && npm run layout:test",
+    "readme:update": "node scripts/update-readme-results.mjs",
+    "layout:check": "node scripts/layout-check.mjs --check",
+    "repo:size": "node scripts/repo-size.mjs",
+    "repo:size:check": "node scripts/repo-size.mjs --check",
+    "verify": "npm run scenes:check && npm run abnahme:check && npm run layout:check"
   },
   "keywords": [
     "webtoon",

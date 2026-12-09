@@ -7,7 +7,25 @@ import { summarizeUsage } from './usage.mjs';
 import { validateQuality } from './quality-gate.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
-const budget = JSON.parse(fs.readFileSync(path.join(ROOT, 'chapter01/quality-budget.json'), 'utf8'));
+// Finish thresholds are production truth. Usage caps are fixed here on purpose:
+// this test proves the rule, so it must not move when the chapter adds panels.
+const production = JSON.parse(fs.readFileSync(path.join(ROOT, 'chapter01/quality-budget.json'), 'utf8'));
+const budget = {
+  ...production,
+  usage: {
+    maxPlacementsPerPage: 2,
+    scenes: {
+      artwork: { maxPlacements: 2, minUniqueVariants: 2, maxVariantShare: 0.5, maxMirroredPlacements: 0, variantCaps: { 'lillith-challenge': 1, 'vannon-stand-wary': 1 } },
+      action: { maxPlacements: 7, minUniqueVariants: 3, maxVariantShare: 0.58, maxMirroredPlacements: 0, variantCaps: { 'lillith-challenge': 4, 'vannon-stand-wary': 2, 'vannon-close-defensive': 1 } },
+      dialogue: { maxPlacements: 2, minUniqueVariants: 2, maxVariantShare: 0.5, maxMirroredPlacements: 0, variantCaps: { 'lillith-close-amused': 1, 'vannon-close-defensive': 1 } },
+    },
+    targets: {
+      artwork: { maxVariantShare: 0.5 },
+      action: { maxVariantShare: 0.4, variantCaps: { 'lillith-challenge': 2, 'vannon-stand-wary': 1 } },
+      dialogue: { maxVariantShare: 0.5 },
+    },
+  },
+};
 const cast = loadCast();
 const lillith = 'assets/chapter01/v2/cast/cutouts/lillith-challenge.png';
 const lillithClose = 'assets/chapter01/v2/cast/cutouts/lillith-close-amused.png';
@@ -40,7 +58,7 @@ function fixture() {
   };
 }
 
-test('quality gate accepts the current budgeted baseline', () => {
+test('quality gate accepts a budgeted baseline', () => {
   const result = validateQuality(fixture(), budget);
   assert.equal(result.ok, true, result.errors.join(' | '));
   assert.equal(result.checks['post-thresholds'].ok, true);

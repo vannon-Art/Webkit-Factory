@@ -1,0 +1,19 @@
+{
+  "format": "agent-factory.repo-budget/1",
+  "note": "Hard caps for git-tracked bytes. production = code, docs, assets; output = out/; archive = the old state. The archive and the duplicate surplus are frozen at the current value: they may shrink, never grow. Do not raise a cap to make a build pass. See docs/repo-audit.md.",
+  "measuredAt": "2026-12-08",
+  "production": {
+    "maxBytes": 16777216
+  },
+  "output": {
+    "maxBytes": 10485760
+  },
+  "archive": {
+    "maxBytes": 283520848,
+    "maxFiles": 791,
+    "frozen": true
+  },
+  "duplicates": {
+    "maxSurplusBytes": 96000000
+  }
+}

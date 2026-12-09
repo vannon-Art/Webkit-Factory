@@ -6,7 +6,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { createCanvas, loadImage, GlobalFonts } from '@napi-rs/canvas';
 import { ROOT } from '../chapter01/v2/hash.mjs';
-import { composePanel, getMatteStats } from '../chapter01/v2/composer.mjs';
+import { composePanel, getMatteStats, layoutPanel } from '../chapter01/v2/composer.mjs';
 import { MATTE_VERSION } from '../chapter01/v2/matte-finish.mjs';
 import { summarizeUsage } from '../chapter01/v2/usage.mjs';
 import { processTarget } from '../chapter01/post-production.mjs';
@@ -52,6 +52,7 @@ fs.mkdirSync(PAGES, { recursive: true });
 fs.mkdirSync(path.join(BUILD, 'pages'), { recursive: true });
 
 const pages = [];
+const layouts = new Map();
 const sceneReports = [];
 const usageEntries = [];
 for (const sceneSpec of SCENES) {
@@ -65,11 +66,15 @@ for (const sceneSpec of SCENES) {
     const width = contract.width || 1080;
     const canvas = await composePanel(panel, { width });
     const png = canvas.toBuffer('image/png');
+    // The renderer reports the boxes it drew; the layout guard judges them.
+    const layout = await layoutPanel(panel, { width });
+    layouts.set(panel.id, layout);
     const fileName = sceneSpec.id === 'action'
       ? `${sceneSpec.prefix}-${String(index + 1).padStart(2, '0')}.jpg`
       : `${sceneSpec.prefix}${sceneSpec.id === 'dialogue' ? '' : '-hd'}.jpg`;
     const target = path.join(BUILD, 'pages', fileName);
-    const jpeg = await sharp(png).jpeg({ quality: 96, chromaSubsampling: '4:4:4', mozjpeg: true }).toBuffer();
+    // 92 keeps line art crisp at 1080 px and cuts about a third of the weight.
+    const jpeg = await sharp(png).jpeg({ quality: 92, chromaSubsampling: '4:4:4', mozjpeg: true }).toBuffer();
     fs.writeFileSync(target, jpeg);
     pages.push({
       id: panel.id,
@@ -83,8 +88,10 @@ for (const sceneSpec of SCENES) {
       emotion: panel.emotion,
       camera: panel.camera,
       composition: panel.composition,
+      layout,
     });
-    usageEntries.push({ scene: sceneSpec.id, page: panel.id, layers: panel.layers });
+    const drawnLayers = panel.cells?.length ? panel.cells.flatMap((cell) => cell.layers || []) : panel.layers || [];
+    usageEntries.push({ scene: sceneSpec.id, page: panel.id, layers: drawnLayers });
     console.log(`rendered ${panel.id} ${width}x${panel.height}`);
   }
   sceneReports.push({
@@ -93,7 +100,11 @@ for (const sceneSpec of SCENES) {
     title: contract.title,
     width: contract.width,
     panels: contract.panels.length,
-    dialogueLines: contract.panels.reduce((n, panel) => n + (panel.dialogue?.length || 0), 0),
+    dialogueLines: contract.panels.reduce(
+      (n, panel) => n + (panel.dialogue?.length || 0) + (panel.cells || []).reduce((m, cell) => m + (cell.dialogue?.length || 0), 0),
+      0,
+    ),
+    cells: contract.panels.reduce((n, panel) => n + (panel.cells?.length || 0), 0),
   });
 }
 
@@ -170,10 +181,12 @@ async function buildFinalContactSheet(finalPages) {
 
 const usage = summarizeUsage(usageEntries, cast);
 const pageScene = new Map(pages.map((page) => [page.id, page.scene]));
+const pageRhythm = new Map(pages.map((page) => [page.id, page.rhythm]));
 const finalPages = post.report.pages.map((page) => ({
   id: page.id,
   file: `pages/${path.basename(page.output)}`,
   scene: pageScene.get(page.id) || null,
+  rhythm: pageRhythm.get(page.id) || null,
   width: page.width,
   height: page.height,
   hash: page.outputHash,
@@ -182,6 +195,7 @@ const finalPages = post.report.pages.map((page) => ({
   maxDelta: page.maxDelta,
   changedPixels: page.changedPixels,
   changedRatio: page.changedRatio,
+  layout: layouts.get(page.id) || null,
 }));
 
 await buildFinalContactSheet(finalPages);
