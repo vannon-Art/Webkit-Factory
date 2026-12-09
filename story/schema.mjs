@@ -8,10 +8,12 @@
 //   story/beats.json    the causal chain, in reading order
 //   story/ideas.json    parked ideas with a price tag
 //   story/allow.json    accepted taste debt (never logic debt)
+//   story/bands.json    the sweet-spot range for each chapter section
 
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { BANDS_FORMAT, DENSITY, validateBands } from './bands.mjs';
 import { REGISTRY_FORMAT, validateRegistry } from './registry.mjs';
 import {
   DATE, isG, isNullableText, isObject, isStringArray, isText, rejectUnknown, requireKeys,
@@ -25,7 +27,7 @@ export const THREADS_FORMAT = 'agent-factory.story-threads/1';
 export const IDEAS_FORMAT = 'agent-factory.story-ideas/1';
 export const ALLOW_FORMAT = 'agent-factory.story-allow/1';
 export const REPORT_FORMAT = 'agent-factory.story-report/2';
-export { REGISTRY_FORMAT };
+export { BANDS_FORMAT, DENSITY, REGISTRY_FORMAT };
 
 // The pacing vocabulary already used by the intro storyboard.
 export const PACES = ['establishing', 'interaction', 'reaction', 'action', 'peak', 'rest', 'transition'];
@@ -38,18 +40,6 @@ export const IDEA_MODES = ['insert', 'rewrite'];
 export const WALL_KINDS = ['meta', 'fourth-wall'];
 export const WALL_STYLES = ['eye-contact', 'bubble-over-border', 'torn-page'];
 export const STATE_AXES = ['outfit', 'eyes'];
-
-// Three beats of the same density in a row are pacing debt. A rest or a peak
-// inside the run pays it off.
-export const DENSITY = {
-  establishing: 'low',
-  transition: 'low',
-  rest: 'low',
-  interaction: 'mid',
-  reaction: 'mid',
-  action: 'high',
-  peak: 'high',
-};
 
 const KEBAB = /^[a-z0-9][a-z0-9-]*$/;
 const FACT = /^fact:[a-z0-9][a-z0-9-]*$/;
@@ -117,6 +107,9 @@ export function loadStory(root = path.resolve(import.meta.dirname, '..')) {
   const allow = fs.existsSync(allowFile) ? readJson(allowFile) : null;
   const registryFile = path.join(dir, 'registry.json');
   const registry = fs.existsSync(registryFile) ? readJson(registryFile) : null;
+  // The live chapter needs its bands. A pure fixture is validated in memory,
+  // so it can leave them out; the report then says bands: null.
+  const bands = readJson(path.join(dir, 'bands.json'));
 
   return {
     format: STORY_FORMAT,
@@ -129,6 +122,7 @@ export function loadStory(root = path.resolve(import.meta.dirname, '..')) {
       threads: threads.format,
       ideas: ideas.format,
       registry: registry?.format ?? null,
+      bands: bands.format,
     },
     world,
     beats: beats.beats,
@@ -136,6 +130,7 @@ export function loadStory(root = path.resolve(import.meta.dirname, '..')) {
     ideas: ideas.ideas,
     allow,
     registry,
+    bands,
   };
 }
 
@@ -524,6 +519,10 @@ export function validateStory(story) {
   else validateIdeas(story.ideas, threadIds, beatIndex, errors);
 
   if (story.allow !== null && story.allow !== undefined) validateAllow(story.allow, errors);
+  if (story.bands !== null && story.bands !== undefined) {
+    const beatOrder = story.beats.filter((entry) => isObject(entry) && typeof entry.id === 'string').map((entry) => entry.id);
+    validateBands(story.bands, beatOrder, errors);
+  }
   if (story.registry !== null && story.registry !== undefined) {
     const registry = validateRegistry(story.registry);
     errors.push(...registry.errors);
