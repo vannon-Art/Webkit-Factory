@@ -66,7 +66,7 @@ ${table}
 
 [![Abnahme 01 contact sheet](${RELEASE_BASE}/contact-sheet.jpg)](${RELEASE_BASE}/contact-sheet.jpg)
 
-[PDF öffnen](${RELEASE_BASE}/${release.slug}.pdf) · [Report](${RELEASE_BASE}/report.json) · [Proof](${RELEASE_BASE}/proof.json) · [Alle Teile](${RELEASE_BASE.replace(`/download/${release.tag}`, '')})
+[PDF öffnen](${RELEASE_BASE}/${release.slug}.pdf) · [HTML Scroll](${RELEASE_BASE}/index.html) · [Alle Teile](${RELEASE_BASE.replace(`/download/${release.tag}`, '')})
 ${END}`;
 
 const readme = fs.readFileSync(README, 'utf8');

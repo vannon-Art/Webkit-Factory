@@ -64,9 +64,8 @@
 
 <p align="center">
   <sub>📄 <a href="https://github.com/vannon-Art/Webkit-Factory/releases/download/kapitel-01-teil-01/zero.pdf"><strong>ZERO als PDF</strong></a> ·
-  🗂️ <a href="https://github.com/vannon-Art/Webkit-Factory/releases/download/kapitel-01-teil-01/zero-contact-sheet.jpg">Kontaktbogen</a> ·
-  🔬 <a href="https://github.com/vannon-Art/Webkit-Factory/releases/download/kapitel-01-teil-01/zero-proof.json">Proof</a> ·
-  🧾 <a href="https://github.com/vannon-Art/Webkit-Factory/releases/download/kapitel-01-teil-01/zero-report.json">Report</a></sub>
+  🌐 <a href="https://github.com/vannon-Art/Webkit-Factory/releases/download/kapitel-01-teil-01/index.html">HTML Scroll</a> ·
+  🗂️ <a href="https://github.com/vannon-Art/Webkit-Factory/releases/download/kapitel-01-teil-01/zero-contact-sheet.jpg">Kontaktbogen</a></sub>
 </p>
 
 <br>
@@ -158,7 +157,7 @@ _Automatisch aus out/abnahme/report.json und out/abnahme/proof.json erzeugt. Ein
 
 [![Abnahme 01 contact sheet](https://github.com/vannon-Art/Webkit-Factory/releases/download/kapitel-01-teil-01/contact-sheet.jpg)](https://github.com/vannon-Art/Webkit-Factory/releases/download/kapitel-01-teil-01/contact-sheet.jpg)
 
-[PDF öffnen](https://github.com/vannon-Art/Webkit-Factory/releases/download/kapitel-01-teil-01/kapitel-01-teil-01.pdf) · [Report](https://github.com/vannon-Art/Webkit-Factory/releases/download/kapitel-01-teil-01/report.json) · [Proof](https://github.com/vannon-Art/Webkit-Factory/releases/download/kapitel-01-teil-01/proof.json) · [Alle Teile](https://github.com/vannon-Art/Webkit-Factory/releases)
+[PDF öffnen](https://github.com/vannon-Art/Webkit-Factory/releases/download/kapitel-01-teil-01/kapitel-01-teil-01.pdf) · [HTML Scroll](https://github.com/vannon-Art/Webkit-Factory/releases/download/kapitel-01-teil-01/index.html) · [Alle Teile](https://github.com/vannon-Art/Webkit-Factory/releases)
 <!-- LATEST-RESULTS:END -->
 
 ## Nachbauen
