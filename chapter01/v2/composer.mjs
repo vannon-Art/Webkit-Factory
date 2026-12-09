@@ -825,6 +825,40 @@ function bubbleMetrics(ctx, line, maxW) {
   return { w: maxW, h: padTop + labelH + lines.length * lineH + padBottom, lines, size, font, lineH, padX, padTop, labelH, style };
 }
 
+function fillIsDark(fill) {
+  const value = String(fill || '').trim();
+  const hex = value.startsWith('#') ? value.slice(1) : null;
+  if (hex) {
+    const full = hex.length === 3 ? hex.split('').map((c) => c + c).join('') : hex;
+    const r = parseInt(full.slice(0, 2), 16);
+    const g = parseInt(full.slice(2, 4), 16);
+    const b = parseInt(full.slice(4, 6), 16);
+    return (r * 0.299 + g * 0.587 + b * 0.114) < 96;
+  }
+  const match = value.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+  if (!match) return false;
+  const [, r, g, b] = match.map(Number);
+  return (r * 0.299 + g * 0.587 + b * 0.114) < 96;
+}
+
+function bubbleShade(ctx, x, y, w, h, fill) {
+  const dark = fillIsDark(fill);
+  const gradient = ctx.createLinearGradient(0, y, 0, y + h);
+  if (dark) {
+    gradient.addColorStop(0, 'rgba(255,255,255,0.10)');
+    gradient.addColorStop(0.32, 'rgba(255,255,255,0.035)');
+    gradient.addColorStop(0.62, 'rgba(0,0,0,0)');
+    gradient.addColorStop(1, 'rgba(0,0,0,0.20)');
+  } else {
+    gradient.addColorStop(0, 'rgba(255,255,255,0.36)');
+    gradient.addColorStop(0.24, 'rgba(255,255,255,0.10)');
+    gradient.addColorStop(0.58, 'rgba(0,0,0,0)');
+    gradient.addColorStop(1, 'rgba(12,7,18,0.10)');
+  }
+  ctx.fillStyle = gradient;
+  ctx.fillRect(x, y, w, h);
+}
+
 function drawBubble(ctx, x, y, line, m) {
   const style = m.style || speakerStyle(line.speaker);
   const accent = style.accent;
@@ -839,8 +873,14 @@ function drawBubble(ctx, x, y, line, m) {
   ctx.lineWidth = line.speaker === 'shinon' ? 2 : 3;
   rr(ctx, x, y, m.w, m.h, 13);
   ctx.fill();
-  ctx.stroke();
   ctx.shadowColor = 'transparent';
+  ctx.save();
+  rr(ctx, x, y, m.w, m.h, 13);
+  ctx.clip();
+  bubbleShade(ctx, x, y, m.w, m.h, fill);
+  ctx.restore();
+  rr(ctx, x, y, m.w, m.h, 13);
+  ctx.stroke();
   ctx.beginPath();
   ctx.moveTo(x + 34, y + m.h - 1);
   ctx.lineTo(x + 20, y + m.h + 20);
@@ -848,6 +888,21 @@ function drawBubble(ctx, x, y, line, m) {
   ctx.closePath();
   ctx.fillStyle = fill;
   ctx.fill();
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(x + 34, y + m.h - 1);
+  ctx.lineTo(x + 20, y + m.h + 20);
+  ctx.lineTo(x + 54, y + m.h - 1);
+  ctx.closePath();
+  ctx.clip();
+  ctx.fillStyle = 'rgba(12,7,18,0.08)';
+  ctx.fillRect(x, y + m.h - 1, m.w, 22);
+  ctx.restore();
+  ctx.beginPath();
+  ctx.moveTo(x + 34, y + m.h - 1);
+  ctx.lineTo(x + 20, y + m.h + 20);
+  ctx.lineTo(x + 54, y + m.h - 1);
+  ctx.closePath();
   ctx.strokeStyle = style.border;
   ctx.stroke();
   ctx.textAlign = 'left';

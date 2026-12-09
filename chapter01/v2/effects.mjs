@@ -5,7 +5,7 @@ import { createCanvas } from '@napi-rs/canvas';
 import { mulberry32, hashString } from './random.mjs';
 import { loadCast, findVariant } from './cast.mjs';
 
-export const EFFECT_MODES = new Set(['speedlines', 'wind', 'bulb', 'rim']);
+export const EFFECT_MODES = new Set(['speedlines', 'wind', 'bulb', 'rim', 'mechanical']);
 
 const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
 
@@ -141,6 +141,46 @@ function drawBulb(ctx, layer, W, H) {
   ctx.restore();
 }
 
+function drawMechanical(ctx, layer, W, H) {
+  // A mechanical highlight is a short lens-shaped reflection on a hard edge.
+  // Every point is data in the contract; opacity and width taper together.
+  const color = layer.color || '#bde8ff';
+  const points = Array.isArray(layer.points) ? layer.points : [];
+  ctx.save();
+  ctx.globalCompositeOperation = layer.blend || 'screen';
+  for (const point of points) {
+    const x = clamp(Number(point.x), 0, 1) * W;
+    const y = clamp(Number(point.y), 0, 1) * H;
+    const length = Math.max(2, (point.length ?? 0.05) * W);
+    const angle = ((point.angle ?? 0) * Math.PI) / 180;
+    const width = Math.max(0.6, point.width ?? 1.2);
+    const alpha = clamp(point.alpha ?? layer.alpha ?? 0.4, 0, 1);
+    const dx = Math.cos(angle) * length / 2;
+    const dy = Math.sin(angle) * length / 2;
+    const nx = -Math.sin(angle) * width;
+    const ny = Math.cos(angle) * width;
+    const gradient = ctx.createLinearGradient(x - dx, y - dy, x + dx, y + dy);
+    gradient.addColorStop(0, rgba(color, 0));
+    gradient.addColorStop(0.35, rgba(color, alpha * 0.6));
+    gradient.addColorStop(0.5, rgba(color, alpha));
+    gradient.addColorStop(0.65, rgba(color, alpha * 0.6));
+    gradient.addColorStop(1, rgba(color, 0));
+    for (const [spread, scale] of [[3.4, 0.18], [1.8, 0.34], [1, 1]]) {
+      const sx = nx * spread;
+      const sy = ny * spread;
+      ctx.globalAlpha = scale;
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.moveTo(x - dx, y - dy);
+      ctx.quadraticCurveTo(x + sx, y + sy, x + dx, y + dy);
+      ctx.quadraticCurveTo(x - sx, y - sy, x - dx, y - dy);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+}
+
 function drawRim(ctx, layer, W, H, img) {
   if (!img) return;
   const box = cutoutBox(img, layer, W, H);
@@ -177,6 +217,7 @@ export function drawEffect(ctx, layer, W, H, img = null) {
     case 'speedlines': drawSpeedlines(ctx, layer, W, H); break;
     case 'wind': drawWind(ctx, layer, W, H); break;
     case 'bulb': drawBulb(ctx, layer, W, H); break;
+    case 'mechanical': drawMechanical(ctx, layer, W, H); break;
     case 'rim': drawRim(ctx, layer, W, H, img); break;
     default: throw new Error(`Unbekannter Effekt: ${layer.effect}`);
   }
