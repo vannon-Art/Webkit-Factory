@@ -59,6 +59,18 @@ const zeroProofPath = path.join(zeroDir, 'proof.json');
 const zeroPdfPath = path.join(zeroDir, 'zero.pdf');
 const zeroContactPath = path.join(zeroDir, 'contact-sheet.jpg');
 const hasZero = fs.existsSync(zeroReportPath) && fs.existsSync(zeroPdfPath);
+// ZERO pages as named release images (zero-01.jpg … zero-04.jpg) so the
+// README comic strip can embed each finished page directly, like the
+// Abnahme pages above. Names are stable: order comes from zero report.
+const zeroPages = [];
+if (hasZero) {
+  const zeroReport = JSON.parse(fs.readFileSync(zeroReportPath, 'utf8'));
+  for (const [index, zpage] of (zeroReport.pages || []).entries()) {
+    const src = path.join(zeroDir, zpage.file);
+    if (!fs.existsSync(src)) continue;
+    zeroPages.push({ from: src, to: `zero-${String(index + 1).padStart(2, '0')}.jpg`, role: `ZERO page ${zpage.id} (${index + 1})` });
+  }
+}
 
 const pageEntries = [];
 for (const [index, page] of report.pages.entries()) {
@@ -111,6 +123,7 @@ const extras = [
         ...(fs.existsSync(zeroContactPath) ? [{ from: zeroContactPath, to: 'zero-contact-sheet.jpg', role: 'ZERO v0.01 preview / contact sheet' }] : []),
         { from: zeroReportPath, to: 'zero-report.json', role: 'ZERO v0.01 build report' },
         ...(fs.existsSync(zeroProofPath) ? [{ from: zeroProofPath, to: 'zero-proof.json', role: 'ZERO v0.01 proof' }] : []),
+        ...zeroPages,
       ]
     : []),
 ];
@@ -148,7 +161,7 @@ ${pageEntries.map((p) => `  <figure><img src="${p.file}" alt="${p.id}" loading="
 const readme = `# ${identity.title}
 
 ${CHAPTER.title} · ${pageEntries.length} Seiten · ${CHAPTER.location} · ${CHAPTER.time}
-${hasZero ? '\n**Primär: ZERO — v0.01** (`zero.pdf`, `zero-contact-sheet.jpg`, `zero-report.json`, `zero-proof.json`): die neue Story — Vorstellung, zufällige Begegnung Shinon × Vannon im Forum, mysteriöser Evil Twin, harte Cuts, offenes Ende. Die Seiten unten sind der eingefrorene Abnahme-01-Schnitt (Golden, unverändert).\n' : ''}
+${hasZero ? '\n**Primär: ZERO — v0.01** (`zero-01.jpg` … `zero-04.jpg`, `zero.pdf`, `zero-contact-sheet.jpg`, `zero-report.json`, `zero-proof.json`): die neue Story — Vorstellung, zufällige Begegnung Shinon × Vannon im Forum, mysteriöser Evil Twin, harte Cuts, offenes Ende. Die Seiten unten sind der eingefrorene Abnahme-01-Schnitt (Golden, unverändert).\n' : ''}
 Von oben nach unten lesen — die Seiten stehen im \`pages/\`-Ordner in Lesereihenfolge,
 \`index.html\` zeigt dieselbe Reihenfolge als Scroll-Ansicht, die PDF ist das ganze Teil in einem Dokument.
 
