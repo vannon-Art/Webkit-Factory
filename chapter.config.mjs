@@ -16,6 +16,9 @@ export const CHAPTER = Object.freeze({
   title: 'Abnahme 01',
   code: 'ABNAHME',
   number: '01',
+  // Release part within this chapter ('Kapitel X Teil Y'); bump manually
+  // when a new part is published. See scripts/release-config.mjs.
+  releasePart: 1,
   time: '03:12–03:16',
   location: 'Treppenhaus / Hinterhof / Werkstatt',
   story: 'chapter01/v2/story-abnahme01.mjs',
@@ -24,6 +27,9 @@ export const CHAPTER = Object.freeze({
   golden: 'chapter01/golden/abnahme01.json',
   baseline: 'chapter01/layout-baseline.json',
   qualityBudget: 'chapter01/quality-budget.json',
+  // Human sign-off is an input, not a build product: it lives tracked in the
+  // repo (not under out/), so a fresh CI clone can run the proof.
+  review: 'chapter01/review.json',
   cast: Object.freeze({
     catalog: 'assets/chapter01/v2/cast/cast.json',
     cutouts: 'assets/chapter01/v2/cast/cutouts/',

@@ -1,0 +1,81 @@
+name: Build and release chapter part
+
+# On every push to main: verify, build the acceptance chapter locally in CI,
+# package it as "Kapitel X Teil Y" and publish the pages/PDF/preview as
+# GitHub Release assets. The repo keeps inputs; releases keep artifacts.
+# Numbering comes from chapter.config.mjs (CHAPTER.number / releasePart),
+# overridable per run via workflow_dispatch inputs.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      chapter:
+        description: 'Chapter number (overrides chapter.config.mjs)'
+        required: false
+        default: ''
+      part:
+        description: 'Part number (overrides chapter.config.mjs)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+# Build first: the fresh checkout has no out/ artifacts, and `npm run verify`
+# (proof/golden/layout checks) reads the built pages, report and proof.
+      - name: Build acceptance pages (local prebuild in CI)
+        run: |
+          npm run scenes:build
+          npm run abnahme
+          npm run layouts:sheet
+
+      - name: Verify (tests, contracts, golden, layout, budget)
+        run: npm run verify
+
+      - name: Package release (Kapitel X Teil Y)
+        env:
+          RELEASE_CHAPTER: ${{ inputs.chapter }}
+          RELEASE_PART: ${{ inputs.part }}
+        run: node scripts/package-release.mjs
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_CHAPTER: ${{ inputs.chapter }}
+          RELEASE_PART: ${{ inputs.part }}
+        run: |
+          TAG=$(node -e "import('./scripts/release-config.mjs').then(m=>console.log(m.releaseIdentity().tag))")
+          TITLE=$(node -e "import('./scripts/release-config.mjs').then(m=>console.log(m.releaseIdentity().title))")
+          SLUG=$(node -e "import('./scripts/release-config.mjs').then(m=>console.log(m.releaseIdentity().slug))")
+          DIR="dist/release/$SLUG"
+          mapfile -t FILES < <(find "$DIR" -type f | sort)
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG exists — uploading refreshed assets"
+            gh release upload "$TAG" "${FILES[@]}" --clobber
+          else
+            gh release create "$TAG" "${FILES[@]}" \
+              --title "$TITLE" \
+              --notes-file "$DIR/README.md" \
+              --target "$GITHUB_SHA"
+          fi
+          echo "Published $TITLE ($TAG)"

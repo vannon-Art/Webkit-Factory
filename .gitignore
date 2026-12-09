@@ -33,10 +33,10 @@ out/chapter01-v2/*/recompose/
 # Legacy stays local, never on GitHub.
 archive/
 
-# Example chapter: only the newest version (v2) ships as code + analysis.
-# Older versions and all rendered/raw images stay local and are regenerable
-# with scripts/build-beispiel.mjs. The out/ budget (10 MiB) cannot hold the
-# page images without raising the cap, which the budget forbids.
-out/beispiel02/v1/
-out/beispiel02/*/raw/
-out/beispiel02/*/pages/
+# Build artifacts are NOT tracked: the repo keeps inputs (contracts, story,
+# cast cutouts, templates), GitHub Releases keep the built chapter parts.
+# Local `npm run preview` / `npm run abnahme` regenerates everything under
+# out/ and dist/ for viewing; CI rebuilds and publishes on every main push
+# (see .github/workflows/release.yml, package scripts/package-release.mjs).
+out/
+dist/

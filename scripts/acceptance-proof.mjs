@@ -121,7 +121,8 @@ assert('layout-record-fresh',
   drifted.length ? `Record weicht ab: ${drifted.map((page) => page.id).join(', ')}` : `${derived.size} Panels aus den Contracts neu berechnet`,
 );
 
-const REVIEW = path.join(OUT, 'review.json');
+// The review is a tracked input (CHAPTER.review), not a build product in out/.
+const REVIEW = abs(CHAPTER.review);
 const review = fs.existsSync(REVIEW) ? read(REVIEW) : null;
 const reviewPages = report.pages?.map((page) => page.id) || [];
 const reviewOk = Boolean(
@@ -136,7 +137,7 @@ const reviewOk = Boolean(
   && review.pages.length === reviewPages.length
   && reviewPages.every((id) => review.pages.includes(id)),
 );
-assert('review', reviewOk, reviewOk ? `${review.reviewer} / ${review.date} / ${review.pages.length} Seiten` : `${CHAPTER.out}/review.json fehlt oder ist unvollständig`);
+assert('review', reviewOk, reviewOk ? `${review.reviewer} / ${review.date} / ${review.pages.length} Seiten` : `${CHAPTER.review} fehlt oder ist unvollständig`);
 
 const baselineFile = abs(CHAPTER.baseline);
 const guard = guardLayout({

@@ -81,10 +81,11 @@ The target values show the intended direction.
 
 ## 4. Human review
 
-`out/abnahme/review.json` is the human sign-off. It names the reviewer, the date and
+`chapter01/review.json` is the human sign-off. It names the reviewer, the date and
 the reviewed page IDs. `abnahme:check` fails when the file is missing, when a field is
-empty, or when the page list does not match the seven pages in `report.json`. A rebuild
-preserves the file; a review is not a build product.
+empty, or when the page list does not match the seven pages in `report.json`. The file is
+a tracked input (not under `out/`), so a fresh CI clone can run the proof; a rebuild
+copies it into `out/abnahme/` but never writes it.
 
 Sign it without editing JSON by hand:
 
@@ -93,7 +94,7 @@ npm run review:sign -- "vannon"
 ```
 
 The command writes the reviewer, the current local date and the seven page IDs from
-`out/abnahme/proof.json` to `out/abnahme/review.json`. An existing `role` and `note`
+`out/abnahme/proof.json` to `chapter01/review.json`. An existing `role` and `note`
 are kept. Run `npm run abnahme:check` afterwards to refresh the proof and README.
 
 ```json

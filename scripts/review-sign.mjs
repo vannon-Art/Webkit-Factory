@@ -14,13 +14,14 @@ const REVIEW_FORMAT = 'agent-factory.abnahme-review/1';
 const PROOF_FORMAT = 'agent-factory.abnahme-proof/1';
 
 const OUT = abs(CHAPTER.out);
-// These env paths are test seams. Normal use reads and writes CHAPTER.out.
+// These env paths are test seams. Normal use reads the proof from CHAPTER.out
+// and writes the review as the tracked input CHAPTER.review (not under out/).
 const PROOF = process.env.REVIEW_PROOF
   ? path.resolve(process.env.REVIEW_PROOF)
   : path.join(OUT, 'proof.json');
 const REVIEW = process.env.REVIEW_REVIEW
   ? path.resolve(process.env.REVIEW_REVIEW)
-  : path.join(OUT, 'review.json');
+  : abs(CHAPTER.review);
 
 function localDate(now = new Date()) {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;

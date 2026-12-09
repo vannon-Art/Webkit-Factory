@@ -1,12 +1,12 @@
 {
   "format": "agent-factory.repo-budget/1",
-  "note": "Hard caps for git-tracked bytes. production = code, docs, assets; output = out/; archive = the old state. The archive and the duplicate surplus are frozen at the current value: they may shrink, never grow. Production cap was raised 2026-12-09 by explicit user order (templates must ship tracked on GitHub, retrievable from any device): measured 13.28 MiB existing production + 24.61 MiB assets/templates (192 slots + ambiente/effects + shared 30-cast reference pack) + scripts/docs = 37.92 MiB projected, cap set to 40 MiB with headroom. Do not raise further without re-measuring. See docs/repo-audit.md and assets/templates/SORTIERUNG.md.",
+  "note": "Hard caps for git-tracked bytes. production = code, docs, assets; output = out/; archive = the old state. The archive and the duplicate surplus are frozen at the current value: they may shrink, never grow. Production cap was raised 2026-12-09 by explicit user order (templates must ship tracked on GitHub, retrievable from any device): measured 13.28 MiB existing production + 24.61 MiB assets/templates (192 slots + ambiente/effects + shared 30-cast reference pack) + scripts/docs = 37.92 MiB projected, cap set to 40 MiB with headroom. Do not raise further without re-measuring. See docs/repo-audit.md and assets/templates/SORTIERUNG.md. Release model (2026-12-09, user order): built artifacts (pages/PDF/preview/proof/report) are no longer tracked — out/ and dist/ are gitignored and regenerated locally (npm run preview) or in CI on main push, published as GitHub Release assets named 'Kapitel X Teil Y' via scripts/package-release.mjs. Output cap dropped to 0: nothing under out/ is tracked anymore.",
   "measuredAt": "2026-12-09",
   "production": {
     "maxBytes": 41943040
   },
   "output": {
-    "maxBytes": 10485760
+    "maxBytes": 0
   },
   "archive": {
     "maxBytes": 283520848,
