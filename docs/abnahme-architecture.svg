@@ -76,7 +76,7 @@
     <text x="1078" y="330" font-size="12" fill="#8fa6bd">source hashes stay fixed</text>
     <text x="1078" y="352" font-size="12" fill="#8fa6bd">dimensions preserved</text>
     <text x="1078" y="374" font-size="12" fill="#8fa6bd">usage caps + page thresholds</text>
-    <text x="1078" y="396" font-size="12" fill="#86efac" font-weight="700">40/40 proof</text>
+    <text x="1078" y="396" font-size="12" fill="#86efac" font-weight="700">44/44 proof</text>
     <text x="1078" y="418" font-size="12" fill="#86efac">7/7 post pass</text>
 
     <rect x="1340" y="194" width="212" height="250" rx="14" fill="#07121f" stroke="#38bdf8" stroke-opacity="0.45"/>
