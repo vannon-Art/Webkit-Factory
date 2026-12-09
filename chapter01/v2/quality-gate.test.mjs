@@ -21,7 +21,8 @@ const budget = {
     },
     targets: {
       artwork: { maxVariantShare: 0.5 },
-      action: { maxVariantShare: 0.4, variantCaps: { 'lillith-challenge': 2, 'vannon-stand-wary': 1 } },
+      // A target the fixture misses on purpose: targets warn, they do not fail.
+      action: { maxVariantShare: 0.25, variantCaps: { 'lillith-challenge': 1 } },
       dialogue: { maxVariantShare: 0.5 },
     },
   },

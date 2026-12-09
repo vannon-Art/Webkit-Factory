@@ -1,0 +1,976 @@
+{
+  "format": "agent-factory.page-layouts/1",
+  "count": 20,
+  "layouts": [
+    {
+      "id": "three-stack",
+      "name": "Drei Bänder",
+      "intent": "Ruhiger Beat: Aufstellung, Antwort, Reaktion.",
+      "kind": "strip",
+      "cells": [
+        {
+          "x": 0.03,
+          "y": 0.03,
+          "w": 0.94,
+          "h": 0.3053
+        },
+        {
+          "x": 0.03,
+          "y": 0.3473,
+          "w": 0.94,
+          "h": 0.3053
+        },
+        {
+          "x": 0.03,
+          "y": 0.6647,
+          "w": 0.94,
+          "h": 0.3053
+        }
+      ],
+      "rows": [
+        [
+          1,
+          [
+            1
+          ]
+        ],
+        [
+          1,
+          [
+            1
+          ]
+        ],
+        [
+          1,
+          [
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "four-grid",
+      "name": "Vierfeld",
+      "intent": "Zwei Blicke, zwei Antworten. Der klassische Schlagabtausch.",
+      "kind": "strip",
+      "cells": [
+        {
+          "x": 0.03,
+          "y": 0.03,
+          "w": 0.464,
+          "h": 0.464
+        },
+        {
+          "x": 0.506,
+          "y": 0.03,
+          "w": 0.464,
+          "h": 0.464
+        },
+        {
+          "x": 0.03,
+          "y": 0.506,
+          "w": 0.464,
+          "h": 0.464
+        },
+        {
+          "x": 0.506,
+          "y": 0.506,
+          "w": 0.464,
+          "h": 0.464
+        }
+      ],
+      "rows": [
+        [
+          1,
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          1,
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "five-classic",
+      "name": "Fünfklassiker",
+      "intent": "Weit, zwei Reaktionen, zwei Details. Der Standard für eine Wendung.",
+      "kind": "strip",
+      "cells": [
+        {
+          "x": 0.03,
+          "y": 0.03,
+          "w": 0.94,
+          "h": 0.3523
+        },
+        {
+          "x": 0.03,
+          "y": 0.3943,
+          "w": 0.464,
+          "h": 0.2818
+        },
+        {
+          "x": 0.506,
+          "y": 0.3943,
+          "w": 0.464,
+          "h": 0.2818
+        },
+        {
+          "x": 0.03,
+          "y": 0.6882,
+          "w": 0.464,
+          "h": 0.2818
+        },
+        {
+          "x": 0.506,
+          "y": 0.6882,
+          "w": 0.464,
+          "h": 0.2818
+        }
+      ],
+      "rows": [
+        [
+          1.25,
+          [
+            1
+          ]
+        ],
+        [
+          1,
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          1,
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "six-grid",
+      "name": "Sechsfeld",
+      "intent": "Sechs Beats, kein Atem. Für Hektik und Streit.",
+      "kind": "strip",
+      "cells": [
+        {
+          "x": 0.03,
+          "y": 0.03,
+          "w": 0.464,
+          "h": 0.3053
+        },
+        {
+          "x": 0.506,
+          "y": 0.03,
+          "w": 0.464,
+          "h": 0.3053
+        },
+        {
+          "x": 0.03,
+          "y": 0.3473,
+          "w": 0.464,
+          "h": 0.3053
+        },
+        {
+          "x": 0.506,
+          "y": 0.3473,
+          "w": 0.464,
+          "h": 0.3053
+        },
+        {
+          "x": 0.03,
+          "y": 0.6647,
+          "w": 0.464,
+          "h": 0.3053
+        },
+        {
+          "x": 0.506,
+          "y": 0.6647,
+          "w": 0.464,
+          "h": 0.3053
+        }
+      ],
+      "rows": [
+        [
+          1,
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          1,
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          1,
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "wide-open",
+      "name": "Weit auf, dann drei",
+      "intent": "Ein Raum, drei Köpfe. Einstieg in einen Ort.",
+      "kind": "strip",
+      "cells": [
+        {
+          "x": 0.03,
+          "y": 0.03,
+          "w": 0.94,
+          "h": 0.5843
+        },
+        {
+          "x": 0.03,
+          "y": 0.6263,
+          "w": 0.3053,
+          "h": 0.3437
+        },
+        {
+          "x": 0.3473,
+          "y": 0.6263,
+          "w": 0.3053,
+          "h": 0.3437
+        },
+        {
+          "x": 0.6647,
+          "y": 0.6263,
+          "w": 0.3053,
+          "h": 0.3437
+        }
+      ],
+      "rows": [
+        [
+          1.7,
+          [
+            1
+          ]
+        ],
+        [
+          1,
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "three-crown",
+      "name": "Drei oben, eins groß",
+      "intent": "Drei Reaktionen, dann der Schlag. Das große Panel trägt ihn.",
+      "kind": "strip",
+      "cells": [
+        {
+          "x": 0.03,
+          "y": 0.03,
+          "w": 0.3053,
+          "h": 0.232
+        },
+        {
+          "x": 0.3473,
+          "y": 0.03,
+          "w": 0.3053,
+          "h": 0.232
+        },
+        {
+          "x": 0.6647,
+          "y": 0.03,
+          "w": 0.3053,
+          "h": 0.232
+        },
+        {
+          "x": 0.03,
+          "y": 0.274,
+          "w": 0.94,
+          "h": 0.696
+        }
+      ],
+      "rows": [
+        [
+          0.7,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          2.1,
+          [
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "tall-left",
+      "name": "Hohe Linke",
+      "intent": "Eine Figur besitzt die Seite, drei Details antworten.",
+      "kind": "strip",
+      "cells": [
+        {
+          "x": 0.03,
+          "y": 0.03,
+          "w": 0.5843,
+          "h": 0.94
+        },
+        {
+          "x": 0.6263,
+          "y": 0.03,
+          "w": 0.3437,
+          "h": 0.3053
+        },
+        {
+          "x": 0.6263,
+          "y": 0.3473,
+          "w": 0.3437,
+          "h": 0.3053
+        },
+        {
+          "x": 0.6263,
+          "y": 0.6647,
+          "w": 0.3437,
+          "h": 0.3053
+        }
+      ],
+      "cols": [
+        [
+          1.7,
+          [
+            1
+          ]
+        ],
+        [
+          1,
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "tall-right",
+      "name": "Hohe Rechte",
+      "intent": "Spiegel der hohen Linken: der Blick läuft zurück.",
+      "kind": "strip",
+      "cells": [
+        {
+          "x": 0.03,
+          "y": 0.03,
+          "w": 0.3437,
+          "h": 0.3053
+        },
+        {
+          "x": 0.03,
+          "y": 0.3473,
+          "w": 0.3437,
+          "h": 0.3053
+        },
+        {
+          "x": 0.03,
+          "y": 0.6647,
+          "w": 0.3437,
+          "h": 0.3053
+        },
+        {
+          "x": 0.3857,
+          "y": 0.03,
+          "w": 0.5843,
+          "h": 0.94
+        }
+      ],
+      "cols": [
+        [
+          1,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          1.7,
+          [
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "letterbox",
+      "name": "Kinobalken",
+      "intent": "Zwei schmale Bänder, ein breites Bild. Zeit vergeht.",
+      "kind": "strip",
+      "cells": [
+        {
+          "x": 0.03,
+          "y": 0.03,
+          "w": 0.94,
+          "h": 0.1106
+        },
+        {
+          "x": 0.03,
+          "y": 0.1526,
+          "w": 0.94,
+          "h": 0.6949
+        },
+        {
+          "x": 0.03,
+          "y": 0.8594,
+          "w": 0.94,
+          "h": 0.1106
+        }
+      ],
+      "rows": [
+        [
+          0.35,
+          [
+            1
+          ]
+        ],
+        [
+          2.2,
+          [
+            1
+          ]
+        ],
+        [
+          0.35,
+          [
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "staircase",
+      "name": "Treppe",
+      "intent": "Vier Panels, der Mittelsteg wandert. Der Blick steigt oder fällt.",
+      "kind": "strip",
+      "cells": [
+        {
+          "x": 0.03,
+          "y": 0.03,
+          "w": 0.4,
+          "h": 0.42
+        },
+        {
+          "x": 0.442,
+          "y": 0.03,
+          "w": 0.528,
+          "h": 0.42
+        },
+        {
+          "x": 0.06,
+          "y": 0.462,
+          "w": 0.5,
+          "h": 0.508
+        },
+        {
+          "x": 0.572,
+          "y": 0.462,
+          "w": 0.398,
+          "h": 0.508
+        }
+      ]
+    },
+    {
+      "id": "spotlight",
+      "name": "Spotlicht",
+      "intent": "Ein großes Zentrum, vier Blicke am Rand. Fokus ohne Worte.",
+      "kind": "strip",
+      "cells": [
+        {
+          "x": 0.03,
+          "y": 0.03,
+          "w": 0.464,
+          "h": 0.1832
+        },
+        {
+          "x": 0.506,
+          "y": 0.03,
+          "w": 0.464,
+          "h": 0.1832
+        },
+        {
+          "x": 0.03,
+          "y": 0.2252,
+          "w": 0.94,
+          "h": 0.5496
+        },
+        {
+          "x": 0.03,
+          "y": 0.7868,
+          "w": 0.464,
+          "h": 0.1832
+        },
+        {
+          "x": 0.506,
+          "y": 0.7868,
+          "w": 0.464,
+          "h": 0.1832
+        }
+      ],
+      "rows": [
+        [
+          0.8,
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          2.4,
+          [
+            1
+          ]
+        ],
+        [
+          0.8,
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "climax-six",
+      "name": "Klimax-Sechs",
+      "intent": "Sechs Felder, das Zentrum doppelt so hoch. Der Peak.",
+      "kind": "strip",
+      "cells": [
+        {
+          "x": 0.03,
+          "y": 0.03,
+          "w": 0.3053,
+          "h": 0.1781
+        },
+        {
+          "x": 0.3473,
+          "y": 0.03,
+          "w": 0.3053,
+          "h": 0.1781
+        },
+        {
+          "x": 0.6647,
+          "y": 0.03,
+          "w": 0.3053,
+          "h": 0.1781
+        },
+        {
+          "x": 0.03,
+          "y": 0.2201,
+          "w": 0.94,
+          "h": 0.5598
+        },
+        {
+          "x": 0.03,
+          "y": 0.7919,
+          "w": 0.464,
+          "h": 0.1781
+        },
+        {
+          "x": 0.506,
+          "y": 0.7919,
+          "w": 0.464,
+          "h": 0.1781
+        }
+      ],
+      "rows": [
+        [
+          0.7,
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          2.2,
+          [
+            1
+          ]
+        ],
+        [
+          0.7,
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "speed-strip",
+      "name": "Fünf Streifen",
+      "intent": "Fünf schmale Bänder. Bewegung, Regen, Hetze.",
+      "kind": "strip",
+      "cells": [
+        {
+          "x": 0.03,
+          "y": 0.03,
+          "w": 0.94,
+          "h": 0.1784
+        },
+        {
+          "x": 0.03,
+          "y": 0.2204,
+          "w": 0.94,
+          "h": 0.1784
+        },
+        {
+          "x": 0.03,
+          "y": 0.4108,
+          "w": 0.94,
+          "h": 0.1784
+        },
+        {
+          "x": 0.03,
+          "y": 0.6012,
+          "w": 0.94,
+          "h": 0.1784
+        },
+        {
+          "x": 0.03,
+          "y": 0.7916,
+          "w": 0.94,
+          "h": 0.1784
+        }
+      ],
+      "rows": [
+        [
+          1,
+          [
+            1
+          ]
+        ],
+        [
+          1,
+          [
+            1
+          ]
+        ],
+        [
+          1,
+          [
+            1
+          ]
+        ],
+        [
+          1,
+          [
+            1
+          ]
+        ],
+        [
+          1,
+          [
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "split-torn",
+      "name": "Zerrissene Mitte",
+      "intent": "Zwei Zeilen, ein breiter Riss dazwischen. Zeitsprung.",
+      "kind": "strip",
+      "cells": [
+        {
+          "x": 0.03,
+          "y": 0.03,
+          "w": 0.94,
+          "h": 0.3898
+        },
+        {
+          "x": 0.03,
+          "y": 0.4318,
+          "w": 0.464,
+          "h": 0.1364
+        },
+        {
+          "x": 0.506,
+          "y": 0.4318,
+          "w": 0.464,
+          "h": 0.1364
+        },
+        {
+          "x": 0.03,
+          "y": 0.5802,
+          "w": 0.94,
+          "h": 0.3898
+        }
+      ],
+      "rows": [
+        [
+          1,
+          [
+            1
+          ]
+        ],
+        [
+          0.35,
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          1,
+          [
+            1
+          ]
+        ]
+      ],
+      "break": {
+        "axis": "y",
+        "at": 0.426,
+        "style": "torn",
+        "seed": 11
+      }
+    },
+    {
+      "id": "splash-silhouette",
+      "name": "Volle Seite, Silhouette",
+      "intent": "Eine Figur über dem Raum, schattiert. Kein Text außer dem Satz.",
+      "kind": "splash",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "overlay": "silhouette",
+      "shade": 0.55
+    },
+    {
+      "id": "splash-torn",
+      "name": "Volle Seite, Riss",
+      "intent": "Ein Bild, das Papier reißt quer. Der Schnitt ist die Pointe.",
+      "kind": "splash",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "break": {
+        "axis": "y",
+        "at": 0.62,
+        "style": "torn",
+        "seed": 23
+      }
+    },
+    {
+      "id": "cutaway",
+      "name": "Schnitt links",
+      "intent": "Ein großer Schnitt, vier kleine Folgen. Ursache und Wirkung.",
+      "kind": "strip",
+      "cells": [
+        {
+          "x": 0.03,
+          "y": 0.03,
+          "w": 0.6286,
+          "h": 0.94
+        },
+        {
+          "x": 0.6706,
+          "y": 0.03,
+          "w": 0.2994,
+          "h": 0.226
+        },
+        {
+          "x": 0.6706,
+          "y": 0.268,
+          "w": 0.2994,
+          "h": 0.226
+        },
+        {
+          "x": 0.6706,
+          "y": 0.506,
+          "w": 0.2994,
+          "h": 0.226
+        },
+        {
+          "x": 0.6706,
+          "y": 0.744,
+          "w": 0.2994,
+          "h": 0.226
+        }
+      ],
+      "cols": [
+        [
+          2.1,
+          [
+            1
+          ]
+        ],
+        [
+          1,
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "panorama",
+      "name": "Panorama",
+      "intent": "Ein weiter Blick, zwei Details. Landschaft plus Figur.",
+      "kind": "strip",
+      "cells": [
+        {
+          "x": 0.03,
+          "y": 0.03,
+          "w": 0.94,
+          "h": 0.5966
+        },
+        {
+          "x": 0.03,
+          "y": 0.6386,
+          "w": 0.464,
+          "h": 0.3314
+        },
+        {
+          "x": 0.506,
+          "y": 0.6386,
+          "w": 0.464,
+          "h": 0.3314
+        }
+      ],
+      "rows": [
+        [
+          1.8,
+          [
+            1
+          ]
+        ],
+        [
+          1,
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "beat-five",
+      "name": "Fünf Beats",
+      "intent": "Fünf Zeilen, fünf Blicke. Der Dialog als Takt.",
+      "kind": "strip",
+      "cells": [
+        {
+          "x": 0.03,
+          "y": 0.03,
+          "w": 0.94,
+          "h": 0.2058
+        },
+        {
+          "x": 0.03,
+          "y": 0.2478,
+          "w": 0.94,
+          "h": 0.1715
+        },
+        {
+          "x": 0.03,
+          "y": 0.4314,
+          "w": 0.94,
+          "h": 0.1715
+        },
+        {
+          "x": 0.03,
+          "y": 0.6149,
+          "w": 0.94,
+          "h": 0.1715
+        },
+        {
+          "x": 0.03,
+          "y": 0.7985,
+          "w": 0.94,
+          "h": 0.1715
+        }
+      ],
+      "rows": [
+        [
+          1.2,
+          [
+            1
+          ]
+        ],
+        [
+          1,
+          [
+            1
+          ]
+        ],
+        [
+          1,
+          [
+            1
+          ]
+        ],
+        [
+          1,
+          [
+            1
+          ]
+        ],
+        [
+          1,
+          [
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "torn-corner",
+      "name": "Ecke gerissen",
+      "intent": "Volle Seite, eine Ecke fehlt. Das Bild behauptet, es sei Papier.",
+      "kind": "splash",
+      "cells": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "break": {
+        "axis": "corner",
+        "at": 0.18,
+        "style": "torn",
+        "seed": 41
+      },
+      "shade": 0.35
+    }
+  ]
+}

@@ -291,6 +291,8 @@ const A5 = page('ABN-ACT-05', 1600, sceneMeta({
 }), [
   {
     ...tiers([0.54, 0.41])[0],
+    caption: 'Werkstatt. 03:16. Zwei Stühle, eine Rechnung.',
+    captionPos: 'bottom',
     dialogue: [{ speaker: 'vannon', text: 'Du hast es gewusst.', side: 'left' }],
     layers: [
       bg('workshop-wide', { focus: [0.5, 0.55], zoom: 1.02 }),
@@ -306,8 +308,6 @@ const A5 = page('ABN-ACT-05', 1600, sceneMeta({
   },
   {
     ...tiers([0.54, 0.41])[1],
-    caption: 'Werkstatt. 03:16. Zwei Stühle, eine Rechnung.',
-    captionPos: 'top',
     dialogue: [{ speaker: 'lillith', text: 'Ich habe gehofft, du merkst es.', side: 'right' }],
     layers: [
       bg('workshop-wide', { focus: [0.5, 0.36], zoom: 1.24 }),

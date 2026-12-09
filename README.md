@@ -107,6 +107,45 @@ Die zwölf Regeln und ihre Tests: [`layout-guard.mjs`](chapter01/v2/layout-guard
    Nutzung, Finish, Matte-Metrik und Geometrie. Die Geometrie wird aus den Contracts
    neu berechnet, nicht aus dem Report übernommen.
 
+## 20 feste Seiten-Layouts
+
+<p align="center">
+  <a href="out/layouts/20-layouts.jpg"><img src="out/layouts/20-layouts.jpg" alt="20 feste Seiten-Layouts als Kontaktbogen: 17 Panel-Raster, 3 volle Seiten mit Riss oder Silhouette" width="100%"></a>
+</p>
+
+Jedes Layout ist Geometrie, kein Bild: Zellen als normalisierte Rechtecke, feste Ränder,
+feste Spalten. Die Story nennt die ID und darf nur die Gewichte verschieben, nie die
+Struktur. Volle Seiten tragen eine Silhouette über dem Raum oder einen Riss quer durch
+das Papier.
+
+| Nr. | Layout | Panels | Wofür |
+|---:|---|---:|---|
+| 01 | `three-stack` | 3 | Ruhiger Beat: Aufstellung, Antwort, Reaktion |
+| 02 | `four-grid` | 4 | Zwei Blicke, zwei Antworten |
+| 03 | `five-classic` | 5 | Weit, zwei Reaktionen, zwei Details |
+| 04 | `six-grid` | 6 | Hektik, Streit, kein Atem |
+| 05 | `wide-open` | 4 | Ein Raum, drei Köpfe |
+| 06 | `three-crown` | 4 | Drei Reaktionen, dann der Schlag |
+| 07 | `tall-left` | 4 | Eine Figur besitzt die Seite |
+| 08 | `tall-right` | 4 | Derselbe Besitz, Blick läuft zurück |
+| 09 | `letterbox` | 3 | Zwei Balken, ein breites Bild |
+| 10 | `staircase` | 4 | Versetzter Mittelsteg, Blick steigt |
+| 11 | `spotlight` | 5 | Ein Zentrum, vier Blicke am Rand |
+| 12 | `climax-six` | 6 | Der Peak, Zentrum doppelt hoch |
+| 13 | `speed-strip` | 5 | Fünf Streifen: Regen, Hetze |
+| 14 | `split-torn` | 4 | Riss in der Mitte, Zeitsprung |
+| 15 | `splash-silhouette` | 1 | Volle Seite, Figur über dem Raum, schattiert |
+| 16 | `splash-torn` | 1 | Volle Seite, Papier reißt quer |
+| 17 | `cutaway` | 5 | Ein Schnitt, vier Folgen |
+| 18 | `panorama` | 3 | Weiter Blick, zwei Details |
+| 19 | `beat-five` | 5 | Dialog als Takt |
+| 20 | `torn-corner` | 1 | Volle Seite, eine Ecke fehlt |
+
+Der Bogen ist aus derselben Datei gezeichnet, aus der die Seiten kommen:
+[`page-layouts.mjs`](chapter01/v2/page-layouts.mjs) → `npm run layouts:sheet`.
+Die Tests prüfen 20 IDs, 3–6 Panels oder eine volle Seite, Ränder, Spalten und Risse:
+`npm run layouts:test`.
+
 ## V1 ist eine kleine Ergänzung, kein Neubau
 
 Die Basis ist absichtlich größer als eine Demo:
@@ -148,6 +187,8 @@ npm install
 
 npm run scenes:build      # Story -> drei Contracts
 npm run scenes:check      # Contracts = Story? (Drift blockiert)
+npm run layouts:sheet     # 20 Layouts als Kontaktbogen zeichnen
+npm run layouts:test      # 20 Layouts gegen Raster, Rand und Riss prüfen
 npm run abnahme           # sieben Seiten bauen: Contract -> Composer -> Post-Finish
 npm run abnahme:check     # Proof + Layout-Guard + Repo-Gewicht (44 Checks)
 
@@ -186,7 +227,8 @@ Produktionspfads und nicht Teil des öffentlichen Stands. Wer das Kapitel sehen 
 
 **Fertig:** 7 Seiten mit 16 Panels, 44/44 Proof, 0 neue Layout-Findings, 3 begründete
 Cover-Upscales im Baseline, 7/7 Post-Finish, sechs genutzte Cast-Varianten, ein
-Ausgabeordner, Story als einzige Quelle für die Contracts.
+Ausgabeordner, Story als einzige Quelle für die Contracts, 20 feste Seiten-Layouts
+mit Kontaktbogen und Tests.
 
 **Nächster Ausbau:** Seite 8 und 9 als echte Fortsetzung — dieselbe Story-Datei, dieselben
 Slots. Neue Assets nur, wenn eine Szene mit den zwölf Varianten nicht erzählbar ist.
