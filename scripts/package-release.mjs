@@ -45,7 +45,7 @@ if (!Array.isArray(report.pages) || !report.pages.length) {
 const proofPath = requireFile(path.join(OUT, 'proof.json'), 'Proof');
 const pdfPath = requireFile(path.join(OUT, 'abnahme.pdf'), 'PDF');
 const contactPath = requireFile(path.join(OUT, 'contact-sheet.jpg'), 'Kontaktbogen');
-const reviewPath = path.join(OUT, 'review.json');
+const reviewPath = abs(CHAPTER.review);
 const layoutsJson = path.join(ROOT, 'out/layouts/layouts.json');
 const layoutsSheet = path.join(ROOT, 'out/layouts/19-layouts.jpg');
 

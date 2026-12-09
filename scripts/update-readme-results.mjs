@@ -15,7 +15,7 @@ const read = (rel) => {
 
 const report = read(`${CHAPTER.out}/report.json`);
 const proof = read(`${CHAPTER.out}/proof.json`);
-const review = read(`${CHAPTER.out}/review.json`);
+const review = read(CHAPTER.review);
 if (!report) throw new Error(`${CHAPTER.out}/report.json fehlt`);
 const proofTotal = proof ? Object.keys(proof.checks || {}).length : Object.keys(report.checks || {}).length;
 const proofPassed = proof ? Object.values(proof.checks || {}).filter(Boolean).length : Object.values(report.checks || {}).filter(Boolean).length;
@@ -42,7 +42,7 @@ const rows = [
   ['Matte-Finish', `${matte.cutouts || 0} Cutouts`, `${((matte.ratioBefore || 0) * 100).toFixed(1)}% → ${((matte.ratioAfter || 0) * 100).toFixed(1)}% heller Saum`],
   ['Nutzung', `${usage.totalPlacements || 0} Platzierungen`, `${usage.uniqueVariants || 0} Varianten · Caps im Budget`],
   ['Quality-Gate', quality.ok ? 'PASS' : 'FAIL', `${quality.warnings?.length || 0} offene Ziele`],
-  ['Freigabe', review ? `${review.reviewer} · ${review.date}` : 'fehlt', review ? `${review.pages?.length || 0} Seiten im Review-Record` : `${CHAPTER.out}/review.json fehlt`],
+  ['Freigabe', review ? `${review.reviewer} · ${review.date}` : 'fehlt', review ? `${review.pages?.length || 0} Seiten im Review-Record` : `${CHAPTER.review} fehlt`],
   ['Layout-Guard', `${layout.summary?.fresh ?? '?'} neu / ${layout.summary?.accepted ?? '?'} akzeptiert`, `${layout.summary?.findings ?? 0} Findings im Baseline`],
   ['Cast-Matrix', `${cast.characters || 0} × ${cast.slots?.length || 0} = ${cast.variants || 0}`, (cast.slots || []).join(' / ')],
   ['Artwork', `${artworkPage?.width ?? '?'} × ${artworkPage?.height ?? '?'}`, artUpscales ? `${artUpscales} Upscale-Findings im Baseline` : 'Quelle ≥ Zielauflösung'],

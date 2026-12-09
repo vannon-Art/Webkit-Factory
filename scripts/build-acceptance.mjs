@@ -19,9 +19,10 @@ const { loadCast } = await loadChapterModule('cast');
 const OUT = abs(CHAPTER.out);
 const BUILD = path.join(OUT, '.build');
 const PAGES = path.join(OUT, 'pages');
-const REVIEW = path.join(OUT, 'review.json');
-// A review is a human record, not a build product. Keep it across rebuilds.
-const reviewBackup = fs.existsSync(REVIEW) ? fs.readFileSync(REVIEW) : null;
+// The review is a tracked input (CHAPTER.review), not a build product.
+// It lives under chapter01/, untouched by the out/ wipe below. The build
+// copies it into out/ so the folder stays self-contained locally.
+const REVIEW = abs(CHAPTER.review);
 
 const SCENES = CHAPTER.scenes;
 const artworkScene = SCENES.find((scene) => scene.id === 'artwork');
@@ -42,7 +43,7 @@ if (!matrix.ok) {
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(PAGES, { recursive: true });
-if (reviewBackup) fs.writeFileSync(REVIEW, reviewBackup);
+if (fs.existsSync(REVIEW)) fs.copyFileSync(REVIEW, path.join(OUT, 'review.json'));
 fs.mkdirSync(path.join(BUILD, 'pages'), { recursive: true });
 
 const pages = [];

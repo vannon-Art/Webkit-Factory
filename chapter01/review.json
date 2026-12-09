@@ -1,0 +1,16 @@
+{
+  "format": "agent-factory.abnahme-review/1",
+  "reviewer": "vannon",
+  "role": "owner",
+  "date": "2026-12-09",
+  "pages": [
+    "ABN-ART-01",
+    "ABN-ACT-01",
+    "ABN-ACT-02",
+    "ABN-ACT-03",
+    "ABN-ACT-04",
+    "ABN-ACT-05",
+    "ABN-DLG-01"
+  ],
+  "note": "Owner-Record für die sieben Seiten. Der Proof prüft Geometrie, Hashes und Dateien; diese Datei hält die menschliche Freigabe fest. Vor dem Versand bestätigen."
+}
