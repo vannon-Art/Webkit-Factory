@@ -43,8 +43,9 @@ in JSON zu greifen.
 Die Schicht darüber liegt in [`story/`](story/README.md): Beats, offene Fäden, Weltzustand und
 geparkte Ideen als JSON. `npm run story:status` sagt, was die Story als Nächstes braucht —
 und ob ein Beat im Sweet Spot seines Abschnitts liegt. Der Kapitelvertrag hält fest,
-welcher Faden beantwortet oder vertagt wird und welcher Zustand am Ende gilt.
-Deterministisch, ohne Modell und ohne Renderer. `npm run story:parse -- <datei>` liest den
+welcher Faden beantwortet oder vertagt wird und welcher Zustand am Ende gilt. Der erste
+Compiler-Schritt macht daraus ein Seiten-Rezept: Layout, Slots, Licht. Deterministisch,
+ohne Modell und ohne Renderer. `npm run story:parse -- <datei>` liest den
 Kapiteltext mit Markern und schreibt die Beats. Testdaten sind dieses Kapitel: Intro P00 und
 Abnahme 01.
 
