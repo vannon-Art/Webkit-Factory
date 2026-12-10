@@ -1,0 +1,12 @@
+{
+  "backstreet": "backstreet",
+  "city-normal": "city-street",
+  "workshop": "workshop",
+  "server-room": "server-room",
+  "stairwell": "stairwell",
+  "door": "door-alley",
+  "robot-rain": "robot-rain",
+  "rooftop": "rooftop-night",
+  "lobby": "corridor-lobby",
+  "apartment": "window-apartment"
+}

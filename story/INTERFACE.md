@@ -123,10 +123,11 @@ outside the budget is a soft finding `contract-budget:beats` or
 decision is a schema error.
 
 The page compiler reads only the beats and the page: `id`, `pages`, `pace`,
-`pov`, `characters`, `g`, `dialogue[].who/text/g`, `caption[]`, `sfx[]` and
-`emotion.intensity`. It returns `page`, `beats[]`, `pace`, `pov`, `layout`,
-`cells[]` and `light`. No world, no threads, no allow list, no clock. The full
-contract is [`RECIPE.md`](RECIPE.md).
+`pov`, `characters`, `g`, `kind`, `continuity.location`/`continuity.place`,
+`dialogue[].who/text/g`, `caption[]`, `sfx[]` and `emotion.intensity`. It
+returns `page`, `beats[]`, `pace`, `pov`, `background`, `layout`, `cells[]` and
+`light`. No world, no threads, no allow list, no clock. The full contract is
+[`RECIPE.md`](RECIPE.md).
 
 ## Page recipe
 
@@ -141,6 +142,7 @@ no asset, no clock. A page can carry several beats; the recipe merges them.
   "beats": ["B01"],
   "pace": "establishing",
   "pov": "vannon",
+  "background": { "scene": "backstreet", "view": "front" },
   "layout": { "id": "wide-open", "kind": "strip" },
   "cells": [
     {
@@ -165,6 +167,12 @@ One cell of four shown.
 - `beats[]` is the reading order on the page. The heaviest **measured** `g`
   picks `pace` and `pov`; `null` is unmeasured, not 0. A tie, or all null, goes
   to the first beat.
+- `background` is `{ scene, view }`: the scene from `continuity.location`
+  (falling back to `continuity.place`, then `backstreet`) through
+  `backgrounds/locations.json`; the view from `kind` and `emotion.intensity`
+  (4–5 charged, 1–3 and null calm). The table is in `RECIPE.md` and
+  [`backgrounds/README.md`](backgrounds/README.md). The recipe names the
+  background; it does not render it.
 - A multi-page beat compiles on `pages[0]` through `compileBeat` and
   `story:recipe -- <beat-id>`. The page form (`-- <page-id>` / `compilePage`)
   uses the page you name. One call makes one page recipe; the live beats

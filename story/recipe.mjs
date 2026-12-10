@@ -7,9 +7,46 @@
 // heaviest beat picks the pace; a tie goes to the reading order. A beat that
 // needs more figures than its layout has cells gets the next larger layout.
 
+import fs from 'node:fs';
+
 import { pageLayoutSpec } from '../chapter01/v2/page-layouts.mjs';
 
 export const RECIPE_FORMAT = 'agent-factory.page-recipe/1';
+
+// The background rule reads two static data files: the location map and the
+// rig. No beat owns a camera angle, so the compiler derives one from the beat's
+// kind and emotion. The table is fixed; a missing view id fails at load time.
+const LOCATIONS = JSON.parse(fs.readFileSync(new URL('./backgrounds/locations.json', import.meta.url), 'utf8'));
+const RIG = JSON.parse(fs.readFileSync(new URL('./backgrounds/rig.json', import.meta.url), 'utf8'));
+export const BACKGROUND_DEFAULT_LOCATION = 'backstreet';
+
+// A calm beat keeps the view that names its kind. A charged beat (intensity 4
+// or 5) turns to the second view. `null` intensity counts as 3, the middle.
+const BACKGROUND_VIEWS = {
+  setup: { calm: 'front', charged: 'left' },
+  interaction: { calm: 'left', charged: 'right' },
+  decision: { calm: 'front', charged: 'back' },
+  reaction: { calm: 'right', charged: 'left' },
+  reveal: { calm: 'back', charged: 'front' },
+  rest: { calm: 'front', charged: 'right' },
+  transition: { calm: 'right', charged: 'back' },
+};
+const RIG_VIEWS = new Set(RIG.views.map((view) => view.id));
+for (const [kind, pair] of Object.entries(BACKGROUND_VIEWS)) {
+  for (const view of [pair.calm, pair.charged]) {
+    if (!RIG_VIEWS.has(view)) throw new Error(`Hintergrund-Regel für ${kind} nennt unbekannte Ansicht „${view}“`);
+  }
+}
+
+export function backgroundFor(beat) {
+  const raw = beat?.continuity?.location ?? beat?.continuity?.place ?? null;
+  const key = typeof raw === 'string' && Object.prototype.hasOwnProperty.call(LOCATIONS, raw)
+    ? raw
+    : BACKGROUND_DEFAULT_LOCATION;
+  const pair = BACKGROUND_VIEWS[beat?.kind] ?? BACKGROUND_VIEWS.setup;
+  const intensity = Number.isFinite(beat?.emotion?.intensity) ? beat.emotion.intensity : 3;
+  return { scene: LOCATIONS[key], view: intensity >= 4 ? pair.charged : pair.calm };
+}
 
 // Render palette, not canon. An unknown cast ID falls back to slate.
 const PALETTE = {
@@ -141,6 +178,7 @@ export function compilePage(page, beats) {
     beats: beats.map((beat) => beat.id),
     pace: lead.pace,
     pov: lead.pov,
+    background: backgroundFor(lead),
     layout: layoutView(spec),
     cells,
     light: {

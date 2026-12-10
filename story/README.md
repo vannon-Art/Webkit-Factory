@@ -39,6 +39,7 @@ Kausalität davor.
 | [`recipe.mjs`](recipe.mjs) | Seiten-Rezept: Seite → Layout, Slots, Licht; deterministisch |
 | [`recipe-cli.mjs`](recipe-cli.mjs) | `npm run story:recipe` |
 | [`RECIPE.md`](RECIPE.md) | Rezept-Vertrag: Eingabe, Ausgabe, Regeln, Mehrseiten-Fall |
+| [`backgrounds/`](backgrounds/README.md) | Ortskulissen: 360°-Layer, vier Ansichten, Masken und Cutout-Platten für den Rezept-Hintergrund |
 | [`engine.mjs`](engine.mjs) | Der Evaluator: Findings, Rangliste, Ledger, Ideenrechnung |
 | [`cli.mjs`](cli.mjs) | `npm run story:status` |
 | [`parser.mjs`](parser.mjs) | Markup → v2-Beats, strikt und mit Zeilennummern |
@@ -314,6 +315,13 @@ Die Seitenform (`story:recipe -- <page-id>`) nimmt die Seite, die du nennst; ein
 Beat mit zwei Seiten kann so in zwei Rezepten stehen. Ein Lauf macht ein Rezept;
 die 19 Live-Beats nennen je eine Seite.
 
+Das Rezept nennt auch den Hintergrund: `background: { scene, view }`. Die Szene
+kommt aus `continuity.location` (oder `place`) über
+[`backgrounds/locations.json`](backgrounds/locations.json), die Ansicht aus `kind`
+und `emotion.intensity`. Die Regel steht in [`RECIPE.md`](RECIPE.md). Die Live-Beats
+tragen keinen Ort; deshalb ist die Szene heute überall `backstreet`. Die Ansicht
+folgt weiter aus `kind` und `emotion.intensity`. Das Rezept rendert sie nicht.
+
 | Pace | Layout | Shot |
 |---|---|---|
 | `establishing` | `wide-open` | wide |
@@ -447,8 +455,8 @@ erfindet keine Seiten.
 
 ## Was hier nicht steht
 
-Der Compiler erzeugt Rezepte, aber noch keine Scene-Contracts (Layer, Cutouts,
-Texturen). Es fehlen: die Rezeptbibliothek, das Recycle-Ledger mit Ähnlichkeit und
+Der Compiler erzeugt Rezepte und benennt eine Hintergrundkulisse, aber noch keine
+Seiten-Scene-Contracts (Comic-Layer, Figuren-Cutouts, Texturen). Es fehlen: die Rezeptbibliothek, das Recycle-Ledger mit Ähnlichkeit und
 Abklingzeit, der Agent-Loop, die Eskalationsrunde mit höchstens fünf Fragen und das
 Entscheidungsprotokoll. Diese Schicht liefert die Eingabe dafür: eine Rangliste, ein
 Ledger, eine stabile Beat-Nutzlast und einen geprüften Parser, keine Behauptung.
