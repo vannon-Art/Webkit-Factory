@@ -252,6 +252,10 @@ must stay resolution-independent. `bg:masks -- --png` and `bg:render … --png`
 use the existing `sharp` to write PNG copies; the same SVG gives byte-identical
 PNG bytes. The default writes SVG only.
 
+No generated image is committed. The tracked source is the scene JSON and the
+code; `story/backgrounds/out/` is ignored by git, so SVG and PNG output is a
+local build product, not a binary addition to the repo.
+
 ## Recipe wiring
 
 `story/recipe.mjs` adds `background: { scene, view }` to every page recipe. The
