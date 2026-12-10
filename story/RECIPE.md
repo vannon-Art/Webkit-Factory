@@ -24,7 +24,9 @@ The compiler reads only the story beats and the page:
 | `beat.dialogue[]` | `who`, `text` and optional `g` go to the speaker's cell |
 | `beat.caption[]` | captions go to the first cell |
 | `beat.sfx[]` | sound effects go to the POV cell |
-| `beat.emotion.intensity` | 1–5; scales key, rim and glow; `null` counts as 3 |
+| `beat.emotion.intensity` | 1–5; scales key, rim and glow; `null` counts as 3; also picks the charged background view |
+| `beat.kind` | picks the calm or charged background view |
+| `beat.continuity.location` / `beat.continuity.place` | background scene through `backgrounds/locations.json`; `location` wins, `place` is the v2 spelling |
 
 `contract.json` is not an input. [`recipe.mjs`](recipe.mjs) imports no contract
 and the recipe has no thread data (`promises`, `exit`). Those live in the story
@@ -32,7 +34,7 @@ report. The recipe also has no world state, allow list or clock.
 
 ## Output
 
-`page`, `beats[]`, `pace`, `pov`, `layout`, `cells[]` and `light`.
+`page`, `beats[]`, `pace`, `pov`, `background`, `layout`, `cells[]` and `light`.
 
 Each cell has `index`, `rect` (0..1, copied from
 [`page-layouts.mjs`](../chapter01/v2/page-layouts.mjs)), `slots[]` and `text`.
@@ -53,6 +55,36 @@ Each slot has `character`, `shot` (`wide`/`medium`/`close`), `anchor` and
   first cell. Captions go to the first cell; SFX go to the POV cell.
 - Light: the POV palette, the rim of the second figure (the POV colour if there
   is only one), intensity 1–5, glow on the POV cell, camera low.
+- Background: the leading beat's location maps to a scene id. An unknown or
+  `null` location falls back to `backstreet`. `kind` and the intensity pick the
+  view: intensity 4–5 is charged, 1–3 and `null` are calm.
+
+## Background
+
+`background: { scene, view }` names the place and the camera angle. It does not
+render anything: [`backgrounds/render.mjs`](backgrounds/render.mjs) turns the
+scene into SVG, and the recipe only names it. The scene comes from
+`backgrounds/locations.json` (ten keys, one scene id each). The view comes from
+this table:
+
+| kind | calm | charged |
+|---|---|---|
+| `setup` | front | left |
+| `interaction` | left | right |
+| `decision` | front | back |
+| `reaction` | right | left |
+| `reveal` | back | front |
+| `rest` | front | right |
+| `transition` | right | back |
+
+An unknown `kind` uses `setup`. `emotion.intensity` 4 or 5 is charged; 1–3 and
+`null` (counted as 3) are calm. `continuity.location` is the spelling used by the story text and
+`chapter01/v2/story-beispiel02.mjs`; the live `story-beats/2` payload names the
+same idea `place`, and the compiler reads either one. The compiler reads
+[`backgrounds/rig.json`](backgrounds/rig.json) at load time and fails if the
+table names a view the rig does not define. The 19 live beats carry
+`continuity.place: null`, so every live recipe names the scene `backstreet`
+today. The view still follows `kind` and intensity; only the scene falls back.
 
 ## Multi-page beats
 
@@ -66,8 +98,8 @@ call makes one page recipe. The live 19 beats declare one page each.
 
 ## Bounds
 
-The recipe does not write scene contracts, choose cutouts, draw layers or read
-the chapter contract. It does not touch
+The recipe does not write scene contracts, choose cutouts or draw layers; it
+only names a scene and a view. It does not read the chapter contract. It does not touch
 [`story-abnahme01.mjs`](../chapter01/v2/story-abnahme01.mjs) or the three scene
 JSONs. `npm run story:recipe` validates the live story first and exits 2 on an
 unknown beat or page.

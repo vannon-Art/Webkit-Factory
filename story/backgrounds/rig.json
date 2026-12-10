@@ -1,0 +1,11 @@
+{
+  "views": [
+    { "id": "front", "yaw": 0 },
+    { "id": "left", "yaw": 90 },
+    { "id": "back", "yaw": 180 },
+    { "id": "right", "yaw": 270 }
+  ],
+  "eyeHeight": 1.6,
+  "fovDeg": 60,
+  "horizon": 0.42
+}

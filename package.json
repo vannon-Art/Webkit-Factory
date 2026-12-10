@@ -32,7 +32,10 @@
     "story:status": "node story/cli.mjs",
     "story:parse": "node story/parse.mjs",
     "story:recipe": "node story/recipe-cli.mjs",
-    "story:test": "node --test story/schema.test.mjs story/engine.test.mjs story/registry.test.mjs story/parser.test.mjs story/bands.test.mjs story/contract.test.mjs story/recipe.test.mjs story/deterministic.test.mjs",
+    "bg:render": "node story/backgrounds/cli.mjs render",
+    "bg:masks": "node story/backgrounds/cli.mjs all",
+    "bg:check": "node story/backgrounds/cli.mjs check",
+    "story:test": "node --test story/schema.test.mjs story/engine.test.mjs story/registry.test.mjs story/parser.test.mjs story/bands.test.mjs story/contract.test.mjs story/recipe.test.mjs story/deterministic.test.mjs story/backgrounds/background.test.mjs",
     "preflight": "node scripts/preflight.mjs",
     "test": "node scripts/preflight.mjs && npm run story:test && npm run review:test && npm run post:test && npm run matte:test && npm run quality:test && npm run layout:test && npm run layouts:test && npm run dressing:test && npm run test:budget",
     "readme:update": "node scripts/update-readme-results.mjs",
@@ -42,7 +45,7 @@
     "layout:check": "node scripts/layout-check.mjs --check",
     "repo:size": "node scripts/repo-size.mjs",
     "repo:size:check": "node scripts/repo-size.mjs --check",
-    "verify": "node scripts/preflight.mjs && npm run story:test && npm run scenes:check && npm run layouts:check && npm run layouts:test && npm run review:test && npm run abnahme:check && npm run layout:check && npm run test:budget"
+    "verify": "node scripts/preflight.mjs && npm run story:test && npm run bg:check && npm run scenes:check && npm run layouts:check && npm run layouts:test && npm run review:test && npm run abnahme:check && npm run layout:check && npm run test:budget"
   },
   "keywords": [
     "webtoon",
