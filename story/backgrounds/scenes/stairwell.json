@@ -1,0 +1,2271 @@
+{
+  "id": "stairwell",
+  "label": "Stairwell, one cone of dust",
+  "location": "stairwell",
+  "size": {
+    "width": 1200,
+    "height": 1800
+  },
+  "palette": {
+    "sky": "#0b0c0e",
+    "wall": "#4a4a45",
+    "accent": "#e8c07a",
+    "concrete": "#3a3b38",
+    "deep": "#1a1c1e",
+    "steel": "#8b939c",
+    "glow": "#ffe6b0",
+    "ink": "#07080a"
+  },
+  "layers": [
+    {
+      "id": "air",
+      "depth": 0,
+      "z": 0,
+      "visibleYaw": [
+        0,
+        360
+      ],
+      "art": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 1200,
+          "h": 1800,
+          "fill": {
+            "type": "linear",
+            "from": "@sky",
+            "to": "#030405",
+            "angle": 90
+          }
+        },
+        {
+          "type": "circle",
+          "cx": 600,
+          "cy": 740,
+          "r": 700,
+          "fill": {
+            "type": "radial",
+            "from": "#2a2a26",
+            "to": "#050607",
+            "cx": 0.5,
+            "cy": 0.45,
+            "r": 0.6
+          },
+          "opacity": 0.22
+        }
+      ]
+    },
+    {
+      "id": "shaft",
+      "depth": 0.06,
+      "z": 6,
+      "visibleYaw": [
+        0,
+        360
+      ],
+      "art": [
+        {
+          "type": "rect",
+          "x": -240,
+          "y": 0,
+          "w": 1680,
+          "h": 1800,
+          "fill": {
+            "type": "linear",
+            "from": "#1b1d1e",
+            "to": "#0a0b0c",
+            "angle": 90
+          }
+        },
+        {
+          "type": "rect",
+          "x": -240,
+          "y": 0,
+          "w": 1680,
+          "h": 180,
+          "fill": "#101112"
+        },
+        {
+          "type": "line",
+          "x1": -240,
+          "y1": 180,
+          "x2": 1440,
+          "y2": 180,
+          "stroke": "#24262a",
+          "strokeWidth": 6
+        },
+        {
+          "type": "rect",
+          "x": -240,
+          "y": 1360,
+          "w": 1680,
+          "h": 440,
+          "fill": "#141615"
+        },
+        {
+          "type": "line",
+          "x1": -240,
+          "y1": 1360,
+          "x2": 1440,
+          "y2": 1360,
+          "stroke": "#2a2d2c",
+          "strokeWidth": 5
+        },
+        {
+          "type": "path",
+          "d": "M -240 200 C 200 300 700 240 1440 320",
+          "fill": "none",
+          "stroke": "#202226",
+          "strokeWidth": 8,
+          "opacity": 0.7
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              70,
+              0
+            ],
+            [
+              250,
+              1800
+            ],
+            [
+              0,
+              1800
+            ]
+          ],
+          "fill": "#000000",
+          "opacity": 0.22
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              1200,
+              0
+            ],
+            [
+              1130,
+              0
+            ],
+            [
+              950,
+              1800
+            ],
+            [
+              1200,
+              1800
+            ]
+          ],
+          "fill": "#000000",
+          "opacity": 0.22
+        }
+      ]
+    },
+    {
+      "id": "wall-front",
+      "depth": 0.22,
+      "z": 20,
+      "visibleYaw": [
+        310,
+        50
+      ],
+      "art": [
+        {
+          "type": "rect",
+          "x": -240,
+          "y": 0,
+          "w": 1680,
+          "h": 1800,
+          "fill": "@wall"
+        },
+        {
+          "type": "rect",
+          "x": -240,
+          "y": 0,
+          "w": 1680,
+          "h": 120,
+          "fill": "#3f403b"
+        },
+        {
+          "type": "path",
+          "d": "M -240 120 H 1440 M -240 240 H 1440 M -240 360 H 1440 M -240 480 H 1440 M -240 600 H 1440 M -240 720 H 1440 M -240 840 H 1440 M -240 960 H 1440 M -240 1080 H 1440 M -240 1200 H 1440 M -240 1320 H 1440",
+          "fill": "none",
+          "stroke": "#3c3d38",
+          "strokeWidth": 5,
+          "opacity": 0.85
+        },
+        {
+          "type": "path",
+          "d": "M -200 120 V 1360 M -40 120 V 1360 M 120 120 V 1360 M 280 120 V 1360 M 440 120 V 1360 M 600 120 V 1360 M 760 120 V 1360 M 920 120 V 1360 M 1080 120 V 1360 M 1240 120 V 1360 M 1400 120 V 1360",
+          "fill": "none",
+          "stroke": "#35362f",
+          "strokeWidth": 3,
+          "opacity": 0.6
+        },
+        {
+          "type": "circle",
+          "cx": -180,
+          "cy": 220,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "circle",
+          "cx": 10,
+          "cy": 220,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "circle",
+          "cx": 200,
+          "cy": 220,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "circle",
+          "cx": 390,
+          "cy": 220,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "circle",
+          "cx": 580,
+          "cy": 220,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "circle",
+          "cx": 770,
+          "cy": 220,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "circle",
+          "cx": 960,
+          "cy": 220,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "circle",
+          "cx": 1150,
+          "cy": 220,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "circle",
+          "cx": -180,
+          "cy": 500,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "circle",
+          "cx": 10,
+          "cy": 500,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "circle",
+          "cx": 200,
+          "cy": 500,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "circle",
+          "cx": 390,
+          "cy": 500,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "circle",
+          "cx": 580,
+          "cy": 500,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "circle",
+          "cx": 770,
+          "cy": 500,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "circle",
+          "cx": 960,
+          "cy": 500,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "circle",
+          "cx": 1150,
+          "cy": 500,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "circle",
+          "cx": -180,
+          "cy": 780,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "circle",
+          "cx": 10,
+          "cy": 780,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "circle",
+          "cx": 200,
+          "cy": 780,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "circle",
+          "cx": 390,
+          "cy": 780,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "circle",
+          "cx": 580,
+          "cy": 780,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "circle",
+          "cx": 770,
+          "cy": 780,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "circle",
+          "cx": 960,
+          "cy": 780,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "circle",
+          "cx": 1150,
+          "cy": 780,
+          "r": 9,
+          "fill": "#2f302b",
+          "opacity": 0.8
+        },
+        {
+          "type": "rect",
+          "x": 740,
+          "y": 340,
+          "w": 220,
+          "h": 280,
+          "fill": "#26261f",
+          "stroke": "#5c5c54",
+          "strokeWidth": 6
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              -240,
+              900
+            ],
+            [
+              120,
+              900
+            ],
+            [
+              120,
+              980
+            ],
+            [
+              220,
+              980
+            ],
+            [
+              220,
+              1060
+            ],
+            [
+              320,
+              1060
+            ],
+            [
+              320,
+              1140
+            ],
+            [
+              420,
+              1140
+            ],
+            [
+              420,
+              1220
+            ],
+            [
+              520,
+              1220
+            ],
+            [
+              520,
+              1300
+            ],
+            [
+              620,
+              1300
+            ],
+            [
+              620,
+              1380
+            ],
+            [
+              720,
+              1380
+            ],
+            [
+              720,
+              1460
+            ],
+            [
+              820,
+              1460
+            ],
+            [
+              820,
+              1540
+            ],
+            [
+              920,
+              1540
+            ],
+            [
+              920,
+              1620
+            ],
+            [
+              1020,
+              1620
+            ],
+            [
+              1020,
+              1700
+            ],
+            [
+              1120,
+              1700
+            ],
+            [
+              1120,
+              1780
+            ],
+            [
+              1220,
+              1780
+            ],
+            [
+              1220,
+              1800
+            ],
+            [
+              -240,
+              1800
+            ]
+          ],
+          "fill": "#3c3d38"
+        },
+        {
+          "type": "path",
+          "d": "M -100 948 H 60 M 60 1028 H 160 M 160 1108 H 260 M 260 1188 H 360 M 360 1268 H 460 M 460 1348 H 560 M 560 1428 H 660 M 660 1508 H 760 M 760 1588 H 860 M 860 1668 H 960 M 960 1748 H 1060",
+          "fill": "none",
+          "stroke": "#4c4d46",
+          "strokeWidth": 6,
+          "opacity": 0.9
+        },
+        {
+          "type": "rect",
+          "x": -240,
+          "y": 880,
+          "w": 360,
+          "h": 26,
+          "fill": "#4a4b45"
+        },
+        {
+          "type": "line",
+          "x1": -240,
+          "y1": 906,
+          "x2": 120,
+          "y2": 906,
+          "stroke": "#2c2d29",
+          "strokeWidth": 5,
+          "opacity": 0.8
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              420,
+              600
+            ],
+            [
+              940,
+              600
+            ],
+            [
+              1080,
+              1580
+            ],
+            [
+              360,
+              1580
+            ]
+          ],
+          "fill": {
+            "type": "linear",
+            "from": "@glow",
+            "to": "#000000",
+            "angle": 90
+          },
+          "opacity": 0.1
+        },
+        {
+          "type": "path",
+          "d": "M 470 620 L 420 1560 M 560 620 L 520 1560 M 650 620 L 620 1560 M 740 620 L 740 1560 M 830 620 L 860 1560",
+          "fill": "none",
+          "stroke": "@glow",
+          "strokeWidth": 3,
+          "opacity": 0.07
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              120,
+              900
+            ],
+            [
+              120,
+              760
+            ],
+            [
+              176,
+              760
+            ],
+            [
+              176,
+              900
+            ]
+          ],
+          "fill": "#3a3b36",
+          "opacity": 0.7
+        }
+      ]
+    },
+    {
+      "id": "rail-front",
+      "depth": 0.5,
+      "z": 30,
+      "visibleYaw": [
+        315,
+        45
+      ],
+      "art": [
+        {
+          "type": "line",
+          "x1": 60,
+          "y1": 700,
+          "x2": 760,
+          "y2": 1560,
+          "stroke": "@steel",
+          "strokeWidth": 10,
+          "opacity": 0.95
+        },
+        {
+          "type": "line",
+          "x1": 60,
+          "y1": 740,
+          "x2": 760,
+          "y2": 1600,
+          "stroke": "@steel",
+          "strokeWidth": 5,
+          "opacity": 0.6
+        },
+        {
+          "type": "path",
+          "d": "M 60 740 V 900 M 210 862 V 1020 M 360 984 V 1140 M 510 1106 V 1260 M 660 1228 V 1382",
+          "fill": "none",
+          "stroke": "@steel",
+          "strokeWidth": 6,
+          "opacity": 0.9
+        },
+        {
+          "type": "path",
+          "d": "M 500 700 h 4 v 4 h -4 z M 553 797 h 4 v 4 h -4 z M 606 894 h 4 v 4 h -4 z M 659 991 h 4 v 4 h -4 z M 712 1088 h 4 v 4 h -4 z M 765 1185 h 4 v 4 h -4 z M 818 1282 h 4 v 4 h -4 z M 871 1379 h 4 v 4 h -4 z M 504 716 h 4 v 4 h -4 z M 557 813 h 4 v 4 h -4 z M 610 910 h 4 v 4 h -4 z M 663 1007 h 4 v 4 h -4 z M 716 1104 h 4 v 4 h -4 z M 769 1201 h 4 v 4 h -4 z M 822 1298 h 4 v 4 h -4 z M 875 1395 h 4 v 4 h -4 z M 508 732 h 4 v 4 h -4 z M 561 829 h 4 v 4 h -4 z M 614 926 h 4 v 4 h -4 z M 667 1023 h 4 v 4 h -4 z M 720 1120 h 4 v 4 h -4 z M 773 1217 h 4 v 4 h -4 z",
+          "fill": "@glow"
+        }
+      ]
+    },
+    {
+      "id": "wall-left",
+      "depth": 0.26,
+      "z": 20,
+      "visibleYaw": [
+        55,
+        125
+      ],
+      "art": [
+        {
+          "type": "rect",
+          "x": -240,
+          "y": 0,
+          "w": 1680,
+          "h": 1800,
+          "fill": "@wall"
+        },
+        {
+          "type": "rect",
+          "x": -240,
+          "y": 0,
+          "w": 1680,
+          "h": 100,
+          "fill": "#3f403b"
+        },
+        {
+          "type": "path",
+          "d": "M -240 100 H 1440 M -240 230 H 1440 M -240 360 H 1440 M -240 490 H 1440 M -240 620 H 1440 M -240 750 H 1440 M -240 880 H 1440 M -240 1010 H 1440 M -240 1140 H 1440 M -240 1270 H 1440",
+          "fill": "none",
+          "stroke": "#3c3d38",
+          "strokeWidth": 4,
+          "opacity": 0.8
+        },
+        {
+          "type": "path",
+          "d": "M -200 100 V 1300 M -50 100 V 1300 M 100 100 V 1300 M 250 100 V 1300 M 400 100 V 1300 M 550 100 V 1300 M 700 100 V 1300 M 850 100 V 1300 M 1000 100 V 1300 M 1150 100 V 1300 M 1300 100 V 1300",
+          "fill": "none",
+          "stroke": "#35362f",
+          "strokeWidth": 3,
+          "opacity": 0.55
+        },
+        {
+          "type": "circle",
+          "cx": -160,
+          "cy": 180,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 70,
+          "cy": 180,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 300,
+          "cy": 180,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 530,
+          "cy": 180,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 760,
+          "cy": 180,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 990,
+          "cy": 180,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": -160,
+          "cy": 510,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 70,
+          "cy": 510,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 300,
+          "cy": 510,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 530,
+          "cy": 510,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 760,
+          "cy": 510,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 990,
+          "cy": 510,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": -160,
+          "cy": 840,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 70,
+          "cy": 840,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 300,
+          "cy": 840,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 530,
+          "cy": 840,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 760,
+          "cy": 840,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 990,
+          "cy": 840,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              1440,
+              780
+            ],
+            [
+              1344,
+              780
+            ],
+            [
+              1344,
+              864
+            ],
+            [
+              1248,
+              864
+            ],
+            [
+              1248,
+              948
+            ],
+            [
+              1152,
+              948
+            ],
+            [
+              1152,
+              1032
+            ],
+            [
+              1056,
+              1032
+            ],
+            [
+              1056,
+              1116
+            ],
+            [
+              960,
+              1116
+            ],
+            [
+              960,
+              1200
+            ],
+            [
+              864,
+              1200
+            ],
+            [
+              864,
+              1284
+            ],
+            [
+              768,
+              1284
+            ],
+            [
+              768,
+              1368
+            ],
+            [
+              672,
+              1368
+            ],
+            [
+              672,
+              1452
+            ],
+            [
+              576,
+              1452
+            ],
+            [
+              576,
+              1536
+            ],
+            [
+              480,
+              1536
+            ],
+            [
+              480,
+              1620
+            ],
+            [
+              480,
+              1800
+            ],
+            [
+              1440,
+              1800
+            ]
+          ],
+          "fill": "#33342e"
+        },
+        {
+          "type": "path",
+          "d": "M 1440 780 L 480 1720",
+          "fill": "none",
+          "stroke": "#4c4d46",
+          "strokeWidth": 7,
+          "opacity": 0.9
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              480,
+              780
+            ],
+            [
+              1440,
+              780
+            ],
+            [
+              1440,
+              860
+            ],
+            [
+              560,
+              1620
+            ]
+          ],
+          "fill": "#2a2b26",
+          "opacity": 0.3
+        },
+        {
+          "type": "path",
+          "d": "M 1440 864 H 1300 M 1300 948 H 1160 M 1160 1032 H 1020 M 1020 1116 H 880 M 880 1200 H 740 M 740 1284 H 600 M 600 1368 H 460",
+          "fill": "none",
+          "stroke": "#4c4d46",
+          "strokeWidth": 6,
+          "opacity": 0.9
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              880,
+              470
+            ],
+            [
+              1060,
+              470
+            ],
+            [
+              1060,
+              700
+            ],
+            [
+              880,
+              700
+            ]
+          ],
+          "fill": "#2a2b27",
+          "stroke": "#57574f",
+          "strokeWidth": 6
+        },
+        {
+          "type": "path",
+          "d": "M 890 480 H 1050 M 890 506 H 1050 M 890 532 H 1050 M 890 558 H 1050 M 890 584 H 1050 M 890 610 H 1050 M 890 636 H 1050 M 890 662 H 1050 M 890 688 H 1050",
+          "fill": "none",
+          "stroke": "#44443d",
+          "strokeWidth": 4
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              80,
+              300
+            ],
+            [
+              260,
+              260
+            ],
+            [
+              300,
+              760
+            ],
+            [
+              120,
+              800
+            ]
+          ],
+          "fill": "#55564f",
+          "opacity": 0.3
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              960,
+              100
+            ],
+            [
+              1440,
+              140
+            ],
+            [
+              1440,
+              1320
+            ],
+            [
+              1120,
+              1320
+            ]
+          ],
+          "fill": "#3f403a",
+          "opacity": 0.4
+        },
+        {
+          "type": "rect",
+          "x": -240,
+          "y": 1240,
+          "w": 1680,
+          "h": 60,
+          "fill": "#2b2c27"
+        },
+        {
+          "type": "line",
+          "x1": 200,
+          "y1": 100,
+          "x2": 200,
+          "y2": 1300,
+          "stroke": "#2d2e2a",
+          "strokeWidth": 8,
+          "opacity": 0.8
+        },
+        {
+          "type": "path",
+          "d": "M 1300 540 L 1180 1300",
+          "fill": "none",
+          "stroke": "@steel",
+          "strokeWidth": 7,
+          "opacity": 0.75
+        },
+        {
+          "type": "rect",
+          "x": -240,
+          "y": 1360,
+          "w": 1680,
+          "h": 440,
+          "fill": "#34352f"
+        },
+        {
+          "type": "path",
+          "d": "M -240 1420 H 1440 M -240 1510 H 1440 M -240 1600 H 1440 M -240 1690 H 1440 M -240 1780 H 1440",
+          "fill": "none",
+          "stroke": "#2b2c27",
+          "strokeWidth": 4,
+          "opacity": 0.8
+        }
+      ]
+    },
+    {
+      "id": "props-left",
+      "depth": 0.6,
+      "z": 30,
+      "visibleYaw": [
+        58,
+        122
+      ],
+      "art": [
+        {
+          "type": "line",
+          "x1": 940,
+          "y1": 420,
+          "x2": 1110,
+          "y2": 1500,
+          "stroke": "@steel",
+          "strokeWidth": 11,
+          "opacity": 0.95
+        },
+        {
+          "type": "path",
+          "d": "M 940 470 V 700 M 980 760 V 990 M 1020 1050 V 1280",
+          "fill": "none",
+          "stroke": "@steel",
+          "strokeWidth": 6,
+          "opacity": 0.85
+        },
+        {
+          "type": "rect",
+          "x": -60,
+          "y": 900,
+          "w": 180,
+          "h": 900,
+          "fill": "#2f302b",
+          "stroke": "#4c4d46",
+          "strokeWidth": 4
+        }
+      ]
+    },
+    {
+      "id": "wall-back",
+      "depth": 0.26,
+      "z": 20,
+      "visibleYaw": [
+        130,
+        230
+      ],
+      "art": [
+        {
+          "type": "rect",
+          "x": -240,
+          "y": 0,
+          "w": 1680,
+          "h": 1800,
+          "fill": "@wall"
+        },
+        {
+          "type": "rect",
+          "x": -240,
+          "y": 0,
+          "w": 1680,
+          "h": 120,
+          "fill": "#3f403b"
+        },
+        {
+          "type": "path",
+          "d": "M -240 120 H 1440 M -240 260 H 1440 M -240 400 H 1440 M -240 540 H 1440 M -240 680 H 1440 M -240 820 H 1440 M -240 960 H 1440 M -240 1100 H 1440 M -240 1240 H 1440",
+          "fill": "none",
+          "stroke": "#3c3d38",
+          "strokeWidth": 4,
+          "opacity": 0.85
+        },
+        {
+          "type": "path",
+          "d": "M -200 120 V 1340 M -30 120 V 1340 M 140 120 V 1340 M 310 120 V 1340 M 480 120 V 1340 M 650 120 V 1340 M 820 120 V 1340 M 990 120 V 1340 M 1160 120 V 1340 M 1330 120 V 1340",
+          "fill": "none",
+          "stroke": "#35362f",
+          "strokeWidth": 3,
+          "opacity": 0.6
+        },
+        {
+          "type": "circle",
+          "cx": -140,
+          "cy": 240,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 70,
+          "cy": 240,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 280,
+          "cy": 240,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 490,
+          "cy": 240,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 700,
+          "cy": 240,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 910,
+          "cy": 240,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 1120,
+          "cy": 240,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": -140,
+          "cy": 570,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 70,
+          "cy": 570,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 280,
+          "cy": 570,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 490,
+          "cy": 570,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 700,
+          "cy": 570,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 910,
+          "cy": 570,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 1120,
+          "cy": 570,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": -140,
+          "cy": 900,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 70,
+          "cy": 900,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 280,
+          "cy": 900,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 490,
+          "cy": 900,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 700,
+          "cy": 900,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 910,
+          "cy": 900,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              0,
+              120
+            ],
+            [
+              340,
+              160
+            ],
+            [
+              320,
+              780
+            ],
+            [
+              0,
+              720
+            ]
+          ],
+          "fill": "#3f403a",
+          "opacity": 0.5
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              760,
+              160
+            ],
+            [
+              1120,
+              120
+            ],
+            [
+              1140,
+              620
+            ],
+            [
+              800,
+              660
+            ]
+          ],
+          "fill": "#57574f",
+          "opacity": 0.22
+        },
+        {
+          "type": "line",
+          "x1": -240,
+          "y1": 1200,
+          "x2": 1440,
+          "y2": 1200,
+          "stroke": "#2b2c27",
+          "strokeWidth": 8,
+          "opacity": 0.6
+        },
+        {
+          "type": "rect",
+          "x": -240,
+          "y": 880,
+          "w": 1680,
+          "h": 30,
+          "fill": "#4a4b45"
+        },
+        {
+          "type": "line",
+          "x1": -240,
+          "y1": 910,
+          "x2": 1440,
+          "y2": 910,
+          "stroke": "#2c2d29",
+          "strokeWidth": 6,
+          "opacity": 0.8
+        },
+        {
+          "type": "rect",
+          "x": -240,
+          "y": 1280,
+          "w": 1680,
+          "h": 60,
+          "fill": "#2b2c27"
+        },
+        {
+          "type": "rect",
+          "x": -240,
+          "y": 1340,
+          "w": 1680,
+          "h": 460,
+          "fill": "#34352f"
+        },
+        {
+          "type": "path",
+          "d": "M -240 1400 H 1440 M -240 1480 H 1440 M -240 1560 H 1440 M -240 1640 H 1440 M -240 1720 H 1440",
+          "fill": "none",
+          "stroke": "#2b2c27",
+          "strokeWidth": 4,
+          "opacity": 0.8
+        },
+        {
+          "type": "rect",
+          "x": 430,
+          "y": 700,
+          "w": 340,
+          "h": 660,
+          "fill": "#101112",
+          "stroke": "#57574f",
+          "strokeWidth": 7
+        },
+        {
+          "type": "rect",
+          "x": 452,
+          "y": 722,
+          "w": 296,
+          "h": 616,
+          "fill": "#0a0b0c"
+        },
+        {
+          "type": "line",
+          "x1": 430,
+          "y1": 940,
+          "x2": 770,
+          "y2": 940,
+          "stroke": "#2a2b27",
+          "strokeWidth": 6
+        }
+      ]
+    },
+    {
+      "id": "props-back",
+      "depth": 0.55,
+      "z": 30,
+      "visibleYaw": [
+        135,
+        225
+      ],
+      "art": [
+        {
+          "type": "rect",
+          "x": -90,
+          "y": 180,
+          "w": 170,
+          "h": 1620,
+          "fill": "#2c2d28",
+          "stroke": "#47483f",
+          "strokeWidth": 4
+        },
+        {
+          "type": "rect",
+          "x": 1120,
+          "y": 180,
+          "w": 170,
+          "h": 1620,
+          "fill": "#2c2d28",
+          "stroke": "#47483f",
+          "strokeWidth": 4
+        },
+        {
+          "type": "path",
+          "d": "M -90 260 C 120 420 20 660 140 880",
+          "fill": "none",
+          "stroke": "#0e100f",
+          "strokeWidth": 10,
+          "opacity": 0.85
+        }
+      ]
+    },
+    {
+      "id": "wall-right",
+      "depth": 0.3,
+      "z": 20,
+      "visibleYaw": [
+        235,
+        305
+      ],
+      "art": [
+        {
+          "type": "rect",
+          "x": -240,
+          "y": 0,
+          "w": 1680,
+          "h": 1800,
+          "fill": "@wall"
+        },
+        {
+          "type": "rect",
+          "x": -240,
+          "y": 0,
+          "w": 1680,
+          "h": 110,
+          "fill": "#3f403b"
+        },
+        {
+          "type": "path",
+          "d": "M -240 110 H 1440 M -240 235 H 1440 M -240 360 H 1440 M -240 485 H 1440 M -240 610 H 1440 M -240 735 H 1440 M -240 860 H 1440 M -240 985 H 1440 M -240 1110 H 1440 M -240 1235 H 1440",
+          "fill": "none",
+          "stroke": "#3c3d38",
+          "strokeWidth": 4,
+          "opacity": 0.8
+        },
+        {
+          "type": "path",
+          "d": "M -200 110 V 1320 M -45 110 V 1320 M 110 110 V 1320 M 265 110 V 1320 M 420 110 V 1320 M 575 110 V 1320 M 730 110 V 1320 M 885 110 V 1320 M 1040 110 V 1320 M 1195 110 V 1320 M 1350 110 V 1320",
+          "fill": "none",
+          "stroke": "#35362f",
+          "strokeWidth": 3,
+          "opacity": 0.55
+        },
+        {
+          "type": "circle",
+          "cx": -120,
+          "cy": 200,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 120,
+          "cy": 200,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 360,
+          "cy": 200,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 600,
+          "cy": 200,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 840,
+          "cy": 200,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 1080,
+          "cy": 200,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": -120,
+          "cy": 540,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 120,
+          "cy": 540,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 360,
+          "cy": 540,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 600,
+          "cy": 540,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 840,
+          "cy": 540,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 1080,
+          "cy": 540,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": -120,
+          "cy": 880,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 120,
+          "cy": 880,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 360,
+          "cy": 880,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 600,
+          "cy": 880,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 840,
+          "cy": 880,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "circle",
+          "cx": 1080,
+          "cy": 880,
+          "r": 8,
+          "fill": "#2f302b",
+          "opacity": 0.75
+        },
+        {
+          "type": "rect",
+          "x": -240,
+          "y": 1180,
+          "w": 1680,
+          "h": 620,
+          "fill": "#34352f"
+        },
+        {
+          "type": "rect",
+          "x": -240,
+          "y": 1180,
+          "w": 1680,
+          "h": 52,
+          "fill": "#2b2c27"
+        },
+        {
+          "type": "path",
+          "d": "M -240 1240 H 1440 M -240 1325 H 1440 M -240 1410 H 1440 M -240 1495 H 1440 M -240 1580 H 1440 M -240 1665 H 1440 M -240 1750 H 1440",
+          "fill": "none",
+          "stroke": "#2b2c27",
+          "strokeWidth": 4,
+          "opacity": 0.8
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              900,
+              120
+            ],
+            [
+              1440,
+              160
+            ],
+            [
+              1440,
+              900
+            ],
+            [
+              860,
+              840
+            ]
+          ],
+          "fill": "#3e3f3a",
+          "opacity": 0.45
+        },
+        {
+          "type": "line",
+          "x1": -240,
+          "y1": 900,
+          "x2": 1440,
+          "y2": 900,
+          "stroke": "#2f302b",
+          "strokeWidth": 5,
+          "opacity": 0.5
+        },
+        {
+          "type": "rect",
+          "x": 100,
+          "y": 420,
+          "w": 260,
+          "h": 150,
+          "fill": "#2d2e29",
+          "stroke": "#57574f",
+          "strokeWidth": 6
+        },
+        {
+          "type": "path",
+          "d": "M 112 436 H 348 M 112 464 H 348 M 112 492 H 348 M 112 520 H 348 M 112 548 H 348",
+          "fill": "none",
+          "stroke": "#48483f",
+          "strokeWidth": 5
+        },
+        {
+          "type": "line",
+          "x1": 760,
+          "y1": 140,
+          "x2": 760,
+          "y2": 1180,
+          "stroke": "#d9d2bc",
+          "strokeWidth": 4,
+          "opacity": 0.14
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              760,
+              1180
+            ],
+            [
+              1120,
+              1180
+            ],
+            [
+              1000,
+              1780
+            ],
+            [
+              700,
+              1780
+            ]
+          ],
+          "fill": {
+            "type": "linear",
+            "from": "@glow",
+            "to": "#000000",
+            "angle": 90
+          },
+          "opacity": 0.07
+        },
+        {
+          "type": "path",
+          "d": "M 900 200 L 880 600 M 980 240 L 960 640",
+          "fill": "none",
+          "stroke": "@steel",
+          "strokeWidth": 6,
+          "opacity": 0.5
+        }
+      ]
+    },
+    {
+      "id": "props-right",
+      "depth": 0.6,
+      "z": 30,
+      "visibleYaw": [
+        238,
+        302
+      ],
+      "art": [
+        {
+          "type": "line",
+          "x1": -60,
+          "y1": 380,
+          "x2": 120,
+          "y2": 1560,
+          "stroke": "@steel",
+          "strokeWidth": 10,
+          "opacity": 0.9
+        },
+        {
+          "type": "path",
+          "d": "M -60 440 V 700 M -10 780 V 1040 M 40 1120 V 1380",
+          "fill": "none",
+          "stroke": "@steel",
+          "strokeWidth": 6,
+          "opacity": 0.8
+        },
+        {
+          "type": "rect",
+          "x": 1060,
+          "y": 700,
+          "w": 220,
+          "h": 1100,
+          "fill": "#2b2c27",
+          "stroke": "#47483f",
+          "strokeWidth": 4
+        }
+      ]
+    },
+    {
+      "id": "dust-front",
+      "depth": 0.02,
+      "z": 47,
+      "visibleYaw": [
+        310,
+        50
+      ],
+      "art": [
+        {
+          "type": "circle",
+          "cx": 430,
+          "cy": 700,
+          "r": 2,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 527,
+          "cy": 863,
+          "r": 3,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 624,
+          "cy": 1026,
+          "r": 4,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 721,
+          "cy": 1189,
+          "r": 2,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 818,
+          "cy": 1352,
+          "r": 3,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 915,
+          "cy": 735,
+          "r": 4,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 452,
+          "cy": 898,
+          "r": 2,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 549,
+          "cy": 1061,
+          "r": 3,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 646,
+          "cy": 1224,
+          "r": 4,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 743,
+          "cy": 1387,
+          "r": 2,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 840,
+          "cy": 770,
+          "r": 3,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 937,
+          "cy": 933,
+          "r": 4,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 474,
+          "cy": 1096,
+          "r": 2,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 571,
+          "cy": 1259,
+          "r": 3,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 668,
+          "cy": 1422,
+          "r": 4,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 765,
+          "cy": 805,
+          "r": 2,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 862,
+          "cy": 968,
+          "r": 3,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 959,
+          "cy": 1131,
+          "r": 4,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 496,
+          "cy": 1294,
+          "r": 2,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 593,
+          "cy": 1457,
+          "r": 3,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 690,
+          "cy": 840,
+          "r": 4,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 787,
+          "cy": 1003,
+          "r": 2,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 884,
+          "cy": 1166,
+          "r": 3,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 981,
+          "cy": 1329,
+          "r": 4,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 518,
+          "cy": 712,
+          "r": 2,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 615,
+          "cy": 875,
+          "r": 3,
+          "fill": "@glow",
+          "opacity": 0.45
+        },
+        {
+          "type": "circle",
+          "cx": 500,
+          "cy": 760,
+          "r": 2,
+          "fill": "@glow",
+          "opacity": 0.3
+        },
+        {
+          "type": "circle",
+          "cx": 631,
+          "cy": 971,
+          "r": 2,
+          "fill": "@glow",
+          "opacity": 0.3
+        },
+        {
+          "type": "circle",
+          "cx": 762,
+          "cy": 1182,
+          "r": 2,
+          "fill": "@glow",
+          "opacity": 0.3
+        },
+        {
+          "type": "circle",
+          "cx": 893,
+          "cy": 1393,
+          "r": 2,
+          "fill": "@glow",
+          "opacity": 0.3
+        },
+        {
+          "type": "circle",
+          "cx": 564,
+          "cy": 904,
+          "r": 2,
+          "fill": "@glow",
+          "opacity": 0.3
+        },
+        {
+          "type": "circle",
+          "cx": 695,
+          "cy": 1115,
+          "r": 2,
+          "fill": "@glow",
+          "opacity": 0.3
+        },
+        {
+          "type": "circle",
+          "cx": 826,
+          "cy": 1326,
+          "r": 2,
+          "fill": "@glow",
+          "opacity": 0.3
+        },
+        {
+          "type": "circle",
+          "cx": 957,
+          "cy": 837,
+          "r": 2,
+          "fill": "@glow",
+          "opacity": 0.3
+        },
+        {
+          "type": "circle",
+          "cx": 628,
+          "cy": 1048,
+          "r": 2,
+          "fill": "@glow",
+          "opacity": 0.3
+        },
+        {
+          "type": "circle",
+          "cx": 759,
+          "cy": 1259,
+          "r": 2,
+          "fill": "@glow",
+          "opacity": 0.3
+        },
+        {
+          "type": "circle",
+          "cx": 890,
+          "cy": 770,
+          "r": 2,
+          "fill": "@glow",
+          "opacity": 0.3
+        },
+        {
+          "type": "circle",
+          "cx": 561,
+          "cy": 981,
+          "r": 2,
+          "fill": "@glow",
+          "opacity": 0.3
+        },
+        {
+          "type": "circle",
+          "cx": 692,
+          "cy": 1192,
+          "r": 2,
+          "fill": "@glow",
+          "opacity": 0.3
+        },
+        {
+          "type": "circle",
+          "cx": 823,
+          "cy": 1403,
+          "r": 2,
+          "fill": "@glow",
+          "opacity": 0.3
+        }
+      ]
+    }
+  ],
+  "cutouts": {
+    "openings": [
+      {
+        "id": "landing-window",
+        "kind": "window",
+        "depth": 0.28,
+        "polygon": [
+          [
+            762,
+            362
+          ],
+          [
+            938,
+            362
+          ],
+          [
+            938,
+            598
+          ],
+          [
+            762,
+            598
+          ]
+        ],
+        "interiorLayer": "wall-front",
+        "exteriorLayer": "wall-front",
+        "glass": true
+      },
+      {
+        "id": "landing-puddle",
+        "kind": "puddle",
+        "depth": 0.45,
+        "polygon": [
+          [
+            300,
+            1420
+          ],
+          [
+            700,
+            1420
+          ],
+          [
+            780,
+            1660
+          ],
+          [
+            220,
+            1660
+          ]
+        ],
+        "interiorLayer": "wall-front",
+        "exteriorLayer": "wall-front",
+        "glass": true
+      }
+    ],
+    "reflective": [
+      {
+        "id": "stair-sheen",
+        "source": "opposite",
+        "opacity": 0.18
+      }
+    ]
+  },
+  "lights": [
+    {
+      "id": "window-light",
+      "x": 0.7,
+      "y": 0.27,
+      "color": "@glow",
+      "radius": 0.42,
+      "intensity": 3.4
+    },
+    {
+      "id": "landing-fill",
+      "x": 0.3,
+      "y": 0.58,
+      "color": "@accent",
+      "radius": 0.3,
+      "intensity": 0.9
+    },
+    {
+      "id": "shaft-top",
+      "x": 0.5,
+      "y": 0.06,
+      "color": "@accent",
+      "radius": 0.3,
+      "intensity": 0.5
+    }
+  ]
+}
