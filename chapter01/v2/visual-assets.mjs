@@ -126,7 +126,7 @@ export function castVariantToAsset(variant, character) {
     kind: 'cutout',
     character: character.id,
     characterName: character.name || character.id,
-    file: variant.file,
+    file: variant.store || variant.file,
     source: 'cast',
     sourceVariant: variant.id,
     official: true,

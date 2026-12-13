@@ -55,8 +55,7 @@
       "variants": [
         {
           "id": "vannon-desk-guarded",
-          "file": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
-          "raw": "assets/chapter01/v2/cast/raw/vannon-desk-guarded.jpg",
+          "rawStore": "references/vannon-desk-guarded-raw.jpg",
           "source": "assets/chapter01/vannon-desk-2.jpg",
           "pose": "sit-guarded",
           "emotion": "tired-guarded",
@@ -81,12 +80,12 @@
               0.68,
               0.31
             ]
-          }
+          },
+          "store": "cutouts/vannon-desk-guarded.png"
         },
         {
           "id": "vannon-stand-wary",
-          "file": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
-          "raw": "assets/chapter01/v2/cast/raw/vannon-stand-wary.jpg",
+          "rawStore": "references/vannon-stand-wary-raw.jpg",
           "source": "assets/chapter01/vannon-desk-2.jpg",
           "pose": "stand-wary",
           "emotion": "wary",
@@ -111,12 +110,12 @@
               0.65,
               0.27
             ]
-          }
+          },
+          "store": "cutouts/vannon-stand-wary.png"
         },
         {
           "id": "vannon-close-defensive",
-          "file": "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png",
-          "raw": "assets/chapter01/v2/cast/raw/vannon-close-defensive.jpg",
+          "rawStore": "references/vannon-close-defensive-raw.jpg",
           "source": "assets/chapter01/vannon-desk-2.jpg",
           "pose": "close-defensive",
           "emotion": "defensive",
@@ -141,7 +140,8 @@
               0.73,
               0.56
             ]
-          }
+          },
+          "store": "cutouts/vannon-close-defensive.png"
         }
       ]
     },
@@ -153,8 +153,7 @@
       "variants": [
         {
           "id": "shinon-terminal-neutral",
-          "file": "assets/chapter01/v2/cast/cutouts/shinon-terminal-neutral.png",
-          "raw": "assets/chapter01/v2/cast/raw/shinon-terminal-neutral.jpg",
+          "rawStore": "references/shinon-terminal-neutral-raw.jpg",
           "source": "assets/portraits/shinon.jpg",
           "pose": "stand-neutral",
           "emotion": "calm",
@@ -179,12 +178,12 @@
               0.64,
               0.28
             ]
-          }
+          },
+          "store": "cutouts/shinon-terminal-neutral.png"
         },
         {
           "id": "shinon-command",
-          "file": "assets/chapter01/v2/cast/cutouts/shinon-command.png",
-          "raw": "assets/chapter01/v2/cast/raw/shinon-command.jpg",
+          "rawStore": "references/shinon-command-raw.jpg",
           "source": "assets/portraits/shinon.jpg",
           "pose": "command",
           "emotion": "commanding",
@@ -209,12 +208,12 @@
               0.66,
               0.28
             ]
-          }
+          },
+          "store": "cutouts/shinon-command.png"
         },
         {
           "id": "shinon-close-concerned",
-          "file": "assets/chapter01/v2/cast/cutouts/shinon-close-concerned.png",
-          "raw": "assets/chapter01/v2/cast/raw/shinon-close-concerned.jpg",
+          "rawStore": "references/shinon-close-concerned-raw.jpg",
           "source": "assets/portraits/shinon.jpg",
           "pose": "close",
           "emotion": "concerned",
@@ -239,7 +238,8 @@
               0.7,
               0.57
             ]
-          }
+          },
+          "store": "cutouts/shinon-close-concerned.png"
         }
       ]
     },
@@ -251,8 +251,7 @@
       "variants": [
         {
           "id": "lhytaria-edit-focused",
-          "file": "assets/chapter01/v2/cast/cutouts/lhytaria-edit-focused.png",
-          "raw": "assets/chapter01/v2/cast/raw/lhytaria-edit-focused.jpg",
+          "rawStore": "references/lhytaria-edit-focused-raw.jpg",
           "source": "assets/portraits/lhytaria.jpg",
           "pose": "edit-focused",
           "emotion": "focused",
@@ -277,12 +276,12 @@
               0.66,
               0.29
             ]
-          }
+          },
+          "store": "cutouts/lhytaria-edit-focused.png"
         },
         {
           "id": "lhytaria-arms-crossed",
-          "file": "assets/chapter01/v2/cast/cutouts/lhytaria-arms-crossed.png",
-          "raw": "assets/chapter01/v2/cast/raw/lhytaria-arms-crossed.jpg",
+          "rawStore": "references/lhytaria-arms-crossed-raw.jpg",
           "source": "assets/portraits/lhytaria.jpg",
           "pose": "arms-crossed",
           "emotion": "critical",
@@ -307,12 +306,13 @@
               0.65,
               0.29
             ]
-          }
+          },
+          "store": "cutouts/lhytaria-arms-crossed.png"
         },
         {
           "id": "lhytaria-close-skeptical",
           "file": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
-          "raw": "assets/chapter01/v2/cast/raw/lhytaria-close-skeptical.jpg",
+          "rawStore": "references/lhytaria-close-skeptical-raw.jpg",
           "source": "assets/portraits/lhytaria.jpg",
           "pose": "close",
           "emotion": "skeptical",
@@ -349,8 +349,7 @@
       "variants": [
         {
           "id": "lillith-lean-smirk",
-          "file": "assets/chapter01/v2/cast/cutouts/lillith-lean-smirk.png",
-          "raw": "assets/chapter01/v2/cast/raw/lillith-lean-smirk.jpg",
+          "rawStore": "references/lillith-lean-smirk-raw.jpg",
           "source": "assets/portraits/lillith.jpg",
           "pose": "lean",
           "emotion": "smug",
@@ -375,12 +374,12 @@
               0.65,
               0.3
             ]
-          }
+          },
+          "store": "cutouts/lillith-lean-smirk.png"
         },
         {
           "id": "lillith-challenge",
-          "file": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
-          "raw": "assets/chapter01/v2/cast/raw/lillith-challenge.jpg",
+          "rawStore": "references/lillith-challenge-raw.jpg",
           "source": "assets/portraits/lillith.jpg",
           "pose": "challenge",
           "emotion": "aggressive",
@@ -405,12 +404,12 @@
               0.69,
               0.33
             ]
-          }
+          },
+          "store": "cutouts/lillith-challenge.png"
         },
         {
           "id": "lillith-close-amused",
-          "file": "assets/chapter01/v2/cast/cutouts/lillith-close-amused.png",
-          "raw": "assets/chapter01/v2/cast/raw/lillith-close-amused.jpg",
+          "rawStore": "references/lillith-close-amused-raw.jpg",
           "source": "assets/portraits/lillith.jpg",
           "pose": "close",
           "emotion": "amused",
@@ -435,7 +434,8 @@
               0.71,
               0.58
             ]
-          }
+          },
+          "store": "cutouts/lillith-close-amused.png"
         }
       ]
     }

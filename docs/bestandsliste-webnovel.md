@@ -1,5 +1,7 @@
 # Bestandsliste — was da ist und was für einen dynamischen Web-Novel fehlt
 
+Nachtrag (Store-Migration): die 11 Cast-Cutouts, 12 Rohquellen, der Cast-Kontaktbogen und 4 Platten, die hier noch als Repo-Dateien stehen, liegen jetzt im Store und sind aus dem Repo entfernt. Gemessener Ist-Stand statt Zitat: `docs/store-inventory.json` (`npm run store:inventory`), Lücken in `docs/store-gaps.md`.
+
 Stand: 2026-12-13. Basis `Webkit-Factory` @ `f208260`, Store `factory-assets` @ `main`
 (letzter Push 2026-12-10). Jede Zahl kommt aus einem Befehl oder einer gelesenen Datei;
 die Belege stehen in §8.

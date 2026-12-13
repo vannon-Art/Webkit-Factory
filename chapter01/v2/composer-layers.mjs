@@ -9,6 +9,7 @@ import { edgeBlendConfig, buildEdgeTexture } from './edge-blend.mjs';
 import { finishCutout } from './matte-finish.mjs';
 import { keyImage, glassMask, KEY_DEFAULTS } from './greenscreen.mjs';
 import { ROOT } from '../../chapter.config.mjs';
+import { isStoreId, resolveAsset } from './store-resolve.mjs';
 
 // composer.mjs imports ROOT from here; chapter.config.mjs owns the value.
 export { ROOT };
@@ -92,6 +93,18 @@ export const matteKey = (rel) => `matte:${rel}`;
 export const keyedKey = (rel) => `key:${rel}`;
 // A store layer carries an absolute cache path; a repo layer a relative one.
 export const localPath = (rel) => (path.isAbsolute(rel) ? rel : path.join(ROOT, rel));
+// A source name resolves in one order: absolute path, repo file, store id from
+// the committed catalog. The third case is the migration: the bytes are gone
+// from the repo, the name stays a store id and the catalog supplies a verified
+// cache file. A name that matches none of the three is a hard error — never a
+// silent fallback to a different image.
+export async function sourcePath(rel) {
+  if (path.isAbsolute(rel)) return rel;
+  const local = path.join(ROOT, rel);
+  if (fs.existsSync(local)) return local;
+  if (isStoreId(rel)) return (await resolveAsset(rel)).file;
+  throw new Error(`Quelle weder im Repo noch im Store: ${rel}`);
+}
 // The cache key a draw function must read for a given layer.
 export const sourceKey = (layer) => (layer.key ? keyedKey(layer.src) : layer.src);
 
@@ -108,17 +121,17 @@ export async function image(rel, { matte = false, key = null } = {}) {
   if (imageCache.has(cacheKey)) return imageCache.get(cacheKey);
   let img;
   if (key) {
-    const source = await fs.promises.readFile(localPath(rel));
+    const source = await fs.promises.readFile(await sourcePath(rel));
     const keyed = await keyImage(source, typeof key === 'object' ? { ...KEY_DEFAULTS, ...key } : KEY_DEFAULTS);
     keyStats.set(rel, { source: rel, width: keyed.width, height: keyed.height, keyedRatio: keyed.keyedRatio });
     img = await loadImage(keyed.buffer);
   } else if (matte) {
-    const source = await fs.promises.readFile(localPath(rel));
+    const source = await fs.promises.readFile(await sourcePath(rel));
     const finished = await finishCutout(source);
     matteStats.set(rel, { source: rel, ...finished.stats });
     img = await loadImage(finished.buffer);
   } else {
-    img = await loadImage(localPath(rel));
+    img = await loadImage(await sourcePath(rel));
   }
   imageCache.set(cacheKey, img);
   return img;

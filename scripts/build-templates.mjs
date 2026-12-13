@@ -27,6 +27,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { ROOT, abs } from '../chapter.config.mjs';
+import { isStoreId, resolveAsset } from '../chapter01/v2/store-resolve.mjs';
 
 const OUT_DIR = 'assets/templates';
 const CHAR_DIR = path.join(OUT_DIR, 'characters');
@@ -152,10 +153,11 @@ async function buildCharacters(cast) {
 
 // --- Ambiente (existing plates, alpha-ready working cuts) -------------------
 const AMBIENTE = [
-  { id: 'amb-city-street', source: 'assets/chapter01/city-normal.jpg', label: 'Stadtstraße' },
-  { id: 'amb-backstreet', source: 'assets/chapter01/backstreet.jpg', label: 'Hinterhof' },
-  { id: 'amb-stairwell', source: 'assets/chapter01/stairwell.jpg', label: 'Treppenhaus' },
-  { id: 'amb-server-room', source: 'assets/chapter01/server-room.jpg', label: 'Serverraum' },
+  // Migrated plates are named by store id; the rest stay repo files.
+  { id: 'amb-city-street', source: 'backgrounds/city-street-night-legacy.jpg', label: 'Stadtstraße' },
+  { id: 'amb-backstreet', source: 'backgrounds/backstreet-night.jpg', label: 'Hinterhof' },
+  { id: 'amb-stairwell', source: 'backgrounds/stairwell-night-legacy.jpg', label: 'Treppenhaus' },
+  { id: 'amb-server-room', source: 'backgrounds/server-room-rack.jpg', label: 'Serverraum' },
   { id: 'amb-workshop', source: 'assets/chapter01/workshop-vertical.jpg', label: 'Werkstatt' },
   { id: 'amb-door', source: 'assets/chapter01/door.jpg', label: 'Tür / Schwelle' },
   { id: 'amb-robot-rain', source: 'assets/chapter01/robot-rain.jpg', label: 'Roboter im Regen' },
@@ -165,7 +167,8 @@ async function buildAmbiente() {
   fs.mkdirSync(abs(AMB_DIR), { recursive: true });
   const out = [];
   for (const item of AMBIENTE) {
-    const buf = await sharp(abs(item.source)).resize(550).ensureAlpha().png(PNG).toBuffer();
+    const from = isStoreId(item.source) ? (await resolveAsset(item.source)).file : abs(item.source);
+    const buf = await sharp(from).resize(550).ensureAlpha().png(PNG).toBuffer();
     const file = `${AMB_DIR}/${item.id}.png`;
     fs.writeFileSync(abs(file), buf);
     const meta = await sharp(buf).metadata();

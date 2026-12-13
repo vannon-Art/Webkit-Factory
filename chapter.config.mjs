@@ -32,8 +32,12 @@ export const CHAPTER = Object.freeze({
   review: 'chapter01/review.json',
   cast: Object.freeze({
     catalog: 'assets/chapter01/v2/cast/cast.json',
+    // The legacy repo prefix. It is a name, not a source: a variant that names
+    // `store` is read from the store, and this prefix only holds the cutouts
+    // the store does not have yet (CHAPTER.store.localCutouts).
     cutouts: 'assets/chapter01/v2/cast/cutouts/',
-    contactSheet: 'assets/chapter01/v2/cast/contact-sheet.jpg',
+    // A build product, not an input: out/ is gitignored.
+    contactSheet: 'out/cast-sheet.jpg',
   }),
   // The real asset store. The catalog is the committed contract (id -> family,
   // path, size, alpha, sha256); the cache is the verified download, gitignored.
@@ -44,6 +48,22 @@ export const CHAPTER = Object.freeze({
     cache: 'out/store-cache',
     // Every scene contract names its store ids; the catalog is built from them.
     contractGlob: 'chapter01/v2/scene-',
+    // Plates the store holds byte-identically. A story names the store id for
+    // these; `assets/chapter01/<name>.jpg` is gone. npm run store:inventory
+    // proves the hash equality and fails when the store copy drifts.
+    plates: Object.freeze({
+      backstreet: 'backgrounds/backstreet-night.jpg',
+      'city-normal': 'backgrounds/city-street-night-legacy.jpg',
+      'server-room': 'backgrounds/server-room-rack.jpg',
+      stairwell: 'backgrounds/stairwell-night-legacy.jpg',
+    }),
+    // Cutouts the store has no copy of. The repo keeps exactly these files;
+    // adding one here without a file on disk breaks the cast gate.
+    localCutouts: Object.freeze(['lhytaria-close-skeptical']),
+    // Store ids named by builds that assemble panels in memory instead of from
+    // a scene contract (ZERO, Beispiel 02). The catalog includes them like any
+    // other id, so a store drift fails the same check.
+    namedIds: Object.freeze(['backgrounds/server-room-rack.jpg']),
   }),
   // One page that renders from the store alone. Proof, not part of Abnahme 01:
   // the golden fixture stays frozen.

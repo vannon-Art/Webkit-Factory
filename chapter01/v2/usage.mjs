@@ -18,7 +18,13 @@ function readLayerVariants(layers, catalog) {
 }
 
 export function summarizeUsage(entries, cast) {
-  const catalog = new Map(variants(cast).map((variant) => [variant.file, variant]));
+  // A variant answers to its store id and, when it still has one, its repo
+  // path: the contracts and the tests name either.
+  const catalog = new Map();
+  for (const variant of variants(cast)) {
+    if (variant.store) catalog.set(variant.store, variant);
+    if (variant.file) catalog.set(variant.file, variant);
+  }
   const byVariant = new Map();
   const byScene = new Map();
   const pages = new Map();

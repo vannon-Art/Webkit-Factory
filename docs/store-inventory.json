@@ -1,0 +1,2589 @@
+{
+  "format": "agent-factory.store-inventory/1",
+  "store": "vannon-Art/factory-assets",
+  "ref": "main",
+  "note": "Gemessen, nicht behauptet: jedes versionierte Bild wird gehasht und mit dem Store-Index verglichen. duplicates = gleiche Bytes wie eine Store-Datei. repoOnly = keine Store-Entsprechung, gelistet in docs/store-gaps.md. migrated = Quittung der Migration; der Check prüft Store-Hash und Abwesenheit der Repo-Kopie.",
+  "counts": {
+    "storeAssets": 621,
+    "repoImages": 391,
+    "duplicates": 200,
+    "repoOnly": 191,
+    "migrated": 28
+  },
+  "references": {
+    "total": 34,
+    "store": 27,
+    "repo": 7,
+    "repoPaths": [
+      "assets/chapter01/door.jpg",
+      "assets/chapter01/workshop-wide.jpg"
+    ]
+  },
+  "bands": {
+    "chapter01": {
+      "images": 8,
+      "duplicates": 0,
+      "bytes": 2426425,
+      "duplicateBytes": 0
+    },
+    "portraits": {
+      "images": 4,
+      "duplicates": 4,
+      "bytes": 469282,
+      "duplicateBytes": 469282
+    },
+    "templates/ambiente": {
+      "images": 7,
+      "duplicates": 0,
+      "bytes": 1861333,
+      "duplicateBytes": 0
+    },
+    "templates/characters": {
+      "images": 192,
+      "duplicates": 192,
+      "bytes": 10272021,
+      "duplicateBytes": 10272021
+    },
+    "templates/effects": {
+      "images": 4,
+      "duplicates": 4,
+      "bytes": 360594,
+      "duplicateBytes": 360594
+    },
+    "templates/references": {
+      "images": 176,
+      "duplicates": 0,
+      "bytes": 12718776,
+      "duplicateBytes": 0
+    }
+  },
+  "migrated": [
+    {
+      "repo": "assets/chapter01/backstreet.jpg",
+      "store": "backgrounds/backstreet-night.jpg",
+      "sha256": "eca2145a3297b7c735890ba590216cb257ce37c7ea1f4a3793d99aef86917546",
+      "bytes": 216231
+    },
+    {
+      "repo": "assets/chapter01/city-normal.jpg",
+      "store": "backgrounds/city-street-night-legacy.jpg",
+      "sha256": "345cdeed0944f1762559d1a6595bd8b7a1058c56793106ff23a99c99f3b5bccb",
+      "bytes": 267378
+    },
+    {
+      "repo": "assets/chapter01/server-room.jpg",
+      "store": "backgrounds/server-room-rack.jpg",
+      "sha256": "2130cd0b5472b213e04650b34cec9153b32e4fb938fa22b43760060ed40ad767",
+      "bytes": 170309
+    },
+    {
+      "repo": "assets/chapter01/stairwell.jpg",
+      "store": "backgrounds/stairwell-night-legacy.jpg",
+      "sha256": "be219153c87ecbef8d16a4f1a0d0dc9979dbc0f021f6dd174debf44367a411fb",
+      "bytes": 182733
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/contact-sheet.jpg",
+      "store": "references/chapter01-contact-sheet.jpg",
+      "sha256": "53859d19ca0efbe7a5a318784da0c7117ae881ba055fdbf70b67b907160dab72",
+      "bytes": 198734
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/cutouts/lhytaria-arms-crossed.png",
+      "store": "cutouts/lhytaria-arms-crossed.png",
+      "sha256": "8a70ea6b7cb9d17a66776cad02424b0bb75df6ac5c9467928a58017c32b66627",
+      "bytes": 347340
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/cutouts/lhytaria-edit-focused.png",
+      "store": "cutouts/lhytaria-edit-focused.png",
+      "sha256": "28ffa5a5492dac46ae7e91c3f7c620a2df4729290c7e8817ef064c253168049f",
+      "bytes": 425023
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+      "store": "cutouts/lillith-challenge.png",
+      "sha256": "7bcd646f0c11d06b65f68b8c46a46d8df116fe5590c495fd45024806df12bdb7",
+      "bytes": 616590
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/cutouts/lillith-close-amused.png",
+      "store": "cutouts/lillith-close-amused.png",
+      "sha256": "f4a2c0b08f299271267a3fba1a5c03bbfa122c357b91319eeb8ea4a78517c2a3",
+      "bytes": 1307880
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/cutouts/lillith-lean-smirk.png",
+      "store": "cutouts/lillith-lean-smirk.png",
+      "sha256": "e915ae87a475d4673041db0cfb460ea352af03a6a07477f10d22cce4a053aa59",
+      "bytes": 428967
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/cutouts/shinon-close-concerned.png",
+      "store": "cutouts/shinon-close-concerned.png",
+      "sha256": "492e2b13729003beaaae54c6de59c88073daffa1afb066d83720ce1c33118c5e",
+      "bytes": 1052438
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/cutouts/shinon-command.png",
+      "store": "cutouts/shinon-command.png",
+      "sha256": "229a04e91c0e6dfd3960752ae2e44d72dc57d537ff6e890962a5e06ddee7f9ee",
+      "bytes": 349227
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/cutouts/shinon-terminal-neutral.png",
+      "store": "cutouts/shinon-terminal-neutral.png",
+      "sha256": "8f189520e9ba935eb9a2b25103c49bc73e2f1a76dc18e84bb66b039948840fbe",
+      "bytes": 343169
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png",
+      "store": "cutouts/vannon-close-defensive.png",
+      "sha256": "9f34a7984593baa7be6b811bbf903f246fb38dbcc02eeaf7f2afe2ad91ced8e1",
+      "bytes": 1164668
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
+      "store": "cutouts/vannon-desk-guarded.png",
+      "sha256": "23cc210e56e182a12c1b6fd9f329a66a33c7105e06fe4551e650b5814b326b1d",
+      "bytes": 703419
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+      "store": "cutouts/vannon-stand-wary.png",
+      "sha256": "778ac2f0c1f5e11d5e5c267cc364d5f29446e9e79e9a9c35715a7f899526f716",
+      "bytes": 423870
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/raw/lhytaria-arms-crossed.jpg",
+      "store": "references/lhytaria-arms-crossed-raw.jpg",
+      "sha256": "6c0d1dbcf8eceb6dd72532950f1dadd7fa0d3e92b367028444b015494c1ca5dc",
+      "bytes": 52131
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/raw/lhytaria-close-skeptical.jpg",
+      "store": "references/lhytaria-close-skeptical-raw.jpg",
+      "sha256": "c471516fd438b64dd10266cff7dd82e2db2780dc9c9d6870daf3e9f7bb841842",
+      "bytes": 107952
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/raw/lhytaria-edit-focused.jpg",
+      "store": "references/lhytaria-edit-focused-raw.jpg",
+      "sha256": "524f166fe6bb94ae7b9bf676e6235427f0dd93ccc88f2ce86fee72047301b0e3",
+      "bytes": 61538
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/raw/lillith-challenge.jpg",
+      "store": "references/lillith-challenge-raw.jpg",
+      "sha256": "2cab33d53ed062802c70461532e1132f5866a5c35e4da643e9c5027c25eef595",
+      "bytes": 75043
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/raw/lillith-close-amused.jpg",
+      "store": "references/lillith-close-amused-raw.jpg",
+      "sha256": "fa97a7e1bdce416c7a6f28e0ffe30d7d89ce4337117bc9c8b298d63c2b61e3ca",
+      "bytes": 122050
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/raw/lillith-lean-smirk.jpg",
+      "store": "references/lillith-lean-smirk-raw.jpg",
+      "sha256": "37fa89ddeab3059a26765d760b4f2b4c0b8093415af45a162d6811f4cf19dd3c",
+      "bytes": 57969
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/raw/shinon-close-concerned.jpg",
+      "store": "references/shinon-close-concerned-raw.jpg",
+      "sha256": "551c32eb0e7dda45e2285d19d9ad90135f410e29e221bb69d97defefd625ab55",
+      "bytes": 108762
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/raw/shinon-command.jpg",
+      "store": "references/shinon-command-raw.jpg",
+      "sha256": "8151badad50baf7e60ff29400060f7d07a9b7865677dd6123927b2eb742a2992",
+      "bytes": 54564
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/raw/shinon-terminal-neutral.jpg",
+      "store": "references/shinon-terminal-neutral-raw.jpg",
+      "sha256": "499f6c857aa2ac584c068cbb02a954661ebce4a89e8a77a57b237aef11b45570",
+      "bytes": 52232
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/raw/vannon-close-defensive.jpg",
+      "store": "references/vannon-close-defensive-raw.jpg",
+      "sha256": "2036b51635e1f06f74bcaa7f1b1c07266571f7023cf5c6d4e2b4cff1015ba3e3",
+      "bytes": 113360
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/raw/vannon-desk-guarded.jpg",
+      "store": "references/vannon-desk-guarded-raw.jpg",
+      "sha256": "c15eb0a7b2e7652082a9a1a43cdfa3d0f00395289426aad5d6cc3c1584d898a1",
+      "bytes": 88238
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/raw/vannon-stand-wary.jpg",
+      "store": "references/vannon-stand-wary-raw.jpg",
+      "sha256": "035582de3c94d5c8a9c0f0b797d837cad2c71a5879a8ca4eac7430cdf4909d41",
+      "bytes": 61363
+    }
+  ],
+  "gaps": [
+    {
+      "path": "assets/chapter01/ad-face.jpg",
+      "bytes": 207335,
+      "reason": "Platte ohne Store-Kopie. Kandidat: backgrounds/ als ext- oder room-Familie, mit Herkunft im Index."
+    },
+    {
+      "path": "assets/chapter01/door.jpg",
+      "bytes": 143333,
+      "reason": "Platte ohne Store-Kopie. Kandidat: backgrounds/ als ext- oder room-Familie, mit Herkunft im Index."
+    },
+    {
+      "path": "assets/chapter01/robot-rain.jpg",
+      "bytes": 206757,
+      "reason": "Platte ohne Store-Kopie. Kandidat: backgrounds/ als ext- oder room-Familie, mit Herkunft im Index."
+    },
+    {
+      "path": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
+      "bytes": 1180496,
+      "reason": "Der Store hat nur die Rohdatei, nicht den freigestellten PNG. Kandidat: cutouts/ (mit Alpha)."
+    },
+    {
+      "path": "assets/chapter01/vannon-desk-2.jpg",
+      "bytes": 162691,
+      "reason": "Platte ohne Store-Kopie. Kandidat: backgrounds/ als ext- oder room-Familie, mit Herkunft im Index."
+    },
+    {
+      "path": "assets/chapter01/vannon-street-2.jpg",
+      "bytes": 165108,
+      "reason": "Platte ohne Store-Kopie. Kandidat: backgrounds/ als ext- oder room-Familie, mit Herkunft im Index."
+    },
+    {
+      "path": "assets/chapter01/workshop-vertical.jpg",
+      "bytes": 173789,
+      "reason": "Platte ohne Store-Kopie. Kandidat: backgrounds/ als ext- oder room-Familie, mit Herkunft im Index."
+    },
+    {
+      "path": "assets/chapter01/workshop-wide.jpg",
+      "bytes": 186916,
+      "reason": "Platte ohne Store-Kopie. Kandidat: backgrounds/ als ext- oder room-Familie, mit Herkunft im Index."
+    },
+    {
+      "path": "assets/templates/ambiente/amb-backstreet.png",
+      "bytes": 264013,
+      "reason": "Arbeitsausschnitt einer Platte, im Store nicht vorhanden. Kandidat: Ableitung, kein eigenes Asset."
+    },
+    {
+      "path": "assets/templates/ambiente/amb-city-street.png",
+      "bytes": 277744,
+      "reason": "Arbeitsausschnitt einer Platte, im Store nicht vorhanden. Kandidat: Ableitung, kein eigenes Asset."
+    },
+    {
+      "path": "assets/templates/ambiente/amb-door.png",
+      "bytes": 231991,
+      "reason": "Arbeitsausschnitt einer Platte, im Store nicht vorhanden. Kandidat: Ableitung, kein eigenes Asset."
+    },
+    {
+      "path": "assets/templates/ambiente/amb-robot-rain.png",
+      "bytes": 293210,
+      "reason": "Arbeitsausschnitt einer Platte, im Store nicht vorhanden. Kandidat: Ableitung, kein eigenes Asset."
+    },
+    {
+      "path": "assets/templates/ambiente/amb-server-room.png",
+      "bytes": 268057,
+      "reason": "Arbeitsausschnitt einer Platte, im Store nicht vorhanden. Kandidat: Ableitung, kein eigenes Asset."
+    },
+    {
+      "path": "assets/templates/ambiente/amb-stairwell.png",
+      "bytes": 287957,
+      "reason": "Arbeitsausschnitt einer Platte, im Store nicht vorhanden. Kandidat: Ableitung, kein eigenes Asset."
+    },
+    {
+      "path": "assets/templates/ambiente/amb-workshop.png",
+      "bytes": 238361,
+      "reason": "Arbeitsausschnitt einer Platte, im Store nicht vorhanden. Kandidat: Ableitung, kein eigenes Asset."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-atomizer-cut.png",
+      "bytes": 51552,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-atomizer.png",
+      "bytes": 85737,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-basher-cut.png",
+      "bytes": 68708,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-basher.png",
+      "bytes": 90721,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-code-researcher-cut.png",
+      "bytes": 61641,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-code-researcher.png",
+      "bytes": 92780,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-code-searcher-cut.png",
+      "bytes": 60987,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-code-searcher.png",
+      "bytes": 92386,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-compress-cut.png",
+      "bytes": 73762,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-compress.png",
+      "bytes": 98796,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-department-manager-cut.png",
+      "bytes": 53441,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-department-manager.png",
+      "bytes": 90477,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-distill-cut.png",
+      "bytes": 50975,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-distill.png",
+      "bytes": 87341,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-export-mapper-cut.png",
+      "bytes": 60314,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-export-mapper.png",
+      "bytes": 85258,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-file-picker-cut.png",
+      "bytes": 55974,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-file-picker.png",
+      "bytes": 92433,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-function-mapper-cut.png",
+      "bytes": 54416,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-function-mapper.png",
+      "bytes": 91328,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-gate-cut.png",
+      "bytes": 60774,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-gate.png",
+      "bytes": 92821,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-harden-cut.png",
+      "bytes": 66682,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-harden.png",
+      "bytes": 97742,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-harvest-cut.png",
+      "bytes": 43568,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-harvest.png",
+      "bytes": 101412,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-jenova-cut.png",
+      "bytes": 56291,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-jenova.png",
+      "bytes": 90266,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-kontext-cut.png",
+      "bytes": 62414,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-kontext.png",
+      "bytes": 96486,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-lhytaria-cut.png",
+      "bytes": 59621,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-lhytaria.png",
+      "bytes": 85712,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-lillith-cut.png",
+      "bytes": 61489,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-lillith.png",
+      "bytes": 94483,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-post-commit-cut.png",
+      "bytes": 42705,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-post-commit.png",
+      "bytes": 70103,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-preflight-cut.png",
+      "bytes": 64568,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-preflight.png",
+      "bytes": 92139,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-publish-cut.png",
+      "bytes": 57968,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-publish.png",
+      "bytes": 93022,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-reason-cut.png",
+      "bytes": 47151,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-reason.png",
+      "bytes": 74747,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-red-team-cut.png",
+      "bytes": 57413,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-red-team.png",
+      "bytes": 77422,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-runner-cut.png",
+      "bytes": 59952,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-runner.png",
+      "bytes": 93595,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-shinon-cut.png",
+      "bytes": 38828,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-shinon.png",
+      "bytes": 84780,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-static-analyst-cut.png",
+      "bytes": 50498,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-static-analyst.png",
+      "bytes": 82143,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-synthesize-cut.png",
+      "bytes": 57295,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-synthesize.png",
+      "bytes": 87842,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-team-lead-cut.png",
+      "bytes": 65068,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-team-lead.png",
+      "bytes": 95088,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-test-agent-cut.png",
+      "bytes": 60420,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-test-agent.png",
+      "bytes": 86834,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-thinker-cut.png",
+      "bytes": 52832,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-thinker.png",
+      "bytes": 85574,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-vannon-cut.png",
+      "bytes": 57853,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/agent-vannon.png",
+      "bytes": 85456,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/jenova-active.png",
+      "bytes": 94526,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/jenova-done.png",
+      "bytes": 86811,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/jenova-failed.png",
+      "bytes": 93775,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/jenova-idle.png",
+      "bytes": 90474,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/jenova-review.png",
+      "bytes": 88119,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/jenova-waiting.png",
+      "bytes": 91219,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/lhytaria-active.png",
+      "bytes": 57800,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/lhytaria-done.png",
+      "bytes": 47906,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/lhytaria-failed.png",
+      "bytes": 39322,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/lhytaria-idle.png",
+      "bytes": 73620,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/lhytaria-review.png",
+      "bytes": 58863,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/lhytaria-waiting.png",
+      "bytes": 38356,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/lillith-active.png",
+      "bytes": 59797,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/lillith-done.png",
+      "bytes": 55561,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/lillith-failed.png",
+      "bytes": 55603,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/lillith-idle.png",
+      "bytes": 78375,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/lillith-review.png",
+      "bytes": 50057,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/lillith-waiting.png",
+      "bytes": 55015,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/shinon-active.png",
+      "bytes": 56979,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/shinon-done.png",
+      "bytes": 50870,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/shinon-failed.png",
+      "bytes": 54847,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/shinon-idle.png",
+      "bytes": 74596,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/shinon-review.png",
+      "bytes": 61110,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/shinon-waiting.png",
+      "bytes": 53544,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/vannon-active.png",
+      "bytes": 52384,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/vannon-done.png",
+      "bytes": 61047,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/vannon-failed.png",
+      "bytes": 45607,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/vannon-idle.png",
+      "bytes": 70512,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/vannon-review.png",
+      "bytes": 60375,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/cast30/states/vannon-waiting.png",
+      "bytes": 38645,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/legacy-lhytaria-photo.png",
+      "bytes": 150389,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/legacy-lillith-photo.png",
+      "bytes": 141453,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/legacy-shinon-photo.png",
+      "bytes": 132923,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/legacy-vannon-photo.png",
+      "bytes": 132453,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/generated/jenova-stylefill.png",
+      "bytes": 130778,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/generated/lhytaria-stylefill.png",
+      "bytes": 142891,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/generated/lillith-stylefill.png",
+      "bytes": 133455,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/generated/shinon-stylefill.png",
+      "bytes": 127377,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/generated/vannon-stylefill.png",
+      "bytes": 139766,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/rejected/legacy-lhytaria-a.png",
+      "bytes": 16680,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/rejected/legacy-lhytaria-b.png",
+      "bytes": 24039,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/rejected/legacy-lillith-a.png",
+      "bytes": 22133,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/rejected/legacy-lillith-b.png",
+      "bytes": 24932,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/rejected/legacy-shinon-a.png",
+      "bytes": 38319,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/rejected/legacy-shinon-b.png",
+      "bytes": 27061,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/rejected/legacy-vannon-a.png",
+      "bytes": 24746,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/rejected/legacy-vannon-b.png",
+      "bytes": 29140,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-atomizer-cut.png",
+      "bytes": 51552,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-atomizer.png",
+      "bytes": 85737,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-basher-cut.png",
+      "bytes": 68708,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-basher.png",
+      "bytes": 90721,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-code-researcher-cut.png",
+      "bytes": 61641,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-code-researcher.png",
+      "bytes": 92780,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-code-searcher-cut.png",
+      "bytes": 60987,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-code-searcher.png",
+      "bytes": 92386,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-compress-cut.png",
+      "bytes": 73762,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-compress.png",
+      "bytes": 98796,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-department-manager-cut.png",
+      "bytes": 53441,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-department-manager.png",
+      "bytes": 90477,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-distill-cut.png",
+      "bytes": 50975,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-distill.png",
+      "bytes": 87341,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-export-mapper-cut.png",
+      "bytes": 60314,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-export-mapper.png",
+      "bytes": 85258,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-file-picker-cut.png",
+      "bytes": 55974,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-file-picker.png",
+      "bytes": 92433,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-function-mapper-cut.png",
+      "bytes": 54416,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-function-mapper.png",
+      "bytes": 91328,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-gate-cut.png",
+      "bytes": 60774,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-gate.png",
+      "bytes": 92821,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-harden-cut.png",
+      "bytes": 66682,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-harden.png",
+      "bytes": 97742,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-harvest-cut.png",
+      "bytes": 43568,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-harvest.png",
+      "bytes": 101412,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-jenova-cut.png",
+      "bytes": 56291,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-jenova.png",
+      "bytes": 90266,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-kontext-cut.png",
+      "bytes": 62414,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-kontext.png",
+      "bytes": 96486,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-lhytaria-cut.png",
+      "bytes": 59621,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-lhytaria.png",
+      "bytes": 85712,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-lillith-cut.png",
+      "bytes": 61489,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-lillith.png",
+      "bytes": 94483,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-post-commit-cut.png",
+      "bytes": 42705,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-post-commit.png",
+      "bytes": 70103,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-preflight-cut.png",
+      "bytes": 64568,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-preflight.png",
+      "bytes": 92139,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-publish-cut.png",
+      "bytes": 57968,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-publish.png",
+      "bytes": 93022,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-reason-cut.png",
+      "bytes": 47151,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-reason.png",
+      "bytes": 74747,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-red-team-cut.png",
+      "bytes": 57413,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-red-team.png",
+      "bytes": 77422,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-runner-cut.png",
+      "bytes": 59952,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-runner.png",
+      "bytes": 93595,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-shinon-cut.png",
+      "bytes": 38828,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-shinon.png",
+      "bytes": 84780,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-static-analyst-cut.png",
+      "bytes": 50498,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-static-analyst.png",
+      "bytes": 82143,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-synthesize-cut.png",
+      "bytes": 57295,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-synthesize.png",
+      "bytes": 87842,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-team-lead-cut.png",
+      "bytes": 65068,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-team-lead.png",
+      "bytes": 95088,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-test-agent-cut.png",
+      "bytes": 60420,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-test-agent.png",
+      "bytes": 86834,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-thinker-cut.png",
+      "bytes": 52832,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-thinker.png",
+      "bytes": 85574,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-vannon-cut.png",
+      "bytes": 57853,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/agent-vannon.png",
+      "bytes": 85456,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/banner-jenova.webp",
+      "bytes": 12420,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/banner-lhytaria.webp",
+      "bytes": 9728,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/banner-lillith.webp",
+      "bytes": 7440,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/banner-shinon.webp",
+      "bytes": 9172,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/banner-vannon.webp",
+      "bytes": 8380,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/legacy-lhytaria-photo.png",
+      "bytes": 150389,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/legacy-lillith-photo.png",
+      "bytes": 141453,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/legacy-shinon-photo.png",
+      "bytes": 132923,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    },
+    {
+      "path": "assets/templates/references/portraits-sorted/usable/legacy-vannon-photo.png",
+      "bytes": 132453,
+      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+    }
+  ],
+  "duplicates": [
+    {
+      "repo": "assets/portraits/lhytaria.jpg",
+      "store": "references/lhytaria-portrait.jpg",
+      "also": [],
+      "sha256": "bc0144ff0eeb70d8f47798d05ea03ed1ca356f95da42f50877086ab624f46c17",
+      "bytes": 116570
+    },
+    {
+      "repo": "assets/portraits/lillith.jpg",
+      "store": "references/lillith-portrait.jpg",
+      "also": [],
+      "sha256": "b952fcb41e3f2a3ec8f495a06fe4e21f53f4ab88df6e0245f69ddc875e4f285c",
+      "bytes": 111545
+    },
+    {
+      "repo": "assets/portraits/shinon.jpg",
+      "store": "references/shinon-portrait.jpg",
+      "also": [],
+      "sha256": "2d8a34d2c4472db4628e0724638da265766a58ea23b5b20305c75b0823951755",
+      "bytes": 129301
+    },
+    {
+      "repo": "assets/portraits/vannon.jpg",
+      "store": "references/vannon-portrait.jpg",
+      "also": [],
+      "sha256": "0d470ec092a4981d40b9934a332e8975e9a1b0f060ea6e95fb1984b1b3aabbb8",
+      "bytes": 111866
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-critical-standard-close-a.png",
+      "store": "cutouts/tpl-lhytaria-critical-standard-close-a.png",
+      "also": [],
+      "sha256": "c2871241d8248a24b1a4af9406597093d5b5e137867bdfe019b8455cf93be2ed",
+      "bytes": 27741
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-critical-standard-close-b.png",
+      "store": "cutouts/tpl-lhytaria-critical-standard-close-b.png",
+      "also": [],
+      "sha256": "42575dcfa6b609702c2cec3bb23d6163286cf276e6c8480f44a2f80da323838f",
+      "bytes": 27756
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-critical-standard-full-a.png",
+      "store": "cutouts/tpl-lhytaria-critical-standard-full-a.png",
+      "also": [],
+      "sha256": "f8cf45dffe9b5d07f8a9f93010f1701d1a667dc3a119ac6ba6a3b4bb88f9d51f",
+      "bytes": 45734
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-critical-standard-full-b.png",
+      "store": "cutouts/tpl-lhytaria-critical-standard-full-b.png",
+      "also": [],
+      "sha256": "1f29c8564a6c9eba275c6c08a66cef4956a3bc829d96be0db4f89c9696d207b7",
+      "bytes": 45863
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-critical-strong-close-a.png",
+      "store": "cutouts/tpl-lhytaria-critical-strong-close-a.png",
+      "also": [],
+      "sha256": "9ca6fffd755839c085f14ef2cb4d7b3f658763e5ce9d850d7d4faabc3e0ca09b",
+      "bytes": 28639
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-critical-strong-close-b.png",
+      "store": "cutouts/tpl-lhytaria-critical-strong-close-b.png",
+      "also": [],
+      "sha256": "4f6d256119dafa4b611cf9ee64b6a285cac902b4085e0e84c2a7d600424045ea",
+      "bytes": 28517
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-critical-strong-full-a.png",
+      "store": "cutouts/tpl-lhytaria-critical-strong-full-a.png",
+      "also": [],
+      "sha256": "cf17da635cedd235f9b8cfebd52dfc185e88e059bb9871fa8a308062448d026f",
+      "bytes": 46900
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-critical-strong-full-b.png",
+      "store": "cutouts/tpl-lhytaria-critical-strong-full-b.png",
+      "also": [],
+      "sha256": "1596b885e9bd29570c20d0aa4267f781711a8a263cd6ecf612e334d1d1f54d0c",
+      "bytes": 46966
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-critical-subtle-close-a.png",
+      "store": "cutouts/tpl-lhytaria-critical-subtle-close-a.png",
+      "also": [],
+      "sha256": "09100c57e1d2881888d3443a195c1dc12e1bf2dbd74dc4438f422ec6cbca2dd3",
+      "bytes": 25502
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-critical-subtle-close-b.png",
+      "store": "cutouts/tpl-lhytaria-critical-subtle-close-b.png",
+      "also": [],
+      "sha256": "995b75ae9934cf1dec70ae676c83413318672ac1b127999b7505cabd6e7f391e",
+      "bytes": 25528
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-critical-subtle-full-a.png",
+      "store": "cutouts/tpl-lhytaria-critical-subtle-full-a.png",
+      "also": [],
+      "sha256": "72754c8d25d18e7073015f06060b61fc99c5c4001766f38a8fbb3b59ce9ea394",
+      "bytes": 42801
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-critical-subtle-full-b.png",
+      "store": "cutouts/tpl-lhytaria-critical-subtle-full-b.png",
+      "also": [],
+      "sha256": "74be81cbf72a44c19a68d5105ffe192f4f8a47b3a5c94c5b7debbe09df2fffb0",
+      "bytes": 42704
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-focused-standard-close-a.png",
+      "store": "cutouts/tpl-lhytaria-focused-standard-close-a.png",
+      "also": [],
+      "sha256": "945ec7ab41630aa0eb67292477d9837a8afc6a3ffad09c62a1460d60281ca724",
+      "bytes": 38799
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-focused-standard-close-b.png",
+      "store": "cutouts/tpl-lhytaria-focused-standard-close-b.png",
+      "also": [],
+      "sha256": "4007c283f6ecf5e1861225f21710b6d4c6def84f1bd05e051d84621d368f69d5",
+      "bytes": 38801
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-focused-standard-full-a.png",
+      "store": "cutouts/tpl-lhytaria-focused-standard-full-a.png",
+      "also": [],
+      "sha256": "22ccc78c7dcfe61d764d9abf8a41aad198f37347bb5a8885dfdbc497bb779718",
+      "bytes": 53643
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-focused-standard-full-b.png",
+      "store": "cutouts/tpl-lhytaria-focused-standard-full-b.png",
+      "also": [],
+      "sha256": "59e58cdae707d519cbf126759a29c238815d2d06e63ac3bf1b92f4c94e50f041",
+      "bytes": 53633
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-focused-strong-close-a.png",
+      "store": "cutouts/tpl-lhytaria-focused-strong-close-a.png",
+      "also": [],
+      "sha256": "c44d1cff49d7506facc4df3becfdf922e85ee1502bb7552239df603fff3550eb",
+      "bytes": 38897
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-focused-strong-close-b.png",
+      "store": "cutouts/tpl-lhytaria-focused-strong-close-b.png",
+      "also": [],
+      "sha256": "5fe05b0f8715f1b3b4e4ce4416e98847c743116a456bf298950feb8e368184ba",
+      "bytes": 38857
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-focused-strong-full-a.png",
+      "store": "cutouts/tpl-lhytaria-focused-strong-full-a.png",
+      "also": [],
+      "sha256": "7197982bb226ad5582ce04a4e96e3d22441a1a7dcccf0660fbbc67a3df8ba5fd",
+      "bytes": 54744
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-focused-strong-full-b.png",
+      "store": "cutouts/tpl-lhytaria-focused-strong-full-b.png",
+      "also": [],
+      "sha256": "fbccf6f4fbe7fa95c43dd9a4b5e60d1a98840b8e405992fdbc283d16fd151bbd",
+      "bytes": 54794
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-focused-subtle-close-a.png",
+      "store": "cutouts/tpl-lhytaria-focused-subtle-close-a.png",
+      "also": [],
+      "sha256": "cd9ee210241daa5d196b56db5d3398f1d507da842dc9d83b35292bf5f049f93e",
+      "bytes": 35818
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-focused-subtle-close-b.png",
+      "store": "cutouts/tpl-lhytaria-focused-subtle-close-b.png",
+      "also": [],
+      "sha256": "a676c979124a1340b54d61da9bec9d990349730baf2c26d4b3524c65a35b25c2",
+      "bytes": 35857
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-focused-subtle-full-a.png",
+      "store": "cutouts/tpl-lhytaria-focused-subtle-full-a.png",
+      "also": [],
+      "sha256": "e3dfe4333a90ef18eca96bdd34e88bfe2a44b5e543049351e27f6c8936d42003",
+      "bytes": 50068
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-focused-subtle-full-b.png",
+      "store": "cutouts/tpl-lhytaria-focused-subtle-full-b.png",
+      "also": [],
+      "sha256": "c9f9c1315920fe18f77d91ed8593d47672994a202248506863f10529a94d03b6",
+      "bytes": 50103
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-neutral-derived-standard-close-a.png",
+      "store": "cutouts/tpl-lhytaria-neutral-derived-standard-close-a.png",
+      "also": [],
+      "sha256": "283dc449943a63f7179da2e84ffbbaeaf2cb07276aa93d34cc52067a79d6c52c",
+      "bytes": 28667
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-neutral-derived-standard-close-b.png",
+      "store": "cutouts/tpl-lhytaria-neutral-derived-standard-close-b.png",
+      "also": [],
+      "sha256": "3200c384da71c84a2d4f2a29c8712c0621f7553e1e141dc12ded1f75170e3efd",
+      "bytes": 28653
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-neutral-derived-standard-full-a.png",
+      "store": "cutouts/tpl-lhytaria-neutral-derived-standard-full-a.png",
+      "also": [],
+      "sha256": "779cfb1321a709a6fbe52f640f87c37df29609d12a5c1e5f18fafb7b44eb7bb2",
+      "bytes": 46669
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-neutral-derived-standard-full-b.png",
+      "store": "cutouts/tpl-lhytaria-neutral-derived-standard-full-b.png",
+      "also": [],
+      "sha256": "7a8d8575b1150470b46ec1e0e7718b2c817d652c75e211059d70f1c1cc3988aa",
+      "bytes": 46781
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-neutral-derived-strong-close-a.png",
+      "store": "cutouts/tpl-lhytaria-neutral-derived-strong-close-a.png",
+      "also": [],
+      "sha256": "84ae81a639c03d05ece86a1bb0129d60f3d58cdf8da76f0cbdbc147df775aaee",
+      "bytes": 29130
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-neutral-derived-strong-close-b.png",
+      "store": "cutouts/tpl-lhytaria-neutral-derived-strong-close-b.png",
+      "also": [],
+      "sha256": "9a3580f871f7fe153db4a74908f4bb8504d7a496ff66adf851c3df6089c5fc6b",
+      "bytes": 28896
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-neutral-derived-strong-full-a.png",
+      "store": "cutouts/tpl-lhytaria-neutral-derived-strong-full-a.png",
+      "also": [],
+      "sha256": "c2bdc36db9fe6d63cce791b4a92cb9440f50c92a388f8378ac2ab8cfe99fb3a2",
+      "bytes": 47597
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-neutral-derived-strong-full-b.png",
+      "store": "cutouts/tpl-lhytaria-neutral-derived-strong-full-b.png",
+      "also": [],
+      "sha256": "3c99a23d372cc639d142a42b2d15c2a7ae77cdc077babaa2a0608ca73822aeb1",
+      "bytes": 47693
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-neutral-derived-subtle-close-a.png",
+      "store": "cutouts/tpl-lhytaria-neutral-derived-subtle-close-a.png",
+      "also": [],
+      "sha256": "5736b27509cd9b3ea547f7d1de870e2632d1cc958a1fca6d9ea351d4f31b5e65",
+      "bytes": 26361
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-neutral-derived-subtle-close-b.png",
+      "store": "cutouts/tpl-lhytaria-neutral-derived-subtle-close-b.png",
+      "also": [],
+      "sha256": "e0ab9a17c26a0f29c7121b36e3ad380380c4b6be9722aa320148ec38946f7ff4",
+      "bytes": 26382
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-neutral-derived-subtle-full-a.png",
+      "store": "cutouts/tpl-lhytaria-neutral-derived-subtle-full-a.png",
+      "also": [],
+      "sha256": "c35719777e66cd6c9979eaa54ae3aa684dfe8bb3f08a09910e3106e069112edc",
+      "bytes": 43639
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-neutral-derived-subtle-full-b.png",
+      "store": "cutouts/tpl-lhytaria-neutral-derived-subtle-full-b.png",
+      "also": [],
+      "sha256": "14e5921835390a37ffeecc66a92adaa2da4d60ad85fb8a7422004c5c9775d46f",
+      "bytes": 43711
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-skeptical-standard-close-a.png",
+      "store": "cutouts/tpl-lhytaria-skeptical-standard-close-a.png",
+      "also": [],
+      "sha256": "558307f29f1acaa7d05aa53e8b05f9708957c70bb1ff3da182c6ce879a1b8801",
+      "bytes": 55033
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-skeptical-standard-close-b.png",
+      "store": "cutouts/tpl-lhytaria-skeptical-standard-close-b.png",
+      "also": [],
+      "sha256": "449d87448685ffa80478306042542a851849bb576ac1bebd809f58a26c868272",
+      "bytes": 55061
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-skeptical-standard-full-a.png",
+      "store": "cutouts/tpl-lhytaria-skeptical-standard-full-a.png",
+      "also": [],
+      "sha256": "2316632397aa4581e30cc488835a66c18c5eabfa3c25f972417b40be82dbecd8",
+      "bytes": 134755
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-skeptical-standard-full-b.png",
+      "store": "cutouts/tpl-lhytaria-skeptical-standard-full-b.png",
+      "also": [],
+      "sha256": "2e34da57bf480bec5fd5d1bc83a99fb9434c758b840fa0d55571191bfe28bbad",
+      "bytes": 134762
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-skeptical-strong-close-a.png",
+      "store": "cutouts/tpl-lhytaria-skeptical-strong-close-a.png",
+      "also": [],
+      "sha256": "6563ea51402f9aee2d8c70effc191bb9a73bcc4054fdf04d270a63301f58739a",
+      "bytes": 56546
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-skeptical-strong-close-b.png",
+      "store": "cutouts/tpl-lhytaria-skeptical-strong-close-b.png",
+      "also": [],
+      "sha256": "a4d6c45b8e79beae0b108a3d4ec356fe4f2d50c56391cc382d82f020b46a3162",
+      "bytes": 56481
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-skeptical-strong-full-a.png",
+      "store": "cutouts/tpl-lhytaria-skeptical-strong-full-a.png",
+      "also": [],
+      "sha256": "e83212f0999753c60ec2cf0c9d50dec8d8d6749a7f56d0a175785dbdbae58609",
+      "bytes": 139808
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-skeptical-strong-full-b.png",
+      "store": "cutouts/tpl-lhytaria-skeptical-strong-full-b.png",
+      "also": [],
+      "sha256": "5e4c5ace8a18e9e4fb07c9e129fa0ad6f0403fab66a7a438054c5e154f8d7011",
+      "bytes": 139864
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-skeptical-subtle-close-a.png",
+      "store": "cutouts/tpl-lhytaria-skeptical-subtle-close-a.png",
+      "also": [],
+      "sha256": "ba4ee3616aecfb8c9a2f2f3745f1eae4f88da4ef060a6ca2390711a4dd72c817",
+      "bytes": 49595
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-skeptical-subtle-close-b.png",
+      "store": "cutouts/tpl-lhytaria-skeptical-subtle-close-b.png",
+      "also": [],
+      "sha256": "79f23d661fb4fdc2a5c475a087fa5ecca7762a1cef26ad8f6bae8a1c6b02dc9e",
+      "bytes": 49672
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-skeptical-subtle-full-a.png",
+      "store": "cutouts/tpl-lhytaria-skeptical-subtle-full-a.png",
+      "also": [],
+      "sha256": "3f127f0f5b6e23a299754773d8fa194310ac59f883e74c1d439489052a713d5c",
+      "bytes": 121654
+    },
+    {
+      "repo": "assets/templates/characters/lhytaria-skeptical-subtle-full-b.png",
+      "store": "cutouts/tpl-lhytaria-skeptical-subtle-full-b.png",
+      "also": [],
+      "sha256": "56eecd5af686c530bad50f84d8d5eb574eb182b6f3d73513c26290de5a0b1f0f",
+      "bytes": 121710
+    },
+    {
+      "repo": "assets/templates/characters/lillith-aggressive-standard-close-a.png",
+      "store": "cutouts/tpl-lillith-aggressive-standard-close-a.png",
+      "also": [],
+      "sha256": "b92c8d52d51b55ce2fa8efbae149d7367b2037e173b234df7096aaacfad99c01",
+      "bytes": 45760
+    },
+    {
+      "repo": "assets/templates/characters/lillith-aggressive-standard-close-b.png",
+      "store": "cutouts/tpl-lillith-aggressive-standard-close-b.png",
+      "also": [],
+      "sha256": "4964b55a8e41e9ed1e36a123bc0a51b76aaf77d4daf677bda786b54e2ec1531c",
+      "bytes": 45756
+    },
+    {
+      "repo": "assets/templates/characters/lillith-aggressive-standard-full-a.png",
+      "store": "cutouts/tpl-lillith-aggressive-standard-full-a.png",
+      "also": [],
+      "sha256": "eab78b9c86429105a8d5a83667aa9389ee2ceab19063ddf3a53537b0f84782d4",
+      "bytes": 70987
+    },
+    {
+      "repo": "assets/templates/characters/lillith-aggressive-standard-full-b.png",
+      "store": "cutouts/tpl-lillith-aggressive-standard-full-b.png",
+      "also": [],
+      "sha256": "b95b0f58b8b5609e0e8b809ce10df8f29aabf023be1e86e45ec33677f5926c51",
+      "bytes": 71040
+    },
+    {
+      "repo": "assets/templates/characters/lillith-aggressive-strong-close-a.png",
+      "store": "cutouts/tpl-lillith-aggressive-strong-close-a.png",
+      "also": [],
+      "sha256": "2d78c45d4d70ff46a00fec533320a50858e089c0bb0f4e98780226984b4985a6",
+      "bytes": 46696
+    },
+    {
+      "repo": "assets/templates/characters/lillith-aggressive-strong-close-b.png",
+      "store": "cutouts/tpl-lillith-aggressive-strong-close-b.png",
+      "also": [],
+      "sha256": "f4829755e1f44e7f071dfe4c7a4ec89519138cf2cc12ff8aae89789644d0277a",
+      "bytes": 46544
+    },
+    {
+      "repo": "assets/templates/characters/lillith-aggressive-strong-full-a.png",
+      "store": "cutouts/tpl-lillith-aggressive-strong-full-a.png",
+      "also": [],
+      "sha256": "03c8dfd5d58ae790a45ee0025ff4869709c7abb9debe6abb38cd32171224c581",
+      "bytes": 71684
+    },
+    {
+      "repo": "assets/templates/characters/lillith-aggressive-strong-full-b.png",
+      "store": "cutouts/tpl-lillith-aggressive-strong-full-b.png",
+      "also": [],
+      "sha256": "cd0e25adf8a72ddaa600b304172bd3710dd9f47f94611f989e431580c09a314d",
+      "bytes": 71676
+    },
+    {
+      "repo": "assets/templates/characters/lillith-aggressive-subtle-close-a.png",
+      "store": "cutouts/tpl-lillith-aggressive-subtle-close-a.png",
+      "also": [],
+      "sha256": "1459a7f44ba1dbc45fc36092d0f8e8fa7fbcb8c0ca4977b4063f1280dea3906b",
+      "bytes": 42308
+    },
+    {
+      "repo": "assets/templates/characters/lillith-aggressive-subtle-close-b.png",
+      "store": "cutouts/tpl-lillith-aggressive-subtle-close-b.png",
+      "also": [],
+      "sha256": "421a18b603f4549f7bbfc659fb38d064acf18bd90dc75f5ca99f2e178e82f4ff",
+      "bytes": 42181
+    },
+    {
+      "repo": "assets/templates/characters/lillith-aggressive-subtle-full-a.png",
+      "store": "cutouts/tpl-lillith-aggressive-subtle-full-a.png",
+      "also": [],
+      "sha256": "3c742d3aba535cd2fa5d65ec5f6dc3b99b575cc5d0aa7c0475851af4b1b170d1",
+      "bytes": 65315
+    },
+    {
+      "repo": "assets/templates/characters/lillith-aggressive-subtle-full-b.png",
+      "store": "cutouts/tpl-lillith-aggressive-subtle-full-b.png",
+      "also": [],
+      "sha256": "0653be3a9e12dbeabb05e9f1d7a1a0d26c4a4f9b2dfb747cb606a2438f310596",
+      "bytes": 65159
+    },
+    {
+      "repo": "assets/templates/characters/lillith-amused-standard-close-a.png",
+      "store": "cutouts/tpl-lillith-amused-standard-close-a.png",
+      "also": [],
+      "sha256": "18365bf896880897dec600d24119d14ae3c4711fa5ad0f8c93ccd175e3411a8d",
+      "bytes": 55381
+    },
+    {
+      "repo": "assets/templates/characters/lillith-amused-standard-close-b.png",
+      "store": "cutouts/tpl-lillith-amused-standard-close-b.png",
+      "also": [],
+      "sha256": "47eb35690201e3b37a64d8fd500a183d2f098458d3cdcfd343da5127000bb4b7",
+      "bytes": 55330
+    },
+    {
+      "repo": "assets/templates/characters/lillith-amused-standard-full-a.png",
+      "store": "cutouts/tpl-lillith-amused-standard-full-a.png",
+      "also": [],
+      "sha256": "593075193d21002a197cab2221629201bd6e82763b5e6f60489d69f3ba4df3be",
+      "bytes": 115432
+    },
+    {
+      "repo": "assets/templates/characters/lillith-amused-standard-full-b.png",
+      "store": "cutouts/tpl-lillith-amused-standard-full-b.png",
+      "also": [],
+      "sha256": "1d66bf514d82e164deeccb5b0879cdcf4bfc81e928e83b168ab1c6382e60bd61",
+      "bytes": 115499
+    },
+    {
+      "repo": "assets/templates/characters/lillith-amused-strong-close-a.png",
+      "store": "cutouts/tpl-lillith-amused-strong-close-a.png",
+      "also": [],
+      "sha256": "9509123ea7183f8b54d3a0ad39f48a72589c63fdfc90412cd9584e6e261195bd",
+      "bytes": 55921
+    },
+    {
+      "repo": "assets/templates/characters/lillith-amused-strong-close-b.png",
+      "store": "cutouts/tpl-lillith-amused-strong-close-b.png",
+      "also": [],
+      "sha256": "bb0ac2c607ac12b89612f06c4eaa68384b8d7fe573d627c7e64e24e3036d7553",
+      "bytes": 55854
+    },
+    {
+      "repo": "assets/templates/characters/lillith-amused-strong-full-a.png",
+      "store": "cutouts/tpl-lillith-amused-strong-full-a.png",
+      "also": [],
+      "sha256": "22a8641ef11ce9b45a5592ef67617b7dedf04d587ff20fd4f0860fef4a7631bc",
+      "bytes": 118406
+    },
+    {
+      "repo": "assets/templates/characters/lillith-amused-strong-full-b.png",
+      "store": "cutouts/tpl-lillith-amused-strong-full-b.png",
+      "also": [],
+      "sha256": "7e70714b1bcb035d3ed3e3ce43281a26a4e621a4fbbdd1121aee05781b90cea4",
+      "bytes": 118362
+    },
+    {
+      "repo": "assets/templates/characters/lillith-amused-subtle-close-a.png",
+      "store": "cutouts/tpl-lillith-amused-subtle-close-a.png",
+      "also": [],
+      "sha256": "09d3f7bbf770f1833879d8de8f6feb6de0bdbc1834aed1ac25f5e4f6836a41a1",
+      "bytes": 49474
+    },
+    {
+      "repo": "assets/templates/characters/lillith-amused-subtle-close-b.png",
+      "store": "cutouts/tpl-lillith-amused-subtle-close-b.png",
+      "also": [],
+      "sha256": "e779636cb306859eef062d33ffa4325ffb97e80c9f71568e9e51a47506710997",
+      "bytes": 49246
+    },
+    {
+      "repo": "assets/templates/characters/lillith-amused-subtle-full-a.png",
+      "store": "cutouts/tpl-lillith-amused-subtle-full-a.png",
+      "also": [],
+      "sha256": "d9345c5f9b49f5eb51d5b17a6fd336191c42fd4feda4fbdc7c1ed781215bab88",
+      "bytes": 107037
+    },
+    {
+      "repo": "assets/templates/characters/lillith-amused-subtle-full-b.png",
+      "store": "cutouts/tpl-lillith-amused-subtle-full-b.png",
+      "also": [],
+      "sha256": "637c1478e8c2f9bb233b533b8a592a6b671e592d5452082f96b3ba645f008eab",
+      "bytes": 106917
+    },
+    {
+      "repo": "assets/templates/characters/lillith-mocking-derived-standard-close-a.png",
+      "store": "cutouts/tpl-lillith-mocking-derived-standard-close-a.png",
+      "also": [],
+      "sha256": "95658b97830111a6becfa755097bf65818c573d6dce13414afd2415b6bc8b429",
+      "bytes": 46703
+    },
+    {
+      "repo": "assets/templates/characters/lillith-mocking-derived-standard-close-b.png",
+      "store": "cutouts/tpl-lillith-mocking-derived-standard-close-b.png",
+      "also": [],
+      "sha256": "a5bad03a0fba0670ba17b947e8df03d196bc8801b78789a59b716de701be2b31",
+      "bytes": 46658
+    },
+    {
+      "repo": "assets/templates/characters/lillith-mocking-derived-standard-full-a.png",
+      "store": "cutouts/tpl-lillith-mocking-derived-standard-full-a.png",
+      "also": [],
+      "sha256": "c4d7896fa953e32b8bbaba4d8205a0b8965fb6cc3035895e4dc6bbbc5e7c6c73",
+      "bytes": 72220
+    },
+    {
+      "repo": "assets/templates/characters/lillith-mocking-derived-standard-full-b.png",
+      "store": "cutouts/tpl-lillith-mocking-derived-standard-full-b.png",
+      "also": [],
+      "sha256": "dfd6a140ad8181165fc0b4ad6c615bb15e342d5a36c5d703771802fcde310998",
+      "bytes": 72249
+    },
+    {
+      "repo": "assets/templates/characters/lillith-mocking-derived-strong-close-a.png",
+      "store": "cutouts/tpl-lillith-mocking-derived-strong-close-a.png",
+      "also": [],
+      "sha256": "14de8f2fdbcbace14456ac4b2819bf553e7866b9d1651529d2a52f6d4fd32140",
+      "bytes": 46975
+    },
+    {
+      "repo": "assets/templates/characters/lillith-mocking-derived-strong-close-b.png",
+      "store": "cutouts/tpl-lillith-mocking-derived-strong-close-b.png",
+      "also": [],
+      "sha256": "c43e53353b1a051043f00778157cd125cb25277a15ae2394ba491b1e224dac4b",
+      "bytes": 46915
+    },
+    {
+      "repo": "assets/templates/characters/lillith-mocking-derived-strong-full-a.png",
+      "store": "cutouts/tpl-lillith-mocking-derived-strong-full-a.png",
+      "also": [],
+      "sha256": "6b9f78e1f3ab9753ebfd1d8fcae4b79ca718cf624088c8592a43fae3f8487232",
+      "bytes": 73448
+    },
+    {
+      "repo": "assets/templates/characters/lillith-mocking-derived-strong-full-b.png",
+      "store": "cutouts/tpl-lillith-mocking-derived-strong-full-b.png",
+      "also": [],
+      "sha256": "3338b361454cf008c81f86adcde1060af38e8eb7d381d41f68a8a30ff9c1d684",
+      "bytes": 73419
+    },
+    {
+      "repo": "assets/templates/characters/lillith-mocking-derived-subtle-close-a.png",
+      "store": "cutouts/tpl-lillith-mocking-derived-subtle-close-a.png",
+      "also": [],
+      "sha256": "2caeaa251b9fce261cc898496b3b3f694729d377d669fc8391f9f993993cbaa0",
+      "bytes": 42779
+    },
+    {
+      "repo": "assets/templates/characters/lillith-mocking-derived-subtle-close-b.png",
+      "store": "cutouts/tpl-lillith-mocking-derived-subtle-close-b.png",
+      "also": [],
+      "sha256": "af9996df0125544c5e15c4893e152aaa2b086860136598efc59b8e1cceb23886",
+      "bytes": 42772
+    },
+    {
+      "repo": "assets/templates/characters/lillith-mocking-derived-subtle-full-a.png",
+      "store": "cutouts/tpl-lillith-mocking-derived-subtle-full-a.png",
+      "also": [],
+      "sha256": "3b40320b7a09c00bba6da2473129249681f9fed71120b952719c06dd77ae5805",
+      "bytes": 67391
+    },
+    {
+      "repo": "assets/templates/characters/lillith-mocking-derived-subtle-full-b.png",
+      "store": "cutouts/tpl-lillith-mocking-derived-subtle-full-b.png",
+      "also": [],
+      "sha256": "48cd8a90bb5649e135f6eb9b17b6670f86fa9cdeee2984cbc32c2d05e681983f",
+      "bytes": 67320
+    },
+    {
+      "repo": "assets/templates/characters/lillith-smug-standard-close-a.png",
+      "store": "cutouts/tpl-lillith-smug-standard-close-a.png",
+      "also": [],
+      "sha256": "946ae83b8521ccb65843259127fab4eb08e9bc7bb836bb4848c344feaf415719",
+      "bytes": 30806
+    },
+    {
+      "repo": "assets/templates/characters/lillith-smug-standard-close-b.png",
+      "store": "cutouts/tpl-lillith-smug-standard-close-b.png",
+      "also": [],
+      "sha256": "a916dd938479b3d068176014c6a646697aed61891cebc4bd45f530418b6fced4",
+      "bytes": 30824
+    },
+    {
+      "repo": "assets/templates/characters/lillith-smug-standard-full-a.png",
+      "store": "cutouts/tpl-lillith-smug-standard-full-a.png",
+      "also": [],
+      "sha256": "4ef254f57de8aa89eae73392e055358f66ebb2b4303d8aad2859c1c8fc8dc296",
+      "bytes": 49736
+    },
+    {
+      "repo": "assets/templates/characters/lillith-smug-standard-full-b.png",
+      "store": "cutouts/tpl-lillith-smug-standard-full-b.png",
+      "also": [],
+      "sha256": "1207cff3896bf033f7b8d0eec1884f12a005a731b623a2946d8c237ce783e13a",
+      "bytes": 49788
+    },
+    {
+      "repo": "assets/templates/characters/lillith-smug-strong-close-a.png",
+      "store": "cutouts/tpl-lillith-smug-strong-close-a.png",
+      "also": [],
+      "sha256": "027c343ef6fa71bebfde580b69a8b05957f2c49dd192f05bf04f462e88252e67",
+      "bytes": 30803
+    },
+    {
+      "repo": "assets/templates/characters/lillith-smug-strong-close-b.png",
+      "store": "cutouts/tpl-lillith-smug-strong-close-b.png",
+      "also": [],
+      "sha256": "8fef271231ec8b16889f1c62d87d3d06a7322668f7f1bb9ee696c23b2f9f6456",
+      "bytes": 30834
+    },
+    {
+      "repo": "assets/templates/characters/lillith-smug-strong-full-a.png",
+      "store": "cutouts/tpl-lillith-smug-strong-full-a.png",
+      "also": [],
+      "sha256": "4053b0fbe64642806bc2ec96d43b82841154824a6a7c21bd5b95689589bab21c",
+      "bytes": 50863
+    },
+    {
+      "repo": "assets/templates/characters/lillith-smug-strong-full-b.png",
+      "store": "cutouts/tpl-lillith-smug-strong-full-b.png",
+      "also": [],
+      "sha256": "0b24954a299eec042d73d6e83cad905f76b240b9516bfe27606a8e91cca868f6",
+      "bytes": 50676
+    },
+    {
+      "repo": "assets/templates/characters/lillith-smug-subtle-close-a.png",
+      "store": "cutouts/tpl-lillith-smug-subtle-close-a.png",
+      "also": [],
+      "sha256": "5bdc4a02e3a159cc70b80f9453179f8f7bf0519ce591df41134efe50bff01644",
+      "bytes": 28301
+    },
+    {
+      "repo": "assets/templates/characters/lillith-smug-subtle-close-b.png",
+      "store": "cutouts/tpl-lillith-smug-subtle-close-b.png",
+      "also": [],
+      "sha256": "22af01f769ecdf22d5360db43dc4e59a2c6045c2a124a467002b10861553a463",
+      "bytes": 28300
+    },
+    {
+      "repo": "assets/templates/characters/lillith-smug-subtle-full-a.png",
+      "store": "cutouts/tpl-lillith-smug-subtle-full-a.png",
+      "also": [],
+      "sha256": "74e70c92c4d653c416a2310a62b6d1301f9583bf34093f15235c7e707de2311f",
+      "bytes": 46187
+    },
+    {
+      "repo": "assets/templates/characters/lillith-smug-subtle-full-b.png",
+      "store": "cutouts/tpl-lillith-smug-subtle-full-b.png",
+      "also": [],
+      "sha256": "f327ffc4cb710f18d5dfa79a3c047c1d24a87ec42060ebbea352ae545c8de2ef",
+      "bytes": 46246
+    },
+    {
+      "repo": "assets/templates/characters/shinon-alert-derived-standard-close-a.png",
+      "store": "cutouts/tpl-shinon-alert-derived-standard-close-a.png",
+      "also": [],
+      "sha256": "c67bfef4569023a9235373d36eb1d56821ad62896504de1eba5d1931177634e7",
+      "bytes": 24091
+    },
+    {
+      "repo": "assets/templates/characters/shinon-alert-derived-standard-close-b.png",
+      "store": "cutouts/tpl-shinon-alert-derived-standard-close-b.png",
+      "also": [],
+      "sha256": "a8a51048f172df9bffdd5a8c6fe937a2d097302a424a2a0ec142ba797d1ff03e",
+      "bytes": 24121
+    },
+    {
+      "repo": "assets/templates/characters/shinon-alert-derived-standard-full-a.png",
+      "store": "cutouts/tpl-shinon-alert-derived-standard-full-a.png",
+      "also": [],
+      "sha256": "0a5a01cbe12f0cf211c92a53dfe0140d25b5c22a77c3ab7564a8df58254c9f92",
+      "bytes": 47223
+    },
+    {
+      "repo": "assets/templates/characters/shinon-alert-derived-standard-full-b.png",
+      "store": "cutouts/tpl-shinon-alert-derived-standard-full-b.png",
+      "also": [],
+      "sha256": "2d59edd5fa311149497269fb5d7f549ff86ff405520b790ba6299c50e6eb309f",
+      "bytes": 47218
+    },
+    {
+      "repo": "assets/templates/characters/shinon-alert-derived-strong-close-a.png",
+      "store": "cutouts/tpl-shinon-alert-derived-strong-close-a.png",
+      "also": [],
+      "sha256": "17a4dc76b94ff636baae12fbd6459983f932915b26a37cab32c0b3ce31a1d3b7",
+      "bytes": 24395
+    },
+    {
+      "repo": "assets/templates/characters/shinon-alert-derived-strong-close-b.png",
+      "store": "cutouts/tpl-shinon-alert-derived-strong-close-b.png",
+      "also": [],
+      "sha256": "3d807764dae43cd3a0f00c594c8823a425920f0558735079c1388d92428040e5",
+      "bytes": 24369
+    },
+    {
+      "repo": "assets/templates/characters/shinon-alert-derived-strong-full-a.png",
+      "store": "cutouts/tpl-shinon-alert-derived-strong-full-a.png",
+      "also": [],
+      "sha256": "872938894f782bfae27140e96a54709583d59df098c4b4dbbf8f7bcb235cd71c",
+      "bytes": 48386
+    },
+    {
+      "repo": "assets/templates/characters/shinon-alert-derived-strong-full-b.png",
+      "store": "cutouts/tpl-shinon-alert-derived-strong-full-b.png",
+      "also": [],
+      "sha256": "8a29428fb4e2eb2060281eccbb8946f65db23014423e08b9744ee177cfefc3b9",
+      "bytes": 48270
+    },
+    {
+      "repo": "assets/templates/characters/shinon-alert-derived-subtle-close-a.png",
+      "store": "cutouts/tpl-shinon-alert-derived-subtle-close-a.png",
+      "also": [],
+      "sha256": "ee8601feba3c1cb8dcc431355a9df874871d0d88ab600fd7fa3756b5dcbc31a5",
+      "bytes": 22151
+    },
+    {
+      "repo": "assets/templates/characters/shinon-alert-derived-subtle-close-b.png",
+      "store": "cutouts/tpl-shinon-alert-derived-subtle-close-b.png",
+      "also": [],
+      "sha256": "7e70636590d702abc86bd7346214243d524744ca39ec7ac9134421d78ffec587",
+      "bytes": 22261
+    },
+    {
+      "repo": "assets/templates/characters/shinon-alert-derived-subtle-full-a.png",
+      "store": "cutouts/tpl-shinon-alert-derived-subtle-full-a.png",
+      "also": [],
+      "sha256": "e5b122aaee8b5ab2c5447c6b5e0a33207f9f6fa114e8f7fe45632027923084b3",
+      "bytes": 43478
+    },
+    {
+      "repo": "assets/templates/characters/shinon-alert-derived-subtle-full-b.png",
+      "store": "cutouts/tpl-shinon-alert-derived-subtle-full-b.png",
+      "also": [],
+      "sha256": "69ca65fffd8e234b022e23f497f308993cab3c9ac470182a889db1dcd144d627",
+      "bytes": 43530
+    },
+    {
+      "repo": "assets/templates/characters/shinon-calm-standard-close-a.png",
+      "store": "cutouts/tpl-shinon-calm-standard-close-a.png",
+      "also": [],
+      "sha256": "5c0aea3dd83100a3176b130b3fb306869c57a6b19cf0c9e64b700c9c5fd5ab13",
+      "bytes": 22080
+    },
+    {
+      "repo": "assets/templates/characters/shinon-calm-standard-close-b.png",
+      "store": "cutouts/tpl-shinon-calm-standard-close-b.png",
+      "also": [],
+      "sha256": "cabf0a54a4af846d3e8338bffcf429440fe47db8ce4c863e2a47da1fc3b53b73",
+      "bytes": 22099
+    },
+    {
+      "repo": "assets/templates/characters/shinon-calm-standard-full-a.png",
+      "store": "cutouts/tpl-shinon-calm-standard-full-a.png",
+      "also": [],
+      "sha256": "fa08540e61e80a5f141d83565409eb3c30d1fc42ef4348d16504413b7b69cc10",
+      "bytes": 43443
+    },
+    {
+      "repo": "assets/templates/characters/shinon-calm-standard-full-b.png",
+      "store": "cutouts/tpl-shinon-calm-standard-full-b.png",
+      "also": [],
+      "sha256": "f6998e2b876d6325dbd273c4931e8064ec83c8fef58ffcb43fbc61334b8a17ca",
+      "bytes": 43433
+    },
+    {
+      "repo": "assets/templates/characters/shinon-calm-strong-close-a.png",
+      "store": "cutouts/tpl-shinon-calm-strong-close-a.png",
+      "also": [],
+      "sha256": "0cf8cfefffee0365d6cb9d9f64e17c311aaa4fffdb3acf4ec088c51257862aee",
+      "bytes": 22262
+    },
+    {
+      "repo": "assets/templates/characters/shinon-calm-strong-close-b.png",
+      "store": "cutouts/tpl-shinon-calm-strong-close-b.png",
+      "also": [],
+      "sha256": "5dd52d1d6147b59bec7ac7a3f2e38ad017dba2fabd84a0b352ed13df7c9cd9a3",
+      "bytes": 22223
+    },
+    {
+      "repo": "assets/templates/characters/shinon-calm-strong-full-a.png",
+      "store": "cutouts/tpl-shinon-calm-strong-full-a.png",
+      "also": [],
+      "sha256": "6a9f23d8b369da7fb75004b45682d3e4f35a221aedbdb86fcfb543d02f6491b7",
+      "bytes": 44134
+    },
+    {
+      "repo": "assets/templates/characters/shinon-calm-strong-full-b.png",
+      "store": "cutouts/tpl-shinon-calm-strong-full-b.png",
+      "also": [],
+      "sha256": "38a71bded5e3c61c021f885b315c878c6053f3737afd23971906272289529ff2",
+      "bytes": 44145
+    },
+    {
+      "repo": "assets/templates/characters/shinon-calm-subtle-close-a.png",
+      "store": "cutouts/tpl-shinon-calm-subtle-close-a.png",
+      "also": [],
+      "sha256": "ce2cc6fabee80fb6a3436743de2fa906b3deebf3293628d651ddda9d5e5bf535",
+      "bytes": 20542
+    },
+    {
+      "repo": "assets/templates/characters/shinon-calm-subtle-close-b.png",
+      "store": "cutouts/tpl-shinon-calm-subtle-close-b.png",
+      "also": [],
+      "sha256": "2ac0a03b4a996317d85a62c61713f89ef2fc61bab5ed28751d114ad8ae551f5a",
+      "bytes": 20444
+    },
+    {
+      "repo": "assets/templates/characters/shinon-calm-subtle-full-a.png",
+      "store": "cutouts/tpl-shinon-calm-subtle-full-a.png",
+      "also": [],
+      "sha256": "3de86b79332587784b254d6a30493c87a69132e1fe636eb259e067bfb420a7e3",
+      "bytes": 40957
+    },
+    {
+      "repo": "assets/templates/characters/shinon-calm-subtle-full-b.png",
+      "store": "cutouts/tpl-shinon-calm-subtle-full-b.png",
+      "also": [],
+      "sha256": "52b8659471b83a526e0ebe0ff516be94b4fce1083fa0ed2085b80fe8c35465ba",
+      "bytes": 40944
+    },
+    {
+      "repo": "assets/templates/characters/shinon-commanding-standard-close-a.png",
+      "store": "cutouts/tpl-shinon-commanding-standard-close-a.png",
+      "also": [],
+      "sha256": "c8c53e93e3d498339f787525b0f912d1740ce95e6f21d8617893d980e8413c8b",
+      "bytes": 23656
+    },
+    {
+      "repo": "assets/templates/characters/shinon-commanding-standard-close-b.png",
+      "store": "cutouts/tpl-shinon-commanding-standard-close-b.png",
+      "also": [],
+      "sha256": "30ffa5348aeeddec7e47d2cb4226899eca119601aa8ce91ef6cb8fc826ff63ff",
+      "bytes": 23643
+    },
+    {
+      "repo": "assets/templates/characters/shinon-commanding-standard-full-a.png",
+      "store": "cutouts/tpl-shinon-commanding-standard-full-a.png",
+      "also": [],
+      "sha256": "25736e059925395d03da5a415f9000af64e0b13333042dcda34aa3de4a4389ae",
+      "bytes": 46408
+    },
+    {
+      "repo": "assets/templates/characters/shinon-commanding-standard-full-b.png",
+      "store": "cutouts/tpl-shinon-commanding-standard-full-b.png",
+      "also": [],
+      "sha256": "9f1b5b861398a7b04a2bda3e8b435627189b7cbdc18287a14c2efb052094f6f5",
+      "bytes": 46355
+    },
+    {
+      "repo": "assets/templates/characters/shinon-commanding-strong-close-a.png",
+      "store": "cutouts/tpl-shinon-commanding-strong-close-a.png",
+      "also": [],
+      "sha256": "58e23a8b8d528f6e9cfaae8491e59ff0f872d32a72d0e89efad49219d750fb0b",
+      "bytes": 24017
+    },
+    {
+      "repo": "assets/templates/characters/shinon-commanding-strong-close-b.png",
+      "store": "cutouts/tpl-shinon-commanding-strong-close-b.png",
+      "also": [],
+      "sha256": "72feffa1ac26c6aec2b01a1a7749a48c8a46d7aee822825ad829267ad0f3875f",
+      "bytes": 23982
+    },
+    {
+      "repo": "assets/templates/characters/shinon-commanding-strong-full-a.png",
+      "store": "cutouts/tpl-shinon-commanding-strong-full-a.png",
+      "also": [],
+      "sha256": "27dfab28cab72b3d42efbbe6c0b80568846dd496edb939b6ed7c2913e848fe5d",
+      "bytes": 47640
+    },
+    {
+      "repo": "assets/templates/characters/shinon-commanding-strong-full-b.png",
+      "store": "cutouts/tpl-shinon-commanding-strong-full-b.png",
+      "also": [],
+      "sha256": "a11be52c9f9a96b52bec6d3363ab9739aeb0c77094ffb12820a2d5b15017a834",
+      "bytes": 47673
+    },
+    {
+      "repo": "assets/templates/characters/shinon-commanding-subtle-close-a.png",
+      "store": "cutouts/tpl-shinon-commanding-subtle-close-a.png",
+      "also": [],
+      "sha256": "ed8abe67890b33c301cc5a8997c7c654f561cddf7e84fe7134d38cb2b55e1603",
+      "bytes": 21803
+    },
+    {
+      "repo": "assets/templates/characters/shinon-commanding-subtle-close-b.png",
+      "store": "cutouts/tpl-shinon-commanding-subtle-close-b.png",
+      "also": [],
+      "sha256": "64c9772cbc512ce0a3983b5154ce8e6a2574ad22a3bfc637d9670cef539e19d8",
+      "bytes": 21857
+    },
+    {
+      "repo": "assets/templates/characters/shinon-commanding-subtle-full-a.png",
+      "store": "cutouts/tpl-shinon-commanding-subtle-full-a.png",
+      "also": [],
+      "sha256": "4aa0b645952ace91d3bfcbf17877cff5cbf3d294e49225ce27cbf8dca0c7ec05",
+      "bytes": 42871
+    },
+    {
+      "repo": "assets/templates/characters/shinon-commanding-subtle-full-b.png",
+      "store": "cutouts/tpl-shinon-commanding-subtle-full-b.png",
+      "also": [],
+      "sha256": "c5f2d9a1caec936f355c59078a2fa62bcc3c80e343c7031e2444e9d749cde9f1",
+      "bytes": 42826
+    },
+    {
+      "repo": "assets/templates/characters/shinon-concerned-standard-close-a.png",
+      "store": "cutouts/tpl-shinon-concerned-standard-close-a.png",
+      "also": [],
+      "sha256": "8956e13a88d65cfcead97c22db34e9ca03c70efc4dec4387c3204a77cb8bcf34",
+      "bytes": 48452
+    },
+    {
+      "repo": "assets/templates/characters/shinon-concerned-standard-close-b.png",
+      "store": "cutouts/tpl-shinon-concerned-standard-close-b.png",
+      "also": [],
+      "sha256": "066e6215d5546fe81e1c916a4f6fd789b37d260fed98a131feb5688dba786934",
+      "bytes": 48510
+    },
+    {
+      "repo": "assets/templates/characters/shinon-concerned-standard-full-a.png",
+      "store": "cutouts/tpl-shinon-concerned-standard-full-a.png",
+      "also": [],
+      "sha256": "0a3e9913a99889e0cca104e8b7a16bbeb30d07f58b231eed859ce3c5b8c89b35",
+      "bytes": 102694
+    },
+    {
+      "repo": "assets/templates/characters/shinon-concerned-standard-full-b.png",
+      "store": "cutouts/tpl-shinon-concerned-standard-full-b.png",
+      "also": [],
+      "sha256": "49ca5ef50e979e59ffc7bfb46455546a1c30a9b552948ce8851507dbc0698e43",
+      "bytes": 102666
+    },
+    {
+      "repo": "assets/templates/characters/shinon-concerned-strong-close-a.png",
+      "store": "cutouts/tpl-shinon-concerned-strong-close-a.png",
+      "also": [],
+      "sha256": "ae3447df7d07e69959c266636bb0cca51fbe0f07aa524892a5221500f40fe9c3",
+      "bytes": 47201
+    },
+    {
+      "repo": "assets/templates/characters/shinon-concerned-strong-close-b.png",
+      "store": "cutouts/tpl-shinon-concerned-strong-close-b.png",
+      "also": [],
+      "sha256": "cf3e6ec7f0430744d7d16d632cc392959798d2a62b639f69d98f7795fef48c03",
+      "bytes": 47187
+    },
+    {
+      "repo": "assets/templates/characters/shinon-concerned-strong-full-a.png",
+      "store": "cutouts/tpl-shinon-concerned-strong-full-a.png",
+      "also": [],
+      "sha256": "7ac1bd1e53f3edab2814a8e908f0e1837ebce034a78c1773559fefacaa79965a",
+      "bytes": 104162
+    },
+    {
+      "repo": "assets/templates/characters/shinon-concerned-strong-full-b.png",
+      "store": "cutouts/tpl-shinon-concerned-strong-full-b.png",
+      "also": [],
+      "sha256": "91a6ce0edc30c98606b0a2fa0f708fa96f72f1a726c56dff83b9c5889c341b5c",
+      "bytes": 104134
+    },
+    {
+      "repo": "assets/templates/characters/shinon-concerned-subtle-close-a.png",
+      "store": "cutouts/tpl-shinon-concerned-subtle-close-a.png",
+      "also": [],
+      "sha256": "e670559ff553b366d323459e2479941b9e704b33ae6283a9150ab6d37e578863",
+      "bytes": 43924
+    },
+    {
+      "repo": "assets/templates/characters/shinon-concerned-subtle-close-b.png",
+      "store": "cutouts/tpl-shinon-concerned-subtle-close-b.png",
+      "also": [],
+      "sha256": "d29c205a298d50b689cf8aa7d90e1da5272517899d66e4c7cf0c62b3ad1d2544",
+      "bytes": 44002
+    },
+    {
+      "repo": "assets/templates/characters/shinon-concerned-subtle-full-a.png",
+      "store": "cutouts/tpl-shinon-concerned-subtle-full-a.png",
+      "also": [],
+      "sha256": "6080333a72228ed2c5f82b4444fd060d95a9d7204ae059a187f434feac57e432",
+      "bytes": 93878
+    },
+    {
+      "repo": "assets/templates/characters/shinon-concerned-subtle-full-b.png",
+      "store": "cutouts/tpl-shinon-concerned-subtle-full-b.png",
+      "also": [],
+      "sha256": "c75d324ad96a2b05ecd7e0989093a3c277630546b560d2b7d577ad31df0cdbec",
+      "bytes": 93773
+    },
+    {
+      "repo": "assets/templates/characters/vannon-calm-derived-standard-close-a.png",
+      "store": "cutouts/tpl-vannon-calm-derived-standard-close-a.png",
+      "also": [],
+      "sha256": "6cb13d6911c8a81bf4ce357d3f0ec763397d78e16b44d87e0acd58f574a695a2",
+      "bytes": 27186
+    },
+    {
+      "repo": "assets/templates/characters/vannon-calm-derived-standard-close-b.png",
+      "store": "cutouts/tpl-vannon-calm-derived-standard-close-b.png",
+      "also": [],
+      "sha256": "b134526258209dd80920a994094a86990c0169f0d2a4e5c4688f04902f6b2e62",
+      "bytes": 27190
+    },
+    {
+      "repo": "assets/templates/characters/vannon-calm-derived-standard-full-a.png",
+      "store": "cutouts/tpl-vannon-calm-derived-standard-full-a.png",
+      "also": [],
+      "sha256": "afee36a18caf7fbc71ecda5e3a92337507c96e7b77e2971ea9a6683058a93bed",
+      "bytes": 53115
+    },
+    {
+      "repo": "assets/templates/characters/vannon-calm-derived-standard-full-b.png",
+      "store": "cutouts/tpl-vannon-calm-derived-standard-full-b.png",
+      "also": [],
+      "sha256": "f8b5f97d2580c59ba8237f8fa1cfd5d9d262e4984e17299bd3a5d510b923ea10",
+      "bytes": 53192
+    },
+    {
+      "repo": "assets/templates/characters/vannon-calm-derived-strong-close-a.png",
+      "store": "cutouts/tpl-vannon-calm-derived-strong-close-a.png",
+      "also": [],
+      "sha256": "a36cb1fe3a40b71a34f22729f6389c75a0699031d2413e0c070358b93bc50422",
+      "bytes": 27398
+    },
+    {
+      "repo": "assets/templates/characters/vannon-calm-derived-strong-close-b.png",
+      "store": "cutouts/tpl-vannon-calm-derived-strong-close-b.png",
+      "also": [],
+      "sha256": "25516d125c06dddb626e2a7771cf87b8bb878d821b5d13f0b1aab45bea19f0e9",
+      "bytes": 27395
+    },
+    {
+      "repo": "assets/templates/characters/vannon-calm-derived-strong-full-a.png",
+      "store": "cutouts/tpl-vannon-calm-derived-strong-full-a.png",
+      "also": [],
+      "sha256": "f15ec9e5dcb4042a6cf47d4e9c64ded78f09c8fcbdd575b8e2246e1899611462",
+      "bytes": 53753
+    },
+    {
+      "repo": "assets/templates/characters/vannon-calm-derived-strong-full-b.png",
+      "store": "cutouts/tpl-vannon-calm-derived-strong-full-b.png",
+      "also": [],
+      "sha256": "2d26dc2129419025238c4f322ef9f6aa5276a73dc2d9d78299fac844c08c4e07",
+      "bytes": 53811
+    },
+    {
+      "repo": "assets/templates/characters/vannon-calm-derived-subtle-close-a.png",
+      "store": "cutouts/tpl-vannon-calm-derived-subtle-close-a.png",
+      "also": [],
+      "sha256": "fac67ff3dc9314d9bccffab54934169154fa7c6e7cf47c5dc3a977a780115309",
+      "bytes": 24691
+    },
+    {
+      "repo": "assets/templates/characters/vannon-calm-derived-subtle-close-b.png",
+      "store": "cutouts/tpl-vannon-calm-derived-subtle-close-b.png",
+      "also": [],
+      "sha256": "ad2fc1e49cf105fe33d85c0d5f6bf951a69e3c9692d2d206fcad32a202371cf1",
+      "bytes": 24713
+    },
+    {
+      "repo": "assets/templates/characters/vannon-calm-derived-subtle-full-a.png",
+      "store": "cutouts/tpl-vannon-calm-derived-subtle-full-a.png",
+      "also": [],
+      "sha256": "cbcee881f98f6b39cc325bb0b94a68692351f589bc1b11934dc5f1b10c575591",
+      "bytes": 49282
+    },
+    {
+      "repo": "assets/templates/characters/vannon-calm-derived-subtle-full-b.png",
+      "store": "cutouts/tpl-vannon-calm-derived-subtle-full-b.png",
+      "also": [],
+      "sha256": "f9ba59384dc0d1d566d9bcfcc955ac605f87b833de272eeab37f00632cc88920",
+      "bytes": 49382
+    },
+    {
+      "repo": "assets/templates/characters/vannon-defensive-standard-close-a.png",
+      "store": "cutouts/tpl-vannon-defensive-standard-close-a.png",
+      "also": [],
+      "sha256": "34c6c3353198ca9a68c2289c65c6ccb633ac04416dbc75aed0375aa6f3e06960",
+      "bytes": 64251
+    },
+    {
+      "repo": "assets/templates/characters/vannon-defensive-standard-close-b.png",
+      "store": "cutouts/tpl-vannon-defensive-standard-close-b.png",
+      "also": [],
+      "sha256": "57296fc4ecb4eea964c10807cb430823e829a4ccd0e9942d095780f089b0f83b",
+      "bytes": 64344
+    },
+    {
+      "repo": "assets/templates/characters/vannon-defensive-standard-full-a.png",
+      "store": "cutouts/tpl-vannon-defensive-standard-full-a.png",
+      "also": [],
+      "sha256": "1530c440a91b111ac467ff600d6cd06e2f5a5b3c94badb180014da7c6287e1ef",
+      "bytes": 128122
+    },
+    {
+      "repo": "assets/templates/characters/vannon-defensive-standard-full-b.png",
+      "store": "cutouts/tpl-vannon-defensive-standard-full-b.png",
+      "also": [],
+      "sha256": "d6a72b3eeeaba6ba5c25cba816e48202bb748e4877c59a1b04ee308057a4e647",
+      "bytes": 128289
+    },
+    {
+      "repo": "assets/templates/characters/vannon-defensive-strong-close-a.png",
+      "store": "cutouts/tpl-vannon-defensive-strong-close-a.png",
+      "also": [],
+      "sha256": "c6e08f61e901d3f8659cc273b55548fe8e398840e6f27ceb0bb7b60673588b37",
+      "bytes": 62557
+    },
+    {
+      "repo": "assets/templates/characters/vannon-defensive-strong-close-b.png",
+      "store": "cutouts/tpl-vannon-defensive-strong-close-b.png",
+      "also": [],
+      "sha256": "959134bfb08df46615a4fef0e25b2c3c8de71948dc5d9a3837e26cb8bec74f0e",
+      "bytes": 62680
+    },
+    {
+      "repo": "assets/templates/characters/vannon-defensive-strong-full-a.png",
+      "store": "cutouts/tpl-vannon-defensive-strong-full-a.png",
+      "also": [],
+      "sha256": "0aa70343dd65e1e79739d7c0a327cafdc1e675dd88890259ea2c1ce0279f1be4",
+      "bytes": 128136
+    },
+    {
+      "repo": "assets/templates/characters/vannon-defensive-strong-full-b.png",
+      "store": "cutouts/tpl-vannon-defensive-strong-full-b.png",
+      "also": [],
+      "sha256": "d948b382b5666df8d89eb5706f1e56ebe8ea12bd38c64f54fc176edca7bc19dd",
+      "bytes": 127994
+    },
+    {
+      "repo": "assets/templates/characters/vannon-defensive-subtle-close-a.png",
+      "store": "cutouts/tpl-vannon-defensive-subtle-close-a.png",
+      "also": [],
+      "sha256": "8e6dc3282047b48cd66c74d383c0d7c5eca34ba42009d59ebe11d359f4a2452b",
+      "bytes": 58394
+    },
+    {
+      "repo": "assets/templates/characters/vannon-defensive-subtle-close-b.png",
+      "store": "cutouts/tpl-vannon-defensive-subtle-close-b.png",
+      "also": [],
+      "sha256": "6a36519a08ab4cc8986ab114b4bcc739fefe136f408c14b532ec02e8d13bbf94",
+      "bytes": 58483
+    },
+    {
+      "repo": "assets/templates/characters/vannon-defensive-subtle-full-a.png",
+      "store": "cutouts/tpl-vannon-defensive-subtle-full-a.png",
+      "also": [],
+      "sha256": "3a71b90f730343521252aeff1d4451bfec44372149458c4fb3feecc5350da6fb",
+      "bytes": 119812
+    },
+    {
+      "repo": "assets/templates/characters/vannon-defensive-subtle-full-b.png",
+      "store": "cutouts/tpl-vannon-defensive-subtle-full-b.png",
+      "also": [],
+      "sha256": "3d0f0147026cd2a380b01d0980332403d92211ef0cb2895a75ec48a1b368c08a",
+      "bytes": 119728
+    },
+    {
+      "repo": "assets/templates/characters/vannon-tired-guarded-standard-close-a.png",
+      "store": "cutouts/tpl-vannon-tired-guarded-standard-close-a.png",
+      "also": [],
+      "sha256": "60f702aba998f613b4d13d8ab85493062c14d9b5d868b407a6afd4e5b3bc5f89",
+      "bytes": 44090
+    },
+    {
+      "repo": "assets/templates/characters/vannon-tired-guarded-standard-close-b.png",
+      "store": "cutouts/tpl-vannon-tired-guarded-standard-close-b.png",
+      "also": [],
+      "sha256": "37cbe9da68db48cca80f237fe37eb4b11217c23da42a636111dded38358380b5",
+      "bytes": 44085
+    },
+    {
+      "repo": "assets/templates/characters/vannon-tired-guarded-standard-full-a.png",
+      "store": "cutouts/tpl-vannon-tired-guarded-standard-full-a.png",
+      "also": [],
+      "sha256": "d9178f8868665288c1774e0142a1bee6546e9ae3bcdfab988d2a86ab22ccba37",
+      "bytes": 78454
+    },
+    {
+      "repo": "assets/templates/characters/vannon-tired-guarded-standard-full-b.png",
+      "store": "cutouts/tpl-vannon-tired-guarded-standard-full-b.png",
+      "also": [],
+      "sha256": "71a9b53a40626a547ea49532fc670d7aa79d721899f39ade9d4e9ee3262f8f15",
+      "bytes": 78375
+    },
+    {
+      "repo": "assets/templates/characters/vannon-tired-guarded-strong-close-a.png",
+      "store": "cutouts/tpl-vannon-tired-guarded-strong-close-a.png",
+      "also": [],
+      "sha256": "4c2ec22a298995bd091552386aa97138ac55bc3bc8f4c14827c394a9ad5177e5",
+      "bytes": 43620
+    },
+    {
+      "repo": "assets/templates/characters/vannon-tired-guarded-strong-close-b.png",
+      "store": "cutouts/tpl-vannon-tired-guarded-strong-close-b.png",
+      "also": [],
+      "sha256": "6dd9e145de2dde470d1aed9b885edd9ce44f4753b3419be5dbb74cb5c8855c33",
+      "bytes": 43595
+    },
+    {
+      "repo": "assets/templates/characters/vannon-tired-guarded-strong-full-a.png",
+      "store": "cutouts/tpl-vannon-tired-guarded-strong-full-a.png",
+      "also": [],
+      "sha256": "768df274a54124326929478570b082056f91957c95f94a1b0ae9d9f16cafa433",
+      "bytes": 79614
+    },
+    {
+      "repo": "assets/templates/characters/vannon-tired-guarded-strong-full-b.png",
+      "store": "cutouts/tpl-vannon-tired-guarded-strong-full-b.png",
+      "also": [],
+      "sha256": "5604d1fdeb86d53f8bd9270d43984d3a3660525a40848d23367b23eb594482e1",
+      "bytes": 79514
+    },
+    {
+      "repo": "assets/templates/characters/vannon-tired-guarded-subtle-close-a.png",
+      "store": "cutouts/tpl-vannon-tired-guarded-subtle-close-a.png",
+      "also": [],
+      "sha256": "d68ac3d64a0b8abc0f81e3f66828276d0e4e89ec46ab8e4cbe95d8a2bc51efb7",
+      "bytes": 40537
+    },
+    {
+      "repo": "assets/templates/characters/vannon-tired-guarded-subtle-close-b.png",
+      "store": "cutouts/tpl-vannon-tired-guarded-subtle-close-b.png",
+      "also": [],
+      "sha256": "824e0d9328983e3ebe8af54452bc3e127866bb665a95cd7fc90ba77fd7895801",
+      "bytes": 40608
+    },
+    {
+      "repo": "assets/templates/characters/vannon-tired-guarded-subtle-full-a.png",
+      "store": "cutouts/tpl-vannon-tired-guarded-subtle-full-a.png",
+      "also": [],
+      "sha256": "bffc7f30a96c9090fc2775dde6ffd8cfbc72b3372b776007149e97ced8527f0c",
+      "bytes": 73107
+    },
+    {
+      "repo": "assets/templates/characters/vannon-tired-guarded-subtle-full-b.png",
+      "store": "cutouts/tpl-vannon-tired-guarded-subtle-full-b.png",
+      "also": [],
+      "sha256": "84ae94b6bf46ac7cb68a05f5ecbcef42095af5717877dffa9084f98b10629963",
+      "bytes": 73042
+    },
+    {
+      "repo": "assets/templates/characters/vannon-wary-standard-close-a.png",
+      "store": "cutouts/tpl-vannon-wary-standard-close-a.png",
+      "also": [],
+      "sha256": "805b5f57ee61d0c7bee0b66fbdcb7dceebe14cacffc6d92369f1c52065926d1c",
+      "bytes": 25920
+    },
+    {
+      "repo": "assets/templates/characters/vannon-wary-standard-close-b.png",
+      "store": "cutouts/tpl-vannon-wary-standard-close-b.png",
+      "also": [],
+      "sha256": "214f3d4b26bc588e6653a41441ca61ac98d8d33ba8162ea2bcf46e06316d2484",
+      "bytes": 25958
+    },
+    {
+      "repo": "assets/templates/characters/vannon-wary-standard-full-a.png",
+      "store": "cutouts/tpl-vannon-wary-standard-full-a.png",
+      "also": [],
+      "sha256": "60bdc5aa2ece44d5c5622fe3ee700c02b7f7dc31c789e55f01d24fbc740e742a",
+      "bytes": 52726
+    },
+    {
+      "repo": "assets/templates/characters/vannon-wary-standard-full-b.png",
+      "store": "cutouts/tpl-vannon-wary-standard-full-b.png",
+      "also": [],
+      "sha256": "d9119239d431298d21dc89abcfe0795ca4cc03683b9c242683f01bb1e30b76fa",
+      "bytes": 52784
+    },
+    {
+      "repo": "assets/templates/characters/vannon-wary-strong-close-a.png",
+      "store": "cutouts/tpl-vannon-wary-strong-close-a.png",
+      "also": [],
+      "sha256": "0eb65d29877e3bee517f73c0a38aa09e2686920576c1306006fbdaf44dd40d28",
+      "bytes": 26379
+    },
+    {
+      "repo": "assets/templates/characters/vannon-wary-strong-close-b.png",
+      "store": "cutouts/tpl-vannon-wary-strong-close-b.png",
+      "also": [],
+      "sha256": "37eec2a314682e9e5e62a1f4ef7c5191194f668bacfd82c2ce9d7070059f7010",
+      "bytes": 26123
+    },
+    {
+      "repo": "assets/templates/characters/vannon-wary-strong-full-a.png",
+      "store": "cutouts/tpl-vannon-wary-strong-full-a.png",
+      "also": [],
+      "sha256": "98ade3830a8b5ab295f7b5b956db57955d2fd75acf534cc1e5f1a6d95bb58be1",
+      "bytes": 53006
+    },
+    {
+      "repo": "assets/templates/characters/vannon-wary-strong-full-b.png",
+      "store": "cutouts/tpl-vannon-wary-strong-full-b.png",
+      "also": [],
+      "sha256": "c5cb653cb59391110ff564025c53dcfd1d9f084b045dcb2f7be756ac7c4ad41c",
+      "bytes": 52978
+    },
+    {
+      "repo": "assets/templates/characters/vannon-wary-subtle-close-a.png",
+      "store": "cutouts/tpl-vannon-wary-subtle-close-a.png",
+      "also": [],
+      "sha256": "47b10a79d2efc3eb39f4b96e48acd31b6c0b9c06ddd80e484d0bb42244785c75",
+      "bytes": 23992
+    },
+    {
+      "repo": "assets/templates/characters/vannon-wary-subtle-close-b.png",
+      "store": "cutouts/tpl-vannon-wary-subtle-close-b.png",
+      "also": [],
+      "sha256": "e7fbd38fd0a40a563dc9127d8cd693b84f28f36b8c5e2940de18a04d50d65c06",
+      "bytes": 24001
+    },
+    {
+      "repo": "assets/templates/characters/vannon-wary-subtle-full-a.png",
+      "store": "cutouts/tpl-vannon-wary-subtle-full-a.png",
+      "also": [],
+      "sha256": "0e8952374608f54c42ab4babc24b860a0b670c7c2102d43730122b1f0b2d44f5",
+      "bytes": 49060
+    },
+    {
+      "repo": "assets/templates/characters/vannon-wary-subtle-full-b.png",
+      "store": "cutouts/tpl-vannon-wary-subtle-full-b.png",
+      "also": [],
+      "sha256": "f665ef7abae3f01d260a31758d38e60702ecc78db175510f8882eb364d1598fc",
+      "bytes": 49079
+    },
+    {
+      "repo": "assets/templates/effects/fx-fog.png",
+      "store": "fx/fx-fog.png",
+      "also": [],
+      "sha256": "5026d06f5c9ad48737b60f9ef9c157c499e087b24db6c9875ec4ee3bb908428b",
+      "bytes": 162120
+    },
+    {
+      "repo": "assets/templates/effects/fx-glow-door.png",
+      "store": "fx/fx-glow-door.png",
+      "also": [],
+      "sha256": "7c7b27fce6fe520288dab21f3a209a0bd9bb683a8b93c2235f73622e9f5c22c5",
+      "bytes": 88071
+    },
+    {
+      "repo": "assets/templates/effects/fx-rain.png",
+      "store": "fx/fx-rain.png",
+      "also": [],
+      "sha256": "5b31bde1ef07af997088d06d5fcb3f27a631df02e362d17e559e9ffd73f5a927",
+      "bytes": 101978
+    },
+    {
+      "repo": "assets/templates/effects/fx-sparks.png",
+      "store": "fx/fx-sparks.png",
+      "also": [],
+      "sha256": "7acbe16d2efb948e855b4087579ea656d158f75507d5750748b797ef4a27958f",
+      "bytes": 8425
+    }
+  ]
+}

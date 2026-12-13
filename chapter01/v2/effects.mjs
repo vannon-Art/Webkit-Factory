@@ -28,7 +28,9 @@ export function effectSource(layer) {
   if (layer.effect !== 'rim') return null;
   if (layer.src) return layer.src;
   const variant = findVariant(cast(), layer.character, layer.variant);
-  return variant?.file || null;
+  // A migrated variant names a store id; the composer resolves it like any
+  // other source. The legacy path stays for the cutouts the store lacks.
+  return variant?.store || variant?.file || null;
 }
 
 // Mirrors the cutout geometry in composer.mjs. Keep this in one place when

@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CHAPTER } from '../../chapter.config.mjs';
-import { loadCast } from './cast.mjs';
+import { loadCast, cutoutSource } from './cast.mjs';
 import { summarizeUsage } from './usage.mjs';
 
 const cast = loadCast();
-const cutout = (name) => `${CHAPTER.cast.cutouts}${name}.png`;
+// The name a contract uses: the store id for a migrated cutout, the repo file
+// for the exception the store does not hold yet.
+const cutout = (name) => cutoutSource(name);
 const lillith = cutout('lillith-challenge');
 const vannonStand = cutout('vannon-stand-wary');
 const vannonClose = cutout('vannon-close-defensive');

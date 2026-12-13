@@ -503,7 +503,8 @@ function castVariantFor(src) {
     castIndex = new Map();
     for (const character of loadCast().characters || []) {
       for (const variant of character.variants || []) {
-        castIndex.set(path.basename(variant.file), { ...variant, characterId: character.id });
+        // Keyed by file name, so a store cache path and a repo path both hit.
+        castIndex.set(path.basename(variant.store || variant.file), { ...variant, characterId: character.id });
       }
     }
   }

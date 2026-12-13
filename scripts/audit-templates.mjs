@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { abs } from '../chapter.config.mjs';
+import { resolveAsset } from '../chapter01/v2/store-resolve.mjs';
 
 const PNG = { palette: true, colors: 256, compressionLevel: 9 };
 const FULL_H = 640, CLOSE_H = 400;
@@ -69,7 +70,12 @@ async function main() {
     const v = variants.get(e.sourceVariant);
     if (!v) { fail(e.id, `unknown sourceVariant ${e.sourceVariant}`); continue; }
     if (!fs.existsSync(abs(e.file))) { fail(e.id, 'file missing'); continue; }
-    if (!srcCache.has(e.sourceVariant)) srcCache.set(e.sourceVariant, fs.readFileSync(abs(v.file)));
+    if (!srcCache.has(e.sourceVariant)) {
+      // The source variant is a store id after the migration; the local cache
+      // file is verified against the catalog before it is read.
+      const source = v.store ? (await resolveAsset(v.store)).file : abs(v.file);
+      srcCache.set(e.sourceVariant, fs.readFileSync(source));
+    }
     let src = srcCache.get(e.sourceVariant);
     if (!e.officialEmotion) src = await emotionGradeBuf(src);
     const framed = await framingBuf(src, v, e.framing);

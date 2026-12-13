@@ -9,6 +9,7 @@ import sharp from 'sharp';
 import { CHAPTER, ROOT, abs } from '../chapter.config.mjs';
 import { generatedAt } from './generated-at.mjs';
 import { loadChapterModule } from './chapter-modules.mjs';
+import { loadCatalog } from '../chapter01/v2/store-resolve.mjs';
 
 const { validateCastMatrix } = await loadChapterModule('castMatrix');
 const { loadCast } = await loadChapterModule('cast');
@@ -53,7 +54,13 @@ const matte = report.matte || {};
 assert('matte-cutouts', matte.cutouts >= 4, `${matte.cutouts || 0} cutouts`);
 assert('matte-clean', matte.clean === true && matte.ratioAfter < 0.01, `bright edge after=${matte.ratioAfter}, before=${matte.ratioBefore}`);
 assert('matte-alpha-unchanged', matte.alphaUnchanged === true, 'alpha hash');
+// A matte source is either a repo file or a store id. The store case is
+// verified against the committed catalog: the bytes the renderer read must be
+// the bytes the catalog pinned. Same rule, no second hash source.
+const matteCatalog = loadCatalog();
 assert('matte-source-hashes', (matte.items || []).every((item) => {
+  const stored = matteCatalog.assets[item.source];
+  if (stored) return stored.sha256 === item.sourceHash;
   const file = path.join(ROOT, item.source);
   return fs.existsSync(file) && sha(file) === item.sourceHash;
 }), 'source files');

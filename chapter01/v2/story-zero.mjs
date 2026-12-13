@@ -13,9 +13,14 @@
 // Bauen:  node scripts/build-zero.mjs
 
 import { pageLayout, pageLayoutSpec } from './page-layouts.mjs';
+import { CHAPTER } from '../../chapter.config.mjs';
+import { cutoutSource } from './cast.mjs';
 
-const C = (name) => `assets/chapter01/v2/cast/cutouts/${name}.png`;
-const BG = (name) => `assets/chapter01/${name}.jpg`;
+// A cutout or plate is named by its source, not by a path in this repo: the
+// store id when the store holds the bytes, the repo file only for the few
+// exceptions the store lacks (CHAPTER.store.localCutouts / plates).
+const C = cutoutSource;
+const BG = (name) => CHAPTER.store.plates[name] || `assets/chapter01/${name}.jpg`;
 
 const bg = (name, { focus = [0.5, 0.5], zoom = 1.05 } = {}) => ({
   id: 'bg', type: 'image', src: BG(name), rect: { x: 0, y: 0, w: 1, h: 1 }, focus, zoom, z: -100,
