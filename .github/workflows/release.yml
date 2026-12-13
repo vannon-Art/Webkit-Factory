@@ -48,6 +48,9 @@ jobs:
           npm run scenes:build
           npm run abnahme
           npm run layouts:sheet
+          # The store pages report the gate reads. Three pages from the store,
+          # each measured against its room plate.
+          npm run store:pages
           # ZERO v0.01 is the primary story shipped in the same release;
           # the Abnahme 01 build above stays the frozen golden cut.
           node scripts/build-zero.mjs
@@ -55,7 +58,12 @@ jobs:
       - name: Check ZERO v0.01
         run: node scripts/build-zero.mjs --check
 
-      - name: Verify (tests, contracts, golden, layout, budget)
+      - name: Store pages gate (anisotropy, frame clip, outer plate, placeholder)
+        # Reads out/store-pages/report.json and fails on every finding the
+        # baseline does not accept. Also part of `npm run verify`.
+        run: npm run store:pages:gate
+
+      - name: Verify (tests, contracts, golden, layout, store pages, budget)
         run: npm run verify
 
       # The template pack has no images in the repo: it is downloaded from the

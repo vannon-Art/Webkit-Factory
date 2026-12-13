@@ -10,15 +10,15 @@
 import fs from 'node:fs';
 
 import { pageLayoutSpec } from '../chapter01/v2/page-layouts.mjs';
+import { placeIdFor, placeNameOf, resolvePlace } from './places.mjs';
 
 export const RECIPE_FORMAT = 'agent-factory.page-recipe/1';
 
-// The background rule reads two static data files: the location map and the
-// rig. No beat owns a camera angle, so the compiler derives one from the beat's
-// kind and emotion. The table is fixed; a missing view id fails at load time.
-const LOCATIONS = JSON.parse(fs.readFileSync(new URL('./backgrounds/locations.json', import.meta.url), 'utf8'));
+// The background rule reads the rig: no beat owns a camera angle, so the
+// compiler derives one from the beat's kind and emotion. The table is fixed; a
+// missing view id fails at load time. The place comes from the registry, one id
+// per place, and an unknown or missing id throws (see places.mjs).
 const RIG = JSON.parse(fs.readFileSync(new URL('./backgrounds/rig.json', import.meta.url), 'utf8'));
-export const BACKGROUND_DEFAULT_LOCATION = 'backstreet';
 
 // A calm beat keeps the view that names its kind. A charged beat (intensity 4
 // or 5) turns to the second view. `null` intensity counts as 3, the middle.
@@ -39,13 +39,11 @@ for (const [kind, pair] of Object.entries(BACKGROUND_VIEWS)) {
 }
 
 export function backgroundFor(beat) {
-  const raw = beat?.continuity?.location ?? beat?.continuity?.place ?? null;
-  const key = typeof raw === 'string' && Object.prototype.hasOwnProperty.call(LOCATIONS, raw)
-    ? raw
-    : BACKGROUND_DEFAULT_LOCATION;
+  // One id, no fallback. An unknown place, or none at all, throws PLACE_UNKNOWN.
+  const place = resolvePlace(placeIdFor(placeNameOf(beat)));
   const pair = BACKGROUND_VIEWS[beat?.kind] ?? BACKGROUND_VIEWS.setup;
   const intensity = Number.isFinite(beat?.emotion?.intensity) ? beat.emotion.intensity : 3;
-  return { scene: LOCATIONS[key], view: intensity >= 4 ? pair.charged : pair.calm };
+  return { place: place.id, scene: place.scene, view: intensity >= 4 ? pair.charged : pair.calm };
 }
 
 // Render palette, not canon. An unknown cast ID falls back to slate.

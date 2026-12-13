@@ -8,19 +8,22 @@
 //   prop     prop-<place>-<object>.png        an object on green, no floor
 //   figure   cutouts/<character>-<pose>.png   the actor, real alpha
 //
-// `compileStack` turns that declared order into composer layers with a fixed z
-// band per role. It does not know what a page is, and it does not merge the
-// layers into one image: the stack stays four draw calls at render time.
+// `compileStack` turns that declared order into composer layers. The backdrop
+// roles keep fixed z bands; the roles that stand on the floor (prop, figure) do
+// not. Their order comes from the floor line, so a table can stand in front of
+// a figure and a chair in front of the table. See `depth.mjs`.
 //
-// The z bands are the contract, the array is the intent. If the declared array
-// is not in role order, this module refuses it instead of silently sorting it.
+// The declared array is still the role order. If it is not, this module refuses
+// it instead of silently sorting it; the paint order is the floor's business.
 import {
   resolveAsset, resolveLayer, catalogEntry, loadCatalog, FAMILIES,
 } from './store-resolve.mjs';
+import { STANDING_ROLES, depthZ, floorOfItem, orderStanding, DepthOrderError } from './depth.mjs';
 
 export const STACK_ROLES = Object.freeze(['ext', 'room', 'opening', 'prop', 'figure']);
-// 100 points between bands, so a stack can place up to 99 layers per role.
-export const ROLE_Z = Object.freeze({ ext: 0, room: 100, opening: 200, prop: 300, figure: 400 });
+// The backdrop bands. A standing layer gets its z from `depthZ(floor)`, inside
+// STANDING_Z, which starts right above the opening band.
+export const ROLE_Z = Object.freeze({ ext: 0, room: 100, opening: 200 });
 export const ROLE_FAMILY = Object.freeze({ ext: 'ext', room: 'room', opening: 'opening', prop: 'prop', figure: 'cutout' });
 // Files that carry their matte as green instead of alpha.
 export const KEYED_ROLES = Object.freeze(['opening', 'prop']);
@@ -77,13 +80,14 @@ export function validateFamilies(stack, catalog = loadCatalog()) {
   return true;
 }
 
-function stackLayer(item, index, depth) {
-  const z = ROLE_Z[item.role] + depth;
+function stackLayer(item, index, { z, floor = null, light = null }) {
   const base = {
-    id: item.id || `${item.role}-${depth}`,
+    id: item.id || `${item.role}-${index}`,
     store: item.store,
     storeRole: item.role,
     z,
+    floor,
+    light,
     opacity: item.opacity,
     blend: item.blend,
   };
@@ -123,19 +127,46 @@ function stackLayer(item, index, depth) {
  * @param {Array} stack  ordered [{ role, store, rect?, crop?, fit?, ... }]
  * @param {object} options
  * @param {Function} options.resolve  injectable resolveAsset (tests stay offline)
+ * @param {{from:number[],strength?:number,softness?:number}} options.light
+ *        the place's light; required as soon as one layer stands on the floor
  * @returns {Promise<{layers:object[], used:object[], warnings:string[]}>}
  */
-export async function compileStack(stack, { resolve = resolveAsset, catalog = loadCatalog() } = {}) {
+export async function compileStack(stack, { resolve = resolveAsset, catalog = loadCatalog(), light = null } = {}) {
   validateStack(stack);
   validateFamilies(stack, catalog);
   const warnings = [];
   const layers = [];
   const used = [];
-  const depths = Object.fromEntries(STACK_ROLES.map((role) => [role, 0]));
+
+  // Every standing object needs a base line, and the scene needs a light: the
+  // shadow direction comes from the place, never from a constant here.
+  const standing = [];
+  stack.forEach((item, index) => {
+    if (!STANDING_ROLES.includes(item.role)) return;
+    const floor = floorOfItem(item);
+    if (floor === null) {
+      throw new DepthOrderError(
+        `layer-stack[${index}]: ${item.role} ${item.store || '(ohne ID)'} hat keine Fusslinie. ` +
+        'Der Contract muss rect (y + h) oder floor nennen.',
+        { id: item.store, index },
+      );
+    }
+    standing.push({ id: item.store || `${item.role}-${index}`, role: item.role, rect: item.rect, floor, index });
+  });
+  if (standing.length && !light) {
+    throw new Error('layer-stack: stehende Objekte ohne Lichtrichtung. Der Contract muss panel.light nennen (from, strength); ohne Licht ist der Kontaktschatten geraten.');
+  }
+  orderStanding(standing);
+  const standingByIndex = new Map(standing.map((entry) => [entry.index, entry]));
 
   const resolved = [];
-  for (const item of stack) {
-    const layer = stackLayer(item, resolved.length, depths[item.role]++);
+  for (const [index, item] of stack.entries()) {
+    const entry = standingByIndex.get(index);
+    const layer = stackLayer(item, index, {
+      z: entry ? depthZ(entry.floor, index) : ROLE_Z[item.role],
+      floor: entry ? entry.floor : null,
+      light: entry ? light : null,
+    });
     const withSource = await resolveLayer({ ...layer, onMissing: item.onMissing }, { catalog, resolve });
     if (withSource.placeholder) {
       withSource.type = 'placeholder';
@@ -145,6 +176,7 @@ export async function compileStack(stack, { resolve = resolveAsset, catalog = lo
         id: item.store,
         role: item.role,
         z: layer.z,
+        floor: layer.floor,
         src: withSource.src,
         sha256: withSource.storeSha256,
         ref: withSource.storeRef,
@@ -165,7 +197,7 @@ export async function compileStack(stack, { resolve = resolveAsset, catalog = lo
       crop: opening.crop,
     }));
   }
-  // Layer order is by z band, ascending: ext -> room -> opening -> prop -> figure.
+  // Ascending z: backdrops by band, then the standing objects by floor line.
   for (const layer of resolved) layers.push(layer);
   layers.sort((a, b) => a.z - b.z);
   return { layers, used, warnings };

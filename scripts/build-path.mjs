@@ -113,18 +113,11 @@ const exampleCacheExists = exampleCache ? fs.existsSync(exampleCache) : false;
 const exampleCacheHash = exampleCacheExists ? sha(fs.readFileSync(exampleCache)) : null;
 const exampleCacheOk = example ? exampleCacheHash === example.sha256 : false;
 
-let cacheFiles = [];
-if (fs.existsSync(CACHE)) {
-  const walk = (dir) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) walk(full);
-      else cacheFiles.push(path.relative(ROOT, full));
-    }
-  };
-  walk(CACHE);
-  cacheFiles.sort();
-}
+// The count is the distinct store ids the contracts name, not the files in the
+// cache directory. The cache holds whatever this machine downloaded; a document
+// that changes with the local cache can never be checked, and a fresh clone
+// would fail its own build.
+const contractStoreIds = [...new Set(panels.flatMap((panel) => panel.storeIds))].sort();
 
 // ----------------------------------------------------------------------- pdf
 let pdfPages = null;
@@ -164,7 +157,7 @@ push(
   line(['---', '---', '---', '---', '---:']),
   line(['Contract', '`chapter01/v2/story-abnahme01.mjs`', `${contracts.length} × \`chapter01/v2/scene-abnahme-*.json\``, '`npm run scenes:build`', `${panels.length} Seiten`]),
   line(['Store-Katalog', `\`${CHAPTER.store.contractGlob}*.json\` + \`${CHAPTER.cast.catalog}\``, `\`${CHAPTER.store.catalog}\``, '`npm run store:catalog`', `${catalogIds.length} IDs`]),
-  line(['Asset-Auflösung', 'ID im Contract oder im Cast', `\`${CHAPTER.store.cache}/<path>\``, 'beim Rendern (`store-resolve.mjs`)', `${cacheFiles.length} Dateien`]),
+  line(['Asset-Auflösung', 'ID im Contract oder im Cast', `\`${CHAPTER.store.cache}/<path>\``, 'beim Rendern (`store-resolve.mjs`)', `${contractStoreIds.length} IDs aus dem Vertrag`]),
   line(['Plan', 'Contract', 'Layer-Liste + Geometrie-Record pro Seite', '`npm run abnahme` → `layoutPanel`', `${total.sourced} Bild-Layer, ${geometry.actors} Figuren, ${geometry.plates} Platten`]),
   line(['Canvas', 'Plan + geprüfte Dateien', 'Leinwand je Seite', '`composePanel`', `${report.pages.length} Leinwände, größte ${largest.width}×${largest.height}`]),
   line(['Seiten', 'Canvas + Post-Finish', `\`${CHAPTER.out}/pages/*.jpg\``, '`npm run abnahme`', `${report.pages.length} Seiten, ${total.layers} Layer gesamt`]),
@@ -224,17 +217,19 @@ push('');
 push(
   '## Schichtfolge',
   '',
-  'Ein Store-Stack hat fünf Rollen und feste z-Bänder. Die Rolle bestimmt das Band,',
-  'nicht die Reihenfolge im Array; der Compiler prüft die Ordnung und sortiert **nicht**',
-  'still um (`chapter01/v2/layer-stack.mjs`).',
+  'Ein Store-Stack hat fünf Rollen. Nur die Hintergründe tragen ein festes z-Band.',
+  '`prop` und `figure` bekommen ihr z aus der Fusslinie (`depth.mjs`): wer tiefer',
+  'steht, ist näher und wird später gezeichnet. Damit kann ein Tisch vor einer',
+  'Figur liegen. Zwei Objekte auf derselben Fusslinie, die sich überlappen, lehnt',
+  'der Compiler ab; er rät keine Ordnung (`chapter01/v2/layer-stack.mjs`).',
   '',
   line(['Rolle', 'z', 'Familie', 'Zeichnung']),
   line(['---', '---:', '---', '---']),
   line(['ext', ROLE_Z.ext, ROLE_FAMILY.ext, 'Platte, randlos']),
   line(['room', ROLE_Z.room, ROLE_FAMILY.room, 'Raum, stanzt seine Fenster']),
   line(['opening', ROLE_Z.opening, ROLE_FAMILY.opening, 'Rahmen, Glas gekeyt']),
-  line(['prop', ROLE_Z.prop, ROLE_FAMILY.prop, 'Objekt auf Grün']),
-  line(['figure', ROLE_Z.figure, ROLE_FAMILY.figure, 'Cutout mit Alpha']),
+  line(['prop', '300–900', ROLE_FAMILY.prop, 'Objekt auf Grün, z aus der Fusslinie']),
+  line(['figure', '300–900', ROLE_FAMILY.figure, 'Cutout mit Alpha, z aus der Fusslinie']),
   '',
 );
 
@@ -246,7 +241,9 @@ for (const { rel, data } of stackContracts) {
   const stacks = data.panels ? data.panels.map((panel) => ({ id: panel.id, stack: panel.stack || [] })) : [{ id: data.id || 'stack', stack: data.stack || [] }];
   for (const entry of stacks) {
     if (!entry.stack.length) continue;
-    const bands = entry.stack.map((layer) => `${layer.role} (z ${ROLE_Z[layer.role] ?? '?'})`);
+    const bands = entry.stack.map((layer) => (layer.role === 'prop' || layer.role === 'figure'
+      ? `${layer.role} (z aus Fusslinie)`
+      : `${layer.role} (z ${ROLE_Z[layer.role] ?? '?'})`));
     stackPages.push({ contract: rel, id: entry.id, roles: entry.stack.map((layer) => layer.role), bands });
   }
 }
@@ -338,15 +335,15 @@ push(
   line(['Befehl', 'Wirkung', 'Beleg']),
   line(['---', '---', '---']),
   line(['`npm run scenes:build`', 'Story → Contracts', '`npm run scenes:check`: Vertrag = Story']),
-  line(['`npm run store:catalog`', 'Store-Index → Katalog', '`npm run store:catalog:check`: Katalog = Store-Index']),
+  line(['`npm run store:catalog`', 'Store-Bytes → Katalog', '`npm run store:catalog:check`: Katalog = Bytes am gepinnten Commit']),
   line(['`npm run abnahme`', 'Contracts → Seiten + PDF', `\`${CHAPTER.out}/report.json\`: ${report.pages.length} Seiten`]),
   line(['`npm run abnahme:check`', 'Report → Proof + Golden + Budget', '`out/abnahme/proof.json`, `chapter01/golden/abnahme01.json`']),
   line(['`npm test`', 'alle Tests', '`npm run test:budget` zählt die Testfälle gegen das Minimum']),
   line(['`npm run verify`', 'alles zusammen, inkl. Store-Drift', 'bündelt die Schritte oben; ein roter Schritt beendet die Kette']),
   '',
-  'Für einen frischen Clone: `npm ci`, dann `npm run scenes:build`, `npm run store:catalog`,',
-  '`npm run abnahme`, `npm run abnahme:check`. `out/` und `dist/` sind gitignored und',
-  'werden lokal neu gebaut.',
+  'Für einen frischen Clone genügt `npm ci` und danach `npm run verify`: die Kette baut',
+  'ihre Voraussetzungen selbst (`layouts:sheet`, `store:pages`, `abnahme`). `out/` und',
+  '`dist/` sind gitignored und werden dabei neu gebaut.',
   '',
   '## Was der Lauf gekostet hat',
   '',
@@ -368,8 +365,8 @@ push(
   '  und der Proof urteilen. Ändern sich die Schwellen, ändert sich dieses Dokument nicht.',
   '- **Der Golden-Snapshot ist ein Hash-Fixture.** Er beweist, dass sich keine Seite geändert',
   '  hat, nicht dass sie gut ist.',
-  '- **Store-Drift braucht Netz.** `store:check` und `store:catalog:check` lesen den Store;',
-  '  ohne Netz baut ein frischer Clone aus dem Katalog, prüft aber nicht.',
+  '- **Store-Drift braucht Netz nur beim Katalog.** `store:catalog:check` lädt die Bytes am',
+  '  gepinnten Commit; `store:check` läuft ohne Netz gegen diesen Commit.',
   '- **Der Cache ist lokal.** `out/store-cache/` ist gitignored: die Datei im Beispiel',
   '  existiert nur, wenn in diesem Arbeitsverzeichnis schon einmal gebaut wurde.',
   '',

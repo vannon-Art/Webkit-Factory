@@ -198,6 +198,19 @@
       "ref": "main",
       "indexed": true
     },
+    "cutouts/morrow-stand-tense.png": {
+      "id": "cutouts/morrow-stand-tense.png",
+      "family": "cutout",
+      "path": "cutouts/morrow-stand-tense.png",
+      "width": 478,
+      "height": 1159,
+      "alpha": "rgba",
+      "sha256": "bfc33b63094c239332d7beff62e008bac43d56c9a0c4d91c2e207034ac32fe24",
+      "bytes": 451810,
+      "license": "CC-BY-4.0",
+      "ref": "main",
+      "indexed": true
+    },
     "cutouts/shinon-close-concerned.png": {
       "id": "cutouts/shinon-close-concerned.png",
       "family": "cutout",
@@ -2768,6 +2781,19 @@
       "alpha": "rgba",
       "sha256": "778ac2f0c1f5e11d5e5c267cc364d5f29446e9e79e9a9c35715a7f899526f716",
       "bytes": 423870,
+      "license": "CC-BY-4.0",
+      "ref": "main",
+      "indexed": true
+    },
+    "cutouts/vex-stand-neutral.png": {
+      "id": "cutouts/vex-stand-neutral.png",
+      "family": "cutout",
+      "path": "cutouts/vex-stand-neutral.png",
+      "width": 392,
+      "height": 1175,
+      "alpha": "rgba",
+      "sha256": "2991e37ad82000eb8768f8dc409c39ca2510f1b693264df689d391a52dacb710",
+      "bytes": 315664,
       "license": "CC-BY-4.0",
       "ref": "main",
       "indexed": true

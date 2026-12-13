@@ -19,8 +19,8 @@ Seiten, und am Ende steht eine PDF.
 | Stufe | Eingang | Ausgang | Befehl | Zahl |
 | --- | --- | --- | --- | ---: |
 | Contract | `chapter01/v2/story-abnahme01.mjs` | 3 × `chapter01/v2/scene-abnahme-*.json` | `npm run scenes:build` | 7 Seiten |
-| Store-Katalog | `chapter01/v2/scene-*.json` + `assets/chapter01/v2/cast/cast.json` | `chapter01/v2/store-catalog.json` | `npm run store:catalog` | 366 IDs |
-| Asset-Auflösung | ID im Contract oder im Cast | `out/store-cache/<path>` | beim Rendern (`store-resolve.mjs`) | 337 Dateien |
+| Store-Katalog | `chapter01/v2/scene-*.json` + `assets/chapter01/v2/cast/cast.json` | `chapter01/v2/store-catalog.json` | `npm run store:catalog` | 368 IDs |
+| Asset-Auflösung | ID im Contract oder im Cast | `out/store-cache/<path>` | beim Rendern (`store-resolve.mjs`) | 10 IDs aus dem Vertrag |
 | Plan | Contract | Layer-Liste + Geometrie-Record pro Seite | `npm run abnahme` → `layoutPanel` | 34 Bild-Layer, 17 Figuren, 17 Platten |
 | Canvas | Plan + geprüfte Dateien | Leinwand je Seite | `composePanel` | 7 Leinwände, größte 1600×2200 |
 | Seiten | Canvas + Post-Finish | `out/abnahme/pages/*.jpg` | `npm run abnahme` | 7 Seiten, 124 Layer gesamt |
@@ -58,26 +58,28 @@ Keine. Jede Bildquelle einer Abnahme-Seite ist eine Store-ID.
 
 ## Schichtfolge
 
-Ein Store-Stack hat fünf Rollen und feste z-Bänder. Die Rolle bestimmt das Band,
-nicht die Reihenfolge im Array; der Compiler prüft die Ordnung und sortiert **nicht**
-still um (`chapter01/v2/layer-stack.mjs`).
+Ein Store-Stack hat fünf Rollen. Nur die Hintergründe tragen ein festes z-Band.
+`prop` und `figure` bekommen ihr z aus der Fusslinie (`depth.mjs`): wer tiefer
+steht, ist näher und wird später gezeichnet. Damit kann ein Tisch vor einer
+Figur liegen. Zwei Objekte auf derselben Fusslinie, die sich überlappen, lehnt
+der Compiler ab; er rät keine Ordnung (`chapter01/v2/layer-stack.mjs`).
 
 | Rolle | z | Familie | Zeichnung |
 | --- | ---: | --- | --- |
 | ext | 0 | ext | Platte, randlos |
 | room | 100 | room | Raum, stanzt seine Fenster |
 | opening | 200 | opening | Rahmen, Glas gekeyt |
-| prop | 300 | prop | Objekt auf Grün |
-| figure | 400 | cutout | Cutout mit Alpha |
+| prop | 300–900 | prop | Objekt auf Grün, z aus der Fusslinie |
+| figure | 300–900 | cutout | Cutout mit Alpha, z aus der Fusslinie |
 
 ### Die Store-Stack-Seiten
 
 | Seite | Contract | Layer | Reihenfolge | z-Bänder |
 | --- | --- | ---: | --- | --- |
-| STORE-PROOF-01 | `chapter01/v2/scene-store-proof.json` | 5 | ext > room > opening > prop > figure | ext (z 0) · room (z 100) · opening (z 200) · prop (z 300) · figure (z 400) |
-| STORE-PAGE-01 | `chapter01/v2/scene-store-pages.json` | 5 | ext > room > opening > prop > figure | ext (z 0) · room (z 100) · opening (z 200) · prop (z 300) · figure (z 400) |
-| STORE-PAGE-02 | `chapter01/v2/scene-store-pages.json` | 5 | ext > room > opening > prop > figure | ext (z 0) · room (z 100) · opening (z 200) · prop (z 300) · figure (z 400) |
-| STORE-PAGE-03 | `chapter01/v2/scene-store-pages.json` | 5 | ext > room > opening > prop > figure | ext (z 0) · room (z 100) · opening (z 200) · prop (z 300) · figure (z 400) |
+| STORE-PROOF-01 | `chapter01/v2/scene-store-proof.json` | 5 | ext > room > opening > prop > figure | ext (z 0) · room (z 100) · opening (z 200) · prop (z aus Fusslinie) · figure (z aus Fusslinie) |
+| STORE-PAGE-01 | `chapter01/v2/scene-store-pages.json` | 5 | ext > room > opening > prop > figure | ext (z 0) · room (z 100) · opening (z 200) · prop (z aus Fusslinie) · figure (z aus Fusslinie) |
+| STORE-PAGE-02 | `chapter01/v2/scene-store-pages.json` | 5 | ext > room > opening > prop > figure | ext (z 0) · room (z 100) · opening (z 200) · prop (z aus Fusslinie) · figure (z aus Fusslinie) |
+| STORE-PAGE-03 | `chapter01/v2/scene-store-pages.json` | 5 | ext > room > opening > prop > figure | ext (z 0) · room (z 100) · opening (z 200) · prop (z aus Fusslinie) · figure (z aus Fusslinie) |
 
 ### Die Abnahme-Seiten
 
@@ -98,7 +100,7 @@ den fünf Bändern liegen. Die Store-Anbindung ändert daran nichts; sie ändert
 
 ## Asset-Auflösung
 
-Katalog: `chapter01/v2/store-catalog.json` mit **366 IDs**: 362 über den
+Katalog: `chapter01/v2/store-catalog.json` mit **368 IDs**: 364 über den
 Store-Index auf `main` indiziert, 4 per Commit gepinnt.
 Gepinnt: `inbox/wave-2/ext-workshop-rain-night.jpg` (`978df419`), `inbox/wave-2/opening-workshop-window-wide.png` (`978df419`), `inbox/wave-2/prop-workshop-desk.png` (`978df419`), `inbox/wave-2/room-workshop-bare.jpg` (`978df419`).
 
@@ -111,7 +113,7 @@ Cache:     out/store-cache/<path>   die geprüften Bytes, gitignored
 Renderer:  absoluter Pfad auf eine Datei, deren sha256 stimmt
 ```
 
-Familien im Katalog: background 4, cutout 204, ext 3, fx 4, opening 4, prop 3, proto 125, reference 15, room 4.
+Familien im Katalog: background 4, cutout 206, ext 3, fx 4, opening 4, prop 3, proto 125, reference 15, room 4.
 
 ### Ein durchgerechnetes Beispiel
 
@@ -152,15 +154,15 @@ des Repos. Der Beleg zählt, nicht das Gefühl.
 | Befehl | Wirkung | Beleg |
 | --- | --- | --- |
 | `npm run scenes:build` | Story → Contracts | `npm run scenes:check`: Vertrag = Story |
-| `npm run store:catalog` | Store-Index → Katalog | `npm run store:catalog:check`: Katalog = Store-Index |
+| `npm run store:catalog` | Store-Bytes → Katalog | `npm run store:catalog:check`: Katalog = Bytes am gepinnten Commit |
 | `npm run abnahme` | Contracts → Seiten + PDF | `out/abnahme/report.json`: 7 Seiten |
 | `npm run abnahme:check` | Report → Proof + Golden + Budget | `out/abnahme/proof.json`, `chapter01/golden/abnahme01.json` |
 | `npm test` | alle Tests | `npm run test:budget` zählt die Testfälle gegen das Minimum |
 | `npm run verify` | alles zusammen, inkl. Store-Drift | bündelt die Schritte oben; ein roter Schritt beendet die Kette |
 
-Für einen frischen Clone: `npm ci`, dann `npm run scenes:build`, `npm run store:catalog`,
-`npm run abnahme`, `npm run abnahme:check`. `out/` und `dist/` sind gitignored und
-werden lokal neu gebaut.
+Für einen frischen Clone genügt `npm ci` und danach `npm run verify`: die Kette baut
+ihre Voraussetzungen selbst (`layouts:sheet`, `store:pages`, `abnahme`). `out/` und
+`dist/` sind gitignored und werden dabei neu gebaut.
 
 ## Was der Lauf gekostet hat
 
@@ -182,8 +184,8 @@ werden lokal neu gebaut.
   und der Proof urteilen. Ändern sich die Schwellen, ändert sich dieses Dokument nicht.
 - **Der Golden-Snapshot ist ein Hash-Fixture.** Er beweist, dass sich keine Seite geändert
   hat, nicht dass sie gut ist.
-- **Store-Drift braucht Netz.** `store:check` und `store:catalog:check` lesen den Store;
-  ohne Netz baut ein frischer Clone aus dem Katalog, prüft aber nicht.
+- **Store-Drift braucht Netz nur beim Katalog.** `store:catalog:check` lädt die Bytes am
+  gepinnten Commit; `store:check` läuft ohne Netz gegen diesen Commit.
 - **Der Cache ist lokal.** `out/store-cache/` ist gitignored: die Datei im Beispiel
   existiert nur, wenn in diesem Arbeitsverzeichnis schon einmal gebaut wurde.
 

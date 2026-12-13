@@ -27,11 +27,27 @@ const beat = (id, over = {}) => ({
   caption: [],
   sfx: [],
   g: null,
+  // A beat must name a place: an unknown or missing place throws.
+  continuity: { time: null, place: 'workshop', weather: null },
   emotion: { from: null, to: null, intensity: null },
   ...over,
 });
 
 const slotsOf = (recipe) => recipe.cells.flatMap((cell) => cell.slots);
+
+const runCli = (target, tz = 'UTC') => execFileSync(process.execPath, [cli, target], {
+  cwd: root,
+  env: { ...process.env, TZ: tz },
+  maxBuffer: 4 * 1024 * 1024,
+});
+const runCliFail = (target, tz = 'UTC') => {
+  try {
+    runCli(target, tz);
+    return null;
+  } catch (error) {
+    return { status: error.status, stderr: error.stderr.toString('utf8') };
+  }
+};
 
 test('B01 becomes a wide establishing recipe', () => {
   const recipe = compileBeat(live('B01'));
@@ -60,16 +76,23 @@ test('the recipe is deterministic, also through the CLI and another time zone', 
   const first = JSON.stringify(compileBeat(live('B01')));
   const second = JSON.stringify(compileBeat(live('B01')));
   assert.equal(first, second);
+  assert.equal(JSON.parse(first).background.place, 'workshop');
+  assert.equal(JSON.parse(first).format, RECIPE_FORMAT);
 
-  const run = (tz) => execFileSync(process.execPath, [cli, 'B01'], {
-    cwd: root,
-    env: { ...process.env, TZ: tz },
-    maxBuffer: 4 * 1024 * 1024,
-  });
-  assert.equal(Buffer.compare(run('UTC'), run('Pacific/Kiritimati')), 0);
-  const recipe = JSON.parse(run('UTC').toString('utf8'));
+  const utc = runCli('B01', 'UTC');
+  const kiritimati = runCli('B01', 'Pacific/Kiritimati');
+  assert.equal(Buffer.compare(utc, kiritimati), 0);
+  const recipe = JSON.parse(utc.toString('utf8'));
   assert.equal(recipe.format, RECIPE_FORMAT);
   assert.equal(recipe.page, 'P00-01');
+  assert.equal(recipe.background.place, 'workshop');
+});
+
+test('the CLI stops on the title card, which names no place', () => {
+  const fail = runCliFail('P00-10');
+  assert.equal(fail.status, 2);
+  assert.match(fail.stderr, /Unbekannter Ort/);
+  assert.equal(runCliFail('P00-10', 'Pacific/Kiritimati').stderr, fail.stderr);
 });
 
 test('every pace has its layout and the layout comes from the library', () => {
@@ -218,18 +241,29 @@ test('the light follows the point of view, the second figure and the intensity',
   assert.equal(unknown.light.key.color, '#94a3b8');
 });
 
-test('all 16 live pages compile and every beat is used once', () => {
+test('15 live pages compile, the title card stops on its missing place', () => {
   const pages = [...new Set(story.beats.flatMap((entry) => entry.pages))];
   assert.equal(pages.length, 16);
-  const recipes = pages.map((page) => compilePage(page, story.beats.filter((entry) => entry.pages.includes(page))));
-  assert.equal(recipes.length, 16);
-  assert.equal(new Set(recipes.map((recipe) => recipe.page)).size, 16);
+  const recipes = [];
+  const stopped = [];
+  for (const page of pages) {
+    const beats = story.beats.filter((entry) => entry.pages.includes(page));
+    try {
+      recipes.push(compilePage(page, beats));
+    } catch (error) {
+      stopped.push([page, error.code, error.id]);
+    }
+  }
+  assert.deepEqual(stopped, [['P00-10', 'PLACE_UNKNOWN', null]]);
+  assert.equal(recipes.length, 15);
+  assert.equal(new Set(recipes.map((recipe) => recipe.page)).size, 15);
   assert.deepEqual(
     recipes.flatMap((recipe) => recipe.beats).sort(),
-    story.beats.map((entry) => entry.id).sort(),
+    story.beats.filter((entry) => entry.id !== 'B10').map((entry) => entry.id).sort(),
   );
   for (const recipe of recipes) {
     assert.ok(PAGE_LAYOUT_IDS.includes(recipe.layout.id), `${recipe.page}: ${recipe.layout.id}`);
+    assert.ok(recipe.background.place, `${recipe.page}: kein Ort`);
   }
 });
 
