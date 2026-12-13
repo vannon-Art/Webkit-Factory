@@ -171,7 +171,7 @@ werden lokal neu gebaut.
 | --- | ---: |
 | Seiten | 7 |
 | PDF | 7 Seiten, 4.34 MiB |
-| PDF sha256 | `80cafe9cf5fb0812b4203190e0fc0d3effa8fd79d31b665efcc8768837d9a13f` |
+| PDF sha256 | `22cbd70aea1cbf1ef6ce757dd876c594e449b09987661129dbf33e551f2265bb` |
 | Mean Δ pro Seite | 6.41 / 7.10 / 7.25 / 6.81 / 6.78 / 6.75 / 7.22 |
 | Matte-Cutouts | 6 (Ratio vorher 0.2386, nachher 0.0006) |
 | Post-Checks | sourceManifestHash ok, pageCount ok, sourceUnchanged ok, dimensionsPreserved ok, allChanged ok |
