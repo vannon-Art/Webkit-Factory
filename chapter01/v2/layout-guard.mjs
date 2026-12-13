@@ -105,6 +105,10 @@ export function guardLayout({ pages = [], baseline = null } = {}) {
       if (expected && actor.slot && actor.slot !== expected) {
         add('slot-mismatch', page.id, actor.variant || actor.file, `rhythm ${page.rhythm} braucht ${expected}, benutzt ${actor.slot}`);
       }
+      // A cutout without a cast anchor has no face circle to test. It was
+      // already reported as actor-unmapped; guessing a head here would turn a
+      // missing entry into a silent pass, so the loop simply does not run.
+      if (!actor.face) continue;
       for (const box of layout.text || []) {
         if (!finiteBox(box.box)) continue;
         if (!circleHitsBox(actor.face, box.box)) continue;

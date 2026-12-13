@@ -1,0 +1,1572 @@
+{
+  "format": "agent-factory.scene/2",
+  "id": "CITY-OF-LAYERS",
+  "chapter": "STADT",
+  "scene": "stadt-der-schichten",
+  "title": "Die Stadt aus Schichten",
+  "time": "Nacht",
+  "location": "Lage drei",
+  "width": 1080,
+  "note": "Eine Form pro Seite. Jede Schicht ist eine Store-ID, jede Fusslinie kommt aus rect.y + rect.h, jeder Kontaktschatten aus panel.light. Text steht ausschliesslich in Sprechblasen im reservierten Band. Seite 1 und Seite 3 sind derselbe Schuss: gleiche Platte, gleiches Fenster, gleiche Figurenposition. Kein Bild wird erzeugt, der Store wird nur gelesen.",
+  "speakers": {
+    "stadt": {
+      "label": "DIE STADT",
+      "accent": "#38bdf8",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
+      "border": "#38bdf8",
+      "edge": "#f4efe3",
+      "labelSize": 13,
+      "size": 22,
+      "font": "Mono",
+      "wobble": 1.4
+    },
+    "markthalle": {
+      "label": "MARKTHALLE",
+      "accent": "#f5c542",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
+      "border": "#f5c542",
+      "edge": "#f4efe3",
+      "labelSize": 13,
+      "size": 22,
+      "font": "Mono",
+      "wobble": 1.2
+    },
+    "riss": {
+      "label": "DER RISS",
+      "accent": "#ff3d5a",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
+      "border": "#ff3d5a",
+      "edge": "#f4efe3",
+      "labelSize": 13,
+      "size": 22,
+      "font": "Barlow",
+      "wobble": 1.6
+    },
+    "bote": {
+      "label": "DER BOTE",
+      "accent": "#ff9d2e",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
+      "border": "#0b1018",
+      "edge": "#0b1018",
+      "labelSize": 13,
+      "size": 22,
+      "font": "Barlow",
+      "wobble": 1
+    },
+    "waechter": {
+      "label": "DER WÄCHTER",
+      "accent": "#c7d2fe",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
+      "border": "#8fa4d8",
+      "edge": "#f4efe3",
+      "labelSize": 13,
+      "size": 22,
+      "font": "Barlow",
+      "wobble": 1.1
+    },
+    "schichten": {
+      "label": "DIE SCHICHTEN",
+      "accent": "#a3e635",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
+      "border": "#a3e635",
+      "edge": "#f4efe3",
+      "labelSize": 13,
+      "size": 22,
+      "font": "Barlow",
+      "wobble": 1.3
+    },
+    "tiefe": {
+      "label": "DIE TIEFE",
+      "accent": "#22d3ee",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
+      "border": "#22d3ee",
+      "edge": "#f4efe3",
+      "labelSize": 13,
+      "size": 22,
+      "font": "Barlow",
+      "wobble": 1.2
+    },
+    "schatten": {
+      "label": "DER SCHATTEN",
+      "accent": "#94a3b8",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
+      "border": "#94a3b8",
+      "edge": "#f4efe3",
+      "labelSize": 13,
+      "size": 22,
+      "font": "Barlow",
+      "wobble": 1.5
+    },
+    "versprechen": {
+      "label": "DAS VERSPRECHEN",
+      "accent": "#fbbf24",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
+      "border": "#fbbf24",
+      "edge": "#f4efe3",
+      "labelSize": 13,
+      "size": 22,
+      "font": "Barlow",
+      "wobble": 1.1
+    },
+    "prueferin": {
+      "label": "DIE PRÜFERIN",
+      "accent": "#c4b5fd",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
+      "border": "#c4b5fd",
+      "edge": "#f4efe3",
+      "labelSize": 13,
+      "size": 22,
+      "font": "Barlow",
+      "wobble": 1
+    },
+    "mass": {
+      "label": "DAS MASS",
+      "accent": "#fb923c",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
+      "border": "#fb923c",
+      "edge": "#f4efe3",
+      "labelSize": 13,
+      "size": 22,
+      "font": "Barlow",
+      "wobble": 1.4
+    },
+    "himmel": {
+      "label": "DER GEMALTE HIMMEL",
+      "accent": "#60a5fa",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
+      "border": "#60a5fa",
+      "edge": "#f4efe3",
+      "labelSize": 13,
+      "size": 22,
+      "font": "Barlow",
+      "wobble": 1.3
+    },
+    "stille": {
+      "label": "DIE STILLE",
+      "accent": "#e2e8f0",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
+      "border": "#e2e8f0",
+      "edge": "#f4efe3",
+      "labelSize": 13,
+      "size": 22,
+      "font": "Barlow",
+      "wobble": 1
+    },
+    "webstueck": {
+      "label": "DAS WEBSTÜCK",
+      "accent": "#f472b6",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
+      "border": "#f472b6",
+      "edge": "#f4efe3",
+      "labelSize": 13,
+      "size": 22,
+      "font": "Barlow",
+      "wobble": 1.5
+    },
+    "doppelten": {
+      "label": "DIE DOPPELTEN",
+      "accent": "#facc15",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
+      "border": "#facc15",
+      "edge": "#f4efe3",
+      "labelSize": 13,
+      "size": 22,
+      "font": "Barlow",
+      "wobble": 1.2
+    },
+    "ich": {
+      "label": "ICH",
+      "accent": "#ff9d2e",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
+      "border": "#0b1018",
+      "edge": "#0b1018",
+      "labelSize": 13,
+      "size": 22,
+      "font": "Barlow",
+      "wobble": 1.6
+    }
+  },
+  "panels": [
+    {
+      "id": "CL-01",
+      "form": "Die Stadt",
+      "label": "Lage drei",
+      "height": 1620,
+      "purpose": "Der Einstieg: die Stadt zählt zwei Personen. Der Wächter steht vor dem Loch und sagt es selbst. Er deckt den grössten Teil der Öffnung; über seinem Kopf bleibt die Strasse sichtbar.",
+      "rhythm": "rest",
+      "light": {
+        "from": [
+          0.72,
+          -0.66
+        ],
+        "strength": 0.6,
+        "softness": 1
+      },
+      "bubble": {
+        "x": 0.05,
+        "y": 0.035,
+        "w": 0.52,
+        "h": 0.175
+      },
+      "dialogue": [
+        {
+          "speaker": "stadt",
+          "text": "Lage drei. Zwei Personen.",
+          "tail": 0
+        },
+        {
+          "speaker": "stadt",
+          "text": "Einer steht vor dem Loch.",
+          "tail": 0,
+          "label": false
+        },
+        {
+          "speaker": "waechter",
+          "text": "Ich stehe hier.",
+          "tail": 0
+        }
+      ],
+      "stack": [
+        {
+          "role": "room",
+          "pick": {
+            "place": "workshop-night"
+          }
+        },
+        {
+          "role": "opening",
+          "store": "props/opening-workshop-window-narrow.png",
+          "rect": {
+            "x": 0.4589,
+            "y": 0.0837,
+            "w": 0.5665,
+            "h": 0.4269
+          },
+          "fit": "stretch",
+          "crop": {
+            "x": 0.1616,
+            "y": 0.0667,
+            "w": 0.6768,
+            "h": 0.856
+          }
+        },
+        {
+          "role": "figure",
+          "id": "bote",
+          "store": "cutouts/vannon-stand-wary.png",
+          "rect": {
+            "x": 0.06,
+            "y": 0.34,
+            "w": 0.3,
+            "h": 0.58
+          },
+          "anchor": "bottom",
+          "tint": "#2b3a33",
+          "tintAlpha": 0.22,
+          "edgeBlend": {
+            "mode": "multiply",
+            "strength": 0.75
+          },
+          "rotate": -0.6
+        },
+        {
+          "role": "figure",
+          "id": "waechter",
+          "store": "cutouts/morrow-stand-tense.png",
+          "rect": {
+            "x": 0.64,
+            "y": 0.2,
+            "w": 0.34,
+            "h": 0.82
+          },
+          "anchor": "bottom",
+          "tint": "#2b3a33",
+          "tintAlpha": 0.22,
+          "edgeBlend": {
+            "mode": "multiply",
+            "strength": 0.75
+          },
+          "rotate": 0.5
+        }
+      ],
+      "layers": [
+        {
+          "id": "aussenwelt",
+          "type": "image",
+          "src": "backgrounds/ext-workshop-night.jpg",
+          "rect": {
+            "x": 0.44,
+            "y": 0.068,
+            "w": 0.6,
+            "h": 0.462
+          },
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "zoom": 1,
+          "opacity": 0.85,
+          "z": 50
+        }
+      ]
+    },
+    {
+      "id": "CL-02",
+      "form": "Markthalle",
+      "label": "Beweis",
+      "height": 1620,
+      "purpose": "Die Markthalle nimmt nur auf, was sich beweisen kann. Die Bank liegt vor dem Beamten und hinter dem Boten: dasselbe Möbel, drei Fusslinien. Der Bote sagt die Wahrheit, und genau das wird ihm nicht geglaubt.",
+      "rhythm": "rest",
+      "light": {
+        "from": [
+          0.62,
+          -0.78
+        ],
+        "strength": 0.55,
+        "softness": 1
+      },
+      "bubble": {
+        "x": 0.05,
+        "y": 0.035,
+        "w": 0.52,
+        "h": 0.19
+      },
+      "dialogue": [
+        {
+          "speaker": "markthalle",
+          "text": "Zeig, wo du stehst.",
+          "tail": 0
+        },
+        {
+          "speaker": "bote",
+          "text": "Auf meiner Lage.",
+          "tail": 0
+        },
+        {
+          "speaker": "markthalle",
+          "text": "Ich glaube dir kein Wort.",
+          "tail": 0,
+          "label": false
+        }
+      ],
+      "stack": [
+        {
+          "role": "room",
+          "pick": {
+            "place": "workshop-night"
+          }
+        },
+        {
+          "role": "opening",
+          "store": "props/opening-workshop-window-narrow.png",
+          "rect": {
+            "x": 0.4589,
+            "y": 0.0837,
+            "w": 0.5665,
+            "h": 0.4269
+          },
+          "fit": "stretch",
+          "crop": {
+            "x": 0.1616,
+            "y": 0.0667,
+            "w": 0.6768,
+            "h": 0.856
+          }
+        },
+        {
+          "role": "prop",
+          "id": "bank",
+          "store": "props/prop-workshop-bench.png",
+          "rect": {
+            "x": 0.18,
+            "y": 0.7068,
+            "w": 0.64,
+            "h": 0.2432
+          },
+          "fit": "stretch"
+        },
+        {
+          "role": "figure",
+          "id": "beamter",
+          "store": "cutouts/vex-stand-neutral.png",
+          "rect": {
+            "x": 0.1,
+            "y": 0.26,
+            "w": 0.32,
+            "h": 0.64
+          },
+          "anchor": "bottom",
+          "tint": "#2b3a33",
+          "tintAlpha": 0.22,
+          "edgeBlend": {
+            "mode": "multiply",
+            "strength": 0.75
+          },
+          "rotate": -0.4
+        },
+        {
+          "role": "figure",
+          "id": "bote",
+          "store": "cutouts/vannon-close-defensive.png",
+          "rect": {
+            "x": 0.74,
+            "y": 0.7,
+            "w": 0.24,
+            "h": 0.26
+          },
+          "anchor": "bottom",
+          "tint": "#2b3a33",
+          "tintAlpha": 0.22,
+          "edgeBlend": {
+            "mode": "multiply",
+            "strength": 0.75
+          },
+          "rotate": 0.8
+        }
+      ],
+      "layers": [
+        {
+          "id": "aussenwelt",
+          "type": "image",
+          "src": "backgrounds/ext-workshop-night.jpg",
+          "rect": {
+            "x": 0.44,
+            "y": 0.068,
+            "w": 0.6,
+            "h": 0.462
+          },
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "zoom": 1,
+          "opacity": 0.85,
+          "z": 50
+        }
+      ]
+    },
+    {
+      "id": "CL-03",
+      "form": "Der Riss",
+      "label": "Der Rand",
+      "height": 1620,
+      "purpose": "Derselbe Schuss wie Seite 1, ohne Aussenwelt: die Öffnung ist leer, der Wächter ist fort, der Bote steht an derselben Stelle. Der Beweis entsteht aus dem Paar, nicht aus einem Satz.",
+      "rhythm": "rest",
+      "light": {
+        "from": [
+          0.72,
+          -0.66
+        ],
+        "strength": 0.62,
+        "softness": 0.85
+      },
+      "bubble": {
+        "x": 0.05,
+        "y": 0.035,
+        "w": 0.52,
+        "h": 0.18
+      },
+      "dialogue": [
+        {
+          "speaker": "riss",
+          "text": "Hier stand einer.",
+          "tail": 0
+        },
+        {
+          "speaker": "riss",
+          "text": "Wer mich verdeckt, verschwindet.",
+          "tail": 0,
+          "label": false
+        },
+        {
+          "speaker": "riss",
+          "text": "Stell dich nicht davor.",
+          "tail": 0,
+          "label": false
+        }
+      ],
+      "stack": [
+        {
+          "role": "room",
+          "pick": {
+            "place": "workshop-night"
+          }
+        },
+        {
+          "role": "opening",
+          "store": "props/opening-workshop-window-narrow.png",
+          "rect": {
+            "x": 0.4589,
+            "y": 0.0837,
+            "w": 0.5665,
+            "h": 0.4269
+          },
+          "fit": "stretch",
+          "crop": {
+            "x": 0.1616,
+            "y": 0.0667,
+            "w": 0.6768,
+            "h": 0.856
+          }
+        },
+        {
+          "role": "figure",
+          "id": "bote",
+          "store": "cutouts/vannon-stand-wary.png",
+          "rect": {
+            "x": 0.06,
+            "y": 0.34,
+            "w": 0.3,
+            "h": 0.58
+          },
+          "anchor": "bottom",
+          "tint": "#2b3a33",
+          "tintAlpha": 0.22,
+          "edgeBlend": {
+            "mode": "multiply",
+            "strength": 0.75
+          },
+          "rotate": -0.6
+        }
+      ],
+      "layers": []
+    },
+    {
+      "id": "CL-04",
+      "form": "Die Schichten",
+      "label": "Drei Lagen",
+      "purpose": "Drei Figuren, drei Fusslinien, ein Raum. Jede sieht nur ihre Lage.",
+      "rhythm": "rest",
+      "light": {
+        "from": [
+          0.62,
+          -0.78
+        ],
+        "strength": 0.55,
+        "softness": 1
+      },
+      "bubble": {
+        "x": 0.05,
+        "y": 0.035,
+        "w": 0.52,
+        "h": 0.17
+      },
+      "dialogue": [
+        {
+          "speaker": "schichten",
+          "text": "Jeder sieht seine Lage.",
+          "tail": 0
+        },
+        {
+          "speaker": "schichten",
+          "text": "Niemand sieht die andere.",
+          "tail": 0,
+          "label": false
+        }
+      ],
+      "stack": [
+        {
+          "role": "room",
+          "pick": {
+            "place": "vannon-desk-night"
+          }
+        },
+        {
+          "role": "figure",
+          "id": "a",
+          "store": "cutouts/shinon-command.png",
+          "rect": {
+            "x": 0.02,
+            "y": 0.12,
+            "w": 0.24,
+            "h": 0.56
+          },
+          "anchor": "bottom",
+          "tint": "#2b3a33",
+          "tintAlpha": 0.22,
+          "edgeBlend": {
+            "mode": "multiply",
+            "strength": 0.75
+          },
+          "rotate": -0.5
+        },
+        {
+          "role": "figure",
+          "id": "b",
+          "store": "cutouts/vannon-stand-wary.png",
+          "rect": {
+            "x": 0.3,
+            "y": 0.3,
+            "w": 0.32,
+            "h": 0.68
+          },
+          "anchor": "bottom",
+          "tint": "#2b3a33",
+          "tintAlpha": 0.22,
+          "edgeBlend": {
+            "mode": "multiply",
+            "strength": 0.75
+          },
+          "rotate": 0.4
+        },
+        {
+          "role": "figure",
+          "id": "c",
+          "store": "cutouts/lhytaria-arms-crossed.png",
+          "rect": {
+            "x": 0.68,
+            "y": 0.48,
+            "w": 0.3,
+            "h": 0.56
+          },
+          "anchor": "bottom",
+          "tint": "#2b3a33",
+          "tintAlpha": 0.22,
+          "edgeBlend": {
+            "mode": "multiply",
+            "strength": 0.75
+          },
+          "rotate": -0.3
+        }
+      ],
+      "layers": [],
+      "height": 1620
+    },
+    {
+      "id": "CL-05",
+      "form": "Die Tiefe",
+      "label": "Fusslinie",
+      "purpose": "Die Bank liegt zwischen zwei Figuren. Hinten ist hinten, und das ist keine Meinung.",
+      "rhythm": "rest",
+      "light": {
+        "from": [
+          0.72,
+          -0.66
+        ],
+        "strength": 0.6,
+        "softness": 1
+      },
+      "bubble": {
+        "x": 0.05,
+        "y": 0.035,
+        "w": 0.52,
+        "h": 0.17
+      },
+      "dialogue": [
+        {
+          "speaker": "tiefe",
+          "text": "Deine Lage ist hinten.",
+          "tail": 0
+        },
+        {
+          "speaker": "tiefe",
+          "text": "Ich habe kein Mitleid.",
+          "tail": 0,
+          "label": false
+        }
+      ],
+      "stack": [
+        {
+          "role": "room",
+          "pick": {
+            "place": "workshop-night"
+          }
+        },
+        {
+          "role": "opening",
+          "store": "props/opening-workshop-window-narrow.png",
+          "rect": {
+            "x": 0.4589,
+            "y": 0.0837,
+            "w": 0.5665,
+            "h": 0.4269
+          },
+          "fit": "stretch",
+          "crop": {
+            "x": 0.1616,
+            "y": 0.0667,
+            "w": 0.6768,
+            "h": 0.856
+          }
+        },
+        {
+          "role": "prop",
+          "id": "bank",
+          "store": "props/prop-workshop-bench.png",
+          "rect": {
+            "x": 0.3,
+            "y": 0.65,
+            "w": 0.44,
+            "h": 0.2
+          },
+          "fit": "stretch"
+        },
+        {
+          "role": "figure",
+          "id": "hinten",
+          "store": "cutouts/lhytaria-edit-focused.png",
+          "rect": {
+            "x": 0.3,
+            "y": 0.35,
+            "w": 0.26,
+            "h": 0.58
+          },
+          "anchor": "bottom",
+          "tint": "#2b3a33",
+          "tintAlpha": 0.22,
+          "edgeBlend": {
+            "mode": "multiply",
+            "strength": 0.75
+          },
+          "rotate": -0.4
+        },
+        {
+          "role": "figure",
+          "id": "vorn",
+          "store": "cutouts/vannon-stand-wary.png",
+          "rect": {
+            "x": 0.66,
+            "y": 0.4,
+            "w": 0.28,
+            "h": 0.62
+          },
+          "anchor": "bottom",
+          "tint": "#2b3a33",
+          "tintAlpha": 0.22,
+          "edgeBlend": {
+            "mode": "multiply",
+            "strength": 0.75
+          },
+          "rotate": 0.5
+        }
+      ],
+      "layers": [
+        {
+          "id": "aussenwelt",
+          "type": "image",
+          "src": "backgrounds/ext-workshop-night.jpg",
+          "rect": {
+            "x": 0.44,
+            "y": 0.068,
+            "w": 0.6,
+            "h": 0.462
+          },
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "zoom": 1,
+          "opacity": 0.85,
+          "z": 50
+        }
+      ],
+      "height": 1620
+    },
+    {
+      "id": "CL-06",
+      "form": "Der Schatten",
+      "label": "Kleben",
+      "purpose": "Der Schatten ist eine Silhouette, kein Körper. Wer keinen hat, steht nicht.",
+      "rhythm": "rest",
+      "light": {
+        "from": [
+          -0.5,
+          -0.82
+        ],
+        "strength": 0.52,
+        "softness": 1
+      },
+      "bubble": {
+        "x": 0.05,
+        "y": 0.035,
+        "w": 0.52,
+        "h": 0.17
+      },
+      "dialogue": [
+        {
+          "speaker": "schatten",
+          "text": "Wer keinen Schatten hat, steht nicht.",
+          "tail": 0
+        },
+        {
+          "speaker": "schatten",
+          "text": "Er klebt.",
+          "tail": 0,
+          "label": false
+        }
+      ],
+      "stack": [
+        {
+          "role": "room",
+          "pick": {
+            "place": "window-apartment-night"
+          }
+        },
+        {
+          "role": "figure",
+          "id": "frau",
+          "store": "cutouts/lillith-lean-smirk.png",
+          "rect": {
+            "x": 0.55,
+            "y": 0.34,
+            "w": 0.3,
+            "h": 0.62
+          },
+          "anchor": "bottom",
+          "tint": "#2b3a33",
+          "tintAlpha": 0.22,
+          "edgeBlend": {
+            "mode": "multiply",
+            "strength": 0.75
+          },
+          "rotate": 0.4
+        }
+      ],
+      "layers": [
+        {
+          "id": "schattenriss",
+          "type": "silhouette",
+          "src": "cutouts/lillith-lean-smirk.png",
+          "rect": {
+            "x": -0.08,
+            "y": 0.3,
+            "w": 0.3,
+            "h": 0.5
+          },
+          "anchor": "bottom",
+          "color": "#05080f",
+          "opacity": 0.6,
+          "z": 150
+        }
+      ],
+      "height": 1620
+    },
+    {
+      "id": "CL-07",
+      "form": "Das Versprechen",
+      "label": "Leere Zeilen",
+      "purpose": "Das Pult ist das Buch. Fast jede Zeile ist leer, und jede leere Zeile ist ein Raum.",
+      "rhythm": "rest",
+      "light": {
+        "from": [
+          0.62,
+          -0.78
+        ],
+        "strength": 0.55,
+        "softness": 1
+      },
+      "bubble": {
+        "x": 0.05,
+        "y": 0.035,
+        "w": 0.52,
+        "h": 0.18
+      },
+      "dialogue": [
+        {
+          "speaker": "versprechen",
+          "text": "Jede leere Zeile ist ein Raum.",
+          "tail": 0
+        },
+        {
+          "speaker": "versprechen",
+          "text": "Du hast sie leer gelassen.",
+          "tail": 0,
+          "label": false
+        }
+      ],
+      "stack": [
+        {
+          "role": "room",
+          "pick": {
+            "place": "vannon-desk-night"
+          }
+        },
+        {
+          "role": "prop",
+          "id": "pult",
+          "store": "props/prop-vannon-desk-desk.png",
+          "rect": {
+            "x": 0.25,
+            "y": 0.6722,
+            "w": 0.42,
+            "h": 0.2678
+          },
+          "fit": "stretch"
+        },
+        {
+          "role": "figure",
+          "id": "schreiber",
+          "store": "cutouts/vannon-desk-guarded.png",
+          "rect": {
+            "x": 0.15,
+            "y": 0.36,
+            "w": 0.4,
+            "h": 0.55
+          },
+          "anchor": "bottom",
+          "tint": "#2b3a33",
+          "tintAlpha": 0.22,
+          "edgeBlend": {
+            "mode": "multiply",
+            "strength": 0.75
+          },
+          "rotate": -0.4
+        }
+      ],
+      "layers": [],
+      "height": 1620
+    },
+    {
+      "id": "CL-08",
+      "form": "Die Prüferin",
+      "label": "Die Tür",
+      "purpose": "Sie steht vor dem Fenster und öffnet es nicht. Höflich, endgültig.",
+      "rhythm": "rest",
+      "light": {
+        "from": [
+          -0.5,
+          -0.82
+        ],
+        "strength": 0.52,
+        "softness": 1
+      },
+      "bubble": {
+        "x": 0.05,
+        "y": 0.035,
+        "w": 0.48,
+        "h": 0.17
+      },
+      "dialogue": [
+        {
+          "speaker": "prueferin",
+          "text": "Ich streite nicht.",
+          "tail": 0
+        },
+        {
+          "speaker": "prueferin",
+          "text": "Die Tür bleibt zu.",
+          "tail": 0,
+          "label": false
+        }
+      ],
+      "stack": [
+        {
+          "role": "room",
+          "pick": {
+            "place": "window-apartment-night"
+          }
+        },
+        {
+          "role": "opening",
+          "store": "props/opening-window-apartment-window-wide.png",
+          "rect": {
+            "x": 0.1956,
+            "y": 0.0923,
+            "w": 0.6481,
+            "h": 0.4558
+          },
+          "fit": "stretch",
+          "crop": {
+            "x": 0.1285,
+            "y": 0.1034,
+            "w": 0.7473,
+            "h": 0.7911
+          }
+        },
+        {
+          "role": "figure",
+          "id": "prueferin",
+          "store": "cutouts/lhytaria-edit-focused.png",
+          "rect": {
+            "x": 0.12,
+            "y": 0.34,
+            "w": 0.28,
+            "h": 0.62
+          },
+          "anchor": "bottom",
+          "tint": "#2b3a33",
+          "tintAlpha": 0.22,
+          "edgeBlend": {
+            "mode": "multiply",
+            "strength": 0.75
+          },
+          "rotate": 0.3
+        }
+      ],
+      "layers": [
+        {
+          "id": "aussenwelt",
+          "type": "image",
+          "src": "backgrounds/ext-window-apartment-night.jpg",
+          "rect": {
+            "x": 0.18,
+            "y": 0.08,
+            "w": 0.7,
+            "h": 0.48
+          },
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "zoom": 1,
+          "opacity": 0.85,
+          "z": 50
+        }
+      ],
+      "height": 1620
+    },
+    {
+      "id": "CL-09",
+      "form": "Das Mass",
+      "label": "Zu schwer",
+      "purpose": "Zwei Figuren auf derselben Fusslinie, die Bank dazwischen. Das Mass ist die Linie, nicht ein Gerät.",
+      "rhythm": "rest",
+      "light": {
+        "from": [
+          0.72,
+          -0.66
+        ],
+        "strength": 0.6,
+        "softness": 1
+      },
+      "bubble": {
+        "x": 0.05,
+        "y": 0.035,
+        "w": 0.52,
+        "h": 0.17
+      },
+      "dialogue": [
+        {
+          "speaker": "mass",
+          "text": "Die Halle wird zu schwer.",
+          "tail": 0
+        },
+        {
+          "speaker": "mass",
+          "text": "Dann geht das Licht aus.",
+          "tail": 0,
+          "label": false
+        }
+      ],
+      "stack": [
+        {
+          "role": "room",
+          "pick": {
+            "place": "workshop-night"
+          }
+        },
+        {
+          "role": "opening",
+          "store": "props/opening-workshop-window-narrow.png",
+          "rect": {
+            "x": 0.4589,
+            "y": 0.0837,
+            "w": 0.5665,
+            "h": 0.4269
+          },
+          "fit": "stretch",
+          "crop": {
+            "x": 0.1616,
+            "y": 0.0667,
+            "w": 0.6768,
+            "h": 0.856
+          }
+        },
+        {
+          "role": "prop",
+          "id": "balken",
+          "store": "props/prop-workshop-bench.png",
+          "rect": {
+            "x": 0.22,
+            "y": 0.79,
+            "w": 0.56,
+            "h": 0.17
+          },
+          "fit": "stretch"
+        },
+        {
+          "role": "figure",
+          "id": "links",
+          "store": "cutouts/lillith-challenge.png",
+          "rect": {
+            "x": 0.06,
+            "y": 0.35,
+            "w": 0.25,
+            "h": 0.6
+          },
+          "anchor": "bottom",
+          "tint": "#2b3a33",
+          "tintAlpha": 0.22,
+          "edgeBlend": {
+            "mode": "multiply",
+            "strength": 0.75
+          },
+          "rotate": -0.5
+        },
+        {
+          "role": "figure",
+          "id": "rechts",
+          "store": "cutouts/vannon-stand-wary.png",
+          "rect": {
+            "x": 0.7,
+            "y": 0.33,
+            "w": 0.27,
+            "h": 0.62
+          },
+          "anchor": "bottom",
+          "tint": "#2b3a33",
+          "tintAlpha": 0.22,
+          "edgeBlend": {
+            "mode": "multiply",
+            "strength": 0.75
+          },
+          "rotate": 0.6
+        }
+      ],
+      "layers": [
+        {
+          "id": "aussenwelt",
+          "type": "image",
+          "src": "backgrounds/ext-workshop-night.jpg",
+          "rect": {
+            "x": 0.44,
+            "y": 0.068,
+            "w": 0.6,
+            "h": 0.462
+          },
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "zoom": 1,
+          "opacity": 0.85,
+          "z": 50
+        }
+      ],
+      "height": 1620
+    },
+    {
+      "id": "CL-10",
+      "form": "Der gemalte Himmel",
+      "label": "Farbe",
+      "purpose": "Die Aussenplatte hängt als Bild an der Wand. Der Himmel ist gemalt und liegt auf einer Decke.",
+      "rhythm": "rest",
+      "light": {
+        "from": [
+          -0.5,
+          -0.82
+        ],
+        "strength": 0.52,
+        "softness": 1
+      },
+      "bubble": {
+        "x": 0.05,
+        "y": 0.035,
+        "w": 0.52,
+        "h": 0.17
+      },
+      "dialogue": [
+        {
+          "speaker": "himmel",
+          "text": "Ich bin keine Maske.",
+          "tail": 0
+        },
+        {
+          "speaker": "himmel",
+          "text": "Farbe bleibt, wenn Licht geht.",
+          "tail": 0,
+          "label": false
+        }
+      ],
+      "stack": [
+        {
+          "role": "room",
+          "pick": {
+            "place": "window-apartment-night"
+          }
+        },
+        {
+          "role": "figure",
+          "id": "frau",
+          "store": "cutouts/lillith-lean-smirk.png",
+          "rect": {
+            "x": 0.02,
+            "y": 0.4,
+            "w": 0.3,
+            "h": 0.56
+          },
+          "anchor": "bottom",
+          "tint": "#2b3a33",
+          "tintAlpha": 0.22,
+          "edgeBlend": {
+            "mode": "multiply",
+            "strength": 0.75
+          },
+          "rotate": -0.4
+        }
+      ],
+      "layers": [
+        {
+          "id": "gemalter-himmel",
+          "type": "image",
+          "src": "backgrounds/ext-workshop-night.jpg",
+          "rect": {
+            "x": 0.1,
+            "y": 0.62,
+            "w": 0.8,
+            "h": 0.22
+          },
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "z": 150
+        }
+      ],
+      "height": 1620
+    },
+    {
+      "id": "CL-11",
+      "form": "Die Stille",
+      "label": "Der Saum",
+      "purpose": "Dieselbe Öffnung ohne Aussenwelt: ein Loch in der Luft für Worte.",
+      "rhythm": "rest",
+      "light": {
+        "from": [
+          0.72,
+          -0.66
+        ],
+        "strength": 0.6,
+        "softness": 1
+      },
+      "bubble": {
+        "x": 0.05,
+        "y": 0.035,
+        "w": 0.52,
+        "h": 0.17
+      },
+      "dialogue": [
+        {
+          "speaker": "stille",
+          "text": "Hier ist Platz für Worte.",
+          "tail": 0
+        },
+        {
+          "speaker": "stille",
+          "text": "Zu viele — Saum reisst.",
+          "tail": 0,
+          "label": false
+        }
+      ],
+      "stack": [
+        {
+          "role": "room",
+          "pick": {
+            "place": "workshop-night"
+          }
+        },
+        {
+          "role": "opening",
+          "store": "props/opening-workshop-window-narrow.png",
+          "rect": {
+            "x": 0.4589,
+            "y": 0.0837,
+            "w": 0.5665,
+            "h": 0.4269
+          },
+          "fit": "stretch",
+          "crop": {
+            "x": 0.1616,
+            "y": 0.0667,
+            "w": 0.6768,
+            "h": 0.856
+          }
+        },
+        {
+          "role": "figure",
+          "id": "horcher",
+          "store": "cutouts/shinon-terminal-neutral.png",
+          "rect": {
+            "x": 0.06,
+            "y": 0.38,
+            "w": 0.26,
+            "h": 0.54
+          },
+          "anchor": "bottom",
+          "tint": "#2b3a33",
+          "tintAlpha": 0.22,
+          "edgeBlend": {
+            "mode": "multiply",
+            "strength": 0.75
+          },
+          "rotate": 0.4
+        }
+      ],
+      "layers": [],
+      "height": 1620
+    },
+    {
+      "id": "CL-12",
+      "form": "Das Webstück",
+      "label": "Zweimal gleich",
+      "purpose": "Zwei gleiche Figuren, eine gespiegelt. Weicht ein Faden ab, ist es eine Behauptung.",
+      "rhythm": "rest",
+      "light": {
+        "from": [
+          0.62,
+          -0.78
+        ],
+        "strength": 0.55,
+        "softness": 1
+      },
+      "bubble": {
+        "x": 0.05,
+        "y": 0.035,
+        "w": 0.52,
+        "h": 0.22
+      },
+      "dialogue": [
+        {
+          "speaker": "webstueck",
+          "text": "Ich webe zweimal dasselbe.",
+          "tail": 0
+        },
+        {
+          "speaker": "webstueck",
+          "text": "Weicht ein Faden ab, Behauptung.",
+          "tail": 0,
+          "label": false
+        },
+        {
+          "speaker": "webstueck",
+          "text": "Dieses eine Mal reicht.",
+          "tail": 0,
+          "label": false
+        }
+      ],
+      "stack": [
+        {
+          "role": "room",
+          "pick": {
+            "place": "vannon-desk-night"
+          }
+        },
+        {
+          "role": "figure",
+          "id": "faden-a",
+          "store": "cutouts/shinon-command.png",
+          "rect": {
+            "x": 0.14,
+            "y": 0.32,
+            "w": 0.28,
+            "h": 0.58
+          },
+          "anchor": "bottom",
+          "tint": "#2b3a33",
+          "tintAlpha": 0.22,
+          "edgeBlend": {
+            "mode": "multiply",
+            "strength": 0.75
+          },
+          "rotate": -0.3
+        },
+        {
+          "role": "figure",
+          "id": "faden-b",
+          "store": "cutouts/shinon-command.png",
+          "rect": {
+            "x": 0.56,
+            "y": 0.32,
+            "w": 0.28,
+            "h": 0.58
+          },
+          "anchor": "bottom",
+          "tint": "#2b3a33",
+          "tintAlpha": 0.22,
+          "edgeBlend": {
+            "mode": "multiply",
+            "strength": 0.75
+          },
+          "rotate": 0.3,
+          "mirror": true
+        }
+      ],
+      "layers": [],
+      "height": 1620
+    },
+    {
+      "id": "CL-13",
+      "form": "Die Doppelten",
+      "label": "Vornamen",
+      "purpose": "Nie beanspruchte Gestalten aus dem Template-Pack. Jetzt haben sie Platz und einen Vornamen.",
+      "rhythm": "rest",
+      "light": {
+        "from": [
+          -0.5,
+          -0.82
+        ],
+        "strength": 0.52,
+        "softness": 1
+      },
+      "bubble": {
+        "x": 0.05,
+        "y": 0.035,
+        "w": 0.52,
+        "h": 0.22
+      },
+      "dialogue": [
+        {
+          "speaker": "doppelten",
+          "text": "Uns hat niemand beansprucht.",
+          "tail": 0
+        },
+        {
+          "speaker": "doppelten",
+          "text": "Platz. Und Vornamen.",
+          "tail": 0,
+          "label": false
+        },
+        {
+          "speaker": "doppelten",
+          "text": "Das Loch hat auch keinen.",
+          "tail": 0,
+          "label": false
+        }
+      ],
+      "stack": [
+        {
+          "role": "room",
+          "pick": {
+            "place": "window-apartment-night"
+          }
+        },
+        {
+          "role": "figure",
+          "id": "doppelt-a",
+          "store": "cutouts/tpl-lhytaria-critical-strong-full-a.png",
+          "rect": {
+            "x": 0.06,
+            "y": 0.48,
+            "w": 0.22,
+            "h": 0.48
+          },
+          "anchor": "bottom",
+          "tint": "#2b3a33",
+          "tintAlpha": 0.22,
+          "edgeBlend": {
+            "mode": "multiply",
+            "strength": 0.75
+          },
+          "rotate": -0.4
+        },
+        {
+          "role": "figure",
+          "id": "doppelt-b",
+          "store": "cutouts/tpl-lillith-mocking-derived-subtle-full-b.png",
+          "rect": {
+            "x": 0.46,
+            "y": 0.5,
+            "w": 0.28,
+            "h": 0.46
+          },
+          "anchor": "bottom",
+          "tint": "#2b3a33",
+          "tintAlpha": 0.22,
+          "edgeBlend": {
+            "mode": "multiply",
+            "strength": 0.75
+          },
+          "rotate": 0.5
+        }
+      ],
+      "layers": [],
+      "height": 1620
+    },
+    {
+      "id": "CL-14",
+      "form": "Die Entscheidung",
+      "label": "Ich nehme es mit",
+      "purpose": "Die Entscheidung: er nimmt das Loch mit, statt es zu verstecken.",
+      "rhythm": "peak",
+      "light": {
+        "from": [
+          0.72,
+          -0.66
+        ],
+        "strength": 0.6,
+        "softness": 1
+      },
+      "bubble": {
+        "x": 0.05,
+        "y": 0.035,
+        "w": 0.52,
+        "h": 0.22
+      },
+      "dialogue": [
+        {
+          "speaker": "ich",
+          "text": "Ich nehme das Loch mit.",
+          "tail": 0
+        },
+        {
+          "speaker": "ich",
+          "text": "Dann stehe ich nicht mehr davor.",
+          "tail": 0,
+          "label": false
+        },
+        {
+          "speaker": "ich",
+          "text": "Und die Strasse bleibt draußen.",
+          "tail": 0,
+          "label": false
+        }
+      ],
+      "stack": [
+        {
+          "role": "room",
+          "pick": {
+            "place": "workshop-bare"
+          }
+        },
+        {
+          "role": "figure",
+          "id": "bote",
+          "store": "cutouts/vannon-stand-wary.png",
+          "rect": {
+            "x": 0.06,
+            "y": 0.34,
+            "w": 0.3,
+            "h": 0.58
+          },
+          "anchor": "bottom",
+          "tint": "#2b3a33",
+          "tintAlpha": 0.22,
+          "edgeBlend": {
+            "mode": "multiply",
+            "strength": 0.75
+          },
+          "rotate": -0.6
+        }
+      ],
+      "layers": [],
+      "height": 1620
+    }
+  ]
+}

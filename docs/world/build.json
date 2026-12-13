@@ -1,0 +1,1127 @@
+{
+  "format": "agent-factory.city-build/1",
+  "contract": "docs/world/scene-city-of-layers.json",
+  "title": "Die Stadt aus Schichten",
+  "width": 1080,
+  "pages": [
+    {
+      "id": "CL-01",
+      "form": "Die Stadt",
+      "title": "Lage drei",
+      "file": "pages/01-cl-01.jpg",
+      "width": 1080,
+      "height": 1620,
+      "sha256": "4a173cbe40d09d3ce29a6e808dfc23ac05e8ce84e40f67682595aaaa07186db6",
+      "bytes": 436346,
+      "stack": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-workshop-night.jpg",
+          "z": 100,
+          "floor": null,
+          "storeId": "backgrounds/room-workshop-night.jpg"
+        },
+        {
+          "role": "opening",
+          "id": "props/opening-workshop-window-narrow.png",
+          "z": 200,
+          "floor": null,
+          "storeId": "props/opening-workshop-window-narrow.png"
+        },
+        {
+          "role": "figure",
+          "id": "cutouts/vannon-stand-wary.png",
+          "z": 852.002,
+          "floor": 0.92,
+          "storeId": "cutouts/vannon-stand-wary.png"
+        },
+        {
+          "role": "figure",
+          "id": "cutouts/morrow-stand-tense.png",
+          "z": 912.003,
+          "floor": 1.02,
+          "storeId": "cutouts/morrow-stand-tense.png"
+        }
+      ],
+      "extra": [
+        {
+          "type": "image",
+          "src": "backgrounds/ext-workshop-night.jpg",
+          "z": 50,
+          "role": null
+        }
+      ],
+      "picks": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-workshop-night.jpg",
+          "score": 40,
+          "reason": "Ort workshop-night, Einsatz 0"
+        }
+      ],
+      "renderMs": 1829.3,
+      "shaderMs": 8875.4,
+      "dialogue": [
+        {
+          "speaker": "stadt",
+          "box": {
+            "x": 68,
+            "y": 57,
+            "w": 358,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        },
+        {
+          "speaker": "stadt",
+          "box": {
+            "x": 68,
+            "y": 138,
+            "w": 358,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        },
+        {
+          "speaker": "waechter",
+          "box": {
+            "x": 68,
+            "y": 220,
+            "w": 162,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        }
+      ]
+    },
+    {
+      "id": "CL-02",
+      "form": "Markthalle",
+      "title": "Beweis",
+      "file": "pages/02-cl-02.jpg",
+      "width": 1080,
+      "height": 1620,
+      "sha256": "905d7dda036ec52bd319915983dc040f715fef0dbd3b81497080c6779f71a062",
+      "bytes": 486240,
+      "stack": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-workshop-night.jpg",
+          "z": 100,
+          "floor": null,
+          "storeId": "backgrounds/room-workshop-night.jpg"
+        },
+        {
+          "role": "opening",
+          "id": "props/opening-workshop-window-narrow.png",
+          "z": 200,
+          "floor": null,
+          "storeId": "props/opening-workshop-window-narrow.png"
+        },
+        {
+          "role": "prop",
+          "id": "props/prop-workshop-bench.png",
+          "z": 870.002,
+          "floor": 0.95,
+          "storeId": "props/prop-workshop-bench.png"
+        },
+        {
+          "role": "figure",
+          "id": "cutouts/vex-stand-neutral.png",
+          "z": 840.003,
+          "floor": 0.9,
+          "storeId": "cutouts/vex-stand-neutral.png"
+        },
+        {
+          "role": "figure",
+          "id": "cutouts/vannon-close-defensive.png",
+          "z": 876.004,
+          "floor": 0.96,
+          "storeId": "cutouts/vannon-close-defensive.png"
+        }
+      ],
+      "extra": [
+        {
+          "type": "image",
+          "src": "backgrounds/ext-workshop-night.jpg",
+          "z": 50,
+          "role": null
+        }
+      ],
+      "picks": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-workshop-night.jpg",
+          "score": 32,
+          "reason": "Ort workshop-night, Einsatz 1"
+        }
+      ],
+      "renderMs": 2128.4,
+      "shaderMs": 4433,
+      "dialogue": [
+        {
+          "speaker": "markthalle",
+          "box": {
+            "x": 68,
+            "y": 57,
+            "w": 279,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        },
+        {
+          "speaker": "bote",
+          "box": {
+            "x": 68,
+            "y": 138,
+            "w": 190,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        },
+        {
+          "speaker": "markthalle",
+          "box": {
+            "x": 68,
+            "y": 220,
+            "w": 358,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        }
+      ]
+    },
+    {
+      "id": "CL-03",
+      "form": "Der Riss",
+      "title": "Der Rand",
+      "file": "pages/03-cl-03.jpg",
+      "width": 1080,
+      "height": 1620,
+      "sha256": "261e3f6f3729359f589188b616d0aec215d9f09093ee4909e3b9452d9617e2c5",
+      "bytes": 328519,
+      "stack": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-workshop-night.jpg",
+          "z": 100,
+          "floor": null,
+          "storeId": "backgrounds/room-workshop-night.jpg"
+        },
+        {
+          "role": "opening",
+          "id": "props/opening-workshop-window-narrow.png",
+          "z": 200,
+          "floor": null,
+          "storeId": "props/opening-workshop-window-narrow.png"
+        },
+        {
+          "role": "figure",
+          "id": "cutouts/vannon-stand-wary.png",
+          "z": 852.002,
+          "floor": 0.92,
+          "storeId": "cutouts/vannon-stand-wary.png"
+        }
+      ],
+      "extra": [],
+      "picks": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-workshop-night.jpg",
+          "score": 24,
+          "reason": "Ort workshop-night, Einsatz 2"
+        }
+      ],
+      "renderMs": 1325.3,
+      "shaderMs": 4198.7,
+      "dialogue": [
+        {
+          "speaker": "riss",
+          "box": {
+            "x": 68,
+            "y": 57,
+            "w": 185,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        },
+        {
+          "speaker": "riss",
+          "box": {
+            "x": 68,
+            "y": 138,
+            "w": 351,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        },
+        {
+          "speaker": "riss",
+          "box": {
+            "x": 68,
+            "y": 220,
+            "w": 232,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        }
+      ]
+    },
+    {
+      "id": "CL-04",
+      "form": "Die Schichten",
+      "title": "Drei Lagen",
+      "file": "pages/04-cl-04.jpg",
+      "width": 1080,
+      "height": 1620,
+      "sha256": "7076d44de0fd01bbf035792a929c06b95429d13653fdac2a75855edd65ab4446",
+      "bytes": 414731,
+      "stack": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-vannon-desk-night.jpg",
+          "z": 100,
+          "floor": null,
+          "storeId": "backgrounds/room-vannon-desk-night.jpg"
+        },
+        {
+          "role": "figure",
+          "id": "cutouts/shinon-command.png",
+          "z": 708.001,
+          "floor": 0.68,
+          "storeId": "cutouts/shinon-command.png"
+        },
+        {
+          "role": "figure",
+          "id": "cutouts/vannon-stand-wary.png",
+          "z": 888.002,
+          "floor": 0.98,
+          "storeId": "cutouts/vannon-stand-wary.png"
+        },
+        {
+          "role": "figure",
+          "id": "cutouts/lhytaria-arms-crossed.png",
+          "z": 924.003,
+          "floor": 1.04,
+          "storeId": "cutouts/lhytaria-arms-crossed.png"
+        }
+      ],
+      "extra": [],
+      "picks": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-vannon-desk-night.jpg",
+          "score": 40,
+          "reason": "Ort vannon-desk-night, Einsatz 0"
+        }
+      ],
+      "renderMs": 1731,
+      "shaderMs": 4077.3,
+      "dialogue": [
+        {
+          "speaker": "schichten",
+          "box": {
+            "x": 68,
+            "y": 57,
+            "w": 250,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        },
+        {
+          "speaker": "schichten",
+          "box": {
+            "x": 68,
+            "y": 138,
+            "w": 276,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        }
+      ]
+    },
+    {
+      "id": "CL-05",
+      "form": "Die Tiefe",
+      "title": "Fusslinie",
+      "file": "pages/05-cl-05.jpg",
+      "width": 1080,
+      "height": 1620,
+      "sha256": "515fbf42d5fb20c6ccdfc01a5d7cd82e9f89a4d287566d4c27a9c8a403c86fdf",
+      "bytes": 471829,
+      "stack": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-workshop-night.jpg",
+          "z": 100,
+          "floor": null,
+          "storeId": "backgrounds/room-workshop-night.jpg"
+        },
+        {
+          "role": "opening",
+          "id": "props/opening-workshop-window-narrow.png",
+          "z": 200,
+          "floor": null,
+          "storeId": "props/opening-workshop-window-narrow.png"
+        },
+        {
+          "role": "prop",
+          "id": "props/prop-workshop-bench.png",
+          "z": 810.002,
+          "floor": 0.85,
+          "storeId": "props/prop-workshop-bench.png"
+        },
+        {
+          "role": "figure",
+          "id": "cutouts/lhytaria-edit-focused.png",
+          "z": 858.003,
+          "floor": 0.93,
+          "storeId": "cutouts/lhytaria-edit-focused.png"
+        },
+        {
+          "role": "figure",
+          "id": "cutouts/vannon-stand-wary.png",
+          "z": 912.004,
+          "floor": 1.02,
+          "storeId": "cutouts/vannon-stand-wary.png"
+        }
+      ],
+      "extra": [
+        {
+          "type": "image",
+          "src": "backgrounds/ext-workshop-night.jpg",
+          "z": 50,
+          "role": null
+        }
+      ],
+      "picks": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-workshop-night.jpg",
+          "score": 16,
+          "reason": "Ort workshop-night, Einsatz 3"
+        }
+      ],
+      "renderMs": 1316,
+      "shaderMs": 4125,
+      "dialogue": [
+        {
+          "speaker": "tiefe",
+          "box": {
+            "x": 68,
+            "y": 57,
+            "w": 234,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        },
+        {
+          "speaker": "tiefe",
+          "box": {
+            "x": 68,
+            "y": 138,
+            "w": 227,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        }
+      ]
+    },
+    {
+      "id": "CL-06",
+      "form": "Der Schatten",
+      "title": "Kleben",
+      "file": "pages/06-cl-06.jpg",
+      "width": 1080,
+      "height": 1620,
+      "sha256": "952cc491ed8dcbea9c538d36f45ce8efaa37c5d52dca8340538a3472e00de598",
+      "bytes": 353512,
+      "stack": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-window-apartment-night.jpg",
+          "z": 100,
+          "floor": null,
+          "storeId": "backgrounds/room-window-apartment-night.jpg"
+        },
+        {
+          "role": "figure",
+          "id": "cutouts/lillith-lean-smirk.png",
+          "z": 876.001,
+          "floor": 0.96,
+          "storeId": "cutouts/lillith-lean-smirk.png"
+        }
+      ],
+      "extra": [
+        {
+          "type": "silhouette",
+          "src": "cutouts/lillith-lean-smirk.png",
+          "z": 150,
+          "role": null
+        }
+      ],
+      "picks": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-window-apartment-night.jpg",
+          "score": 40,
+          "reason": "Ort window-apartment-night, Einsatz 0"
+        }
+      ],
+      "renderMs": 1130.4,
+      "shaderMs": 6246.9,
+      "dialogue": [
+        {
+          "speaker": "schatten",
+          "box": {
+            "x": 68,
+            "y": 57,
+            "w": 380,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        },
+        {
+          "speaker": "schatten",
+          "box": {
+            "x": 68,
+            "y": 138,
+            "w": 108,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        }
+      ]
+    },
+    {
+      "id": "CL-07",
+      "form": "Das Versprechen",
+      "title": "Leere Zeilen",
+      "file": "pages/07-cl-07.jpg",
+      "width": 1080,
+      "height": 1620,
+      "sha256": "682e4e7c6dbb1f7e6fff227c6f45b1f541b763ba40484fbeb9415f025812dae9",
+      "bytes": 397911,
+      "stack": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-vannon-desk-night.jpg",
+          "z": 100,
+          "floor": null,
+          "storeId": "backgrounds/room-vannon-desk-night.jpg"
+        },
+        {
+          "role": "prop",
+          "id": "props/prop-vannon-desk-desk.png",
+          "z": 864.001,
+          "floor": 0.94,
+          "storeId": "props/prop-vannon-desk-desk.png"
+        },
+        {
+          "role": "figure",
+          "id": "cutouts/vannon-desk-guarded.png",
+          "z": 846.002,
+          "floor": 0.91,
+          "storeId": "cutouts/vannon-desk-guarded.png"
+        }
+      ],
+      "extra": [],
+      "picks": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-vannon-desk-night.jpg",
+          "score": 32,
+          "reason": "Ort vannon-desk-night, Einsatz 1"
+        }
+      ],
+      "renderMs": 1137.7,
+      "shaderMs": 6056.4,
+      "dialogue": [
+        {
+          "speaker": "versprechen",
+          "box": {
+            "x": 68,
+            "y": 57,
+            "w": 307,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        },
+        {
+          "speaker": "versprechen",
+          "box": {
+            "x": 68,
+            "y": 138,
+            "w": 267,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        }
+      ]
+    },
+    {
+      "id": "CL-08",
+      "form": "Die Prüferin",
+      "title": "Die Tür",
+      "file": "pages/08-cl-08.jpg",
+      "width": 1080,
+      "height": 1620,
+      "sha256": "5456cc817068c4f3294611c777b45640dbb4c41c797df1ebed90d51029dcf5b0",
+      "bytes": 407741,
+      "stack": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-window-apartment-night.jpg",
+          "z": 100,
+          "floor": null,
+          "storeId": "backgrounds/room-window-apartment-night.jpg"
+        },
+        {
+          "role": "opening",
+          "id": "props/opening-window-apartment-window-wide.png",
+          "z": 200,
+          "floor": null,
+          "storeId": "props/opening-window-apartment-window-wide.png"
+        },
+        {
+          "role": "figure",
+          "id": "cutouts/lhytaria-edit-focused.png",
+          "z": 876.002,
+          "floor": 0.96,
+          "storeId": "cutouts/lhytaria-edit-focused.png"
+        }
+      ],
+      "extra": [
+        {
+          "type": "image",
+          "src": "backgrounds/ext-window-apartment-night.jpg",
+          "z": 50,
+          "role": null
+        }
+      ],
+      "picks": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-window-apartment-night.jpg",
+          "score": 32,
+          "reason": "Ort window-apartment-night, Einsatz 1"
+        }
+      ],
+      "renderMs": 1333.9,
+      "shaderMs": 6143.1,
+      "dialogue": [
+        {
+          "speaker": "prueferin",
+          "box": {
+            "x": 68,
+            "y": 57,
+            "w": 184,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        },
+        {
+          "speaker": "prueferin",
+          "box": {
+            "x": 68,
+            "y": 138,
+            "w": 186,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        }
+      ]
+    },
+    {
+      "id": "CL-09",
+      "form": "Das Mass",
+      "title": "Zu schwer",
+      "file": "pages/09-cl-09.jpg",
+      "width": 1080,
+      "height": 1620,
+      "sha256": "68f24b4af0e29cc0891aa2b03ede1e3fba097e24c2f5911acdc8508535d22f43",
+      "bytes": 497598,
+      "stack": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-workshop-night.jpg",
+          "z": 100,
+          "floor": null,
+          "storeId": "backgrounds/room-workshop-night.jpg"
+        },
+        {
+          "role": "opening",
+          "id": "props/opening-workshop-window-narrow.png",
+          "z": 200,
+          "floor": null,
+          "storeId": "props/opening-workshop-window-narrow.png"
+        },
+        {
+          "role": "prop",
+          "id": "props/prop-workshop-bench.png",
+          "z": 876.002,
+          "floor": 0.96,
+          "storeId": "props/prop-workshop-bench.png"
+        },
+        {
+          "role": "figure",
+          "id": "cutouts/lillith-challenge.png",
+          "z": 870.003,
+          "floor": 0.95,
+          "storeId": "cutouts/lillith-challenge.png"
+        },
+        {
+          "role": "figure",
+          "id": "cutouts/vannon-stand-wary.png",
+          "z": 870.004,
+          "floor": 0.95,
+          "storeId": "cutouts/vannon-stand-wary.png"
+        }
+      ],
+      "extra": [
+        {
+          "type": "image",
+          "src": "backgrounds/ext-workshop-night.jpg",
+          "z": 50,
+          "role": null
+        }
+      ],
+      "picks": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-workshop-night.jpg",
+          "score": 8,
+          "reason": "Ort workshop-night, Einsatz 4"
+        }
+      ],
+      "renderMs": 1072.6,
+      "shaderMs": 6186.1,
+      "dialogue": [
+        {
+          "speaker": "mass",
+          "box": {
+            "x": 68,
+            "y": 57,
+            "w": 262,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        },
+        {
+          "speaker": "mass",
+          "box": {
+            "x": 68,
+            "y": 138,
+            "w": 261,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        }
+      ]
+    },
+    {
+      "id": "CL-10",
+      "form": "Der gemalte Himmel",
+      "title": "Farbe",
+      "file": "pages/10-cl-10.jpg",
+      "width": 1080,
+      "height": 1620,
+      "sha256": "7fc3c8d57ab169fdbd4892b28e6e76205aec3247fefe8e7c50d7529e738dd746",
+      "bytes": 419297,
+      "stack": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-window-apartment-night.jpg",
+          "z": 100,
+          "floor": null,
+          "storeId": "backgrounds/room-window-apartment-night.jpg"
+        },
+        {
+          "role": "figure",
+          "id": "cutouts/lillith-lean-smirk.png",
+          "z": 876.001,
+          "floor": 0.96,
+          "storeId": "cutouts/lillith-lean-smirk.png"
+        }
+      ],
+      "extra": [
+        {
+          "type": "image",
+          "src": "backgrounds/ext-workshop-night.jpg",
+          "z": 150,
+          "role": null
+        }
+      ],
+      "picks": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-window-apartment-night.jpg",
+          "score": 24,
+          "reason": "Ort window-apartment-night, Einsatz 2"
+        }
+      ],
+      "renderMs": 598,
+      "shaderMs": 7884.7,
+      "dialogue": [
+        {
+          "speaker": "himmel",
+          "box": {
+            "x": 68,
+            "y": 57,
+            "w": 217,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        },
+        {
+          "speaker": "himmel",
+          "box": {
+            "x": 68,
+            "y": 138,
+            "w": 311,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        }
+      ]
+    },
+    {
+      "id": "CL-11",
+      "form": "Die Stille",
+      "title": "Der Saum",
+      "file": "pages/11-cl-11.jpg",
+      "width": 1080,
+      "height": 1620,
+      "sha256": "c13fc162ba0516b658c5b0ccb8c9a335f08b42a1404bbb5612302bc5f76ed8d1",
+      "bytes": 323177,
+      "stack": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-workshop-night.jpg",
+          "z": 100,
+          "floor": null,
+          "storeId": "backgrounds/room-workshop-night.jpg"
+        },
+        {
+          "role": "opening",
+          "id": "props/opening-workshop-window-narrow.png",
+          "z": 200,
+          "floor": null,
+          "storeId": "props/opening-workshop-window-narrow.png"
+        },
+        {
+          "role": "figure",
+          "id": "cutouts/shinon-terminal-neutral.png",
+          "z": 852.002,
+          "floor": 0.92,
+          "storeId": "cutouts/shinon-terminal-neutral.png"
+        }
+      ],
+      "extra": [],
+      "picks": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-workshop-night.jpg",
+          "score": 0,
+          "reason": "Ort workshop-night, Einsatz 5"
+        }
+      ],
+      "renderMs": 893.3,
+      "shaderMs": 8019.1,
+      "dialogue": [
+        {
+          "speaker": "stille",
+          "box": {
+            "x": 68,
+            "y": 57,
+            "w": 248,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        },
+        {
+          "speaker": "stille",
+          "box": {
+            "x": 68,
+            "y": 138,
+            "w": 244,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        }
+      ]
+    },
+    {
+      "id": "CL-12",
+      "form": "Das Webstück",
+      "title": "Zweimal gleich",
+      "file": "pages/12-cl-12.jpg",
+      "width": 1080,
+      "height": 1620,
+      "sha256": "e5664f391fa99d1559e04135ea20a33f9cb8551f1e8be0df5715b2f369ce799f",
+      "bytes": 387592,
+      "stack": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-vannon-desk-night.jpg",
+          "z": 100,
+          "floor": null,
+          "storeId": "backgrounds/room-vannon-desk-night.jpg"
+        },
+        {
+          "role": "figure",
+          "id": "cutouts/shinon-command.png",
+          "z": 840.001,
+          "floor": 0.9,
+          "storeId": "cutouts/shinon-command.png"
+        },
+        {
+          "role": "figure",
+          "id": "cutouts/shinon-command.png",
+          "z": 840.002,
+          "floor": 0.9,
+          "storeId": "cutouts/shinon-command.png"
+        }
+      ],
+      "extra": [],
+      "picks": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-vannon-desk-night.jpg",
+          "score": 24,
+          "reason": "Ort vannon-desk-night, Einsatz 2"
+        }
+      ],
+      "renderMs": 795.8,
+      "shaderMs": 7848.6,
+      "dialogue": [
+        {
+          "speaker": "webstueck",
+          "box": {
+            "x": 68,
+            "y": 57,
+            "w": 289,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        },
+        {
+          "speaker": "webstueck",
+          "box": {
+            "x": 68,
+            "y": 138,
+            "w": 352,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        },
+        {
+          "speaker": "webstueck",
+          "box": {
+            "x": 68,
+            "y": 220,
+            "w": 241,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        }
+      ]
+    },
+    {
+      "id": "CL-13",
+      "form": "Die Doppelten",
+      "title": "Vornamen",
+      "file": "pages/13-cl-13.jpg",
+      "width": 1080,
+      "height": 1620,
+      "sha256": "74ef86f930b56bc2154303030cb71f1de42c2db9359230b985a31178e1d47dcf",
+      "bytes": 365802,
+      "stack": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-window-apartment-night.jpg",
+          "z": 100,
+          "floor": null,
+          "storeId": "backgrounds/room-window-apartment-night.jpg"
+        },
+        {
+          "role": "figure",
+          "id": "cutouts/tpl-lhytaria-critical-strong-full-a.png",
+          "z": 876.001,
+          "floor": 0.96,
+          "storeId": "cutouts/tpl-lhytaria-critical-strong-full-a.png"
+        },
+        {
+          "role": "figure",
+          "id": "cutouts/tpl-lillith-mocking-derived-subtle-full-b.png",
+          "z": 876.002,
+          "floor": 0.96,
+          "storeId": "cutouts/tpl-lillith-mocking-derived-subtle-full-b.png"
+        }
+      ],
+      "extra": [],
+      "picks": [
+        {
+          "role": "room",
+          "id": "backgrounds/room-window-apartment-night.jpg",
+          "score": 16,
+          "reason": "Ort window-apartment-night, Einsatz 3"
+        }
+      ],
+      "renderMs": 521.2,
+      "shaderMs": 7911.1,
+      "dialogue": [
+        {
+          "speaker": "doppelten",
+          "box": {
+            "x": 68,
+            "y": 57,
+            "w": 318,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        },
+        {
+          "speaker": "doppelten",
+          "box": {
+            "x": 68,
+            "y": 138,
+            "w": 231,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        },
+        {
+          "speaker": "doppelten",
+          "box": {
+            "x": 68,
+            "y": 220,
+            "w": 275,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        }
+      ]
+    },
+    {
+      "id": "CL-14",
+      "form": "Die Entscheidung",
+      "title": "Ich nehme es mit",
+      "file": "pages/14-cl-14.jpg",
+      "width": 1080,
+      "height": 1620,
+      "sha256": "5e165b100c15064420215efea2d5cfcbf8bfe58c501a2bdcdeaa9fea9b6f8a7b",
+      "bytes": 330152,
+      "stack": [
+        {
+          "role": "room",
+          "id": "inbox/wave-2/room-workshop-bare.jpg",
+          "z": 100,
+          "floor": null,
+          "storeId": "inbox/wave-2/room-workshop-bare.jpg"
+        },
+        {
+          "role": "figure",
+          "id": "cutouts/vannon-stand-wary.png",
+          "z": 852.001,
+          "floor": 0.92,
+          "storeId": "cutouts/vannon-stand-wary.png"
+        }
+      ],
+      "extra": [],
+      "picks": [
+        {
+          "role": "room",
+          "id": "inbox/wave-2/room-workshop-bare.jpg",
+          "score": 40,
+          "reason": "Ort workshop-bare, Einsatz 0"
+        }
+      ],
+      "renderMs": 707.2,
+      "shaderMs": 8609,
+      "dialogue": [
+        {
+          "speaker": "ich",
+          "box": {
+            "x": 68,
+            "y": 57,
+            "w": 260,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        },
+        {
+          "speaker": "ich",
+          "box": {
+            "x": 68,
+            "y": 138,
+            "w": 338,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        },
+        {
+          "speaker": "ich",
+          "box": {
+            "x": 68,
+            "y": 220,
+            "w": 325,
+            "h": 64
+          },
+          "lines": 1,
+          "size": 22
+        }
+      ]
+    }
+  ],
+  "pdf": {
+    "file": "out/city-of-layers/stadt-der-schichten.pdf",
+    "pages": 14,
+    "bytes": 5625763,
+    "sha256": "1b2a381fb0e1f44141114262f128e90496ce273ee18543795f4abda7472693e9"
+  },
+  "contactSheet": {
+    "file": "docs/world/contact-sheet.jpg",
+    "sha256": "c99a3bf0a6dc5d3e8922c77c6715f822f951a72f7afb39f4a8aa307a938f6428"
+  },
+  "checks": {
+    "depth": "foot line",
+    "shade": "panel.light",
+    "bubbles": "reserved band, real metrics",
+    "text": "bubbles only",
+    "storeIds": 21
+  }
+}
