@@ -14,6 +14,7 @@
       "height": 1620,
       "purpose": "Eine Seite, vier Store-Familien: Außenplatte, Raumplatte, Fensteröffnung, Tisch, Figur. Beweist, dass die Auflösung über Asset-IDs läuft und die Öffnung den Raum wirklich durchstanzt.",
       "rhythm": "rest",
+      "light": { "from": [0.6, -0.75], "strength": 0.55, "softness": 1 },
       "stack": [
         {
           "role": "ext",

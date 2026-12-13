@@ -224,17 +224,19 @@ push('');
 push(
   '## Schichtfolge',
   '',
-  'Ein Store-Stack hat fünf Rollen und feste z-Bänder. Die Rolle bestimmt das Band,',
-  'nicht die Reihenfolge im Array; der Compiler prüft die Ordnung und sortiert **nicht**',
-  'still um (`chapter01/v2/layer-stack.mjs`).',
+  'Ein Store-Stack hat fünf Rollen. Nur die Hintergründe tragen ein festes z-Band.',
+  '`prop` und `figure` bekommen ihr z aus der Fusslinie (`depth.mjs`): wer tiefer',
+  'steht, ist näher und wird später gezeichnet. Damit kann ein Tisch vor einer',
+  'Figur liegen. Zwei Objekte auf derselben Fusslinie, die sich überlappen, lehnt',
+  'der Compiler ab; er rät keine Ordnung (`chapter01/v2/layer-stack.mjs`).',
   '',
   line(['Rolle', 'z', 'Familie', 'Zeichnung']),
   line(['---', '---:', '---', '---']),
   line(['ext', ROLE_Z.ext, ROLE_FAMILY.ext, 'Platte, randlos']),
   line(['room', ROLE_Z.room, ROLE_FAMILY.room, 'Raum, stanzt seine Fenster']),
   line(['opening', ROLE_Z.opening, ROLE_FAMILY.opening, 'Rahmen, Glas gekeyt']),
-  line(['prop', ROLE_Z.prop, ROLE_FAMILY.prop, 'Objekt auf Grün']),
-  line(['figure', ROLE_Z.figure, ROLE_FAMILY.figure, 'Cutout mit Alpha']),
+  line(['prop', '300–900', ROLE_FAMILY.prop, 'Objekt auf Grün, z aus der Fusslinie']),
+  line(['figure', '300–900', ROLE_FAMILY.figure, 'Cutout mit Alpha, z aus der Fusslinie']),
   '',
 );
 
@@ -246,7 +248,9 @@ for (const { rel, data } of stackContracts) {
   const stacks = data.panels ? data.panels.map((panel) => ({ id: panel.id, stack: panel.stack || [] })) : [{ id: data.id || 'stack', stack: data.stack || [] }];
   for (const entry of stacks) {
     if (!entry.stack.length) continue;
-    const bands = entry.stack.map((layer) => `${layer.role} (z ${ROLE_Z[layer.role] ?? '?'})`);
+    const bands = entry.stack.map((layer) => (layer.role === 'prop' || layer.role === 'figure'
+      ? `${layer.role} (z aus Fusslinie)`
+      : `${layer.role} (z ${ROLE_Z[layer.role] ?? '?'})`));
     stackPages.push({ contract: rel, id: entry.id, roles: entry.stack.map((layer) => layer.role), bands });
   }
 }

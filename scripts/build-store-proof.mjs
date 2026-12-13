@@ -36,7 +36,7 @@ const pages = [];
 for (const panel of contract.panels || []) {
   if (!panel.stack?.length) throw new Error(`${panel.id}: kein stack`);
   const width = contract.width || 1080;
-  const { layers, used, warnings } = await compileStack(panel.stack);
+  const { layers, used, warnings } = await compileStack(panel.stack, { light: panel.light || null });
   const canvas = await composePanel({ ...panel, layers }, { width });
   const file = `store-proof-${String(pages.length + 1).padStart(2, '0')}.jpg`;
   const jpeg = await sharp(canvas.toBuffer('image/png')).jpeg({ quality: 92, chromaSubsampling: '4:4:4', mozjpeg: true }).toBuffer();

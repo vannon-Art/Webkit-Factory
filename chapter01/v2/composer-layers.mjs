@@ -7,6 +7,7 @@ import { mulberry32, hashString } from './random.mjs';
 import { cutoutBox } from './effects.mjs';
 import { edgeBlendConfig, buildEdgeTexture } from './edge-blend.mjs';
 import { finishCutout } from './matte-finish.mjs';
+import { drawContactShadow } from './contact-shadow.mjs';
 import { keyImage, glassMask, KEY_DEFAULTS } from './greenscreen.mjs';
 import { ROOT } from '../../chapter.config.mjs';
 import { isStoreId, resolveAsset } from './store-resolve.mjs';
@@ -171,7 +172,8 @@ export function drawImageLayer(ctx, layer, W, H) {
 
 // An `opening` or a `prop` that ships as a greenscreen PNG is drawn from the
 // keyed copy, never from the raw file. `crop` is the source box in fractions;
-// `rect` is where it lands on the page.
+// `rect` is where it lands on the page. A prop that carries a place light gets
+// its contact shadow first, so the shadow is under the object and not on it.
 export function drawSourceLayer(ctx, layer, W, H) {
   const img = imageCache.get(sourceKey(layer));
   if (!img) return;
@@ -180,6 +182,14 @@ export function drawSourceLayer(ctx, layer, W, H) {
   const y = r.y * H;
   const w = r.w * W;
   const h = r.h * H;
+  if (layer.storeRole === 'prop' && layer.light) {
+    drawContactShadow(ctx, {
+      cx: x + w / 2,
+      floorY: (Number.isFinite(layer.floor) ? layer.floor * H : y + h),
+      width: w,
+      light: layer.light,
+    });
+  }
   const c = layer.crop;
   if (c) {
     ctx.drawImage(img, c.x * img.width, c.y * img.height, c.w * img.width, c.h * img.height, x, y, w, h);
@@ -303,6 +313,17 @@ export function drawCutoutLayer(ctx, layer, W, H) {
   const { bx, by, boxW, boxH, dw, dh, cx, cy } = geometry;
   const edgeConfig = edgeBlendConfig(layer);
 
+  // Place light present: one soft, light-directed shadow under the feet, drawn
+  // before the actor. No light (the frozen Abnahme pages): the old radial stays.
+  if (layer.light) {
+    drawContactShadow(ctx, {
+      cx,
+      floorY: Number.isFinite(layer.floor) ? layer.floor * H : by + boxH,
+      width: dw,
+      light: layer.light,
+    });
+  }
+
   // Freeze the already-composited lower layers before this actor is painted.
   // The edge pass samples this backdrop, never the cutout or its shadow.
   let backdrop = null;
@@ -335,8 +356,9 @@ export function drawCutoutLayer(ctx, layer, W, H) {
   drawCutoutGeometry(ctx, source, layer, geometry);
   ctx.restore();
 
-  // A soft contact shadow anchors the actor to the floor.
-  if (layer.floorShadow !== false) {
+  // Legacy contact shadow for pages without a place light. Frozen on purpose:
+  // the seven Abnahme pages must not change for a light the story never named.
+  if (!layer.light && layer.floorShadow !== false) {
     const sy = by + boxH - 8;
     const g = ctx.createRadialGradient(cx, sy, 4, cx, sy, dw * 0.62);
     g.addColorStop(0, 'rgba(0,0,0,0.55)');
@@ -379,6 +401,9 @@ export function drawSilhouetteLayer(ctx, layer, W, H) {
     tintAlpha: 1,
     shadow: false,
     floorShadow: false,
+    // A silhouette is a painted shape, not an object in the room: it casts no
+    // contact shadow of its own.
+    light: null,
     opacity: layer.opacity ?? 0.82,
   }, W, H);
 }

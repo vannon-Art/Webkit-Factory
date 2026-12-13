@@ -15,6 +15,7 @@
       "height": 1620,
       "purpose": "Werkstatt bei Nacht: Außenplatte, Raum, Fenster, Werkbank, Figur. Die Öffnung ist die schmale Werkstattvariante; sie passt nur mit 2,27:1-Verzerrung in das Fenster der Raumplatte.",
       "rhythm": "rest",
+      "light": { "from": [0.68, -0.72], "strength": 0.55, "softness": 1 },
       "measure": {
         "aperture": { "threshold": 55, "region": { "x": 0.45, "y": 0.08, "w": 0.55, "h": 0.42 }, "minArea": 8000 }
       },
@@ -55,6 +56,7 @@
       "height": 1620,
       "purpose": "Büro bei Nacht: Der Store hat für diesen Ort keine Außenplatte. Der dokumentierte Platzhalter steht im Loch, wo die Außenplatte stehen müsste — sichtbar, mit ID, nicht als Ersatzbild.",
       "rhythm": "rest",
+      "light": { "from": [-0.6, -0.78], "strength": 0.5, "softness": 1 },
       "measure": {
         "aperture": { "threshold": 20, "region": { "x": 0.08, "y": 0.3, "w": 0.84, "h": 0.32 }, "minArea": 20000 }
       },
@@ -95,6 +97,7 @@
       "height": 1620,
       "purpose": "Apartment bei Nacht: die einzige Paarung, in der Öffnung und Fenster dieselbe Form haben (1,001:1). Für ein Möbelstück hat der Store an diesem Ort nichts — dokumentierter Platzhalter.",
       "rhythm": "rest",
+      "light": { "from": [0.5, -0.86], "strength": 0.52, "softness": 1.1 },
       "measure": {
         "aperture": { "threshold": 100, "region": { "x": 0.28, "y": 0.14, "w": 0.5, "h": 0.36 }, "minArea": 20000 }
       },

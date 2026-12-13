@@ -5,6 +5,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { drawEffect, effectSource, cutoutBox } from './effects.mjs';
 import { fitBubble, BubbleOverflowError } from './bubble.mjs';
+import { contactShadowBox } from './contact-shadow.mjs';
 import { loadCast } from './cast.mjs';
 import { drawShade, drawTornDivider, pageDressing } from './page-dressing.mjs';
 import {
@@ -561,6 +562,19 @@ async function layoutSingle(panel, width) {
   const text = [];
   const actors = [];
   const plates = [];
+  // Every object that stands on the floor reports its base line, its z and its
+  // contact shadow. The depth gate judges this record, not the pixels.
+  const depth = [];
+  const shadowRecord = (layer, { cx, floorY, width }) => {
+    if (!layer.light) return { mode: 'legacy', floorY: round4(floorY) };
+    const shadow = contactShadowBox({ cx, floorY, width, light: layer.light });
+    return {
+      mode: 'floor',
+      floorY: round4(shadow.floorY),
+      box: boxOf(shadow.x, shadow.y, shadow.w, shadow.h),
+      light: shadow.light,
+    };
+  };
 
   for (const layer of [...layers].sort((a, b) => (a.z ?? 0) - (b.z ?? 0))) {
     if (layer.render === false) continue;
@@ -568,6 +582,20 @@ async function layoutSingle(panel, width) {
       const img = imageCache.get(matteKey(layer.src)) || imageCache.get(layer.src);
       if (!img) continue;
       const box = cutoutBox(img, layer, width, height);
+      const floorY = Number.isFinite(layer.floor) ? layer.floor * height : box.dy + box.dh;
+      // Only a stack layer reports depth. A free z layer (the seven Abnahme
+      // pages) keeps its frozen record.
+      if (layer.storeRole) {
+        depth.push({
+          id: layer.id || path.basename(layer.src),
+          file: path.basename(layer.src),
+          role: layer.storeRole,
+          z: layer.z ?? 0,
+          box: boxOf(box.dx, box.dy, box.dw, box.dh),
+          floor: round4(floorY / height),
+          shadow: shadowRecord(layer, { cx: box.cx, floorY, width: box.dw }),
+        });
+      }
       const variant = castVariantFor(layer.src);
       const face = variant?.anchors?.face;
       // The head is a fraction of the drawn height, not of the narrower side.
@@ -612,6 +640,21 @@ async function layoutSingle(panel, width) {
       });
       continue;
     }
+    if (layer.type === 'prop') {
+      const r = layer.rect || { x: 0.1, y: 0.7, w: 0.16, h: 0.16 };
+      const floorY = Number.isFinite(layer.floor) ? layer.floor * height : (r.y + r.h) * height;
+      if (!layer.storeRole) continue;
+      depth.push({
+        id: layer.id || layer.prop || 'prop',
+        file: layer.src ? path.basename(layer.src) : null,
+        role: layer.storeRole,
+        z: layer.z ?? 0,
+        box: boxOf(r.x * width, r.y * height, r.w * width, r.h * height),
+        floor: round4(floorY / height),
+        shadow: shadowRecord(layer, { cx: (r.x + r.w / 2) * width, floorY, width: r.w * width }),
+      });
+      continue;
+    }
     if (layer.type !== 'text') continue;
     if (layer.subtype === 'dialogue') {
       for (const place of dialoguePlacements(ctx, layer.lines || [], width, height, layer.reserve || null)) {
@@ -646,7 +689,11 @@ async function layoutSingle(panel, width) {
       }
     }
   }
-  return { format: LAYOUT_FORMAT, width, height, text, actors, plates };
+  const out = { format: LAYOUT_FORMAT, width, height, text, actors, plates };
+  // A page with no standing stack layer gets no key at all: the frozen Abnahme
+  // report must stay byte-identical.
+  if (depth.length) out.depth = depth;
+  return out;
 }
 
 // Page-level geometry. Cells are offset into page coordinates and carry their
@@ -660,6 +707,7 @@ export async function layoutPanel(panel, { width = 1080 } = {}) {
     return { ...single, width, height };
   }
   const page = { format: LAYOUT_FORMAT, width, height, kind: panel.layoutKind || 'panels', cells: [], text: [], actors: [], plates: [] };
+  const depth = [];
   if (panel.overlay) page.overlay = panel.overlay;
   if (Number.isFinite(panel.shade)) page.shade = panel.shade;
   const dressing = pageDressing(panel, { width, height });
@@ -695,6 +743,14 @@ export async function layoutPanel(panel, { width = 1080 } = {}) {
       });
     }
     for (const plate of sub.plates) page.plates.push({ ...plate, x, y, clip });
+    for (const item of sub.depth || []) {
+      const box = { ...item.box, x: item.box.x + x, y: item.box.y + y };
+      const shadow = item.shadow
+        ? { ...item.shadow, floorY: item.shadow.floorY + y, ...(item.shadow.box ? { box: { ...item.shadow.box, x: item.shadow.box.x + x, y: item.shadow.box.y + y } } : {}) }
+        : null;
+      depth.push({ ...item, clip, box, shadow });
+    }
   }
+  if (depth.length) page.depth = depth;
   return page;
 }

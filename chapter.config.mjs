@@ -80,7 +80,10 @@ export const CHAPTER = Object.freeze({
   }),
   // One page that renders from the store alone. Proof, not part of Abnahme 01:
   // the golden fixture stays frozen.
-  storeProof: Object.freeze({ contract: 'chapter01/v2/scene-store-proof.json', out: 'out/store-proof' }),
+      storeProof: Object.freeze({ contract: 'chapter01/v2/scene-store-proof.json', out: 'out/store-proof' }),
+  // One scene twice: the old class z bands against depth from the foot line.
+  // The images land in out/ (gitignored), the gate reads the same contract.
+  depthProof: Object.freeze({ contract: 'chapter01/v2/scene-depth-proof.json', out: 'out/depth-proof' }),
   // Three real pages for three places, each one measured against the room plate.
   // The report names every store path; the contact sheet ships in docs/.
   storePages: Object.freeze({
@@ -116,6 +119,9 @@ export const CHAPTER = Object.freeze({
     greenscreen: 'chapter01/v2/greenscreen.mjs',
     composerLayers: 'chapter01/v2/composer-layers.mjs',
     bubble: 'chapter01/v2/bubble.mjs',
+    depth: 'chapter01/v2/depth.mjs',
+    contactShadow: 'chapter01/v2/contact-shadow.mjs',
+    depthGate: 'chapter01/v2/depth-gate.mjs',
     pageMeasure: 'chapter01/v2/page-measure.mjs',
     effects: 'chapter01/v2/effects.mjs',
   }),
