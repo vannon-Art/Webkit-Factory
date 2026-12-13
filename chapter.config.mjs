@@ -63,7 +63,13 @@ export const CHAPTER = Object.freeze({
     // Store ids named by builds that assemble panels in memory instead of from
     // a scene contract (ZERO, Beispiel 02). The catalog includes them like any
     // other id, so a store drift fails the same check.
-    namedIds: Object.freeze(['backgrounds/server-room-rack.jpg']),
+    namedIds: Object.freeze([
+      'backgrounds/server-room-rack.jpg',
+      // The retro plate the action pages lay under their panels. The store
+      // keeps it as a prototype; no stack role accepts `proto`, so the page
+      // build names the id directly and the catalog verifies the bytes.
+      'proto/proto-bg-workshop-wide.jpg',
+    ]),
     // Repo images with no consumer left. Their bytes are byte-identical to a
     // store file, so the repo copy is pure ballast. Each entry here is a
     // receipt: `npm run store:inventory` proves store hash and commit.
@@ -84,13 +90,19 @@ export const CHAPTER = Object.freeze({
   }),
   // One page that renders from the store alone. Proof, not part of Abnahme 01:
   // the golden fixture stays frozen.
-  storeProof: Object.freeze({ contract: 'chapter01/v2/scene-store-proof.json', out: 'out/store-proof' }),
+      storeProof: Object.freeze({ contract: 'chapter01/v2/scene-store-proof.json', out: 'out/store-proof' }),
+  // One scene twice: the old class z bands against depth from the foot line.
+  // The images land in out/ (gitignored), the gate reads the same contract.
+  depthProof: Object.freeze({ contract: 'chapter01/v2/scene-depth-proof.json', out: 'out/depth-proof' }),
   // Three real pages for three places, each one measured against the room plate.
   // The report names every store path; the contact sheet ships in docs/.
   storePages: Object.freeze({
     contract: 'chapter01/v2/scene-store-pages.json',
     out: 'out/store-pages',
     docs: 'docs/store-pages',
+    // Accepted findings of the store pages run. Same shape as the layout
+    // baseline: a page, its rules, a count, a cause, an owner and a due date.
+    baseline: 'chapter01/store-pages-baseline.json',
   }),
   pages: 7,
   // Fixed build timestamp. SOURCE_DATE_EPOCH may override it; the wall clock may not.
@@ -119,6 +131,10 @@ export const CHAPTER = Object.freeze({
     layerStack: 'chapter01/v2/layer-stack.mjs',
     greenscreen: 'chapter01/v2/greenscreen.mjs',
     composerLayers: 'chapter01/v2/composer-layers.mjs',
+    bubble: 'chapter01/v2/bubble.mjs',
+    depth: 'chapter01/v2/depth.mjs',
+    contactShadow: 'chapter01/v2/contact-shadow.mjs',
+    depthGate: 'chapter01/v2/depth-gate.mjs',
     pageMeasure: 'chapter01/v2/page-measure.mjs',
     effects: 'chapter01/v2/effects.mjs',
   }),

@@ -26,7 +26,8 @@ or call `node story/backgrounds/cli.mjs render <scene> <view>` directly.
 | File | Content |
 |---|---|
 | [`rig.json`](rig.json) | Exactly four views (`front`, `left`, `back`, `right`) and the shared camera |
-| [`locations.json`](locations.json) | The ten story location strings and their scene ids |
+| [`places.json`](places.json) | One id per place, with every role: scene, master plate, room, opening, props, masks, states, views |
+| [`locations.json`](locations.json) | The alias table: old story spelling to place id, ends 2027-06-30 |
 | [`scene.schema.mjs`](scene.schema.mjs) | Loader and validator; concrete error per field |
 | [`render.mjs`](render.mjs) | `renderView(scene, viewId)`; pure data to SVG |
 | [`cli.mjs`](cli.mjs) | `bg:render`, `bg:masks`, `bg:check` |
@@ -96,7 +97,7 @@ Every field is required. Unknown fields are an error. The file name must equal
 |---|---|
 | `id` | kebab-case, unique, same as the file name |
 | `label` | non-empty text |
-| `location` | a key of `locations.json`; that key must map to this scene id |
+| `location` | a key of the `locations.json` alias table; that key must map to this scene id |
 | `size.width/height` | integers 64..4096; every mask uses the same size |
 | `palette` | hex colours; `sky`, `wall`, `accent` are required, other keys are allowed |
 | `layers` | at least one; every view must have one layer with `depth > 0` |
@@ -264,9 +265,10 @@ rule is deterministic:
 
 1. Take the leading beat of the page (the same beat that picks the pace).
 2. Read `continuity.location`; if that key is absent, read `continuity.place`
-   (the `story-beats/2` payload names the field `place`). An unknown or null
-   location falls back to `backstreet`.
-3. Map the location through [`locations.json`](locations.json) to a scene id.
+   (the `story-beats/2` payload names the field `place`). An unknown or missing
+   place throws `PLACE_UNKNOWN`. There is no default place.
+3. Translate the spelling through [`locations.json`](locations.json) to a place
+   id and read the place from [`places.json`](places.json).
 4. Intensity 4 or 5 is **charged**; 1–3 and `null` (treated as 3) are **calm**.
    `kind` and intensity pick the view:
 
@@ -280,10 +282,10 @@ rule is deterministic:
 | `rest` | front | right |
 | `transition` | right | back |
 
-An unknown kind uses `setup`. The live 19 beats carry `continuity.place: null`,
-so every live page recipe names the scene `backstreet` until a beat names a
-location. The view still follows `kind` and intensity; only the scene uses the
-fallback.
+An unknown kind uses `setup`. 18 of the 19 live beats name a place; B10 is a
+title card and names none, so `story:recipe -- P00-10` stops with
+`PLACE_UNKNOWN`. The view still follows `kind` and intensity. No default place
+is ever used: a page with a wrong background must not render.
 
 ## Adding a scene
 

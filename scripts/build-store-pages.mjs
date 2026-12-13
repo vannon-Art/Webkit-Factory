@@ -167,7 +167,7 @@ for (const [index, panel] of contract.panels.entries()) {
   if (!panel.stack?.length) throw new Error(`${panel.id}: kein stack`);
   if (!panel.height) throw new Error(`${panel.id}: keine height`);
   const height = panel.height;
-  const { layers, used, warnings } = await compileStack(panel.stack);
+  const { layers, used, warnings } = await compileStack(panel.stack, { light: panel.light || null });
   const canvas = await composePanel({ ...panel, layers }, { width: W });
   const pageCtx = canvas.getContext('2d');
   const pageData = pageCtx.getImageData(0, 0, W, height).data;
@@ -237,6 +237,7 @@ for (const [index, panel] of contract.panels.entries()) {
   const body = await bodyPixels(figure, W, height);
   const figureMask = M.alphaMask({ data: body.data, width: W, height, channels: 4 });
   const figureBox = M.alphaBox({ data: body.data, width: W, height, channels: 4 });
+  const propInFront = (prop.z ?? 0) > (figure.z ?? 0);
   const above = layers.filter((layer) => (layer.z ?? 0) > (figure.z ?? 0));
   let occluded = 0;
   for (const layer of above) {
@@ -302,7 +303,7 @@ for (const [index, panel] of contract.panels.entries()) {
       layersAboveZ: above.map((layer) => ({ role: layer.storeRole, z: layer.z })),
       occludedFromAbovePx: occluded,
       overlapWithPropPx: figureOverProp,
-      figurePaintsOverPropPx: figureOverProp,
+      propInFront,
       propZ: prop.z,
       ...(figureBox.bbox ? floorVerdict(figureBox.bbox) : { farFloorEdge: { y: null }, edgeToBasePx: null, cutByPagePx: null, verdict: 'no figure drawn' }),
     },
@@ -385,7 +386,7 @@ for (const [index, page] of pages.entries()) {
     page.window.delta ? `Fenster dL${page.window.delta.left} dT${page.window.delta.top} dR${page.window.delta.right} dB${page.window.delta.bottom} px · ${(page.window.coverage.share * 100).toFixed(0)} % · ${page.window.openingScale.anisotropy}:1` : 'Fenster: nicht gemessen',
     page.exterior.present ? `Außen ${(page.exterior.shareToExt * 100).toFixed(0)} % · Versatz ${page.exterior.shift.best.dx},${page.exterior.shift.best.dy}` : `Außen fehlt: ${page.exterior.missingId.split('/').pop()}`,
     page.prop.present ? `Prop ${page.prop.edgeToBasePx} px vor der Bodenkante` : `Prop fehlt: ${page.prop.placeholderId.split('/').pop()}`,
-    `Figur oben verdeckt ${page.figure.occludedFromAbovePx} px · über Prop ${page.figure.overlapWithPropPx} px`,
+    `Figur oben verdeckt ${page.figure.occludedFromAbovePx} px · Überlappung ${page.figure.overlapWithPropPx} px · ${page.prop.present ? (page.figure.propInFront ? 'Prop vorn' : 'Figur vorn') : 'kein Prop'}`,
   ];
   lines.forEach((line, lineIndex) => sctx.fillText(line, x, y + cardHeight + 13 + lineIndex * 11));
 }
@@ -441,7 +442,7 @@ function markdown(entry) {
     lines.push(page.prop.present
       ? `| Prop auf dem Boden | Unterkante Zeile ${page.prop.baseRow}, ferne Bodenkante ${page.prop.farFloorEdge.y}, ${page.prop.edgeToBasePx} px davor; ${page.prop.verdict} |`
       : `| Prop auf dem Boden | fehlt: \`${page.prop.placeholderId}\` — Platzhalter gezeichnet |`);
-    lines.push(`| Figur verdeckt | ${page.figure.occludedFromAbovePx} px von oben verdeckt (Layer über z ${page.figure.z}: ${page.figure.layersAboveZ.length}); ${page.figure.overlapWithPropPx} px malt die Figur über den Prop (z ${page.figure.z} > ${page.figure.propZ}) |`);
+    lines.push(`| Figur verdeckt | ${page.figure.occludedFromAbovePx} px von oben verdeckt (Layer über z ${page.figure.z}: ${page.figure.layersAboveZ.length}); ${page.figure.overlapWithPropPx} px Überlappung mit dem Prop, ${page.figure.propInFront ? `Prop liegt vor der Figur (z ${page.figure.propZ} > ${page.figure.z})` : `Figur liegt vor dem Prop (z ${page.figure.z} > ${page.figure.propZ})`} |`);
     lines.push('');
   }
   return lines.join('\n');

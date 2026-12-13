@@ -1,0 +1,33 @@
+{
+  "format": "agent-factory.store-pages-baseline/1",
+  "note": "Akzeptierte Befunde des Store-Seiten-Laufs vom 2026-12-13. Eine Seite, ihre Regeln und die Zahl der Befunde. Neue Seite, neue Regel oder ein Befund mehr ist rot. Faellt ein Befund weg, wird der Eintrag geloescht; die Decke geht nur nach unten.",
+  "maxAccepted": 3,
+  "accepted": [
+    {
+      "page": "STORE-PAGE-01",
+      "cause": "opening-fit",
+      "owner": "vannon",
+      "expires": "2027-03-31",
+      "rules": { "anisotropy": 1, "frame-clip": 1 },
+      "max": { "anisotropy": 2.27, "frame-clip": 20 },
+      "reason": "Die Oeffnung wird auf das gemessene Glasfeld gezogen: scaleX 1.8653, scaleY 0.8233, also 2.27x verzerrt. Der Rahmen steht rechts 20 px ueber die Seite. Beides kommt aus demselben Fit und verschwindet mit Rang 6 (Oeffnung je Ort schliessen), nicht mit einer groesseren Zahl."
+    },
+    {
+      "page": "STORE-PAGE-02",
+      "cause": "missing-outer-plate",
+      "owner": "vannon",
+      "expires": "2027-03-31",
+      "rules": { "anisotropy": 1, "exterior-missing": 1, "placeholder": 1 },
+      "max": { "anisotropy": 1.42 },
+      "reason": "Der Store hat keine Aussenplatte backgrounds/ext-vannon-desk-night.jpg. Die Seite zeichnet dort einen markierten Platzhalter, deshalb fehlt die Aussenplatte und die Oeffnung sitzt mit 1.42x schief. Die Platte fehlt im Store; sie wird nicht durch eine fremde ersetzt."
+    },
+    {
+      "page": "STORE-PAGE-03",
+      "cause": "missing-prop",
+      "owner": "vannon",
+      "expires": "2027-03-31",
+      "rules": { "placeholder": 1 },
+      "reason": "Der Store hat kein props/prop-window-apartment-bed.png. Die Seite zeichnet einen markierten Platzhalter. Verzerrung, Rahmen und Aussenplatte sind gruen."
+    }
+  ]
+}

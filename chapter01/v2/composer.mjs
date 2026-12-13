@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { drawEffect, effectSource, cutoutBox } from './effects.mjs';
+import { fitBubble, BubbleOverflowError } from './bubble.mjs';
+import { contactShadowBox } from './contact-shadow.mjs';
 import { loadCast } from './cast.mjs';
 import { drawShade, drawTornDivider, pageDressing } from './page-dressing.mjs';
 import {
@@ -65,8 +67,39 @@ export const SCENE_LABEL_BOX = { x: 28, y: 28, w: 520, h: 42 };
    Geometrie-Recorder (layoutPanel) benutzen dieselben Helfer, damit der Guard
    genau das prüft, was der Renderer wirklich malt. */
 
-function dialoguePlacements(ctx, lines, W, H) {
+// The reserved area is page data, never a constant. The layout names where a
+// speech bubble belongs; this composer only fits text into it.
+function reservePx(reserve, W, H) {
+  if (!reserve) return null;
+  return { x: reserve.x * W, y: reserve.y * H, w: reserve.w * W, h: reserve.h * H };
+}
+
+function dialoguePlacements(ctx, lines, W, H, reserve = null) {
   if (!lines?.length) return [];
+  if (reserve) {
+    const reserveBox = reservePx(reserve, W, H);
+    if (reserveBox.x < -0.5 || reserveBox.y < -0.5 || reserveBox.x + reserveBox.w > W + 0.5 || reserveBox.y + reserveBox.h > H + 0.5) {
+      throw new Error(`Sprechblase: reservierte Fläche ${Math.round(reserveBox.w)}x${Math.round(reserveBox.h)} bei ${Math.round(reserveBox.x)},${Math.round(reserveBox.y)} liegt außerhalb des Panels ${W}x${H}`);
+    }
+    const out = [];
+    let y = reserveBox.y;
+    for (const line of lines) {
+      const m = fitBubble(ctx, line, reserveBox, speakerStyle(line.speaker));
+      if (y + m.h + m.tail > reserveBox.y + reserveBox.h + 0.5) {
+        throw new BubbleOverflowError({
+          speaker: line.speaker,
+          reserve: reserveBox,
+          needed: y + m.h + m.tail - reserveBox.y,
+          lines: out.length + 1,
+          size: m.size,
+          reason: `${out.length + 1} Blase(n) brauchen ${Math.round(y + m.h + m.tail - reserveBox.y)}px, reserviert sind ${Math.round(reserveBox.h)}px`,
+        });
+      }
+      out.push({ line, x: m.x, y, m });
+      y += m.h + m.tail + 10;
+    }
+    return out;
+  }
   if (lines.length === 1 && lines[0].text.length > 80) {
     const m = bubbleMetrics(ctx, lines[0], 850);
     return [{ line: lines[0], x: (W - m.w) / 2, y: H - m.h - 62, m }];
@@ -225,7 +258,7 @@ function fillIsDark(fill) {
   return (r * 0.299 + g * 0.587 + b * 0.114) < 96;
 }
 
-function bubblePath(ctx, x, y, w, h) {
+function bubblePath(ctx, x, y, w, h, tail = 20) {
   const r = 13;
   const tailLeft = x + 36;
   const tailRight = x + 56;
@@ -237,9 +270,11 @@ function bubblePath(ctx, x, y, w, h) {
   ctx.arcTo(x + w, y, x + w, y + r, r);
   ctx.lineTo(x + w, y + h - r);
   ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
-  ctx.lineTo(tailRight, y + h);
-  ctx.lineTo(tipX, tipY);
-  ctx.lineTo(tailLeft, y + h);
+  if (tail > 0) {
+    ctx.lineTo(tailRight, y + h);
+    ctx.lineTo(tipX, y + h + tail);
+    ctx.lineTo(tailLeft, y + h);
+  }
   ctx.lineTo(x + r, y + h);
   ctx.arcTo(x, y + h, x, y + h - r, r);
   ctx.lineTo(x, y + r);
@@ -278,15 +313,16 @@ function drawBubble(ctx, x, y, line, m) {
   ctx.strokeStyle = style.border;
   ctx.lineWidth = line.speaker === 'shinon' ? 2 : 3;
   ctx.lineJoin = 'round';
-  bubblePath(ctx, x, y, m.w, m.h);
+  const tail = m.tail ?? 20;
+  bubblePath(ctx, x, y, m.w, m.h, tail);
   ctx.fill();
   ctx.shadowColor = 'transparent';
   ctx.save();
-  bubblePath(ctx, x, y, m.w, m.h);
+  bubblePath(ctx, x, y, m.w, m.h, tail);
   ctx.clip();
-  bubbleShade(ctx, x, y, m.w, m.h, fill);
+  bubbleShade(ctx, x, y, m.w, m.h, fill, Math.max(0, tail));
   ctx.restore();
-  bubblePath(ctx, x, y, m.w, m.h);
+  bubblePath(ctx, x, y, m.w, m.h, tail);
   ctx.stroke();
   ctx.textAlign = 'left';
   ctx.font = '11px BarlowSemi';
@@ -298,8 +334,8 @@ function drawBubble(ctx, x, y, line, m) {
   ctx.restore();
 }
 
-function drawDialogue(ctx, lines, W, H) {
-  for (const place of dialoguePlacements(ctx, lines, W, H)) {
+function drawDialogue(ctx, lines, W, H, reserve = null) {
+  for (const place of dialoguePlacements(ctx, lines, W, H, reserve)) {
     drawBubble(ctx, place.x, place.y, place.line, place.m);
   }
 }
@@ -382,7 +418,7 @@ function drawTextLayer(ctx, layer, W, H) {
     case 'cover-tagline':
     case 'cover-credits': drawCoverText(ctx, layer, W, H); break;
     case 'caption': drawCaption(ctx, layer.data, W, H); break;
-    case 'dialogue': drawDialogue(ctx, layer.lines, W, H); break;
+    case 'dialogue': drawDialogue(ctx, layer.lines, W, H, layer.reserve || null); break;
     case 'sfx': drawSfx(ctx, layer.sfx, W, H); break;
     default: throw new Error(`Unbekannter Text-Layer-Subtyp: ${layer.subtype}`);
   }
@@ -408,7 +444,10 @@ export function compilePanelLayers(panel, { plate = null } = {}) {
     layers.push(textLayer({ id: 'text-caption', type: 'text', subtype: 'caption', z: z++, data: { text: panel.caption, pos: panel.captionPos || 'top' }, intent: 'Caption als Text-Layer' }));
   }
   if (panel.dialogue?.length) {
-    layers.push(textLayer({ id: 'text-dialogue', type: 'text', subtype: 'dialogue', z: z++, lines: panel.dialogue, intent: 'Sprechblasen als Text-Layer' }));
+    // `bubble` is the area the layout reserves, in panel fractions. The text
+    // layer carries it so the renderer can never place a bubble elsewhere.
+    const reserve = panel.bubble ? { x: panel.bubble.x, y: panel.bubble.y, w: panel.bubble.w, h: panel.bubble.h } : null;
+    layers.push(textLayer({ id: 'text-dialogue', type: 'text', subtype: 'dialogue', z: z++, lines: panel.dialogue, reserve, intent: 'Sprechblasen im reservierten Bereich' }));
   }
   for (const [i, sfx] of (panel.sfx || []).entries()) {
     layers.push(textLayer({ id: `text-sfx-${i + 1}`, type: 'text', subtype: 'sfx', z: z++, sfx: [sfx], intent: 'SFX als Text-Layer' }));
@@ -523,6 +562,19 @@ async function layoutSingle(panel, width) {
   const text = [];
   const actors = [];
   const plates = [];
+  // Every object that stands on the floor reports its base line, its z and its
+  // contact shadow. The depth gate judges this record, not the pixels.
+  const depth = [];
+  const shadowRecord = (layer, { cx, floorY, width }) => {
+    if (!layer.light) return { mode: 'legacy', floorY: round4(floorY) };
+    const shadow = contactShadowBox({ cx, floorY, width, light: layer.light });
+    return {
+      mode: 'floor',
+      floorY: round4(shadow.floorY),
+      box: boxOf(shadow.x, shadow.y, shadow.w, shadow.h),
+      light: shadow.light,
+    };
+  };
 
   for (const layer of [...layers].sort((a, b) => (a.z ?? 0) - (b.z ?? 0))) {
     if (layer.render === false) continue;
@@ -530,6 +582,20 @@ async function layoutSingle(panel, width) {
       const img = imageCache.get(matteKey(layer.src)) || imageCache.get(layer.src);
       if (!img) continue;
       const box = cutoutBox(img, layer, width, height);
+      const floorY = Number.isFinite(layer.floor) ? layer.floor * height : box.dy + box.dh;
+      // Only a stack layer reports depth. A free z layer (the seven Abnahme
+      // pages) keeps its frozen record.
+      if (layer.storeRole) {
+        depth.push({
+          id: layer.id || path.basename(layer.src),
+          file: path.basename(layer.src),
+          role: layer.storeRole,
+          z: layer.z ?? 0,
+          box: boxOf(box.dx, box.dy, box.dw, box.dh),
+          floor: round4(floorY / height),
+          shadow: shadowRecord(layer, { cx: box.cx, floorY, width: box.dw }),
+        });
+      }
       const variant = castVariantFor(layer.src);
       const face = variant?.anchors?.face;
       // The head is a fraction of the drawn height, not of the narrower side.
@@ -574,10 +640,36 @@ async function layoutSingle(panel, width) {
       });
       continue;
     }
+    if (layer.type === 'prop') {
+      const r = layer.rect || { x: 0.1, y: 0.7, w: 0.16, h: 0.16 };
+      const floorY = Number.isFinite(layer.floor) ? layer.floor * height : (r.y + r.h) * height;
+      if (!layer.storeRole) continue;
+      depth.push({
+        id: layer.id || layer.prop || 'prop',
+        file: layer.src ? path.basename(layer.src) : null,
+        role: layer.storeRole,
+        z: layer.z ?? 0,
+        box: boxOf(r.x * width, r.y * height, r.w * width, r.h * height),
+        floor: round4(floorY / height),
+        shadow: shadowRecord(layer, { cx: (r.x + r.w / 2) * width, floorY, width: r.w * width }),
+      });
+      continue;
+    }
     if (layer.type !== 'text') continue;
     if (layer.subtype === 'dialogue') {
-      for (const place of dialoguePlacements(ctx, layer.lines || [], width, height)) {
-        text.push({ kind: 'dialogue', speaker: place.line.speaker, box: boxOf(place.x, place.y, place.m.w, place.m.h + 20) });
+      for (const place of dialoguePlacements(ctx, layer.lines || [], width, height, layer.reserve || null)) {
+        const tail = place.m.tail ?? 20;
+        const box = boxOf(place.x, place.y, place.m.w, place.m.h + tail);
+        const record = { kind: 'dialogue', speaker: place.line.speaker, box };
+        // Only a reserved bubble carries the reserve and its text metrics; a
+        // free-floating bubble keeps its frozen record.
+        if (layer.reserve) {
+          const r = reservePx(layer.reserve, width, height);
+          record.reserve = boxOf(r.x, r.y, r.w, r.h);
+          record.lines = place.m.lines.length;
+          record.size = place.m.size;
+        }
+        text.push(record);
       }
     } else if (layer.subtype === 'caption') {
       const g = captionBox(ctx, layer.data, width, height);
@@ -597,7 +689,11 @@ async function layoutSingle(panel, width) {
       }
     }
   }
-  return { format: LAYOUT_FORMAT, width, height, text, actors, plates };
+  const out = { format: LAYOUT_FORMAT, width, height, text, actors, plates };
+  // A page with no standing stack layer gets no key at all: the frozen Abnahme
+  // report must stay byte-identical.
+  if (depth.length) out.depth = depth;
+  return out;
 }
 
 // Page-level geometry. Cells are offset into page coordinates and carry their
@@ -611,6 +707,7 @@ export async function layoutPanel(panel, { width = 1080 } = {}) {
     return { ...single, width, height };
   }
   const page = { format: LAYOUT_FORMAT, width, height, kind: panel.layoutKind || 'panels', cells: [], text: [], actors: [], plates: [] };
+  const depth = [];
   if (panel.overlay) page.overlay = panel.overlay;
   if (Number.isFinite(panel.shade)) page.shade = panel.shade;
   const dressing = pageDressing(panel, { width, height });
@@ -631,7 +728,12 @@ export async function layoutPanel(panel, { width = 1080 } = {}) {
     const clip = { x, y, w: cw, h: ch };
     page.cells.push(clip);
     const sub = await layoutSingle({ ...cell, height: ch }, cw);
-    for (const item of sub.text) page.text.push({ ...item, clip, box: { ...item.box, x: item.box.x + x, y: item.box.y + y } });
+    for (const item of sub.text) {
+      const entry = { ...item, clip, box: { ...item.box, x: item.box.x + x, y: item.box.y + y } };
+      // The reserved area travels with the text, in page coordinates.
+      if (item.reserve) entry.reserve = { ...item.reserve, x: item.reserve.x + x, y: item.reserve.y + y };
+      page.text.push(entry);
+    }
     for (const actor of sub.actors) {
       page.actors.push({
         ...actor,
@@ -641,6 +743,14 @@ export async function layoutPanel(panel, { width = 1080 } = {}) {
       });
     }
     for (const plate of sub.plates) page.plates.push({ ...plate, x, y, clip });
+    for (const item of sub.depth || []) {
+      const box = { ...item.box, x: item.box.x + x, y: item.box.y + y };
+      const shadow = item.shadow
+        ? { ...item.shadow, floorY: item.shadow.floorY + y, ...(item.shadow.box ? { box: { ...item.shadow.box, x: item.shadow.box.x + x, y: item.shadow.box.y + y } } : {}) }
+        : null;
+      depth.push({ ...item, clip, box, shadow });
+    }
   }
+  if (depth.length) page.depth = depth;
   return page;
 }

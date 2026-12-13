@@ -133,6 +133,19 @@
       "ref": "main",
       "indexed": true
     },
+    "cutouts/lhytaria-close-skeptical.png": {
+      "id": "cutouts/lhytaria-close-skeptical.png",
+      "family": "cutout",
+      "path": "cutouts/lhytaria-close-skeptical.png",
+      "width": 832,
+      "height": 1101,
+      "alpha": "rgba",
+      "sha256": "6537286b615ee8e19eb8de7ed8806bf827f792542dfc95769cdd6353d24c5adf",
+      "bytes": 768878,
+      "license": "CC-BY-4.0",
+      "ref": "main",
+      "indexed": true
+    },
     "cutouts/lhytaria-edit-focused.png": {
       "id": "cutouts/lhytaria-edit-focused.png",
       "family": "cutout",
@@ -194,6 +207,19 @@
       "alpha": "rgba",
       "sha256": "e915ae87a475d4673041db0cfb460ea352af03a6a07477f10d22cce4a053aa59",
       "bytes": 428967,
+      "license": "CC-BY-4.0",
+      "ref": "main",
+      "indexed": true
+    },
+    "cutouts/morrow-stand-tense.png": {
+      "id": "cutouts/morrow-stand-tense.png",
+      "family": "cutout",
+      "path": "cutouts/morrow-stand-tense.png",
+      "width": 478,
+      "height": 1159,
+      "alpha": "rgba",
+      "sha256": "bfc33b63094c239332d7beff62e008bac43d56c9a0c4d91c2e207034ac32fe24",
+      "bytes": 451810,
       "license": "CC-BY-4.0",
       "ref": "main",
       "indexed": true
@@ -2768,6 +2794,19 @@
       "alpha": "rgba",
       "sha256": "778ac2f0c1f5e11d5e5c267cc364d5f29446e9e79e9a9c35715a7f899526f716",
       "bytes": 423870,
+      "license": "CC-BY-4.0",
+      "ref": "main",
+      "indexed": true
+    },
+    "cutouts/vex-stand-neutral.png": {
+      "id": "cutouts/vex-stand-neutral.png",
+      "family": "cutout",
+      "path": "cutouts/vex-stand-neutral.png",
+      "width": 392,
+      "height": 1175,
+      "alpha": "rgba",
+      "sha256": "2991e37ad82000eb8768f8dc409c39ca2510f1b693264df689d391a52dacb710",
+      "bytes": 315664,
       "license": "CC-BY-4.0",
       "ref": "main",
       "indexed": true

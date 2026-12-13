@@ -1,0 +1,170 @@
+{
+  "format": "agent-factory.places/1",
+  "note": "Ein Ort, eine ID. Jede ID trägt alle Rollen: Kit-Szene, Master-Platte, Raum, Öffnung, Props, Masken, Zustände, Ansichten. Diese Datei ist die einzige Orts-Registry; der Store führt keine zweite. Die Store-IDs sind aus vannon-Art/factory-assets (locks/location-*.json, locks/master-*.json, index/assets.json) gezählt, Stand 2026-12-13. story/backgrounds/background.test.mjs prüft sie: jede Szene existiert, jede Rolle ist gesetzt, jeder Store-Pfad passt zu seiner Rolle.",
+  "places": {
+    "backstreet": {
+      "id": "backstreet",
+      "label": "Backstreet",
+      "scene": "backstreet",
+      "plate": "backgrounds/backstreet-rain-night-front.jpg",
+      "master": "backgrounds/backstreet-rain-night-front.jpg",
+      "room": null,
+      "opening": null,
+      "props": [],
+      "masks": [],
+      "views": {
+        "back": "backgrounds/backstreet-rain-night-back.jpg",
+        "front": "backgrounds/backstreet-rain-night-front.jpg",
+        "left": "backgrounds/backstreet-rain-night-left.jpg",
+        "right": "backgrounds/backstreet-rain-night-right.jpg"
+      },
+      "states": [
+        "backgrounds/backstreet-rain-night-front.jpg",
+        "backgrounds/ext-backstreet-clear-night.jpg",
+        "backgrounds/ext-backstreet-dawn.jpg",
+        "backgrounds/ext-backstreet-day.jpg",
+        "backgrounds/ext-backstreet-fog.jpg",
+        "backgrounds/ext-backstreet-rain-night.jpg",
+        "backgrounds/ext-backstreet-rain.jpg"
+      ]
+    },
+    "city-street": {
+      "id": "city-street",
+      "label": "City street",
+      "scene": "city-street",
+      "plate": "backgrounds/city-street-night.jpg",
+      "master": "backgrounds/city-street-night.jpg",
+      "room": null,
+      "opening": null,
+      "props": [],
+      "masks": [],
+      "views": {},
+      "states": [
+        "backgrounds/city-street-night.jpg",
+        "backgrounds/ext-city-street-clear-night.jpg",
+        "backgrounds/ext-city-street-dawn.jpg",
+        "backgrounds/ext-city-street-day.jpg",
+        "backgrounds/ext-city-street-fog.jpg",
+        "backgrounds/ext-city-street-rain-night.jpg",
+        "backgrounds/ext-city-street-rain.jpg"
+      ]
+    },
+    "corridor-lobby": {
+      "id": "corridor-lobby",
+      "label": "Corridor lobby",
+      "scene": "corridor-lobby",
+      "plate": "backgrounds/room-corridor-lobby-night.jpg",
+      "master": "backgrounds/ext-corridor-lobby-night.jpg",
+      "room": "backgrounds/room-corridor-lobby-night.jpg",
+      "opening": "props/opening-corridor-lobby-window-wide.png",
+      "props": [],
+      "masks": [],
+      "views": {},
+      "states": [
+        "backgrounds/ext-corridor-lobby-night.jpg"
+      ]
+    },
+    "door-alley": {
+      "id": "door-alley",
+      "label": "Door alley",
+      "scene": "door-alley",
+      "plate": "backgrounds/room-door-alley-night.jpg",
+      "master": null,
+      "room": "backgrounds/room-door-alley-night.jpg",
+      "opening": null,
+      "props": [
+        "props/prop-door-alley-dumpster.png"
+      ],
+      "masks": [],
+      "views": {},
+      "states": []
+    },
+    "robot-rain": {
+      "id": "robot-rain",
+      "label": "Delivery robot in rain",
+      "scene": "robot-rain",
+      "plate": "backgrounds/room-robot-rain-night.jpg",
+      "master": null,
+      "room": "backgrounds/room-robot-rain-night.jpg",
+      "opening": null,
+      "props": [
+        "props/prop-robot-rain-robot.png"
+      ],
+      "masks": [],
+      "views": {},
+      "states": []
+    },
+    "rooftop-night": {
+      "id": "rooftop-night",
+      "label": "Rooftop at night",
+      "scene": "rooftop-night",
+      "plate": "backgrounds/rooftop-night.jpg",
+      "master": null,
+      "room": null,
+      "opening": null,
+      "props": [],
+      "masks": [],
+      "views": {},
+      "states": []
+    },
+    "server-room": {
+      "id": "server-room",
+      "label": "Server room",
+      "scene": "server-room",
+      "plate": "backgrounds/server-room-night.jpg",
+      "master": null,
+      "room": null,
+      "opening": null,
+      "props": [],
+      "masks": [],
+      "views": {},
+      "states": []
+    },
+    "stairwell": {
+      "id": "stairwell",
+      "label": "Stairwell",
+      "scene": "stairwell",
+      "plate": "backgrounds/stairwell-night.jpg",
+      "master": null,
+      "room": null,
+      "opening": null,
+      "props": [],
+      "masks": [],
+      "views": {},
+      "states": []
+    },
+    "window-apartment": {
+      "id": "window-apartment",
+      "label": "Apartment window",
+      "scene": "window-apartment",
+      "plate": "backgrounds/room-window-apartment-night.jpg",
+      "master": "backgrounds/ext-window-apartment-night.jpg",
+      "room": "backgrounds/room-window-apartment-night.jpg",
+      "opening": "props/opening-window-apartment-window-wide.png",
+      "props": [],
+      "masks": [],
+      "views": {},
+      "states": [
+        "backgrounds/ext-window-apartment-night.jpg"
+      ]
+    },
+    "workshop": {
+      "id": "workshop",
+      "label": "Workshop",
+      "scene": "workshop",
+      "plate": "backgrounds/room-workshop-night.jpg",
+      "master": "backgrounds/ext-workshop-night.jpg",
+      "room": "backgrounds/room-workshop-night.jpg",
+      "opening": "props/opening-workshop-window-narrow.png",
+      "props": [
+        "props/prop-workshop-bench.png",
+        "props/prop-workshop-monitors.png"
+      ],
+      "masks": [],
+      "views": {},
+      "states": [
+        "backgrounds/ext-workshop-night.jpg"
+      ]
+    }
+  }
+}

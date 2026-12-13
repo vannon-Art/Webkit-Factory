@@ -90,7 +90,11 @@ test('the documented placeholder is opt-in and carries no image', async () => {
 
 test('stack roles are ordered ext -> room -> opening -> prop -> figure and a wrong order is refused', () => {
   assert.deepEqual([...STACK_ROLES], ['ext', 'room', 'opening', 'prop', 'figure']);
-  assert.ok(ROLE_Z.ext < ROLE_Z.room && ROLE_Z.room < ROLE_Z.opening && ROLE_Z.opening < ROLE_Z.prop && ROLE_Z.prop < ROLE_Z.figure);
+  // Only the backdrop roles keep a fixed band; prop and figure get z from the
+  // foot line (depth.mjs), so a table can stand in front of a figure.
+  assert.ok(ROLE_Z.ext < ROLE_Z.room && ROLE_Z.room < ROLE_Z.opening);
+  assert.equal(ROLE_Z.prop, undefined);
+  assert.equal(ROLE_Z.figure, undefined);
   const store = 'cutouts/vannon-desk-guarded.png';
   assert.throws(() => validateStack([{ role: 'figure', store }, { role: 'room', store }]), /nicht automatisch umsortiert/);
   assert.throws(() => validateStack([{ role: 'light', store }]), /unbekannte Rolle/);
@@ -102,19 +106,32 @@ test('a stack declares the role its family provides', () => {
   assert.throws(() => validateFamilies([{ role: 'room', store: 'cutouts/vannon-desk-guarded.png' }]), /Familie room/);
 });
 
-test('compileStack resolves ids, pins the z bands and keeps the declared order', async () => {
+test('compileStack resolves ids, keeps the backdrop bands and orders standing layers by the foot line', async () => {
   const stack = [
     { role: 'ext', store: 'inbox/wave-2/ext-workshop-rain-night.jpg' },
     { role: 'room', store: 'inbox/wave-2/room-workshop-bare.jpg' },
     { role: 'opening', store: 'inbox/wave-2/opening-workshop-window-wide.png' },
-    { role: 'prop', store: 'inbox/wave-2/prop-workshop-desk.png' },
-    { role: 'figure', store: 'cutouts/vannon-desk-guarded.png' },
+    // The desk stands nearer (0.96) than the figure (0.90) and must be painted last.
+    { role: 'prop', store: 'inbox/wave-2/prop-workshop-desk.png', rect: { x: 0.1, y: 0.7, w: 0.6, h: 0.26 } },
+    { role: 'figure', store: 'cutouts/vannon-desk-guarded.png', rect: { x: 0.3, y: 0.3, w: 0.4, h: 0.6 } },
   ];
-  const { layers, used, warnings } = await compileStack(stack, { resolve: async (id) => okAsset(id), catalog });
-  assert.deepEqual(layers.map((layer) => layer.storeRole), [...STACK_ROLES]);
-  assert.deepEqual(layers.map((layer) => layer.z), [0, 100, 200, 300, 400]);
-  assert.deepEqual(layers.map((layer) => layer.type), ['plate', 'room', 'opening', 'prop', 'cutout']);
+  const light = { from: [0.6, -0.8], strength: 0.5 };
+  const { layers, used, warnings } = await compileStack(stack, { resolve: async (id) => okAsset(id), catalog, light });
+  // `used` keeps the declared role order; `layers` is sorted to paint order.
+  assert.deepEqual(used.map((entry) => entry.role), [...STACK_ROLES]);
+  assert.deepEqual(layers.slice(0, 3).map((layer) => layer.z), [0, 100, 200]);
+  const zs = layers.map((layer) => layer.z);
+  assert.deepEqual(zs, [...zs].sort((a, b) => a - b), 'layers sind nach z sortiert');
+  const prop = layers.find((layer) => layer.storeRole === 'prop');
+  const figure = layers.find((layer) => layer.storeRole === 'figure');
+  assert.equal(prop.floor, 0.96);
+  assert.equal(figure.floor, 0.9);
+  assert.ok(prop.z > figure.z, `Prop ${prop.z} > Figur ${figure.z}`);
+  assert.equal(prop.light.strength, 0.5);
+  // Paint order: backdrops, then the farther figure, then the nearer prop.
+  assert.deepEqual(layers.map((layer) => layer.type), ['plate', 'room', 'opening', 'cutout', 'prop']);
   assert.equal(used.length, 5);
+  assert.equal(used.find((entry) => entry.role === 'prop').floor, 0.96);
   assert.equal(warnings.length, 0);
   const room = layers.find((layer) => layer.type === 'room');
   assert.equal(room.holes.length, 1, 'der Raum erbt die Öffnung als Loch');
