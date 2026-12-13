@@ -167,8 +167,8 @@ Zahlen.
 ## Was noch offen ist
 
 - **Die Layer-Familien liegen auf `main`, aber nicht beieinander.** Der Store
-  ist während dieser Arbeit weitergezogen: `main` = `b84732db` (Merge #44),
-  621 Dateien. Davon 15 `ext-`, 10 `room-`, 5 `opening-`, 7 `prop-`. Die
+  ist während dieser Arbeit weitergezogen: `main`, 754 Dateien.
+  Davon 15 `ext-`, 10 `room-`, 5 `opening-`, 7 `prop-`. Die
   Außenplatten verteilen sich auf fünf Orte: `backstreet` und `city-street` je
   sechs Wettervarianten (832x1248, Seitenformat), dazu je eine Nachtplatte für
   `corridor-lobby`, `window-apartment` und `workshop` (832x624, Querformat).
@@ -178,7 +178,7 @@ Zahlen.
   Außenplatte, Raum und Öffnung, aber kein Möbel; `corridor-lobby`s Raumplatte
   zeigt zudem überhaupt kein Fenster, nur Türen. Die vier Altlasten in
   `inbox/wave-2/` bleiben auf Commit `978df41…` gepinnt.
-- **Der Katalog kennt nur, was das Repo liest.** 621 Assets im Store, 41 im
+- **Der Katalog kennt nur, was das Repo liest.** 754 Assets im Store, 41 im
   Katalog (Stand dieses Laufs). Das ist Absicht: eine ID kommt erst in den
   Katalog, wenn ein Vertrag, das Cast-Gate oder ein In-Memory-Build
   (`CHAPTER.store.namedIds`) sie nennt. Ein „alles indizieren" wäre ein zweiter

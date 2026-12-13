@@ -36,7 +36,11 @@ const sha256 = (buffer) => crypto.createHash('sha256').update(buffer).digest('he
 
 function git(args, { binary = false, allowFail = false } = {}) {
   try {
-    const out = execFileSync('git', args, { cwd: ROOT, maxBuffer: 256 * 1024 * 1024 });
+    const out = execFileSync('git', args, {
+      cwd: ROOT,
+      maxBuffer: 256 * 1024 * 1024,
+      stdio: ['ignore', 'pipe', allowFail ? 'ignore' : 'inherit'],
+    });
     return binary ? out : out.toString('utf8');
   } catch (error) {
     if (allowFail) return null;
@@ -222,7 +226,9 @@ function markdownGaps(entry) {
     '',
     `Erzeugt von \`npm run store:inventory\` aus \`git ls-files\` und dem Store-Index (\`${STORE}@${REF}\`). Prüfen: \`npm run store:inventory:check\`.`,
     '',
-    `**${entry.counts.repoOnly} von ${entry.counts.repoImages} Repo-Bildern haben keine Store-Entsprechung.** Keines davon wird gelöscht: ein Bild ohne Store-Kopie würde beim Löschen verschwinden, und der Store ist in diesem Job nur lesbar.`,
+    entry.counts.repoOnly === 0
+      ? `**${entry.counts.repoImages} von ${entry.counts.repoImages} Repo-Bildern loesen sich per Inhalt im Store auf.** Keine Luecke.`
+      : `**${entry.counts.repoOnly} von ${entry.counts.repoImages} Repo-Bildern haben keine Store-Entsprechung.** Keines davon wird gelöscht: ein Bild ohne Store-Kopie würde beim Löschen verschwinden, und der Store ist in diesem Job nur lesbar.`,
     '',
     '## Was das für den Store bedeutet',
     '',
@@ -244,10 +250,12 @@ function markdownGaps(entry) {
   lines.push('| Bereich | Dateien | doppelt im Store | Größe | Grund |');
   lines.push('|---|---:|---:|---:|---|');
   const reasons = {
+    chapter01: 'Abnahme-Vertraege und Cast/Template-Build lesen lokale Pfade; die Store-Kopien sind `proto/` und damit keine Abnahme-Familie.',
     'templates/characters': 'Produkt der Template-Matrix: `templates.json` und der Template-Pack lesen lokale Dateien. Migration braucht Download-Pfad im Pack.',
+    'templates/ambiente': 'Quelle fuer `templates.json` und `scripts/build-templates.mjs`; das Pack liest lokale Dateien.',
     'templates/effects': 'Wie characters: Teil des Template-Packs.',
-    'templates/references': 'Referenzblatt, kein Render-Input.',
-    portraits: 'Wird von `cast.json` als `source` geprüft; Migration braucht Store-Auflösung im Cast-Gate.',
+    'templates/references': 'Referenzblatt, kein Render-Input; `scripts/audit-templates.mjs` verlangt die lokalen Dateien.',
+    portraits: 'Wird von `cast.json` als `source` geprueft; Migration braucht Store-Aufloesung im Cast-Gate.',
   };
   for (const [band, stats] of Object.entries(entry.bands)) {
     if (!stats.duplicates) continue;
