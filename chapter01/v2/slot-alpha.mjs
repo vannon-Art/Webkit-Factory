@@ -1,65 +1,56 @@
-// Reads the real alpha channel of a cast cutout. The silhouette on the layout
-// sheet and every slot rule use this profile: the figure is what the file
-// contains, not a box someone typed.
+// Alpha profiles for layout slots. The data comes from the real asset store:
+// `scripts/store-sync.mjs` downloads each cutout from vannon-Art/factory-assets,
+// verifies its sha256 against the store index and writes the profile here
+// (bbox, hand band, 2-bit alpha mask). No image is committed and no shape is
+// drawn by hand.
+//
+// The profile is committed, so every gate and the sheet work on a fresh clone
+// without network. `npm run store:sync` refreshes it from the store.
+import fs from 'node:fs';
 import path from 'node:path';
-import sharp from 'sharp';
 import { ROOT } from '../../chapter.config.mjs';
 
-const cache = new Map();
-const ALPHA_FLOOR = 8; // below this the pixel is matte noise, not figure
-// The band that holds hands and held props. A bleed that cuts here is a defect,
-// a bleed that cuts the legs below it is intent.
-const HAND_BAND = [0.28, 0.82];
+export const STORE_PROFILE = 'chapter01/v2/store-alpha.json';
+export const STORE = 'vannon-Art/factory-assets';
+const CACHE = new Map();
 
-export async function alphaProfile(file) {
-  const abs = path.isAbsolute(file) ? file : path.join(ROOT, file);
-  if (cache.has(abs)) return cache.get(abs);
-  const { data, info } = await sharp(abs).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  const { width, height } = info;
-  let x0 = width, y0 = height, x1 = -1, y1 = -1;
-  for (let y = 0; y < height; y += 1) {
-    for (let x = 0; x < width; x += 1) {
-      if (data[(y * width + x) * 4 + 3] <= ALPHA_FLOOR) continue;
-      if (x < x0) x0 = x;
-      if (x > x1) x1 = x;
-      if (y < y0) y0 = y;
-      if (y > y1) y1 = y;
-    }
+function loadStore() {
+  if (!CACHE.has('store')) {
+    const file = path.join(ROOT, STORE_PROFILE);
+    if (!fs.existsSync(file)) throw new Error(`slot-alpha: ${STORE_PROFILE} fehlt (npm run store:sync)`);
+    CACHE.set('store', JSON.parse(fs.readFileSync(file, 'utf8')));
   }
-  if (x1 < 0) throw new Error(`slot-alpha: ${file} hat keinen sichtbaren Alpha-Pixel`);
-  const bbox = { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
-  const from = y0 + Math.round(bbox.h * HAND_BAND[0]);
-  const to = y0 + Math.round(bbox.h * HAND_BAND[1]);
-  let hx0 = width, hx1 = -1, hy0 = height, hy1 = -1;
-  for (let y = from; y <= to; y += 1) {
-    for (let x = x0; x <= x1; x += 1) {
-      if (data[(y * width + x) * 4 + 3] <= ALPHA_FLOOR) continue;
-      if (x < hx0) hx0 = x;
-      if (x > hx1) hx1 = x;
-      if (y < hy0) hy0 = y;
-      if (y > hy1) hy1 = y;
-    }
-  }
-  const hand = hx1 < 0
-    ? { ...bbox }
-    : { x: hx0 - bbox.x, y: hy0 - bbox.y, w: hx1 - hx0 + 1, h: hy1 - hy0 + 1 };
-  const profile = Object.freeze({
-    file,
-    width,
-    height,
-    bbox: Object.freeze(bbox),
-    hand: Object.freeze(hand),
-  });
-  cache.set(abs, profile);
-  return profile;
+  return CACHE.get('store');
+}
+
+export function storeProfile() {
+  return loadStore();
+}
+
+// `storeId` is the path inside the store, e.g. cutouts/vannon-stand-wary.png.
+export async function alphaProfile(storeId) {
+  const entry = loadStore().cutouts[storeId];
+  if (!entry) throw new Error(`slot-alpha: ${storeId} fehlt im Store-Profil (npm run store:sync)`);
+  return entry;
 }
 
 export async function profilesFor(layouts) {
   const map = new Map();
   for (const layout of layouts) {
     for (const slot of layout.action.slots) {
-      if (!map.has(slot.cutout)) map.set(slot.cutout, await alphaProfile(slot.file));
+      if (!map.has(slot.storeId)) map.set(slot.storeId, await alphaProfile(slot.storeId));
     }
   }
   return map;
+}
+
+// Unpack the 2-bit mask from the store profile: one level (0..3) per pixel.
+export function maskPixels(profile) {
+  const { w, h, data } = profile.mask;
+  const packed = Buffer.from(data, 'base64');
+  const levels = new Uint8Array(w * h);
+  for (let i = 0; i < levels.length; i += 1) {
+    levels[i] = (packed[i >> 2] >> (6 - 2 * (i % 4))) & 3;
+  }
+  return { w, h, levels };
 }

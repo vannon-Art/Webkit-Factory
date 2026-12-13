@@ -83,8 +83,11 @@ The target values show the intended direction.
 
 `chapter01/v2/action-layouts.mjs` adds 20 action layouts to the same registry.
 Each carries slot markers. `chapter01/v2/slot-fit.mjs` judges every marker
-against the real alpha channel of its cutout (`slot-alpha.mjs`), and
-`npm run layouts:slots` fails on any break:
+against the alpha of the store cutout named by the slot. The alpha comes from
+`vannon-Art/factory-assets`: `npm run store:sync` downloads the file, verifies
+its sha256 against the store index and writes `chapter01/v2/store-alpha.json`;
+`npm run store:check` compares that profile with the live index and runs in
+`verify`. `npm run layouts:slots` fails on any rule break:
 
 | Rule | Trigger |
 |---|---|

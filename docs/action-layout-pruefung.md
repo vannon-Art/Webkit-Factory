@@ -1,8 +1,9 @@
 # Action-Layouts — maschinelle Prüfung
 
 Erzeugt von `npm run layouts:slots -- --write` aus `chapter01/v2/action-layouts.mjs`.
-Die Silhouetten kommen aus dem echten Alpha-Kanal der Cutouts unter
-`assets/chapter01/v2/cast/cutouts/`; die Regeln prüft `chapter01/v2/slot-fit.mjs`.
+Die Silhouetten kommen aus dem echten Alpha-Kanal der Cutouts im Store
+`vannon-Art/factory-assets`; `chapter01/v2/store-alpha.json` hält Store-Pfad,
+sha256 und Alpha-Maske je Datei, die Regeln prüft `chapter01/v2/slot-fit.mjs`.
 
 ## Ergebnis pro Layout
 

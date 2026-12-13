@@ -55,8 +55,8 @@ export function checkActionLayout(layout, profiles, ref = REFERENCE) {
   const rules = [];
   const add = (id, ok, detail) => rules.push({ id, ok, detail });
   const placed = layout.action.slots.map((slot) => {
-    const profile = profiles.get(slot.cutout);
-    if (!profile) throw new Error(`slot-fit: kein Alpha-Profil für ${slot.cutout}`);
+    const profile = profiles.get(slot.storeId);
+    if (!profile) throw new Error(`slot-fit: kein Alpha-Profil für ${slot.storeId}`);
     return { slot, profile, rect: placeSlot(profile, slot, layout.cells[slot.cell], ref) };
   });
 
@@ -153,7 +153,7 @@ export function checkActionLayout(layout, profiles, ref = REFERENCE) {
     ok: rules.every((rule) => rule.ok),
     rules,
     slots: placed.map(({ slot, rect }) => ({
-      id: slot.id, character: slot.character, cutout: slot.cutout, cell: slot.cell,
+      id: slot.id, character: slot.character, storeId: slot.storeId, cell: slot.cell,
       x: Math.round(rect.x), y: Math.round(rect.y), w: Math.round(rect.w), h: Math.round(rect.h),
     })),
   };
