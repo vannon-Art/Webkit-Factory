@@ -64,6 +64,13 @@ export const CHAPTER = Object.freeze({
     // a scene contract (ZERO, Beispiel 02). The catalog includes them like any
     // other id, so a store drift fails the same check.
     namedIds: Object.freeze(['backgrounds/server-room-rack.jpg']),
+    // Repo images with no consumer left. Their bytes are byte-identical to a
+    // store file, so the repo copy is pure ballast. Each entry here is a
+    // receipt: `npm run store:inventory` proves store hash and commit.
+    retired: Object.freeze({
+      'assets/chapter01/ad-face.jpg': 'proto/proto-bg-ad-face.jpg',
+      'assets/chapter01/vannon-street-2.jpg': 'proto/proto-bg-vannon-street-2.jpg',
+    }),
   }),
   // One page that renders from the store alone. Proof, not part of Abnahme 01:
   // the golden fixture stays frozen.

@@ -11,9 +11,10 @@
 // with the reason why it is still here.
 //
 // The `migrated` records are the receipt of the migration: repo path, store
-// id, sha256 and bytes of the bytes that moved. They are written once and
-// verified on every run — the store copy must still hash the same, and the
-// repo path must be gone. That is the proof, not a claim.
+// id, sha256, bytes and the commit that deleted the repo copy. They are
+// verified on every run — the store copy must still hash the same, the repo
+// path must be gone, and `git show <commit>^:<repo>` must still produce the
+// recorded sha256. That is the proof, not a claim.
 //
 // Network: one fetch of the store index, the same one `store:catalog` reads.
 import fs from 'node:fs';
@@ -99,8 +100,14 @@ function layerReferences() {
   return { ...out, repoPaths: [...out.repoPaths].sort() };
 }
 
+// The commit that deleted a repo copy. Its first parent still holds the bytes.
+function deletionCommit(repo) {
+  return git(['log', '--diff-filter=D', '-1', '--format=%H', '--', repo]).trim() || null;
+}
+
 // The receipt: repo path -> store id for every file that moved. Derived from
-// the config and the cast on the first run, then carried forward and verified.
+// the config, the cast and `store.retired` on every run, then carried forward
+// and verified.
 function deriveMigrated(indexByPath) {
   const records = [];
   const cast = JSON.parse(fs.readFileSync(abs(CHAPTER.cast.catalog), 'utf8'));
@@ -108,16 +115,16 @@ function deriveMigrated(indexByPath) {
     if (!repo || !store) return;
     const entry = indexByPath.get(store);
     if (!entry) throw new Error(`store-inventory: ${store} fehlt im Store-Index`);
-    let hash = entry.sha256;
-    let bytes = entry.bytes;
     const head = git(['show', `HEAD:${repo}`], { binary: true, allowFail: true });
-    if (head) {
-      // The repo copy is the authority for "same bytes": hash it from HEAD.
-      hash = sha256(head);
-      bytes = head.length;
-      if (hash !== entry.sha256) throw new Error(`store-inventory: ${repo} != ${store} (Hash verschieden)`);
+    if (head && sha256(head) !== entry.sha256) {
+      throw new Error(`store-inventory: ${repo} != ${store} (Hash verschieden)`);
     }
-    records.push({ repo, store, sha256: hash, bytes });
+    let commit = deletionCommit(repo);
+    if (head) {
+      // Still tracked: the receipt can only be written after the deletion.
+      commit = git(['log', '-1', '--format=%H', '--', repo]).trim() || null;
+    }
+    records.push({ repo, store, sha256: entry.sha256, bytes: entry.bytes, commit });
   };
   for (const [name, store] of Object.entries(CHAPTER.store.plates)) add(`assets/chapter01/${name}.jpg`, store);
   for (const character of cast.characters || []) {
@@ -129,6 +136,7 @@ function deriveMigrated(indexByPath) {
   // The cast contact sheet was a build product tracked in assets/. It is now
   // written to out/ (gitignored); the store keeps the one published sheet.
   add('assets/chapter01/v2/cast/contact-sheet.jpg', 'references/chapter01-contact-sheet.jpg');
+  for (const [repo, store] of Object.entries(CHAPTER.store.retired || {})) add(repo, store);
   return records.sort((a, b) => a.repo.localeCompare(b.repo));
 }
 
@@ -163,7 +171,11 @@ for (const rel of files) {
 }
 
 const previous = fs.existsSync(abs(INVENTORY)) ? JSON.parse(fs.readFileSync(abs(INVENTORY), 'utf8')) : null;
-const migrated = previous?.migrated?.length ? previous.migrated : deriveMigrated(indexByPath);
+const derived = deriveMigrated(indexByPath);
+// A recorded commit wins: it is the one historical fact a shallow clone may
+// lack. Everything else is recomputed from git.
+const priorByRepo = new Map((previous?.migrated || []).filter((record) => record.commit).map((record) => [record.repo, record]));
+const migrated = derived.map((record) => priorByRepo.get(record.repo) || record);
 const tracked = new Set(git(['ls-files', '-z']).split('\0').filter(Boolean));
 
 const problems = [];
@@ -173,6 +185,13 @@ for (const record of migrated) {
   else if (entry.sha256 !== record.sha256) problems.push(`${record.repo}: Store-Hash ${entry.sha256.slice(0, 12)} != ${record.sha256.slice(0, 12)}`);
   if (tracked.has(record.repo)) problems.push(`${record.repo} ist wieder versioniert — die Kopie muss weg`);
   if (fs.existsSync(abs(record.repo))) problems.push(`${record.repo} liegt wieder im Arbeitsbaum`);
+  if (!record.commit) problems.push(`${record.repo}: Quittung ohne Commit`);
+  else {
+    const old = git(['show', `${record.commit}^:${record.repo}`], { binary: true, allowFail: true });
+    if (!old) problems.push(`${record.repo}: Commit ${record.commit.slice(0, 12)} enthält die Datei nicht`);
+    else if (sha256(old) !== record.sha256) problems.push(`${record.repo}: Bytes in ${record.commit.slice(0, 12)}^ passen nicht zum Quittungs-Hash`);
+    else if (old.length !== record.bytes) problems.push(`${record.repo}: Bytes in ${record.commit.slice(0, 12)}^ haben ${old.length} statt ${record.bytes} Byte`);
+  }
 }
 
 const references = layerReferences();
@@ -220,7 +239,7 @@ function markdownGaps(entry) {
   const bytes = entry.gaps.reduce((sum, gap) => sum + gap.bytes, 0);
   lines.push('', `Summe: ${(bytes / 1024 / 1024).toFixed(2)} MiB in ${entry.gaps.length} Dateien.`);
   lines.push('', '## Bewusst noch nicht migriert', '');
-  lines.push('Diese Dateien liegen byte-identisch im Store und bleiben trotzdem im Repo. Jede Zeile nennt den Grund und die Zahl. Sie sind keine stille Ausnahme: `store:inventory:check` druckt sie bei jedem Lauf.');
+  lines.push('Diese Dateien liegen byte-identisch im Store und bleiben trotzdem im Repo. Jede Zeile nennt den Grund und die Zahl. Sie sind keine stille Ausnahme: `store:inventory:check` prueft sie bei jedem Lauf.');
   lines.push('');
   lines.push('| Bereich | Dateien | doppelt im Store | Größe | Grund |');
   lines.push('|---|---:|---:|---:|---|');
@@ -244,20 +263,20 @@ function markdownDuplicates(entry) {
     '',
     `Erzeugt von \`npm run store:inventory\`. Gleicher Inhalt heißt: gleicher sha256 über die ganze Datei, nicht ähnlich, nicht gleicher Name.`,
     '',
-    `**${entry.counts.duplicates} Repo-Bilder sind Kopien einer Store-Datei.** ${entry.counts.migrated} davon wurden in diesem Job entfernt; die Quittung steht in \`docs/store-inventory.json\` unter \`migrated\`.`,
+    `**${entry.counts.duplicates} Repo-Bilder sind Kopien einer Store-Datei.** ${entry.counts.migrated} Repo-Kopien wurden insgesamt entfernt; die Quittung steht in \`docs/store-inventory.json\` unter \`migrated\`.`,
     '',
     '| Repo-Pfad | Store-Pfad | sha256 | KiB | Status |',
     '|---|---|---|---:|---|',
   ];
   const removed = new Set(entry.migrated.map((record) => record.repo));
   for (const dup of [...entry.duplicates].sort((a, b) => a.repo.localeCompare(b.repo))) {
-    lines.push(`| \`${dup.repo}\` | \`${dup.store}\` | \`${dup.sha256.slice(0, 12)}…\` | ${(dup.bytes / 1024).toFixed(1)} | bleibt (siehe store-gaps.md) |`);
+    lines.push(`| \`${dup.repo}\` | \`${dup.store}\` | \`${dup.sha256.slice(0, 12)}…\` | ${(dup.bytes / 1024).toFixed(1)} | bleibt (bewusst im Repo, siehe unten) |`);
   }
   lines.push('', '## Entfernt (Quittung)', '');
-  lines.push('| Repo-Pfad (weg) | Store-Pfad (behalten) | sha256 | KiB |');
-  lines.push('|---|---|---|---:|');
+  lines.push('| Repo-Pfad (weg) | Store-Pfad (behalten) | sha256 | KiB | Commit (loescht die Kopie) |');
+  lines.push('|---|---|---|---:|---|');
   for (const record of entry.migrated) {
-    lines.push(`| \`${record.repo}\` | \`${record.store}\` | \`${record.sha256.slice(0, 12)}…\` | ${(record.bytes / 1024).toFixed(1)} |`);
+    lines.push(`| \`${record.repo}\` | \`${record.store}\` | \`${record.sha256.slice(0, 12)}…\` | ${(record.bytes / 1024).toFixed(1)} | \`${(record.commit || 'fehlt').slice(0, 12)}…\` |`);
   }
   lines.push('', '## Verweise im Vertrag', '');
   lines.push(`Die drei Abnahme-Verträge nennen ${entry.references.total} Bild-Verweise: **${entry.references.store} Store-IDs** und **${entry.references.repo} Repo-Pfade** (${entry.references.repoPaths.join(', ') || 'keine'}).`);
