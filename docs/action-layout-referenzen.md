@@ -55,16 +55,21 @@ Bogen ist dieselbe Alpha-Maske, eingefärbt.
 | `special-shadow-above` | T16 | Eine übergroße Silhouette verlässt den Rahmen oben; die kleine Figur steht darunter. |
 | `special-audience-foreground` | T15 | Zwei angeschnittene Vordergrundfiguren, die kämpfende Figur klein dazwischen. |
 
-## Was der Store nicht liefert
+## Woher die Silhouetten kommen
 
-Der Store `vannon-Art/factory-assets` ist privat und in dieser Umgebung nicht
-lesbar (kein Zugang, kein Sync). `docs/bestandsliste-webnovel.md` belegt sechs
-Figuren im Store: `vannon`, `shinon`, `lhytaria`, `lillith`, `morrow`, `vex`.
-Im Repo liegen 12 Cutouts für vier Figuren mit echtem Alpha.
+Der Store `vannon-Art/factory-assets` ist öffentlich lesbar und hat 319 Cutouts
+in `cutouts/`. `scripts/store-sync.mjs` lädt für jeden Slot genau die genannte
+Store-Datei, prüft ihre sha256 gegen `index/cutouts.json` und schreibt daraus
+`chapter01/v2/store-alpha.json`: Store-Pfad, sha256, Lizenz, Maße, Alpha-Box,
+Handband und eine 2-Bit-Alpha-Maske. Diese Maske zeichnet den Bogen; die Regeln
+lesen Alpha-Box und Handband aus derselben Datei. Kein Repo-Spiegel, keine
+gemalte Form.
 
-**Vex und Morrow haben keine Datei.** Ihre Posen sind im abgeschnittenen
-Store-Tree nicht sichtbar (`docs/bestandsliste-webnovel.md`, Abschnitt 3). Kein
-Layout benutzt sie, und keine Form wurde erfunden. Jeder Slot nennt einen
-belegten Cutout aus dem Repo-Spiegel; die Alpha-Prüfung läuft auf diesen Dateien.
-Sobald `cast/vex-*` und `cast/morrow-*` im Store belegt sind, kommen sie als
-Slots dazu — die Prüfung braucht dafür keine neue Zeichnung.
+Vex ist mit 16 Posen im Store (`vex-stand-neutral` in `act-three-prong`),
+Morrow mit einer Pose (`morrow-stand-tense` in `act-triptych-clash`). Die übrigen
+Slots nutzen die Store-Dateien mit denselben Namen wie bisher. Elf davon sind
+byte-identisch mit dem Repo-Spiegel, `lhytaria-close-skeptical` ist im Store
+832×1101 statt 904×1182 — die Slot-Prüfung läuft deshalb auf der Store-Datei.
+
+`npm run store:sync` erneuert das Profil; `npm run store:check` vergleicht es
+mit dem Store-Index (eine Abfrage, kein Download) und läuft in `npm run verify`.

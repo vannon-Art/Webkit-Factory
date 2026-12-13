@@ -12,10 +12,10 @@ import { loadChapterModule } from './chapter-modules.mjs';
 const { PAGE_LAYOUTS } = await loadChapterModule('pageLayouts');
 const { drawShade, drawTornDivider, pageDressing } = await loadChapterModule('pageDressing');
 const { placeSlot, REFERENCE } = await loadChapterModule('slotFit');
-const { alphaProfile } = await loadChapterModule('slotAlpha');
+const { alphaProfile, maskPixels } = await loadChapterModule('slotAlpha');
 
 const require = createRequire(import.meta.url);
-const { createCanvas, GlobalFonts, loadImage } = require('@napi-rs/canvas');
+const { createCanvas, GlobalFonts } = require('@napi-rs/canvas');
 
 const OUT = path.join(ROOT, 'out/layouts');
 const TRACKED = path.join(ROOT, 'docs', `layout-sheet-${PAGE_LAYOUTS.length}.jpg`);
@@ -53,42 +53,45 @@ const panel = '#1a2333';
 const edge = '#3b4b63';
 const accent = { strip: '#38bdf8', splash: '#e879f9', torn: '#f59e0b', action: '#22c55e' };
 
-// The silhouette is the cutout's alpha, cut into a colour. One image and one
-// alpha profile per pose: sheet and gate read the same bytes.
-const silhouetteImages = new Map();
+// The silhouette is the store cutout's alpha mask, cut into a colour. Every
+// pose is one profile; sheet and gate read the same numbers.
 const silhouetteProfiles = new Map();
 for (const layout of PAGE_LAYOUTS) {
   for (const slot of layout.action?.slots || []) {
-    if (silhouetteImages.has(slot.cutout)) continue;
-    silhouetteImages.set(slot.cutout, await loadImage(path.join(ROOT, slot.file)));
-    silhouetteProfiles.set(slot.cutout, await alphaProfile(slot.file));
+    if (silhouetteProfiles.has(slot.storeId)) continue;
+    silhouetteProfiles.set(slot.storeId, await alphaProfile(slot.storeId));
   }
 }
 
 function drawSlot(ctx, slot, cell, px, py, pw, ph) {
-  const profile = silhouetteProfiles.get(slot.cutout);
-  const img = silhouetteImages.get(slot.cutout);
+  const profile = silhouetteProfiles.get(slot.storeId);
   const placed = placeSlot(profile, slot, cell, REFERENCE);
   const kx = pw / PAGE_W;
   const ky = ph / PAGE_H;
-  const tx = px + placed.x * kx;
-  const ty = py + placed.y * ky;
-  const tw = placed.w * kx;
-  const th = placed.h * ky;
+  const scale = placed.h / profile.bbox.h;
+  const full = {
+    x: placed.x - profile.bbox.x * scale,
+    y: placed.y - profile.bbox.y * scale,
+    w: profile.width * scale,
+    h: profile.height * scale,
+  };
+  const tx = px + full.x * kx;
+  const ty = py + full.y * ky;
+  const tw = full.w * kx;
+  const th = full.h * ky;
   if (tw < 1 || th < 1) return;
 
-  const tmp = createCanvas(Math.max(2, Math.round(tw)), Math.max(2, Math.round(th)));
+  const mask = maskPixels(profile);
+  const tmp = createCanvas(mask.w, mask.h);
   const t = tmp.getContext('2d');
-  const ix = tmp.width / placed.w;
-  const iy = tmp.height / placed.h;
-  if (slot.mirror) {
-    t.translate(tmp.width, 0);
-    t.scale(-1, 1);
+  const image = t.createImageData(mask.w, mask.h);
+  for (let i = 0; i < mask.levels.length; i += 1) {
+    image.data[i * 4] = 34;
+    image.data[i * 4 + 1] = 197;
+    image.data[i * 4 + 2] = 94;
+    image.data[i * 4 + 3] = Math.round((mask.levels[i] / 3) * 158);
   }
-  t.drawImage(img, -profile.bbox.x * ix, -profile.bbox.y * iy, img.width * ix, img.height * iy);
-  t.globalCompositeOperation = 'source-in';
-  t.fillStyle = 'rgba(34,197,94,0.62)';
-  t.fillRect(0, 0, tmp.width, tmp.height);
+  t.putImageData(image, 0, 0);
 
   const cx = px + cell.x * pw;
   const cy = py + cell.y * ph;
@@ -98,20 +101,32 @@ function drawSlot(ctx, slot, cell, px, py, pw, ph) {
   ctx.beginPath();
   ctx.rect(cx, cy, cw, ch);
   ctx.clip();
-  ctx.drawImage(tmp, tx, ty);
+  if (slot.mirror) {
+    ctx.translate(tx + tw, ty);
+    ctx.scale(-1, 1);
+    ctx.drawImage(tmp, 0, 0, tw, th);
+  } else {
+    ctx.drawImage(tmp, tx, ty, tw, th);
+  }
 
-  // The marker: box plus the figure's name. Box and silhouette are the same
-  // alpha, so a wrong slot is visible before anyone renders a page.
+  // The marker: the alpha box plus the figure's name. Box and silhouette come
+  // from the same store alpha, so a wrong slot is visible before a render.
+  const bx = px + placed.x * kx;
+  const by = py + placed.y * ky;
+  const bw = placed.w * kx;
+  const bh = placed.h * ky;
   ctx.setLineDash([4, 3]);
   ctx.strokeStyle = 'rgba(34,197,94,0.9)';
   ctx.lineWidth = 1.2;
-  ctx.strokeRect(tx + 0.5, ty + 0.5, tw - 1, th - 1);
+  ctx.strokeRect(bx + 0.5, by + 0.5, bw - 1, bh - 1);
   ctx.setLineDash([]);
+  const lx = Math.min(Math.max(bx + 2, cx + 2), cx + cw - 88);
+  const ly = Math.max(by + 2, cy + 2);
   ctx.fillStyle = 'rgba(11,14,20,0.8)';
-  ctx.fillRect(cx + 3, cy + 3, 86, 15);
+  ctx.fillRect(lx, ly, 86, 14);
   ctx.fillStyle = '#86efac';
   ctx.font = '10px "Courier Prime"';
-  ctx.fillText(`${slot.character} · ${slot.id}`, cx + 7, cy + 14);
+  ctx.fillText(`${slot.character} · ${slot.id}`, lx + 4, ly + 11);
 
   if (slot.bleed) {
     const bar = { left: [cx, cy, 3, ch], right: [cx + cw - 3, cy, 3, ch], top: [cx, cy, cw, 3], bottom: [cx, cy + ch - 3, cw, 3] }[slot.bleed];

@@ -120,17 +120,14 @@ export const ACTION_TECHNIQUES = Object.freeze([
 
 export const TECHNIQUE_IDS = ACTION_TECHNIQUES.map((entry) => entry.id);
 
-const CUTOUT_DIR = 'assets/chapter01/v2/cast/cutouts';
-
-// A slot names a documented cutout. `storeId` is the logical id in the asset
-// store; the local mirror under assets/ holds the same 12 RGBA files, because
-// the store is private and has no sync yet.
+// A slot names a documented cutout by its store path. The store is the source:
+// `scripts/store-sync.mjs` downloads that exact PNG, verifies its sha256 against
+// index/cutouts.json and derives the alpha profile the rules and the sheet use.
 const slot = (id, character, cutout, cell, framing, x, baseline, h, extra = {}) => Object.freeze({
   id,
   character,
   cutout,
-  storeId: `cast/${cutout}`,
-  file: `${CUTOUT_DIR}/${cutout}.png`,
+  storeId: `cutouts/${cutout}.png`,
   cell,
   framing,
   x: round(x),
@@ -230,7 +227,7 @@ export const ACTION_LAYOUTS = Object.freeze([
       slots: [
         slot('v1', 'vannon', 'vannon-stand-wary', 0, 'full', 0.22, 0.94, 0.82, { z: 10 }),
         slot('s1', 'shinon', 'shinon-command', 0, 'full', 0.5, 0.94, 0.82, { z: 20 }),
-        slot('l1', 'lillith', 'lillith-challenge', 0, 'full', 0.79, 0.94, 0.82, { z: 30 }),
+        slot('l1', 'vex', 'vex-stand-neutral', 0, 'full', 0.79, 0.94, 0.82, { z: 30 }),
       ],
       order: ['v1', 's1', 'l1'],
       bubble: bubble(1, 0.55, 0.06, 0.38, 0.16),
@@ -283,7 +280,7 @@ export const ACTION_LAYOUTS = Object.freeze([
       slots: [
         slot('a1', 'lhytaria', 'lhytaria-arms-crossed', 0, 'full', 0.5, 0.95, 0.4, { z: 10 }),
         slot('v1', 'vannon', 'vannon-stand-wary', 1, 'full', 0.5, 1.02, 0.5, { z: 20, bleed: 'bottom' }),
-        slot('s1', 'shinon', 'shinon-command', 2, 'full', 0.5, 0.95, 0.35, { z: 30 }),
+        slot('s1', 'morrow', 'morrow-stand-tense', 2, 'full', 0.5, 0.95, 0.3, { z: 30 }),
       ],
       order: ['a1', 'v1', 's1'],
       bubble: bubble(0, 0.08, 0.05, 0.84, 0.08),

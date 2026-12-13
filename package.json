@@ -26,6 +26,8 @@
     "layouts:sheet": "node scripts/build-layout-sheet.mjs",
     "layouts:check": "node scripts/build-layout-sheet.mjs --check",
     "layouts:slots": "node scripts/action-layouts-report.mjs --check",
+    "store:sync": "node scripts/store-sync.mjs",
+    "store:check": "node scripts/store-sync.mjs --check",
     "layouts:slots:write": "node scripts/action-layouts-report.mjs --write",
     "layouts:test": "node --test chapter01/v2/page-layouts.test.mjs",
     "dressing:test": "node --test chapter01/v2/page-dressing.test.mjs",
@@ -47,7 +49,7 @@
     "layout:check": "node scripts/layout-check.mjs --check",
     "repo:size": "node scripts/repo-size.mjs",
     "repo:size:check": "node scripts/repo-size.mjs --check",
-    "verify": "node scripts/preflight.mjs && npm run story:test && npm run bg:check && npm run scenes:check && npm run layouts:check && npm run layouts:test && npm run layouts:slots && npm run review:test && npm run abnahme:check && npm run layout:check && npm run test:budget"
+    "verify": "node scripts/preflight.mjs && npm run story:test && npm run store:check && npm run bg:check && npm run scenes:check && npm run layouts:check && npm run layouts:test && npm run layouts:slots && npm run review:test && npm run abnahme:check && npm run layout:check && npm run test:budget"
   },
   "keywords": [
     "webtoon",

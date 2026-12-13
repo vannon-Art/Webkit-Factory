@@ -26,7 +26,7 @@ Die drei Sätze, die man sich merken muss:
 
 ## 1. Zwei Lager
 
-| | `Webkit-Factory` (dieses Repo) | `factory-assets` (Store, privat) |
+| | `Webkit-Factory` (dieses Repo) | `factory-assets` (Store, öffentlich lesbar) |
 |---|---|---|
 | Zweck | Pipeline, Story-Daten, Seiten bauen | inventarisierte Pixel, Hash, Lizenz |
 | Figuren | 4 | 6 (`vannon`, `shinon`, `lhytaria`, `lillith`, `morrow`, `vex`) |
@@ -77,7 +77,7 @@ Sechs Cast-Dateien: `vannon`, `shinon`, `lhytaria`, `lillith`, `morrow`, `vex` �
 | Lhytaria | arms-crossed, close, close-desk, edit, hero, sit, stand | afraid, angry, challenged, concerned, desk-focused, desk-neutral, desk-wary, focused, heroic, neutral, shocked, skeptical, wary | 24 |
 | Lillith | challenge, close, close-desk, guard, hero, lean, stand, walk | amused, angry, challenged, defensive, focused, neutral, skeptical, smirk, shocked, embarrassed, heroic | 27 |
 | Shinon | close, close-desk, command, guard, hero, stand, terminal, walk | afraid, angry, challenged, concerned, focused, neutral, skeptical, wary, heroic | 32 |
-| Vannon, Morrow, Vex | im abgeschnittenen Tree nicht mehr sichtbar | — | ? |
+| Vannon, Morrow, Vex | Morrow: `stand-tense`; Vex: 16 Posen (`stand`, `close`, `command`, `walk`); Vannon: Kern-Cutouts | — | 1 / 16 / 3 |
 
 Das ist der entscheidende Fund: **es gibt echte Close-ups, Sitzen, Gehen, Wache,
 Hero-Posen und mehr als drei Emotionen pro Figur** — im Store, nicht im Repo. Es gibt
