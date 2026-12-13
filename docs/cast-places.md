@@ -46,7 +46,7 @@ Jeder Eintrag trägt Palette, Requisiten, Licht, Anker und den Kit-Ort. Das sind
 
 ## 3. Die acht Hauptorte
 
-Alle 880 × 1184, dazu ein Close-Ausschnitt mit 410 × 640. Angesehen, nicht nur gebaut.
+Alle 880 × 1184. Close 410 × 640, bei `shinon-console` 387 × 640, weil der Ausschnitt dort enger sitzt. Angesehen, nicht nur gebaut.
 
 | Ort | Vorlage | Urteil |
 |---|---|---|
