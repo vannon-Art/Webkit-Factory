@@ -1,6 +1,7 @@
 // Draws the fixed page layouts as a contact sheet, from the same geometry the
 // storyboard uses. The sheet is the visible catalog: wireframes with their ids,
-// their panel counts and their tears.
+// their panel counts, their tears, and — for the 20 action layouts — the slot
+// silhouettes taken from the real alpha channel of the named cutouts.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -10,11 +11,14 @@ import { loadChapterModule } from './chapter-modules.mjs';
 
 const { PAGE_LAYOUTS } = await loadChapterModule('pageLayouts');
 const { drawShade, drawTornDivider, pageDressing } = await loadChapterModule('pageDressing');
+const { placeSlot, REFERENCE } = await loadChapterModule('slotFit');
+const { alphaProfile } = await loadChapterModule('slotAlpha');
 
 const require = createRequire(import.meta.url);
-const { createCanvas, GlobalFonts } = require('@napi-rs/canvas');
+const { createCanvas, GlobalFonts, loadImage } = require('@napi-rs/canvas');
 
 const OUT = path.join(ROOT, 'out/layouts');
+const TRACKED = path.join(ROOT, 'docs', `layout-sheet-${PAGE_LAYOUTS.length}.jpg`);
 
 for (const [file, alias] of [
   ['Barlow-Regular.ttf', 'Barlow'],
@@ -32,10 +36,11 @@ const TILE_H = 476;
 const PAGE_W = 1080;
 const PAGE_H = 1600;
 const GAP_X = 46;
-const GAP_Y = 92;
+const GAP_Y = 104;
 const PAD = 58;
 const HEADER = 152;
 const FOOTER = 132;
+const QUALITY = 88;
 const ROWS = Math.ceil(PAGE_LAYOUTS.length / COLUMNS);
 const W = PAD * 2 + COLUMNS * TILE_W + (COLUMNS - 1) * GAP_X;
 const H = HEADER + ROWS * TILE_H + (ROWS - 1) * GAP_Y + FOOTER;
@@ -46,20 +51,88 @@ const ctx = canvas.getContext('2d');
 const ink = '#0b0e14';
 const panel = '#1a2333';
 const edge = '#3b4b63';
-const accent = { strip: '#38bdf8', splash: '#e879f9', torn: '#f59e0b' };
+const accent = { strip: '#38bdf8', splash: '#e879f9', torn: '#f59e0b', action: '#22c55e' };
+
+// The silhouette is the cutout's alpha, cut into a colour. One image and one
+// alpha profile per pose: sheet and gate read the same bytes.
+const silhouetteImages = new Map();
+const silhouetteProfiles = new Map();
+for (const layout of PAGE_LAYOUTS) {
+  for (const slot of layout.action?.slots || []) {
+    if (silhouetteImages.has(slot.cutout)) continue;
+    silhouetteImages.set(slot.cutout, await loadImage(path.join(ROOT, slot.file)));
+    silhouetteProfiles.set(slot.cutout, await alphaProfile(slot.file));
+  }
+}
+
+function drawSlot(ctx, slot, cell, px, py, pw, ph) {
+  const profile = silhouetteProfiles.get(slot.cutout);
+  const img = silhouetteImages.get(slot.cutout);
+  const placed = placeSlot(profile, slot, cell, REFERENCE);
+  const kx = pw / PAGE_W;
+  const ky = ph / PAGE_H;
+  const tx = px + placed.x * kx;
+  const ty = py + placed.y * ky;
+  const tw = placed.w * kx;
+  const th = placed.h * ky;
+  if (tw < 1 || th < 1) return;
+
+  const tmp = createCanvas(Math.max(2, Math.round(tw)), Math.max(2, Math.round(th)));
+  const t = tmp.getContext('2d');
+  const ix = tmp.width / placed.w;
+  const iy = tmp.height / placed.h;
+  if (slot.mirror) {
+    t.translate(tmp.width, 0);
+    t.scale(-1, 1);
+  }
+  t.drawImage(img, -profile.bbox.x * ix, -profile.bbox.y * iy, img.width * ix, img.height * iy);
+  t.globalCompositeOperation = 'source-in';
+  t.fillStyle = 'rgba(34,197,94,0.62)';
+  t.fillRect(0, 0, tmp.width, tmp.height);
+
+  const cx = px + cell.x * pw;
+  const cy = py + cell.y * ph;
+  const cw = cell.w * pw;
+  const ch = cell.h * ph;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(cx, cy, cw, ch);
+  ctx.clip();
+  ctx.drawImage(tmp, tx, ty);
+
+  // The marker: box plus the figure's name. Box and silhouette are the same
+  // alpha, so a wrong slot is visible before anyone renders a page.
+  ctx.setLineDash([4, 3]);
+  ctx.strokeStyle = 'rgba(34,197,94,0.9)';
+  ctx.lineWidth = 1.2;
+  ctx.strokeRect(tx + 0.5, ty + 0.5, tw - 1, th - 1);
+  ctx.setLineDash([]);
+  ctx.fillStyle = 'rgba(11,14,20,0.8)';
+  ctx.fillRect(cx + 3, cy + 3, 86, 15);
+  ctx.fillStyle = '#86efac';
+  ctx.font = '10px "Courier Prime"';
+  ctx.fillText(`${slot.character} · ${slot.id}`, cx + 7, cy + 14);
+
+  if (slot.bleed) {
+    const bar = { left: [cx, cy, 3, ch], right: [cx + cw - 3, cy, 3, ch], top: [cx, cy, cw, 3], bottom: [cx, cy + ch - 3, cw, 3] }[slot.bleed];
+    ctx.fillStyle = 'rgba(251,191,36,0.85)';
+    ctx.fillRect(bar[0], bar[1], bar[2], bar[3]);
+  }
+  ctx.restore();
+}
 
 ctx.fillStyle = ink;
 ctx.fillRect(0, 0, W, H);
 
 ctx.fillStyle = '#f8fafc';
 ctx.font = '46px "Barlow Condensed"';
-ctx.fillText(`${PAGE_LAYOUTS.length} FESTE SEITEN-LAYOUTS`, PAD, 76);
+ctx.fillText(`${PAGE_LAYOUTS.length} SEITEN-LAYOUTS`, PAD, 76);
 ctx.fillStyle = '#8ea0bb';
 ctx.font = '21px Barlow';
-ctx.fillText('3–6 Panels · eine volle Seite mit Silhouette und Schatten · gerissenes Papier als Trennung', PAD, 112);
+ctx.fillText('19 feste Layouts + 20 Action-Layouts mit echten Alpha-Silhouetten · 3–6 Panels · Riss und Schatten', PAD, 112);
 ctx.fillStyle = '#55647c';
 ctx.font = '15px "Courier Prime"';
-ctx.fillText(`${CHAPTER.v2}/page-layouts.mjs`, PAD, 138);
+ctx.fillText(`${CHAPTER.v2}/page-layouts.mjs · ${CHAPTER.v2}/action-layouts.mjs`, PAD, 138);
 
 PAGE_LAYOUTS.forEach((layout, index) => {
   const col = index % COLUMNS;
@@ -116,8 +189,6 @@ PAGE_LAYOUTS.forEach((layout, index) => {
 
   if (layout.overlay === 'silhouette') {
     drawShade(ctx, { x: px, y: py, w: pw, h: ph }, layout.shade ?? 0.5);
-    // Wireframe, not a figure: the catalog marks the area, the page fills it
-    // with a real cutout. No second silhouette drawing exists.
     const area = layout.overlayRect || { x: 0.42, y: 0.12, w: 0.4, h: 0.82 };
     ctx.save();
     ctx.setLineDash([6, 5]);
@@ -130,11 +201,8 @@ PAGE_LAYOUTS.forEach((layout, index) => {
   }
 
   if (layout.break) {
-    // Same door as the page: the sheet asks `pageDressing` for the band.
     const dressing = pageDressing({ cells: layout.cells, break: layout.break }, { width: PAGE_W, height: PAGE_H });
     if (dressing?.rect) {
-      // Same function, same seed, drawn at page size and point-sampled into the
-      // tile: the paper-to-void ratio survives the shrink instead of blurring.
       const bw = Math.max(6, Math.round(dressing.rect.w));
       const bh = Math.max(6, Math.round(dressing.rect.h));
       const tmp = createCanvas(bw, bh);
@@ -152,6 +220,29 @@ PAGE_LAYOUTS.forEach((layout, index) => {
     }
   }
 
+  if (layout.action) {
+    const ordered = [...layout.action.slots].sort((a, b) => a.z - b.z);
+    for (const slot of ordered) drawSlot(ctx, slot, layout.cells[slot.cell], px, py, pw, ph);
+    const bubble = layout.action.bubble;
+    if (bubble) {
+      const cell = layout.cells[bubble.cell];
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(px + cell.x * pw, py + cell.y * ph, cell.w * pw, cell.h * ph);
+      ctx.clip();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = 'rgba(251,191,36,0.75)';
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(
+        px + (cell.x + bubble.x * cell.w) * pw,
+        py + (cell.y + bubble.y * cell.h) * ph,
+        bubble.w * cell.w * pw,
+        bubble.h * cell.h * ph,
+      );
+      ctx.restore();
+    }
+  }
+
   // page border over everything, so a splash still reads as paper
   ctx.strokeStyle = 'rgba(226,232,240,0.22)';
   ctx.lineWidth = 1.5;
@@ -159,7 +250,8 @@ PAGE_LAYOUTS.forEach((layout, index) => {
   ctx.restore();
 
   // kind marker
-  ctx.fillStyle = accent[layout.kind === 'splash' ? 'splash' : layout.break ? 'torn' : 'strip'];
+  const kindColor = layout.action ? accent.action : layout.kind === 'splash' ? accent.splash : layout.break ? accent.torn : accent.strip;
+  ctx.fillStyle = kindColor;
   ctx.fillRect(x0, y0 + ph + 20, 18, 4);
 
   // label
@@ -171,8 +263,16 @@ PAGE_LAYOUTS.forEach((layout, index) => {
   ctx.fillText(layout.name, x0 + 26, y0 + ph + 54);
   ctx.fillStyle = '#7d8ba3';
   ctx.font = '15px "Courier Prime"';
-  const meta = layout.kind === 'splash' ? '1 Seite' : `${layout.cells.length} Panels`;
-  ctx.fillText(`${layout.id} · ${meta}`, x0, y0 + ph + 78);
+  if (layout.action) {
+    const meta = `${layout.action.figures}F · ${layout.action.framing} · ${layout.action.angle}`;
+    ctx.fillText(meta, x0, y0 + ph + 78);
+    ctx.fillStyle = '#5f8f72';
+    ctx.font = '13px "Courier Prime"';
+    ctx.fillText(`${layout.action.technique} · ${layout.action.slots.length} Slots · ${layout.cells.length} Panels`, x0, y0 + ph + 97);
+  } else {
+    const meta = layout.kind === 'splash' ? '1 Seite' : `${layout.cells.length} Panels`;
+    ctx.fillText(`${layout.id} · ${meta}`, x0, y0 + ph + 78);
+  }
 });
 
 ctx.fillStyle = '#55647c';
@@ -182,7 +282,7 @@ ctx.fillText('npm run layouts:sheet · Geometrie ist die Quelle, nicht das Bild'
 // The catalog is the data. rows/cols are the source form, not part of the
 // catalog, and the sheet hash pins the drawing to the geometry.
 const layout = PAGE_LAYOUTS.map(({ rows, cols, ...rest }) => rest);
-const jpeg = canvas.toBuffer('image/jpeg', 92);
+const jpeg = canvas.toBuffer('image/jpeg', QUALITY);
 const digest = crypto.createHash('sha256').update(jpeg).digest('hex');
 const catalog = {
   format: 'agent-factory.page-layouts/1',
@@ -195,21 +295,26 @@ const next = `${JSON.stringify(catalog, null, 2)}\n`;
 
 if (process.argv.includes('--check')) {
   const current = fs.existsSync(catalogPath) ? JSON.parse(fs.readFileSync(catalogPath, 'utf8')) : null;
-  if (!current) {
-    console.error('LAYOUTS FAIL: out/layouts/layouts.json fehlt (npm run layouts:sheet)');
+  const trackedCurrent = fs.existsSync(TRACKED) ? fs.readFileSync(TRACKED) : null;
+  const errors = [];
+  if (!current) errors.push('out/layouts/layouts.json fehlt (npm run layouts:sheet)');
+  else {
+    if (JSON.stringify(current.layouts) !== JSON.stringify(layout)) errors.push('Katalog weicht von page-layouts.mjs ab');
+    if (current.sheet?.sha256 !== digest) errors.push('Bogen ist nicht der Katalog (neu zeichnen)');
+  }
+  if (!trackedCurrent) errors.push(`${path.relative(ROOT, TRACKED)} fehlt`);
+  else if (!trackedCurrent.equals(jpeg)) errors.push(`${path.relative(ROOT, TRACKED)} ist nicht der aktuelle Bogen`);
+  if (errors.length) {
+    console.error(`LAYOUTS FAIL: ${errors.join(' · ')}`);
     process.exit(1);
   }
-  const drift = JSON.stringify(current.layouts) !== JSON.stringify(layout);
-  const staleSheet = current.sheet?.sha256 !== digest;
-  if (drift || staleSheet) {
-    console.error(`LAYOUTS FAIL: ${drift ? 'Katalog weicht von page-layouts.mjs ab' : ''} ${staleSheet ? 'Bogen ist nicht der Katalog (neu zeichnen)' : ''}`.trim());
-    process.exit(1);
-  }
-  console.log(`LAYOUTS PASS: ${PAGE_LAYOUTS.length} Layouts, Bogen = Katalog`);
+  console.log(`LAYOUTS PASS: ${PAGE_LAYOUTS.length} Layouts, Bogen = Katalog = docs/${path.basename(TRACKED)}`);
   process.exit(0);
 }
 
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, `${PAGE_LAYOUTS.length}-layouts.jpg`), jpeg);
 fs.writeFileSync(catalogPath, next);
-console.log(`sheet: ${path.join(OUT, `${PAGE_LAYOUTS.length}-layouts.jpg`)} (${W}x${H}) · ${PAGE_LAYOUTS.length} layouts`);
+fs.writeFileSync(TRACKED, jpeg);
+console.log(`sheet: ${path.join(OUT, `${PAGE_LAYOUTS.length}-layouts.jpg`)} (${W}x${H}, ${(jpeg.length / 1024).toFixed(0)} KiB) · ${PAGE_LAYOUTS.length} layouts`);
+console.log(`tracked: ${path.relative(ROOT, TRACKED)}`);

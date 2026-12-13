@@ -54,6 +54,9 @@ export const CHAPTER = Object.freeze({
     qualityGate: 'chapter01/v2/quality-gate.mjs',
     layoutGuard: 'chapter01/v2/layout-guard.mjs',
     pageLayouts: 'chapter01/v2/page-layouts.mjs',
+    actionLayouts: 'chapter01/v2/action-layouts.mjs',
+    slotFit: 'chapter01/v2/slot-fit.mjs',
+    slotAlpha: 'chapter01/v2/slot-alpha.mjs',
     pageDressing: 'chapter01/v2/page-dressing.mjs',
   }),
 });

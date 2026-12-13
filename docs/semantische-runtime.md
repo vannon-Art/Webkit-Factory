@@ -67,7 +67,7 @@ die Freistellung bleibt bei rembg/`matte-finish` (getrennte Schritte, wie im Wor
 ## Nächste Schritte (P1, nur auf Anweisung)
 
 1. Composition Resolver: Panel-Intent (`chapter01/v2/intro/graph.json` liegt vor, wird
-   noch nicht gelesen) → Layout/Kamera/Blickachsen aus den 19 Layouts, mit `gaze` als Ziel.
+   noch nicht gelesen) → Layout/Kamera/Blickachsen aus den 39 Layouts, mit `gaze` als Ziel.
 2. Kuratierter Import: Grid-Zellen → Mattierung → Katalog-Eintrag mit Sichtung; erst danach
    optionale Cast-Erweiterung (z. B. `shinon`-Variante „alert" aus der 4×2-Probe).
 3. Semantische QA: Abgleich Panel-Intent ↔ gewähltes Asset/Framing (Lückenliste des Resolvers).

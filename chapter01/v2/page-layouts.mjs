@@ -9,56 +9,8 @@
 // Every number is normalized to the page (0..1). `build` keeps the outer margin
 // and the gutters exact, so two layouts never disagree about the page.
 
-const MARGIN = 0.028;
-const GUTTER = 0.012;
-
-const round = (value) => Math.round(value * 10000) / 10000;
-
-// rows: [ [weight, [cellWidths...]], ... ] — weights are relative.
-function rowsToCells(rows, { margin = MARGIN, gutter = GUTTER } = {}) {
-  const pageW = 1 - margin * 2;
-  const pageH = 1 - margin * 2;
-  const weight = rows.reduce((sum, [w]) => sum + w, 0);
-  const unit = (pageH - gutter * (rows.length - 1)) / weight;
-  const cells = [];
-  let y = margin;
-  for (const [height, widths] of rows) {
-    const h = unit * height;
-    const widthSum = widths.reduce((a, b) => a + b, 0);
-    const gapTotal = gutter * (widths.length - 1);
-    let x = margin;
-    for (const width of widths) {
-      const w = ((pageW - gapTotal) * width) / widthSum;
-      cells.push({ x: round(x), y: round(y), w: round(w), h: round(h) });
-      x += w + gutter;
-    }
-    y += h + gutter;
-  }
-  return cells;
-}
-
-// Column-first: cols: [ [widthWeight, [cellHeights...]], ... ]
-function colsToCells(cols, { margin = MARGIN, gutter = GUTTER } = {}) {
-  const pageW = 1 - margin * 2;
-  const pageH = 1 - margin * 2;
-  const weight = cols.reduce((sum, [w]) => sum + w, 0);
-  const unit = (pageW - gutter * (cols.length - 1)) / weight;
-  const cells = [];
-  let x = margin;
-  for (const [width, heights] of cols) {
-    const w = unit * width;
-    const heightSum = heights.reduce((a, b) => a + b, 0);
-    const gapTotal = gutter * (heights.length - 1);
-    let y = margin;
-    for (const height of heights) {
-      const h = ((pageH - gapTotal) * height) / heightSum;
-      cells.push({ x: round(x), y: round(y), w: round(w), h: round(h) });
-      y += h + gutter;
-    }
-    x += w + gutter;
-  }
-  return cells;
-}
+import { ACTION_LAYOUTS } from './action-layouts.mjs';
+import { MARGIN, GUTTER, rowsToCells, colsToCells } from './layout-grid.mjs';
 
 const strip = (id, name, intent, rows, extra = {}) => ({
   id, name, intent, kind: 'strip', cells: rowsToCells(rows), rows, ...extra,
@@ -71,7 +23,7 @@ const splash = (id, name, intent, extra = {}) => ({
 });
 const custom = (id, name, intent, cells, extra = {}) => ({ id, name, intent, kind: 'strip', cells, ...extra });
 
-export const PAGE_LAYOUTS = Object.freeze([
+const BASE_LAYOUTS = [
   strip('three-stack', 'Drei Bänder', 'Ruhiger Beat: Aufstellung, Antwort, Reaktion.', [[1, [1]], [1, [1]], [1, [1]]]),
   strip('four-grid', 'Vierfeld', 'Zwei Blicke, zwei Antworten. Der klassische Schlagabtausch.', [[1, [1, 1]], [1, [1, 1]]]),
   strip('five-classic', 'Fünfklassiker', 'Weit, zwei Reaktionen, zwei Details. Der Standard für eine Wendung.', [[1.25, [1]], [1, [1, 1]], [1, [1, 1]]]),
@@ -103,7 +55,12 @@ export const PAGE_LAYOUTS = Object.freeze([
   column('cutaway', 'Schnitt links', 'Ein großer Schnitt, vier kleine Folgen. Ursache und Wirkung.', [[2.1, [1]], [1, [1, 1, 1, 1]]]),
   column('triptych', 'Triptychon', 'Drei senkrechte Bahnen, die Mitte breiter. Ein Ort, drei Zeiten.', [[1, [1]], [1.3, [1]], [1, [1]]]),
   strip('beat-five', 'Fünf Beats', 'Fünf Zeilen, fünf Blicke. Der Dialog als Takt.', [[1.2, [1]], [1, [1]], [1, [1]], [1, [1]], [1, [1]]]),
-].map((layout) => Object.freeze(layout)));
+].map((layout) => Object.freeze(layout));
+
+// The 19 fixed layouts stay untouched; the 20 action layouts are appended in
+// the same format and the same registry, so one sheet shows all 39.
+export const PAGE_LAYOUTS = Object.freeze([...BASE_LAYOUTS, ...ACTION_LAYOUTS]);
+export const ACTION_PAGE_LAYOUTS = ACTION_LAYOUTS;
 
 export const PAGE_LAYOUT_IDS = PAGE_LAYOUTS.map((layout) => layout.id);
 
@@ -139,4 +96,4 @@ export function pageLayout(id, options = {}) {
 }
 
 export const LAYOUT_LIMITS = Object.freeze({ margin: MARGIN, gutter: GUTTER, minCells: 3, maxCells: 6 });
-export const PAGE_SHEET = 'out/layouts/19-layouts.jpg';
+export const PAGE_SHEET = `out/layouts/${PAGE_LAYOUTS.length}-layouts.jpg`;

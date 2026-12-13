@@ -14,9 +14,9 @@ const gap = (a, b) => Math.max(a.x + a.w, b.x + b.w) - Math.min(a.x, b.x) - 0 - 
 const horizontalGap = (a, b) => (a.x + a.w <= b.x ? b.x - (a.x + a.w) : b.x + b.w <= a.x ? a.x - (b.x + b.w) : -1);
 const verticalGap = (a, b) => (a.y + a.h <= b.y ? b.y - (a.y + a.h) : b.y + b.h <= a.y ? a.y - (b.y + b.h) : -1);
 
-test('there are exactly 19 layouts with unique ids', () => {
-  assert.equal(PAGE_LAYOUTS.length, 19);
-  assert.equal(new Set(PAGE_LAYOUT_IDS).size, 19);
+test('there are exactly 39 layouts with unique ids', () => {
+  assert.equal(PAGE_LAYOUTS.length, 39);
+  assert.equal(new Set(PAGE_LAYOUT_IDS).size, 39);
 });
 
 test('every layout is a legal page: 1 splash or 3–6 panels inside the margins', () => {

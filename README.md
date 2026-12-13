@@ -101,8 +101,8 @@
 <br>
 
 <p align="center">
-  <img src="https://github.com/vannon-Art/Webkit-Factory/releases/download/kapitel-01-teil-01/19-layouts.jpg" alt="19 feste Seiten-Layouts als Kontaktbogen" width="100%"><br>
-  <sub><em>19 feste Layouts — Geometrie, kein Bild. Die Story wählt nur die ID und die Gewichte.</em></sub>
+  <img src="docs/layout-sheet-39.jpg" alt="39 Seiten-Layouts als Kontaktbogen" width="100%"><br>
+  <sub><em>39 Layouts — 19 feste plus 20 Action-Layouts mit echten Alpha-Silhouetten. Die Story wählt nur die ID und die Gewichte.</em></sub>
 </p>
 
 <br>
