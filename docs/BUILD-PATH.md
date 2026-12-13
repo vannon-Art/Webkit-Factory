@@ -61,26 +61,28 @@ Quelle: `chapter01/v2/scene-abnahme-*.json` gegen `chapter01/v2/store-catalog.js
 
 ## Schichtfolge
 
-Ein Store-Stack hat fünf Rollen und feste z-Bänder. Die Rolle bestimmt das Band,
-nicht die Reihenfolge im Array; der Compiler prüft die Ordnung und sortiert **nicht**
-still um (`chapter01/v2/layer-stack.mjs`).
+Ein Store-Stack hat fünf Rollen. Nur die Hintergründe tragen ein festes z-Band.
+`prop` und `figure` bekommen ihr z aus der Fusslinie (`depth.mjs`): wer tiefer
+steht, ist näher und wird später gezeichnet. Damit kann ein Tisch vor einer
+Figur liegen. Zwei Objekte auf derselben Fusslinie, die sich überlappen, lehnt
+der Compiler ab; er rät keine Ordnung (`chapter01/v2/layer-stack.mjs`).
 
 | Rolle | z | Familie | Zeichnung |
 | --- | ---: | --- | --- |
 | ext | 0 | ext | Platte, randlos |
 | room | 100 | room | Raum, stanzt seine Fenster |
 | opening | 200 | opening | Rahmen, Glas gekeyt |
-| prop | 300 | prop | Objekt auf Grün |
-| figure | 400 | cutout | Cutout mit Alpha |
+| prop | 300–900 | prop | Objekt auf Grün, z aus der Fusslinie |
+| figure | 300–900 | cutout | Cutout mit Alpha, z aus der Fusslinie |
 
 ### Die Store-Stack-Seiten
 
 | Seite | Contract | Layer | Reihenfolge | z-Bänder |
 | --- | --- | ---: | --- | --- |
-| STORE-PROOF-01 | `chapter01/v2/scene-store-proof.json` | 5 | ext > room > opening > prop > figure | ext (z 0) · room (z 100) · opening (z 200) · prop (z 300) · figure (z 400) |
-| STORE-PAGE-01 | `chapter01/v2/scene-store-pages.json` | 5 | ext > room > opening > prop > figure | ext (z 0) · room (z 100) · opening (z 200) · prop (z 300) · figure (z 400) |
-| STORE-PAGE-02 | `chapter01/v2/scene-store-pages.json` | 5 | ext > room > opening > prop > figure | ext (z 0) · room (z 100) · opening (z 200) · prop (z 300) · figure (z 400) |
-| STORE-PAGE-03 | `chapter01/v2/scene-store-pages.json` | 5 | ext > room > opening > prop > figure | ext (z 0) · room (z 100) · opening (z 200) · prop (z 300) · figure (z 400) |
+| STORE-PROOF-01 | `chapter01/v2/scene-store-proof.json` | 5 | ext > room > opening > prop > figure | ext (z 0) · room (z 100) · opening (z 200) · prop (z aus Fusslinie) · figure (z aus Fusslinie) |
+| STORE-PAGE-01 | `chapter01/v2/scene-store-pages.json` | 5 | ext > room > opening > prop > figure | ext (z 0) · room (z 100) · opening (z 200) · prop (z aus Fusslinie) · figure (z aus Fusslinie) |
+| STORE-PAGE-02 | `chapter01/v2/scene-store-pages.json` | 5 | ext > room > opening > prop > figure | ext (z 0) · room (z 100) · opening (z 200) · prop (z aus Fusslinie) · figure (z aus Fusslinie) |
+| STORE-PAGE-03 | `chapter01/v2/scene-store-pages.json` | 5 | ext > room > opening > prop > figure | ext (z 0) · room (z 100) · opening (z 200) · prop (z aus Fusslinie) · figure (z aus Fusslinie) |
 
 ### Die Abnahme-Seiten
 

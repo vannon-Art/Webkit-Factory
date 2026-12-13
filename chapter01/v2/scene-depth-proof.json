@@ -1,0 +1,41 @@
+{
+  "format": "agent-factory.scene/2",
+  "id": "DEPTH-PROOF-01",
+  "chapter": "ABNAHME",
+  "scene": "depth-proof",
+  "title": "Werkstatt, Nacht — Vannon hinter der Werkbank",
+  "time": "03:16",
+  "location": "Werkstatt",
+  "width": 1080,
+  "note": "Beweisseite für Tiefe pro Objekt. Die Werkbank steht auf Fusslinie 0,95, Vannon auf 0,84; damit liegt die Bank vor ihm und deckt seine Beine. Das Licht kommt von rechts oben (Werkstattfenster), der Schatten fällt nach links. Vor dem Umbau lag die Bank auf z 300 und die Figur auf z 400 — die Figur übermalte die Bank.",
+  "panels": [
+    {
+      "id": "DEPTH-PROOF-01",
+      "height": 1600,
+      "purpose": "Eine Seite, drei Schichten: Raum, Figur, Tisch. Die Bank liegt vor der Figur, weil ihre Fusslinie tiefer steht, nicht weil sie ein Prop ist. Beide Objekte tragen einen Kontaktschatten aus derselben Lichtrichtung.",
+      "rhythm": "rest",
+      "light": { "from": [0.72, -0.66], "strength": 0.6, "softness": 1 },
+      "stack": [
+        {
+          "role": "room",
+          "store": "backgrounds/room-workshop-night.jpg",
+          "id": "room-workshop-night"
+        },
+        {
+          "role": "prop",
+          "store": "props/prop-workshop-bench.png",
+          "id": "prop-workshop-bench",
+          "rect": { "x": 0.21, "y": 0.7068, "w": 0.57, "h": 0.2432 },
+          "fit": "stretch"
+        },
+        {
+          "role": "figure",
+          "store": "cutouts/vannon-desk-guarded.png",
+          "id": "vannon-desk-guarded",
+          "rect": { "x": 0.30, "y": 0.32, "w": 0.40, "h": 0.52 },
+          "anchor": "bottom"
+        }
+      ]
+    }
+  ]
+}
