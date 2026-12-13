@@ -142,7 +142,7 @@ no asset, no clock. A page can carry several beats; the recipe merges them.
   "beats": ["B01"],
   "pace": "establishing",
   "pov": "vannon",
-  "background": { "scene": "backstreet", "view": "front" },
+  "background": { "place": "workshop", "scene": "workshop", "view": "front" },
   "layout": { "id": "wide-open", "kind": "strip" },
   "cells": [
     {
@@ -167,10 +167,11 @@ One cell of four shown.
 - `beats[]` is the reading order on the page. The heaviest **measured** `g`
   picks `pace` and `pov`; `null` is unmeasured, not 0. A tie, or all null, goes
   to the first beat.
-- `background` is `{ scene, view }`: the scene from `continuity.location`
-  (falling back to `continuity.place`, then `backstreet`) through
-  `backgrounds/locations.json`; the view from `kind` and `emotion.intensity`
-  (4–5 charged, 1–3 and null calm). The table is in `RECIPE.md` and
+- `background` is `{ place, scene, view }`: the place from
+  `continuity.location` (or `continuity.place`) through
+  `backgrounds/places.json`, `scene` is the kit scene of that place; the view
+  from `kind` and `emotion.intensity` (4–5 charged, 1–3 and null calm). An
+  unknown place, or none, throws `PLACE_UNKNOWN`; there is no default place. The table is in `RECIPE.md` and
   [`backgrounds/README.md`](backgrounds/README.md). The recipe names the
   background; it does not render it.
 - A multi-page beat compiles on `pages[0]` through `compileBeat` and
