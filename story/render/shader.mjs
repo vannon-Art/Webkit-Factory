@@ -15,6 +15,7 @@ export const DEFAULT_PASSES = Object.freeze([
   { name: 'vignette', strength: 0.24 },
   { name: 'grain', strength: 0.1 },
   { name: 'grain', strength: 0.05, seed: 'fleck' },
+  { name: 'grain', strength: 0.08, seed: 'room' },
   { name: 'ink', sigma: 0.6, m1: 0.4, m2: 1.2 },
 ]);
 

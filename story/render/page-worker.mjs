@@ -48,20 +48,20 @@ for (const panel of panels) {
   // A printed sheet, not a render: a warm paper margin with a gradient at the
   // trim, so the edge reads as paper and not as a digital rectangle.
   const ctx = canvas.getContext('2d');
-  const margin = 12;
+  const margin = 20;
   const gTop = ctx.createLinearGradient(0, 0, 0, margin);
-  gTop.addColorStop(0, '#d8d1bf');
+  gTop.addColorStop(0, '#b8ad95');
   gTop.addColorStop(1, '#efe9dc');
   ctx.fillStyle = gTop;
   ctx.fillRect(0, 0, width, margin);
   const gBot = ctx.createLinearGradient(0, canvas.height - margin, 0, canvas.height);
   gBot.addColorStop(0, '#efe9dc');
-  gBot.addColorStop(1, '#d8d1bf');
+  gBot.addColorStop(1, '#b8ad95');
   ctx.fillStyle = gBot;
   ctx.fillRect(0, canvas.height - margin, width, margin);
-  const gLeft = ctx.createLinearGradient(0, 0, margin, 0); gLeft.addColorStop(0, '#d8d1bf'); gLeft.addColorStop(1, '#efe9dc');
+  const gLeft = ctx.createLinearGradient(0, 0, margin, 0); gLeft.addColorStop(0, '#b8ad95'); gLeft.addColorStop(1, '#efe9dc');
   ctx.fillStyle = gLeft; ctx.fillRect(0, margin, margin, canvas.height - margin * 2);
-  const gRight = ctx.createLinearGradient(width - margin, 0, width, 0); gRight.addColorStop(0, '#efe9dc'); gRight.addColorStop(1, '#d8d1bf');
+  const gRight = ctx.createLinearGradient(width - margin, 0, width, 0); gRight.addColorStop(0, '#efe9dc'); gRight.addColorStop(1, '#b8ad95');
   ctx.fillStyle = gRight; ctx.fillRect(width - margin, margin, margin, canvas.height - margin * 2);
   const layout = await layoutPanel({ ...panel, layers: all }, { width });
   // The worker returns the drawn page; the shader line runs on the main thread,

@@ -292,23 +292,43 @@ function fillIsDark(fill) {
 
 function bubblePath(ctx, x, y, w, h, tail = 20, side = 'left', wobble = 0) {
   // A hand-drawn edge: the outline is sampled and jittered with a seed taken
-  // from the box, so fill, clip and stroke share one path. Only a tailless
-  // bubble can wobble; a tail needs the straight bottom edge it grows from.
-  if (wobble > 0 && !(tail > 0)) {
+  // from the box, so fill, clip and stroke share one path. Even tailed bubbles
+  // wobble on top/left/right; only the bottom edge stays straight where the
+  // tail grows. Corner samples get a larger amplitude than the middle, so the
+  // edge reads as hand-drawn, not as a uniform sine wave.
+  if (wobble > 0) {
     const rnd = mulberry32(hashString(`bubble:${Math.round(x)}:${Math.round(y)}:${Math.round(w)}:${Math.round(h)}`));
-    const j = () => (rnd() - 0.5) * 2 * wobble;
-    const steps = 10 + Math.round(wobble * 2) + (Math.round(x) % 3);
-    const pts = [];
-    const edge = (x0, y0, x1, y1) => {
+    const steps = 12 + Math.round(wobble * 2) + (Math.round(x) % 3);
+    const wobbleAt = (t) => {
+      // t in [0,1] along the edge: corners (near 0/1) wobble more.
+      const corner = Math.min(t, 1 - t) < 0.18 ? 1.8 : 0.55;
+      return (rnd() - 0.5) * 2 * wobble * corner;
+    };
+    const sample = (x0, y0, x1, y1, pts) => {
       for (let i = 0; i < steps; i += 1) {
         const t = i / steps;
-        pts.push([x0 + (x1 - x0) * t + j(), y0 + (y1 - y0) * t + j()]);
+        pts.push([x0 + (x1 - x0) * t + wobbleAt(t), y0 + (y1 - y0) * t + wobbleAt(t)]);
       }
     };
-    edge(x + 10, y, x + w - 10, y);
-    edge(x + w, y + 10, x + w, y + h - 10);
-    edge(x + w - 10, y + h, x + 10, y + h);
-    edge(x, y + h - 10, x, y + 10);
+    const r = 13;
+    const pts = [];
+    // top edge (left to right)
+    sample(x + r, y, x + w - r, y, pts);
+    // right edge (top to bottom)
+    sample(x + w, y + r, x + w, y + h - r, pts);
+    // bottom edge: straight segments around the tail
+    const first = side === 'right' ? x + w - 36 : x + 56;
+    const second = side === 'right' ? x + w - 56 : x + 36;
+    const tipX = side === 'right' ? x + w - 20 : x + 20;
+    if (tail > 0) {
+      sample(x + w - r, y + h, first, y + h, pts);
+      pts.push([tipX, y + h + tail]);
+      sample(second, y + h, x + r, y + h, pts);
+    } else {
+      sample(x + w - r, y + h, x + r, y + h, pts);
+    }
+    // left edge (bottom to top)
+    sample(x, y + h - r, x, y + r, pts);
     ctx.beginPath();
     ctx.moveTo(pts[0][0], pts[0][1]);
     for (const p of pts) ctx.lineTo(p[0], p[1]);
@@ -383,7 +403,7 @@ function drawBubble(ctx, x, y, line, m) {
   // A dark bubble on a dark page has no edge of its own. A paper ring under
   // the accent border gives the shape a boundary without changing the night.
   if (style.edge) {
-    bubblePath(ctx, x, y, m.w, m.h, tail, side, wobble);
+    bubblePath(ctx, x - 1, y - 1, m.w + 2, m.h + 2, tail, side, wobble);
     ctx.strokeStyle = style.edge;
     ctx.lineWidth = 3;
     ctx.stroke();
@@ -393,13 +413,20 @@ function drawBubble(ctx, x, y, line, m) {
   ctx.textAlign = 'left';
   const labelH = line.label === false ? 0 : m.labelH;
   if (line.label !== false) {
-    ctx.font = `${style.labelSize || 11}px BarlowSemi`;
+    ctx.font = `${Math.max(9, (style.labelSize || 11) - 2)}px BarlowSemi`;
     ctx.fillStyle = accent;
     ctx.fillText(style.label, x + m.padX, y + m.padTop + 11);
   }
   ctx.font = `${m.size}px ${m.font}`;
   ctx.fillStyle = ink;
-  m.lines.forEach((l, i) => ctx.fillText(l, x + m.padX, y + m.padTop + labelH + m.size + i * m.lineH));
+  m.lines.forEach((l, i) => {
+    const r = (mulberry32(hashString(`line:${Math.round(x)}:${Math.round(y)}:${i}`))() - 0.5) * 0.017; // ~±0.5 deg
+    ctx.save();
+    ctx.translate(x + m.padX, y + m.padTop + labelH + m.size + i * m.lineH);
+    ctx.rotate(r);
+    ctx.fillText(l, 0, 0);
+    ctx.restore();
+  });
   ctx.restore();
 }
 

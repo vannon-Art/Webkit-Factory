@@ -11,8 +11,8 @@
       "file": "pages/01-cl-01.jpg",
       "width": 1080,
       "height": 1620,
-      "sha256": "47e505f6885c20ef3a2cea3fad3029a2c5c3e43db6263067849539de0856d774",
-      "bytes": 423044,
+      "sha256": "4a173cbe40d09d3ce29a6e808dfc23ac05e8ce84e40f67682595aaaa07186db6",
+      "bytes": 436346,
       "stack": [
         {
           "role": "room",
@@ -59,8 +59,8 @@
           "reason": "Ort workshop-night, Einsatz 0"
         }
       ],
-      "renderMs": 1915.7,
-      "shaderMs": 4498.9,
+      "renderMs": 1829.3,
+      "shaderMs": 8875.4,
       "dialogue": [
         {
           "speaker": "stadt",
@@ -104,8 +104,8 @@
       "file": "pages/02-cl-02.jpg",
       "width": 1080,
       "height": 1620,
-      "sha256": "54073190e11900ee35122770dc0c4ef1d543b37ecf49adb3a496419f1b24f2e0",
-      "bytes": 472722,
+      "sha256": "905d7dda036ec52bd319915983dc040f715fef0dbd3b81497080c6779f71a062",
+      "bytes": 486240,
       "stack": [
         {
           "role": "room",
@@ -159,8 +159,8 @@
           "reason": "Ort workshop-night, Einsatz 1"
         }
       ],
-      "renderMs": 2035.4,
-      "shaderMs": 2930.5,
+      "renderMs": 2128.4,
+      "shaderMs": 4433,
       "dialogue": [
         {
           "speaker": "markthalle",
@@ -204,8 +204,8 @@
       "file": "pages/03-cl-03.jpg",
       "width": 1080,
       "height": 1620,
-      "sha256": "1ebe32aed3bb987450a54eb31002637abe0f96a18f88778386846513614eb682",
-      "bytes": 314292,
+      "sha256": "261e3f6f3729359f589188b616d0aec215d9f09093ee4909e3b9452d9617e2c5",
+      "bytes": 328519,
       "stack": [
         {
           "role": "room",
@@ -238,8 +238,8 @@
           "reason": "Ort workshop-night, Einsatz 2"
         }
       ],
-      "renderMs": 1208.9,
-      "shaderMs": 4276.7,
+      "renderMs": 1325.3,
+      "shaderMs": 4198.7,
       "dialogue": [
         {
           "speaker": "riss",
@@ -283,8 +283,8 @@
       "file": "pages/04-cl-04.jpg",
       "width": 1080,
       "height": 1620,
-      "sha256": "7c9444ded61f5bfe82087067872af6443783c135820a6bf6f2ba63278e1e6a07",
-      "bytes": 404902,
+      "sha256": "7076d44de0fd01bbf035792a929c06b95429d13653fdac2a75855edd65ab4446",
+      "bytes": 414731,
       "stack": [
         {
           "role": "room",
@@ -296,8 +296,8 @@
         {
           "role": "figure",
           "id": "cutouts/shinon-command.png",
-          "z": 744.001,
-          "floor": 0.74,
+          "z": 708.001,
+          "floor": 0.68,
           "storeId": "cutouts/shinon-command.png"
         },
         {
@@ -310,8 +310,8 @@
         {
           "role": "figure",
           "id": "cutouts/lhytaria-arms-crossed.png",
-          "z": 888.003,
-          "floor": 0.98,
+          "z": 924.003,
+          "floor": 1.04,
           "storeId": "cutouts/lhytaria-arms-crossed.png"
         }
       ],
@@ -324,8 +324,8 @@
           "reason": "Ort vannon-desk-night, Einsatz 0"
         }
       ],
-      "renderMs": 1905,
-      "shaderMs": 3234.9,
+      "renderMs": 1731,
+      "shaderMs": 4077.3,
       "dialogue": [
         {
           "speaker": "schichten",
@@ -358,8 +358,8 @@
       "file": "pages/05-cl-05.jpg",
       "width": 1080,
       "height": 1620,
-      "sha256": "2b9173a9d2ff7034d8ff889344e4e176e0f49def769b9cabe45374bcef6cb71a",
-      "bytes": 458746,
+      "sha256": "515fbf42d5fb20c6ccdfc01a5d7cd82e9f89a4d287566d4c27a9c8a403c86fdf",
+      "bytes": 471829,
       "stack": [
         {
           "role": "room",
@@ -413,8 +413,8 @@
           "reason": "Ort workshop-night, Einsatz 3"
         }
       ],
-      "renderMs": 1361.5,
-      "shaderMs": 3316.4,
+      "renderMs": 1316,
+      "shaderMs": 4125,
       "dialogue": [
         {
           "speaker": "tiefe",
@@ -447,8 +447,8 @@
       "file": "pages/06-cl-06.jpg",
       "width": 1080,
       "height": 1620,
-      "sha256": "a5ee3a440c3fd9152bb54639deb2d83395d421b982ca689b18a2e2b97e4d1263",
-      "bytes": 327013,
+      "sha256": "952cc491ed8dcbea9c538d36f45ce8efaa37c5d52dca8340538a3472e00de598",
+      "bytes": 353512,
       "stack": [
         {
           "role": "room",
@@ -481,8 +481,8 @@
           "reason": "Ort window-apartment-night, Einsatz 0"
         }
       ],
-      "renderMs": 925.3,
-      "shaderMs": 2764.2,
+      "renderMs": 1130.4,
+      "shaderMs": 6246.9,
       "dialogue": [
         {
           "speaker": "schatten",
@@ -515,8 +515,8 @@
       "file": "pages/07-cl-07.jpg",
       "width": 1080,
       "height": 1620,
-      "sha256": "1b27d80a2149b5f7066e85ae4bc4cfdcd1426e86a2a62ee6ecaa4475a049c67b",
-      "bytes": 381038,
+      "sha256": "682e4e7c6dbb1f7e6fff227c6f45b1f541b763ba40484fbeb9415f025812dae9",
+      "bytes": 397911,
       "stack": [
         {
           "role": "room",
@@ -549,8 +549,8 @@
           "reason": "Ort vannon-desk-night, Einsatz 1"
         }
       ],
-      "renderMs": 928.2,
-      "shaderMs": 6117.2,
+      "renderMs": 1137.7,
+      "shaderMs": 6056.4,
       "dialogue": [
         {
           "speaker": "versprechen",
@@ -583,8 +583,8 @@
       "file": "pages/08-cl-08.jpg",
       "width": 1080,
       "height": 1620,
-      "sha256": "d1c2bbd34cebb307c833bbace4844459f81bd640f9cba2c1cb7bc0daf24cfacc",
-      "bytes": 379428,
+      "sha256": "5456cc817068c4f3294611c777b45640dbb4c41c797df1ebed90d51029dcf5b0",
+      "bytes": 407741,
       "stack": [
         {
           "role": "room",
@@ -624,8 +624,8 @@
           "reason": "Ort window-apartment-night, Einsatz 1"
         }
       ],
-      "renderMs": 1026.5,
-      "shaderMs": 4776.3,
+      "renderMs": 1333.9,
+      "shaderMs": 6143.1,
       "dialogue": [
         {
           "speaker": "prueferin",
@@ -658,8 +658,8 @@
       "file": "pages/09-cl-09.jpg",
       "width": 1080,
       "height": 1620,
-      "sha256": "65ca2ef51933cf42d813b283e81210d78bd39a396fe63174f86ba187efceb95c",
-      "bytes": 486950,
+      "sha256": "68f24b4af0e29cc0891aa2b03ede1e3fba097e24c2f5911acdc8508535d22f43",
+      "bytes": 497598,
       "stack": [
         {
           "role": "room",
@@ -713,8 +713,8 @@
           "reason": "Ort workshop-night, Einsatz 4"
         }
       ],
-      "renderMs": 677.5,
-      "shaderMs": 6506.8,
+      "renderMs": 1072.6,
+      "shaderMs": 6186.1,
       "dialogue": [
         {
           "speaker": "mass",
@@ -747,8 +747,8 @@
       "file": "pages/10-cl-10.jpg",
       "width": 1080,
       "height": 1620,
-      "sha256": "e2e1fcb00a4f8c293975af63e5611972a29413d6f735b3129f731330c538029b",
-      "bytes": 394636,
+      "sha256": "7fc3c8d57ab169fdbd4892b28e6e76205aec3247fefe8e7c50d7529e738dd746",
+      "bytes": 419297,
       "stack": [
         {
           "role": "room",
@@ -781,8 +781,8 @@
           "reason": "Ort window-apartment-night, Einsatz 2"
         }
       ],
-      "renderMs": 435.6,
-      "shaderMs": 5675.7,
+      "renderMs": 598,
+      "shaderMs": 7884.7,
       "dialogue": [
         {
           "speaker": "himmel",
@@ -815,8 +815,8 @@
       "file": "pages/11-cl-11.jpg",
       "width": 1080,
       "height": 1620,
-      "sha256": "b1f313c103aee888231cafca2462093d18bff978e804ba3b90a5bcea18c1cd15",
-      "bytes": 308183,
+      "sha256": "c13fc162ba0516b658c5b0ccb8c9a335f08b42a1404bbb5612302bc5f76ed8d1",
+      "bytes": 323177,
       "stack": [
         {
           "role": "room",
@@ -849,8 +849,8 @@
           "reason": "Ort workshop-night, Einsatz 5"
         }
       ],
-      "renderMs": 777.2,
-      "shaderMs": 4794,
+      "renderMs": 893.3,
+      "shaderMs": 8019.1,
       "dialogue": [
         {
           "speaker": "stille",
@@ -883,8 +883,8 @@
       "file": "pages/12-cl-12.jpg",
       "width": 1080,
       "height": 1620,
-      "sha256": "33b4c65a948c9fe52ca6bcc0a47755795fce0bf4a733ca91f86968e2cd534825",
-      "bytes": 368114,
+      "sha256": "e5664f391fa99d1559e04135ea20a33f9cb8551f1e8be0df5715b2f369ce799f",
+      "bytes": 387592,
       "stack": [
         {
           "role": "room",
@@ -917,8 +917,8 @@
           "reason": "Ort vannon-desk-night, Einsatz 2"
         }
       ],
-      "renderMs": 672.8,
-      "shaderMs": 6474.9,
+      "renderMs": 795.8,
+      "shaderMs": 7848.6,
       "dialogue": [
         {
           "speaker": "webstueck",
@@ -962,8 +962,8 @@
       "file": "pages/13-cl-13.jpg",
       "width": 1080,
       "height": 1620,
-      "sha256": "1ce2adb58d6526b89367248d658d5b4173376270f07ae0926ca94a7dc70fcef5",
-      "bytes": 340731,
+      "sha256": "74ef86f930b56bc2154303030cb71f1de42c2db9359230b985a31178e1d47dcf",
+      "bytes": 365802,
       "stack": [
         {
           "role": "room",
@@ -996,8 +996,8 @@
           "reason": "Ort window-apartment-night, Einsatz 3"
         }
       ],
-      "renderMs": 421.8,
-      "shaderMs": 7113.2,
+      "renderMs": 521.2,
+      "shaderMs": 7911.1,
       "dialogue": [
         {
           "speaker": "doppelten",
@@ -1041,8 +1041,8 @@
       "file": "pages/14-cl-14.jpg",
       "width": 1080,
       "height": 1620,
-      "sha256": "bd4511bccc859e0c26af735f5ff7555ae00058ea707bde00734b7142900e7035",
-      "bytes": 301277,
+      "sha256": "5e165b100c15064420215efea2d5cfcbf8bfe58c501a2bdcdeaa9fea9b6f8a7b",
+      "bytes": 330152,
       "stack": [
         {
           "role": "room",
@@ -1068,8 +1068,8 @@
           "reason": "Ort workshop-bare, Einsatz 0"
         }
       ],
-      "renderMs": 616.4,
-      "shaderMs": 6875.6,
+      "renderMs": 707.2,
+      "shaderMs": 8609,
       "dialogue": [
         {
           "speaker": "ich",
@@ -1110,12 +1110,12 @@
   "pdf": {
     "file": "out/city-of-layers/stadt-der-schichten.pdf",
     "pages": 14,
-    "bytes": 5366389,
-    "sha256": "006469f6acc348c5568f0942acb74bdaa48c5ef01e4910dfa3c304034774f33a"
+    "bytes": 5625763,
+    "sha256": "1b2a381fb0e1f44141114262f128e90496ce273ee18543795f4abda7472693e9"
   },
   "contactSheet": {
     "file": "docs/world/contact-sheet.jpg",
-    "sha256": "bdc035e688b8b7cd4c087e1a0f1980fd7aab5c53718bfbd76f4f91479c315f85"
+    "sha256": "c99a3bf0a6dc5d3e8922c77c6715f822f951a72f7afb39f4a8aa307a938f6428"
   },
   "checks": {
     "depth": "foot line",

@@ -12,8 +12,8 @@
     "stadt": {
       "label": "DIE STADT",
       "accent": "#38bdf8",
-      "fill": "#050d16",
-      "ink": "#e5edf7",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
       "border": "#38bdf8",
       "edge": "#f4efe3",
       "labelSize": 13,
@@ -24,8 +24,8 @@
     "markthalle": {
       "label": "MARKTHALLE",
       "accent": "#f5c542",
-      "fill": "#0f0c04",
-      "ink": "#f7f0dc",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
       "border": "#f5c542",
       "edge": "#f4efe3",
       "labelSize": 13,
@@ -36,8 +36,8 @@
     "riss": {
       "label": "DER RISS",
       "accent": "#ff3d5a",
-      "fill": "#0b0407",
-      "ink": "#ffe6ea",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
       "border": "#ff3d5a",
       "edge": "#f4efe3",
       "labelSize": 13,
@@ -48,8 +48,8 @@
     "bote": {
       "label": "DER BOTE",
       "accent": "#ff9d2e",
-      "fill": "#f7f3e9",
-      "ink": "#0b1018",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
       "border": "#0b1018",
       "edge": "#0b1018",
       "labelSize": 13,
@@ -60,8 +60,8 @@
     "waechter": {
       "label": "DER WÄCHTER",
       "accent": "#c7d2fe",
-      "fill": "#0a0f14",
-      "ink": "#e8eef8",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
       "border": "#8fa4d8",
       "edge": "#f4efe3",
       "labelSize": 13,
@@ -72,8 +72,8 @@
     "schichten": {
       "label": "DIE SCHICHTEN",
       "accent": "#a3e635",
-      "fill": "#0a1206",
-      "ink": "#eef7dc",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
       "border": "#a3e635",
       "edge": "#f4efe3",
       "labelSize": 13,
@@ -84,8 +84,8 @@
     "tiefe": {
       "label": "DIE TIEFE",
       "accent": "#22d3ee",
-      "fill": "#04121a",
-      "ink": "#dcf6fb",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
       "border": "#22d3ee",
       "edge": "#f4efe3",
       "labelSize": 13,
@@ -96,8 +96,8 @@
     "schatten": {
       "label": "DER SCHATTEN",
       "accent": "#94a3b8",
-      "fill": "#080b10",
-      "ink": "#e6edf5",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
       "border": "#94a3b8",
       "edge": "#f4efe3",
       "labelSize": 13,
@@ -108,8 +108,8 @@
     "versprechen": {
       "label": "DAS VERSPRECHEN",
       "accent": "#fbbf24",
-      "fill": "#140f04",
-      "ink": "#fdf3d8",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
       "border": "#fbbf24",
       "edge": "#f4efe3",
       "labelSize": 13,
@@ -120,8 +120,8 @@
     "prueferin": {
       "label": "DIE PRÜFERIN",
       "accent": "#c4b5fd",
-      "fill": "#0d0a18",
-      "ink": "#efeafd",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
       "border": "#c4b5fd",
       "edge": "#f4efe3",
       "labelSize": 13,
@@ -132,8 +132,8 @@
     "mass": {
       "label": "DAS MASS",
       "accent": "#fb923c",
-      "fill": "#140a04",
-      "ink": "#fdeadd",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
       "border": "#fb923c",
       "edge": "#f4efe3",
       "labelSize": 13,
@@ -144,8 +144,8 @@
     "himmel": {
       "label": "DER GEMALTE HIMMEL",
       "accent": "#60a5fa",
-      "fill": "#050c18",
-      "ink": "#e2eefd",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
       "border": "#60a5fa",
       "edge": "#f4efe3",
       "labelSize": 13,
@@ -156,8 +156,8 @@
     "stille": {
       "label": "DIE STILLE",
       "accent": "#e2e8f0",
-      "fill": "#0a0d12",
-      "ink": "#f2f6fb",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
       "border": "#e2e8f0",
       "edge": "#f4efe3",
       "labelSize": 13,
@@ -168,8 +168,8 @@
     "webstueck": {
       "label": "DAS WEBSTÜCK",
       "accent": "#f472b6",
-      "fill": "#14060f",
-      "ink": "#fde4f1",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
       "border": "#f472b6",
       "edge": "#f4efe3",
       "labelSize": 13,
@@ -180,8 +180,8 @@
     "doppelten": {
       "label": "DIE DOPPELTEN",
       "accent": "#facc15",
-      "fill": "#12100a",
-      "ink": "#fbf6e3",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
       "border": "#facc15",
       "edge": "#f4efe3",
       "labelSize": 13,
@@ -192,8 +192,8 @@
     "ich": {
       "label": "ICH",
       "accent": "#ff9d2e",
-      "fill": "#f7f3e9",
-      "ink": "#0b1018",
+      "fill": "#f4efe3",
+      "ink": "#0a0e14",
       "border": "#0b1018",
       "edge": "#0b1018",
       "labelSize": 13,
@@ -281,7 +281,7 @@
           "tintAlpha": 0.22,
           "edgeBlend": {
             "mode": "multiply",
-            "strength": 0.55
+            "strength": 0.75
           },
           "rotate": -0.6
         },
@@ -300,7 +300,7 @@
           "tintAlpha": 0.22,
           "edgeBlend": {
             "mode": "multiply",
-            "strength": 0.6
+            "strength": 0.75
           },
           "rotate": 0.5
         }
@@ -416,7 +416,7 @@
           "tintAlpha": 0.22,
           "edgeBlend": {
             "mode": "multiply",
-            "strength": 0.55
+            "strength": 0.75
           },
           "rotate": -0.4
         },
@@ -435,7 +435,7 @@
           "tintAlpha": 0.22,
           "edgeBlend": {
             "mode": "multiply",
-            "strength": 0.55
+            "strength": 0.75
           },
           "rotate": 0.8
         }
@@ -540,7 +540,7 @@
           "tintAlpha": 0.22,
           "edgeBlend": {
             "mode": "multiply",
-            "strength": 0.55
+            "strength": 0.75
           },
           "rotate": -0.6
         }
@@ -593,7 +593,7 @@
           "store": "cutouts/shinon-command.png",
           "rect": {
             "x": 0.02,
-            "y": 0.18,
+            "y": 0.12,
             "w": 0.24,
             "h": 0.56
           },
@@ -602,7 +602,7 @@
           "tintAlpha": 0.22,
           "edgeBlend": {
             "mode": "multiply",
-            "strength": 0.55
+            "strength": 0.75
           },
           "rotate": -0.5
         },
@@ -621,7 +621,7 @@
           "tintAlpha": 0.22,
           "edgeBlend": {
             "mode": "multiply",
-            "strength": 0.55
+            "strength": 0.75
           },
           "rotate": 0.4
         },
@@ -631,7 +631,7 @@
           "store": "cutouts/lhytaria-arms-crossed.png",
           "rect": {
             "x": 0.68,
-            "y": 0.42,
+            "y": 0.48,
             "w": 0.3,
             "h": 0.56
           },
@@ -640,7 +640,7 @@
           "tintAlpha": 0.22,
           "edgeBlend": {
             "mode": "multiply",
-            "strength": 0.55
+            "strength": 0.75
           },
           "rotate": -0.3
         }
@@ -732,7 +732,7 @@
           "tintAlpha": 0.22,
           "edgeBlend": {
             "mode": "multiply",
-            "strength": 0.55
+            "strength": 0.75
           },
           "rotate": -0.4
         },
@@ -751,7 +751,7 @@
           "tintAlpha": 0.22,
           "edgeBlend": {
             "mode": "multiply",
-            "strength": 0.55
+            "strength": 0.75
           },
           "rotate": 0.5
         }
@@ -833,7 +833,7 @@
           "tintAlpha": 0.22,
           "edgeBlend": {
             "mode": "multiply",
-            "strength": 0.55
+            "strength": 0.75
           },
           "rotate": 0.4
         }
@@ -924,7 +924,7 @@
           "tintAlpha": 0.22,
           "edgeBlend": {
             "mode": "multiply",
-            "strength": 0.55
+            "strength": 0.75
           },
           "rotate": -0.4
         }
@@ -1004,7 +1004,7 @@
           "tintAlpha": 0.22,
           "edgeBlend": {
             "mode": "multiply",
-            "strength": 0.55
+            "strength": 0.75
           },
           "rotate": 0.3
         }
@@ -1115,7 +1115,7 @@
           "tintAlpha": 0.22,
           "edgeBlend": {
             "mode": "multiply",
-            "strength": 0.55
+            "strength": 0.75
           },
           "rotate": -0.5
         },
@@ -1134,7 +1134,7 @@
           "tintAlpha": 0.22,
           "edgeBlend": {
             "mode": "multiply",
-            "strength": 0.55
+            "strength": 0.75
           },
           "rotate": 0.6
         }
@@ -1216,7 +1216,7 @@
           "tintAlpha": 0.22,
           "edgeBlend": {
             "mode": "multiply",
-            "strength": 0.55
+            "strength": 0.75
           },
           "rotate": -0.4
         }
@@ -1314,7 +1314,7 @@
           "tintAlpha": 0.22,
           "edgeBlend": {
             "mode": "multiply",
-            "strength": 0.55
+            "strength": 0.75
           },
           "rotate": 0.4
         }
@@ -1383,7 +1383,7 @@
           "tintAlpha": 0.22,
           "edgeBlend": {
             "mode": "multiply",
-            "strength": 0.55
+            "strength": 0.75
           },
           "rotate": -0.3
         },
@@ -1402,7 +1402,7 @@
           "tintAlpha": 0.22,
           "edgeBlend": {
             "mode": "multiply",
-            "strength": 0.55
+            "strength": 0.75
           },
           "rotate": 0.3,
           "mirror": true
@@ -1472,7 +1472,7 @@
           "tintAlpha": 0.22,
           "edgeBlend": {
             "mode": "multiply",
-            "strength": 0.55
+            "strength": 0.75
           },
           "rotate": -0.4
         },
@@ -1491,7 +1491,7 @@
           "tintAlpha": 0.22,
           "edgeBlend": {
             "mode": "multiply",
-            "strength": 0.55
+            "strength": 0.75
           },
           "rotate": 0.5
         }
@@ -1560,7 +1560,7 @@
           "tintAlpha": 0.22,
           "edgeBlend": {
             "mode": "multiply",
-            "strength": 0.55
+            "strength": 0.75
           },
           "rotate": -0.6
         }
