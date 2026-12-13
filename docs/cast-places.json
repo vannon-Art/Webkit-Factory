@@ -1,0 +1,565 @@
+{
+ "format": "agent-factory.cast-places/1",
+ "generated": "2026-12-13",
+ "note": "Jeder Cast-Ort in drei Kategorien. Grundlage: story/registry.json (Rollen), story/world.json (Orte), story/backgrounds/scenes (10 Kit-Orte), index/backgrounds.json (27 Store-Platten). Die Zuordnung zu Kit-Orten ist eine Setzung dieses Dokuments, kein Kanon.",
+ "categories": {
+  "home": "Wo die Figur lebt oder ihren festen Platz hat.",
+  "place-to-be": "Der Lieblingsort. Der Ort, an den sie geht, wenn sie allein ist.",
+  "daily": "Alltagsorte für Begegnungen, Wege und kurze Szenen."
+ },
+ "states": [
+  "night",
+  "dawn",
+  "dusk",
+  "rain",
+  "fog",
+  "aftermath"
+ ],
+ "closeFrac": {
+  "w": 0.62,
+  "h": 0.72,
+  "cropHeightPx": 640,
+  "note": "Breiter als CLOSE_FRAC fur Gesichter (0.36 x 0.44). Ein Raum braucht mehr Rahmen als ein Kopf. 0.36 traf bei zwei Orten nur Wand."
+ },
+ "rendered": 8,
+ "open": 10,
+ "places": [
+  {
+   "id": "vannon-workshop-desk",
+   "character": "vannon",
+   "category": "home",
+   "label": "Vannons Werkbank",
+   "scene": "workshop",
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "palette": [
+    "#3aa6a0",
+    "#f2a24a",
+    "#2b2430"
+   ],
+   "props": [
+    "two monitors",
+    "keyboard",
+    "mug",
+    "open laptop",
+    "jacket over the chair",
+    "desk lamp"
+   ],
+   "light": "warm desk lamp against cold monitor light",
+   "source": "edit of assets/chapter01/vannon-desk-2.jpg",
+   "status": "rendered",
+   "note": null,
+   "targets": {
+    "wide": "backgrounds/vannon-workshop-desk-night.jpg",
+    "close": "backgrounds/vannon-workshop-desk-night-close.jpg"
+   }
+  },
+  {
+   "id": "vannon-rooftop",
+   "character": "vannon",
+   "category": "place-to-be",
+   "label": "Vannons Dachkante",
+   "scene": "rooftop-night",
+   "anchor": [
+    0.5,
+    0.45
+   ],
+   "palette": [
+    "#1d2b3a",
+    "#f2a24a",
+    "#7ee0e8"
+   ],
+   "props": [
+    "parapet",
+    "folding chair",
+    "steaming mug",
+    "antenna mast",
+    "caged bulb"
+   ],
+   "light": "city glow, rain just stopped, caged bulb",
+   "source": "new render, no local plate",
+   "status": "rendered",
+   "note": null,
+   "targets": {
+    "wide": "backgrounds/vannon-rooftop-night.jpg",
+    "close": "backgrounds/vannon-rooftop-night-close.jpg"
+   }
+  },
+  {
+   "id": "shinon-console",
+   "character": "shinon",
+   "category": "home",
+   "label": "Shinons Konsole",
+   "scene": "server-room",
+   "anchor": [
+    0.5,
+    0.48
+   ],
+   "palette": [
+    "#12a5a5",
+    "#0b1a22",
+    "#ff4d5e"
+   ],
+   "props": [
+    "standing desk",
+    "two cyan terminals",
+    "coiled cable",
+    "folded glove",
+    "rack rows with status LEDs"
+   ],
+   "light": "cold rack light, cyan screen",
+   "source": "edit of assets/chapter01/server-room.jpg",
+   "status": "rendered",
+   "note": "rack faceplates carry text-like labels; hasText must be reviewed before the store takes it",
+   "targets": {
+    "wide": "backgrounds/shinon-console-night.jpg",
+    "close": "backgrounds/shinon-console-night-close.jpg"
+   }
+  },
+  {
+   "id": "shinon-lobby",
+   "character": "shinon",
+   "category": "place-to-be",
+   "label": "Shinons Fenstergang",
+   "scene": "corridor-lobby",
+   "anchor": [
+    0.5,
+    0.45
+   ],
+   "palette": [
+    "#1b2a3a",
+    "#9fc3d8",
+    "#58d6d6"
+   ],
+   "props": [
+    "bench",
+    "folded jacket",
+    "potted plant",
+    "floor strip light",
+    "window band"
+   ],
+   "light": "dawn through the window band, cool floor",
+   "source": "new render, no local plate",
+   "status": "rendered",
+   "note": "dawn grade is weak: the frame still reads as a grey corridor",
+   "targets": {
+    "wide": "backgrounds/shinon-lobby-night.jpg",
+    "close": "backgrounds/shinon-lobby-night-close.jpg"
+   }
+  },
+  {
+   "id": "lhytaria-edit-bay",
+   "character": "lhytaria",
+   "category": "home",
+   "label": "Lhytarias Edit-Bucht",
+   "scene": "workshop",
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "palette": [
+    "#8b5cf6",
+    "#2b2430",
+    "#f2a24a"
+   ],
+   "props": [
+    "two monitors on one arm",
+    "pen tablet",
+    "three styluses",
+    "violet desk lamp",
+    "stack of paper"
+   ],
+   "light": "violet screen light on brick, warm room light",
+   "source": "edit of assets/chapter01/workshop-wide.jpg",
+   "status": "rendered",
+   "note": "source plate is 1392x752; the render re-composed it to 3:4",
+   "targets": {
+    "wide": "backgrounds/lhytaria-edit-bay-night.jpg",
+    "close": "backgrounds/lhytaria-edit-bay-night-close.jpg"
+   }
+  },
+  {
+   "id": "lhytaria-window",
+   "character": "lhytaria",
+   "category": "place-to-be",
+   "label": "Lhytarias Fenster",
+   "scene": "window-apartment",
+   "anchor": [
+    0.5,
+    0.46
+   ],
+   "palette": [
+    "#6b5bd6",
+    "#0f1a2b",
+    "#f2c27a"
+   ],
+   "props": [
+    "rain on the glass",
+    "violet desk lamp",
+    "tablet and stylus",
+    "cooling cup",
+    "city bokeh"
+   ],
+   "light": "lamp and window only, rain",
+   "source": "new render, no local plate",
+   "status": "rendered",
+   "note": null,
+   "targets": {
+    "wide": "backgrounds/lhytaria-window-night.jpg",
+    "close": "backgrounds/lhytaria-window-night-close.jpg"
+   }
+  },
+  {
+   "id": "lillith-projection",
+   "character": "lillith",
+   "category": "home",
+   "label": "Lilliths Projektionsraum",
+   "scene": "corridor-lobby",
+   "anchor": [
+    0.5,
+    0.46
+   ],
+   "palette": [
+    "#a855f7",
+    "#1a1420",
+    "#c0c0c0"
+   ],
+   "props": [
+    "blank projection wall",
+    "high-backed chair",
+    "low table",
+    "folder and remote",
+    "silver chain"
+   ],
+   "light": "projection glow and one ceiling lamp",
+   "source": "new render, no local plate",
+   "status": "rendered",
+   "note": "second attempt; the first was an empty wall",
+   "targets": {
+    "wide": "backgrounds/lillith-projection-night.jpg",
+    "close": "backgrounds/lillith-projection-night-close.jpg"
+   }
+  },
+  {
+   "id": "lillith-backstreet",
+   "character": "lillith",
+   "category": "place-to-be",
+   "label": "Lilliths Feuertreppe",
+   "scene": "backstreet",
+   "anchor": [
+    0.5,
+    0.46
+   ],
+   "palette": [
+    "#e05a2b",
+    "#2a3a3a",
+    "#7ee0e8"
+   ],
+   "props": [
+    "fire-escape stair",
+    "bollard with chain",
+    "dropped coat",
+    "neon signs",
+    "wet ground"
+   ],
+   "light": "neon, rain, mist",
+   "source": "edit of assets/chapter01/backstreet.jpg",
+   "status": "rendered",
+   "note": null,
+   "targets": {
+    "wide": "backgrounds/lillith-backstreet-night.jpg",
+    "close": "backgrounds/lillith-backstreet-night-close.jpg"
+   }
+  },
+  {
+   "id": "vannon-stairwell",
+   "character": "vannon",
+   "category": "daily",
+   "label": "Vannons Treppenhaus",
+   "scene": "stairwell",
+   "anchor": [
+    0.5,
+    0.45
+   ],
+   "palette": [
+    "#26303f",
+    "#38bdf8",
+    "#f2a24a"
+   ],
+   "props": [
+    "littered steps",
+    "one bulb"
+   ],
+   "light": "one bulb, cold stair",
+   "source": "open",
+   "status": "open",
+   "note": null,
+   "targets": {
+    "wide": "backgrounds/vannon-stairwell-night.jpg",
+    "close": "backgrounds/vannon-stairwell-night-close.jpg"
+   }
+  },
+  {
+   "id": "vannon-city",
+   "character": "vannon",
+   "category": "daily",
+   "label": "Vannons Strasse",
+   "scene": "city-street",
+   "anchor": [
+    0.5,
+    0.45
+   ],
+   "palette": [
+    "#14202e",
+    "#38bdf8",
+    "#ffb45a"
+   ],
+   "props": [
+    "shop fronts",
+    "wet road",
+    "sidewalk"
+   ],
+   "light": "street light, night",
+   "source": "open",
+   "status": "open",
+   "note": null,
+   "targets": {
+    "wide": "backgrounds/vannon-city-night.jpg",
+    "close": "backgrounds/vannon-city-night-close.jpg"
+   }
+  },
+  {
+   "id": "vannon-backstreet",
+   "character": "vannon",
+   "category": "daily",
+   "label": "Vannons Hinterhof",
+   "scene": "backstreet",
+   "anchor": [
+    0.5,
+    0.45
+   ],
+   "palette": [
+    "#0d1826",
+    "#38bdf8",
+    "#ff8a3d"
+   ],
+   "props": [
+    "dumpsters",
+    "back door",
+    "cable bundle"
+   ],
+   "light": "neon spill, rain",
+   "source": "open",
+   "status": "open",
+   "note": null,
+   "targets": {
+    "wide": "backgrounds/vannon-backstreet-night.jpg",
+    "close": "backgrounds/vannon-backstreet-night-close.jpg"
+   }
+  },
+  {
+   "id": "shinon-city",
+   "character": "shinon",
+   "category": "daily",
+   "label": "Shinons Strasse",
+   "scene": "city-street",
+   "anchor": [
+    0.5,
+    0.45
+   ],
+   "palette": [
+    "#0f2230",
+    "#38bdf8",
+    "#12a5a5"
+   ],
+   "props": [
+    "crossing",
+    "shop fronts"
+   ],
+   "light": "street light, night",
+   "source": "open",
+   "status": "open",
+   "note": null,
+   "targets": {
+    "wide": "backgrounds/shinon-city-night.jpg",
+    "close": "backgrounds/shinon-city-night-close.jpg"
+   }
+  },
+  {
+   "id": "shinon-rain",
+   "character": "shinon",
+   "category": "daily",
+   "label": "Shinons Regenplatz",
+   "scene": "robot-rain",
+   "anchor": [
+    0.5,
+    0.45
+   ],
+   "palette": [
+    "#101d28",
+    "#7ee0e8",
+    "#ff8a3d"
+   ],
+   "props": [
+    "delivery robot",
+    "puddles",
+    "service door"
+   ],
+   "light": "rain, robot light",
+   "source": "open",
+   "status": "open",
+   "note": null,
+   "targets": {
+    "wide": "backgrounds/shinon-rain-night.jpg",
+    "close": "backgrounds/shinon-rain-night-close.jpg"
+   }
+  },
+  {
+   "id": "lhytaria-workshop",
+   "character": "lhytaria",
+   "category": "daily",
+   "label": "Lhytarias Werkstattplatz",
+   "scene": "workshop",
+   "anchor": [
+    0.5,
+    0.48
+   ],
+   "palette": [
+    "#3a2b4a",
+    "#8b5cf6",
+    "#f2a24a"
+   ],
+   "props": [
+    "tool wall",
+    "workbench",
+    "pipe run"
+   ],
+   "light": "warm room light, night",
+   "source": "open",
+   "status": "open",
+   "note": null,
+   "targets": {
+    "wide": "backgrounds/lhytaria-workshop-night.jpg",
+    "close": "backgrounds/lhytaria-workshop-night-close.jpg"
+   }
+  },
+  {
+   "id": "lhytaria-backstreet",
+   "character": "lhytaria",
+   "category": "daily",
+   "label": "Lhytarias Hinterhof",
+   "scene": "backstreet",
+   "anchor": [
+    0.5,
+    0.45
+   ],
+   "palette": [
+    "#0d1826",
+    "#8b5cf6",
+    "#38bdf8"
+   ],
+   "props": [
+    "back door",
+    "puddle",
+    "wall lamp"
+   ],
+   "light": "neon spill, rain",
+   "source": "open",
+   "status": "open",
+   "note": null,
+   "targets": {
+    "wide": "backgrounds/lhytaria-backstreet-night.jpg",
+    "close": "backgrounds/lhytaria-backstreet-night-close.jpg"
+   }
+  },
+  {
+   "id": "lillith-city",
+   "character": "lillith",
+   "category": "daily",
+   "label": "Lilliths Strasse",
+   "scene": "city-street",
+   "anchor": [
+    0.5,
+    0.45
+   ],
+   "palette": [
+    "#1a1020",
+    "#e05a2b",
+    "#38bdf8"
+   ],
+   "props": [
+    "billboards",
+    "crossing",
+    "wet road"
+   ],
+   "light": "street light, night",
+   "source": "open",
+   "status": "open",
+   "note": null,
+   "targets": {
+    "wide": "backgrounds/lillith-city-night.jpg",
+    "close": "backgrounds/lillith-city-night-close.jpg"
+   }
+  },
+  {
+   "id": "lillith-door",
+   "character": "lillith",
+   "category": "daily",
+   "label": "Lilliths Seitentür",
+   "scene": "door-alley",
+   "anchor": [
+    0.5,
+    0.45
+   ],
+   "palette": [
+    "#171b22",
+    "#e05a2b",
+    "#7ee0e8"
+   ],
+   "props": [
+    "service door",
+    "step",
+    "pipe"
+   ],
+   "light": "door lamp, night",
+   "source": "open",
+   "status": "open",
+   "note": null,
+   "targets": {
+    "wide": "backgrounds/lillith-door-night.jpg",
+    "close": "backgrounds/lillith-door-night-close.jpg"
+   }
+  },
+  {
+   "id": "lillith-lobby",
+   "character": "lillith",
+   "category": "daily",
+   "label": "Lilliths Foyer",
+   "scene": "corridor-lobby",
+   "anchor": [
+    0.5,
+    0.45
+   ],
+   "palette": [
+    "#221a2b",
+    "#a855f7",
+    "#58d6d6"
+   ],
+   "props": [
+    "bench",
+    "plant",
+    "floor strip"
+   ],
+   "light": "lobby light, night",
+   "source": "open",
+   "status": "open",
+   "note": null,
+   "targets": {
+    "wide": "backgrounds/lillith-lobby-night.jpg",
+    "close": "backgrounds/lillith-lobby-night-close.jpg"
+   }
+  }
+ ]
+}
