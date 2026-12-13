@@ -39,8 +39,15 @@ function familyOf(id) {
   if (base.startsWith('room-')) return 'room';
   if (base.startsWith('opening-')) return 'opening';
   if (base.startsWith('prop-')) return 'prop';
+  // A prototype has its own family and its own status in the store index. It
+  // can enter the catalog, but no stack role accepts it: a page never renders
+  // a prototype as if it were an asset.
+  if (base.startsWith('proto-')) return 'proto';
   if (id.startsWith('cutouts/')) return 'cutout';
   if (id.startsWith('backgrounds/')) return 'background';
+  // Raw camera sources and reference sheets. They are read by the cast gate
+  // (a variant names its raw) but never drawn on a page.
+  if (id.startsWith('references/')) return 'reference';
   return null;
 }
 
@@ -67,12 +74,24 @@ async function getBytes(url) {
   return Buffer.from(await response.arrayBuffer());
 }
 
-// Every store id a scene contract names, in a stable order.
+// Every store id the repo reads, in a stable order: scene contracts plus the
+// cast catalog. The cast is data, not a scene, and a variant's cutout and raw
+// are read by the cast gate — so they belong in the catalog too.
 function referencedIds() {
   const dir = path.join(ROOT, path.dirname(CHAPTER.store.contractGlob));
   const prefix = path.basename(CHAPTER.store.contractGlob);
   const files = fs.readdirSync(dir).filter((name) => name.startsWith(prefix) && name.endsWith('.json')).sort();
-  const ids = new Set();
+  const ids = new Set(CHAPTER.store.namedIds || []);
+  try {
+    const cast = JSON.parse(fs.readFileSync(path.join(ROOT, CHAPTER.cast.catalog), 'utf8'));
+    for (const character of cast.characters || []) {
+      for (const variant of character.variants || []) {
+        for (const key of ['store', 'rawStore']) if (typeof variant[key] === 'string') ids.add(variant[key]);
+      }
+    }
+  } catch {
+    // No cast catalog: the scene contracts alone are still a valid set.
+  }
   const collect = (value) => {
     if (Array.isArray(value)) { for (const item of value) collect(item); return; }
     if (!value || typeof value !== 'object') return;
@@ -81,12 +100,18 @@ function referencedIds() {
     // the catalog holds assets, the placeholder holds the fact that one is
     // missing.
     if (typeof value.store === 'string' && value.onMissing !== 'placeholder') ids.add(value.store);
+    // A layer may name the store id in `src` instead of `store`; both are read
+    // by the renderer through the catalog. A repo path has no family and is
+    // ignored here.
+    if (typeof value.src === 'string' && familyOf(value.src)) ids.add(value.src);
     for (const item of Object.values(value)) collect(item);
   };
   for (const name of files) {
     const contract = JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
-    for (const panel of contract.panels || []) collect(panel.stack || []);
-    collect(contract.stack || []);
+    // A panel is a layer list or a cell tree. Collect the whole panel: only
+    // `store` and family-shaped `src` strings enter the set, text never does.
+    for (const panel of contract.panels || []) collect(panel);
+    collect(contract);
   }
   return [...ids].sort();
 }

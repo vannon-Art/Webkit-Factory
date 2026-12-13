@@ -8,6 +8,7 @@ import path from 'node:path';
 import { ROOT } from '../chapter.config.mjs';
 import { loadCast } from '../chapter01/v2/cast.mjs';
 import { ASSET_FORMAT, castVariantToAsset, templateEntryToAsset, validateVisualAsset } from '../chapter01/v2/visual-assets.mjs';
+import { isStoreId } from '../chapter01/v2/store-resolve.mjs';
 
 const cast = loadCast();
 const templates = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/templates/templates.json'), 'utf8'));
@@ -24,7 +25,9 @@ for (const asset of all) {
   const key = `${asset.id}\0${asset.source}`;
   if (seen.has(key)) errors.push(`doppelt: ${asset.id} (${asset.source})`);
   seen.add(key);
-  if (!fs.existsSync(path.join(ROOT, asset.file))) errors.push(`${asset.id}: Datei fehlt ${asset.file}`);
+  // A migrated asset names a store id; the committed catalog proves the bytes.
+  // A repo asset must still be on disk.
+  if (!isStoreId(asset.file) && !fs.existsSync(path.join(ROOT, asset.file))) errors.push(`${asset.id}: Datei fehlt ${asset.file}`);
 }
 if (errors.length) { for (const e of errors.slice(0, 40)) console.error(`FAIL ${e}`); process.exit(1); }
 

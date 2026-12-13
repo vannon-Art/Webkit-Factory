@@ -56,7 +56,7 @@
         {
           "id": "bg",
           "type": "image",
-          "src": "assets/chapter01/stairwell.jpg",
+          "src": "backgrounds/stairwell-night-legacy.jpg",
           "rect": {
             "x": 0,
             "y": 0,
@@ -110,7 +110,7 @@
         {
           "id": "vannon",
           "type": "cutout",
-          "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+          "src": "cutouts/vannon-stand-wary.png",
           "rect": {
             "x": 0.03,
             "y": 0.4,
@@ -129,7 +129,7 @@
         {
           "id": "lillith",
           "type": "cutout",
-          "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+          "src": "cutouts/lillith-challenge.png",
           "rect": {
             "x": 0.3,
             "y": 0.17,

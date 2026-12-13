@@ -30,6 +30,11 @@
     "store:check": "node scripts/store-sync.mjs --check",
     "store:catalog": "node scripts/store-catalog.mjs",
     "store:catalog:check": "node scripts/store-catalog.mjs --check",
+    "store:inventory": "node scripts/store-inventory.mjs",
+    "store:inventory:check": "node scripts/store-inventory.mjs --check",
+    "docs:build-path": "node scripts/build-path.mjs",
+    "docs:build-path:check": "node scripts/build-path.mjs --check",
+    "docs:presentation": "node docs/make-presentation.mjs",
     "store:test": "node --test chapter01/v2/store-resolve.test.mjs",
     "measure:test": "node --test chapter01/v2/page-measure.test.mjs",
     "store:pages": "node scripts/build-store-pages.mjs",
@@ -55,7 +60,7 @@
     "layout:check": "node scripts/layout-check.mjs --check",
     "repo:size": "node scripts/repo-size.mjs",
     "repo:size:check": "node scripts/repo-size.mjs --check",
-    "verify": "node scripts/preflight.mjs && npm run story:test && npm run store:check && npm run store:catalog:check && npm run store:test && npm run measure:test && npm run bg:check && npm run scenes:check && npm run layouts:check && npm run layouts:test && npm run layouts:slots && npm run review:test && npm run abnahme:check && npm run layout:check && npm run test:budget"
+    "verify": "node scripts/preflight.mjs && npm run story:test && npm run store:check && npm run store:catalog:check && npm run store:inventory:check && npm run store:test && npm run measure:test && npm run bg:check && npm run scenes:check && npm run layouts:check && npm run layouts:test && npm run layouts:slots && npm run review:test && npm run abnahme:check && npm run docs:build-path:check && npm run layout:check && npm run test:budget"
   },
   "keywords": [
     "webtoon",

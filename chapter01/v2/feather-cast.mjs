@@ -9,6 +9,13 @@ const cast = loadCast();
 let changed = 0;
 for (const character of cast.characters) {
   for (const variant of character.variants) {
+    // Store cutouts are not touched from here: their bytes are the store's,
+    // and this tool rewrites in place. Only the repo's local cutouts are
+    // feathered; the store variant is skipped and named.
+    if (!variant.file) {
+      console.log(`skipped ${variant.id} (store asset ${variant.store})`);
+      continue;
+    }
     const file = `${ROOT}/${variant.file}`;
     const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
     const alpha = await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } })

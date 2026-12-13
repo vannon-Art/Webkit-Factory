@@ -24,7 +24,8 @@ test('layoutPanel reports the artwork page at contract size', async () => {
 test('the cover plate is reported as a 1.93x upscale of an 880 px source', async () => {
   const layout = await layoutPanel(panel, { width });
   const plate = layout.plates[0];
-  assert.equal(plate.file, 'stairwell.jpg');
+  // The plate is named by its store id now; the source bytes are the same 880 px.
+  assert.equal(plate.file, 'stairwell-night-legacy.jpg');
   assert.equal(plate.source.w, 880);
   assert.equal(plate.scale, 1.9324);
   assert.deepEqual(plate.box, { x: 0, y: 0, w: artworkScene.width, h: artworkScene.height });

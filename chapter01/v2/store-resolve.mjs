@@ -30,7 +30,12 @@ import { ROOT, CHAPTER } from '../../chapter.config.mjs';
 
 export const STORE = 'vannon-Art/factory-assets';
 export const CATALOG_FORMAT = 'agent-factory.store-catalog/1';
-export const FAMILIES = Object.freeze(['cutout', 'background', 'ext', 'room', 'opening', 'prop']);
+// `reference` is a family too: raw camera sources and reference sheets. A
+// variant names its raw, so the cast gate reads it — it is never drawn.
+// `reference` is a raw source or a reference sheet: read by the cast gate,
+// never drawn. `proto` is a prototype: named in the store, never accepted by
+// a stack role (ROLE_FAMILY has no entry for it).
+export const FAMILIES = Object.freeze(['cutout', 'background', 'ext', 'room', 'opening', 'prop', 'reference', 'proto']);
 export const ALPHA_MODES = Object.freeze(['rgba', 'green', 'none']);
 export const STORE_CACHE = CHAPTER.store.cache;
 
@@ -70,6 +75,17 @@ export function listCatalog() {
 }
 
 export const sha256 = (buffer) => crypto.createHash('sha256').update(buffer).digest('hex');
+
+/**
+ * Is this string an id the committed catalog knows? A store id is lowercase,
+ * has no leading slash and appears in the catalog. A repo path never does —
+ * the catalog holds store paths only. Synchronous and offline on purpose: the
+ * renderer must answer this question without the network.
+ */
+export function isStoreId(rel) {
+  if (typeof rel !== 'string' || !rel || rel.startsWith('/') || rel.startsWith('.') || rel.includes('\\')) return false;
+  return Boolean(loadCatalog().assets[rel]);
+}
 
 const cachePath = (entry) => path.join(ROOT, STORE_CACHE, entry.path);
 const rawUrl = (entry) => `https://raw.githubusercontent.com/${STORE}/${entry.ref}/${entry.path}`;

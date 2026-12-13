@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { CHAPTER, abs } from '../../chapter.config.mjs';
-import { loadCast } from './cast.mjs';
+import { loadCast, cutoutSource } from './cast.mjs';
 import { summarizeUsage } from './usage.mjs';
 import { validateQuality } from './quality-gate.mjs';
 
@@ -27,7 +27,7 @@ const budget = {
   },
 };
 const cast = loadCast();
-const cutout = (name) => `${CHAPTER.cast.cutouts}${name}.png`;
+const cutout = (name) => cutoutSource(name);
 const lillith = cutout('lillith-challenge');
 const lillithClose = cutout('lillith-close-amused');
 const lillithLean = cutout('lillith-lean-smirk');

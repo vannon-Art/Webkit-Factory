@@ -4,11 +4,28 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { CHAPTER, ROOT, abs } from '../../chapter.config.mjs';
+import { loadCatalog } from './store-resolve.mjs';
 
 export const CAST_PATH = abs(CHAPTER.cast.catalog);
 export const CAST_FORMAT = 'agent-factory.cast/1';
 export const CAST_FILE_PREFIX = CHAPTER.cast.cutouts;
+export const CAST_STORE_PREFIX = 'cutouts/';
 export const ANCHOR_NAMES = ['face', 'leftShoulder', 'rightShoulder'];
+
+// The one name a variant is read by. A migrated variant carries a store id; a
+// variant the store does not hold yet keeps its repo file.
+export const castSource = (variant) => variant.store || variant.file || null;
+
+// The one name for a cutout by its variant id. The store wins; the repo file
+// remains only for CHAPTER.store.localCutouts. Dressing, story helpers and the
+// cast all call this instead of building a path of their own.
+export function cutoutSource(name) {
+  return CHAPTER.store.localCutouts.includes(name)
+    ? `${CHAPTER.cast.cutouts}${name}.png`
+    : `${CAST_STORE_PREFIX}${name}.png`;
+}
+
+const catalogEntryOrNull = (id) => (id ? loadCatalog().assets[id] || null : null);
 
 export function loadCast(file = CAST_PATH) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -46,7 +63,7 @@ export function requireVariant(cast, character, query) {
 
 export function castFileMap(cast) {
   return Object.fromEntries(
-    (cast.characters || []).map((character) => [character.id, (character.variants || []).map((variant) => variant.file)]),
+    (cast.characters || []).map((character) => [character.id, (character.variants || []).map((variant) => castSource(variant))]),
   );
 }
 
@@ -61,7 +78,7 @@ export function castAssets(cast) {
       pose: variant.pose,
       expression: variant.emotion,
       framing: variant.framing,
-      file: variant.file,
+      file: castSource(variant),
       source: variant.source,
       raw: variant.raw,
       anchors: variant.anchors,
@@ -94,9 +111,11 @@ export async function validateCast(cast, { file = CAST_PATH } = {}) {
       variantCount += 1;
       if (!variant.id || seenVariants.has(variant.id)) errors.push(`Cast: Variante ohne eindeutige id: ${variant.id}`);
       seenVariants.add(variant.id);
-      for (const key of ['pose', 'emotion', 'framing', 'slot', 'file', 'raw', 'source']) {
+      for (const key of ['pose', 'emotion', 'framing', 'slot', 'source']) {
         if (!variant[key]) errors.push(`${variant.id}: ${key} fehlt`);
       }
+      if (!variant.store && !variant.file) errors.push(`${variant.id}: weder store noch file`);
+      if (!variant.rawStore && !variant.raw) errors.push(`${variant.id}: weder rawStore noch raw`);
       if (variant.framing && !['full', 'close'].includes(variant.framing)) {
         errors.push(`${variant.id}: framing=${variant.framing}`);
       }
@@ -109,19 +128,41 @@ export async function validateCast(cast, { file = CAST_PATH } = {}) {
           errors.push(`${variant.id}: Anker ${anchorName} fehlt oder liegt außerhalb 0..1`);
         }
       }
-      for (const key of ['file', 'raw', 'source']) {
+      for (const key of ['raw', 'source']) {
         if (variant[key] && !fs.existsSync(path.join(ROOT, variant[key]))) errors.push(`${variant.id}: ${key} fehlt: ${variant[key]}`);
       }
-      if (variant.file && !variant.file.startsWith(CAST_FILE_PREFIX)) {
-        errors.push(`${variant.id}: file außerhalb ${CAST_FILE_PREFIX}: ${variant.file}`);
+      const name = castSource(variant);
+      if (name && seenFiles.has(name)) errors.push(`${variant.id}: doppelte Datei: ${name}`);
+      seenFiles.add(name);
+      if (variant.store) {
+        // A migrated cutout is verified from the committed catalog: family,
+        // alpha and size. No download, no network, no second index.
+        if (!variant.store.startsWith(CAST_STORE_PREFIX)) {
+          errors.push(`${variant.id}: store außerhalb ${CAST_STORE_PREFIX}: ${variant.store}`);
+        }
+        const entry = catalogEntryOrNull(variant.store);
+        if (!entry) {
+          errors.push(`${variant.id}: store ${variant.store} fehlt im Katalog (npm run store:catalog)`);
+        } else {
+          if (entry.family !== 'cutout') errors.push(`${variant.id}: ${variant.store} ist ${entry.family}, kein Cutout`);
+          if (entry.alpha !== 'rgba') errors.push(`${variant.id}: Store-Cutout ohne Alpha (${entry.alpha})`);
+          if (entry.width < 200 || entry.height < 600) errors.push(`${variant.id}: Cutout zu klein (${entry.width}x${entry.height})`);
+        }
+      } else if (variant.file) {
+        if (!variant.file.startsWith(CAST_FILE_PREFIX)) {
+          errors.push(`${variant.id}: file außerhalb ${CAST_FILE_PREFIX}: ${variant.file}`);
+        }
+        if (!fs.existsSync(path.join(ROOT, variant.file))) {
+          errors.push(`${variant.id}: file fehlt: ${variant.file}`);
+        } else {
+          const meta = await sharp(path.join(ROOT, variant.file)).metadata();
+          if (!meta.hasAlpha) errors.push(`${variant.id}: Cutout ohne Alpha`);
+          if (!meta.width || !meta.height) errors.push(`${variant.id}: Cutout ohne Dimensionen`);
+          if (meta.width < 200 || meta.height < 600) errors.push(`${variant.id}: Cutout zu klein (${meta.width}x${meta.height})`);
+        }
       }
-      if (variant.file && seenFiles.has(variant.file)) errors.push(`${variant.id}: doppelte Datei: ${variant.file}`);
-      seenFiles.add(variant.file);
-      if (variant.file && fs.existsSync(path.join(ROOT, variant.file))) {
-        const meta = await sharp(path.join(ROOT, variant.file)).metadata();
-        if (!meta.hasAlpha) errors.push(`${variant.id}: Cutout ohne Alpha`);
-        if (!meta.width || !meta.height) errors.push(`${variant.id}: Cutout ohne Dimensionen`);
-        if (meta.width < 200 || meta.height < 600) errors.push(`${variant.id}: Cutout zu klein (${meta.width}x${meta.height})`);
+      if (variant.rawStore && !catalogEntryOrNull(variant.rawStore)) {
+        errors.push(`${variant.id}: rawStore ${variant.rawStore} fehlt im Katalog`);
       }
     }
   }

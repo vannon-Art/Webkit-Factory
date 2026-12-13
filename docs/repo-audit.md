@@ -1,5 +1,7 @@
 # Repo-Audit — Agent Factory, Stand nach dem Layout-Guard
 
+Nachtrag (Store-Migration): die Zeile zu `assets/chapter01/v2/cast/cutouts` (7,96 MiB, 4 von 12 benutzt) beschreibt den Stand vor dem Umbau. Heute hält das Repo dort genau ein Cutout (`lhytaria-close-skeptical.png`); die anderen 11 liegen im Store. Ist-Stand messen: `npm run store:inventory` → `docs/store-inventory.json`.
+
 Dieses Dokument beantwortet drei Fragen mit Messwerten: **Was macht dieses Repo, was
 kommt dabei heraus, und wie verhindert das System, dass derselbe Fehler wiederkommt?**
 Alle Zahlen sind gemessen (`git ls-files`, `du`, `sha256sum`, `git verify-pack`,

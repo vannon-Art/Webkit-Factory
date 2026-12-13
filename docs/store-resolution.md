@@ -17,7 +17,7 @@ img = await loadImage(path.join(ROOT, rel));   // rel = "assets/chapter01/worksh
 ```
 
 Das heißt: **jeder** Bildname war ein Pfad im eigenen Repo. Die sieben
-Abnahme-Seiten lesen `assets/chapter01/…`; die Cast-Cutouts lesen
+Abnahme-Seiten lasen `assets/chapter01/…`; die Cast-Cutouts lasen
 `assets/chapter01/v2/cast/cutouts/…`. Der Store kam nur an einer Stelle vor:
 `chapter01/v2/store-alpha.json` hielt für 13 Cutouts eine Alpha-Maske, damit
 Slot-Regeln und Layoutbogen eine Silhouette zeichnen können. **Kein einziges
@@ -64,7 +64,14 @@ seinen eigenen `sha256` und `ref`; nur diese Drift zählt.
 Eine ID ist ein Pfad, kein geratener Name: `cutouts/…` und `backgrounds/…`
 kommen aus `index/assets.json`, `ext-…`, `room-…`, `opening-…`, `prop-…`
 werden an ihrem Dateinamen erkannt. Eine ID, die zu keiner Familie passt, bricht
-den Katalog-Bau ab.
+den Katalog-Bau ab. Zwei weitere Familien: `reference` (Rohquelle oder
+Referenzblatt, gelesen vom Cast-Gate, nie gezeichnet) und `proto` (ein
+Prototyp; keine Stack-Rolle akzeptiert ihn, siehe `AGENTS.md`).
+
+Ein Layer darf die ID in `store` nennen (Stack-Verträge) oder in `src`
+(Abnahme-Verträge). Beide Wege enden im selben Katalog. Ein `src`, das weder
+eine existierende Repo-Datei noch eine Katalog-ID ist, bricht den Build ab
+(`Quelle weder im Repo noch im Store`).
 
 ### Was passiert, wenn etwas fehlt
 
@@ -129,8 +136,10 @@ per ID aufgelöst und per sha256 geprüft. `npm run store:proof` schreibt
 ref pro Schicht.
 
 Die Seite ist ein Beweis, kein Teil von Abnahme 01. Die sieben Golden-Seiten
-bleiben unverändert und lesen weiter `assets/chapter01/`; deshalb ändert sich
-keine Golden-Datei.
+lesen seit der Migration ebenfalls Store-IDs. Ihre Pixel sind byte-identisch
+geblieben (`352879c9…` vor und nach dem Umbau); die Golden-Datei wurde nur neu
+eingefroren, weil der Layout-Record jetzt ID-Namen statt Repo-Pfade trägt.
+Gemessen und aufgelistet von `npm run store:inventory`.
 
 ## Drei Seiten, vier Messwerte
 
@@ -169,11 +178,17 @@ Zahlen.
   Außenplatte, Raum und Öffnung, aber kein Möbel; `corridor-lobby`s Raumplatte
   zeigt zudem überhaupt kein Fenster, nur Türen. Die vier Altlasten in
   `inbox/wave-2/` bleiben auf Commit `978df41…` gepinnt.
-- **Der Katalog kennt nur, was ein Contract nennt.** 621 Assets im Store, 17
-  im Katalog. Das ist Absicht: eine ID kommt erst in den Katalog, wenn eine
-  Seite sie braucht. Ein „alles indizieren" wäre ein zweiter Index, der wieder
-  veraltet. Ein Layer mit `onMissing: "placeholder"` kommt bewusst **nicht** in
-  den Katalog: er benennt eine Lücke, kein Asset.
+- **Der Katalog kennt nur, was das Repo liest.** 621 Assets im Store, 41 im
+  Katalog (Stand dieses Laufs). Das ist Absicht: eine ID kommt erst in den
+  Katalog, wenn ein Vertrag, das Cast-Gate oder ein In-Memory-Build
+  (`CHAPTER.store.namedIds`) sie nennt. Ein „alles indizieren" wäre ein zweiter
+  Index, der wieder veraltet. Ein Layer mit `onMissing: "placeholder"` kommt
+  bewusst **nicht** in den Katalog: er benennt eine Lücke, kein Asset.
+- **Die Migration ist eine Quittung, keine Behauptung.** `docs/store-inventory.json`
+  hält pro entferntem Repo-Bild den Store-Pfad und den sha256 der Bytes. Der
+  Check vergleicht diesen Hash mit dem Store-Index und verlangt, dass die
+  Repo-Kopie weg ist. `docs/store-gaps.md` listet die Repo-Bilder, die keine
+  Store-Entsprechung haben; `docs/store-duplicates.md` jede Doppelung mit Hash.
 - **Kein automatischer Sync-Commit.** `store:check` und `store:catalog:check`
   brauchen Netz. Ein frischer Clone ohne Netz kann bauen, weil der Katalog im
   Repo liegt — aber nicht prüfen, ob der Store weitergezogen ist.

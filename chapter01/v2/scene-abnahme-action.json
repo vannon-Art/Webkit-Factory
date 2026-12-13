@@ -54,7 +54,7 @@
             {
               "id": "bg",
               "type": "image",
-              "src": "assets/chapter01/backstreet.jpg",
+              "src": "backgrounds/backstreet-night.jpg",
               "rect": {
                 "x": 0,
                 "y": 0,
@@ -108,7 +108,7 @@
             {
               "id": "vannon",
               "type": "cutout",
-              "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+              "src": "cutouts/vannon-stand-wary.png",
               "rect": {
                 "x": 0.04,
                 "y": 0.28,
@@ -162,7 +162,7 @@
             {
               "id": "bg",
               "type": "image",
-              "src": "assets/chapter01/backstreet.jpg",
+              "src": "backgrounds/backstreet-night.jpg",
               "rect": {
                 "x": 0,
                 "y": 0,
@@ -206,7 +206,7 @@
             {
               "id": "vannon",
               "type": "cutout",
-              "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+              "src": "cutouts/vannon-stand-wary.png",
               "rect": {
                 "x": 0.24,
                 "y": 0,
@@ -260,7 +260,7 @@
             {
               "id": "bg",
               "type": "image",
-              "src": "assets/chapter01/backstreet.jpg",
+              "src": "backgrounds/backstreet-night.jpg",
               "rect": {
                 "x": 0,
                 "y": 0,
@@ -304,7 +304,7 @@
             {
               "id": "lillith",
               "type": "cutout",
-              "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+              "src": "cutouts/lillith-challenge.png",
               "rect": {
                 "x": 0.22,
                 "y": 0,
@@ -409,7 +409,7 @@
             {
               "id": "bg",
               "type": "image",
-              "src": "assets/chapter01/backstreet.jpg",
+              "src": "backgrounds/backstreet-night.jpg",
               "rect": {
                 "x": 0,
                 "y": 0,
@@ -453,7 +453,7 @@
             {
               "id": "lillith",
               "type": "cutout",
-              "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+              "src": "cutouts/lillith-challenge.png",
               "rect": {
                 "x": 0.2,
                 "y": 0,
@@ -520,7 +520,7 @@
             {
               "id": "bg",
               "type": "image",
-              "src": "assets/chapter01/backstreet.jpg",
+              "src": "backgrounds/backstreet-night.jpg",
               "rect": {
                 "x": 0,
                 "y": 0,
@@ -547,7 +547,7 @@
             {
               "id": "vannon",
               "type": "cutout",
-              "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+              "src": "cutouts/vannon-stand-wary.png",
               "rect": {
                 "x": 0.26,
                 "y": 0,
@@ -624,7 +624,7 @@
             {
               "id": "bg",
               "type": "image",
-              "src": "assets/chapter01/backstreet.jpg",
+              "src": "backgrounds/backstreet-night.jpg",
               "rect": {
                 "x": 0,
                 "y": 0,
@@ -690,7 +690,7 @@
             {
               "id": "bg",
               "type": "image",
-              "src": "assets/chapter01/backstreet.jpg",
+              "src": "backgrounds/backstreet-night.jpg",
               "rect": {
                 "x": 0,
                 "y": 0,
@@ -822,7 +822,7 @@
             {
               "id": "vannon",
               "type": "cutout",
-              "src": "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png",
+              "src": "cutouts/vannon-close-defensive.png",
               "rect": {
                 "x": 0.1,
                 "y": 0,
@@ -1005,7 +1005,7 @@
             {
               "id": "bg",
               "type": "image",
-              "src": "assets/chapter01/backstreet.jpg",
+              "src": "backgrounds/backstreet-night.jpg",
               "rect": {
                 "x": 0,
                 "y": 0,
@@ -1042,7 +1042,7 @@
             {
               "id": "lillith",
               "type": "cutout",
-              "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+              "src": "cutouts/lillith-challenge.png",
               "rect": {
                 "x": 0.58,
                 "y": 0.22,
@@ -1059,7 +1059,7 @@
             {
               "id": "vannon",
               "type": "cutout",
-              "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+              "src": "cutouts/vannon-stand-wary.png",
               "rect": {
                 "x": 0.12,
                 "y": 0.26,
@@ -1192,7 +1192,7 @@
             {
               "id": "bg",
               "type": "image",
-              "src": "assets/chapter01/backstreet.jpg",
+              "src": "backgrounds/backstreet-night.jpg",
               "rect": {
                 "x": 0,
                 "y": 0,
@@ -1236,7 +1236,7 @@
             {
               "id": "lillith",
               "type": "cutout",
-              "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+              "src": "cutouts/lillith-challenge.png",
               "rect": {
                 "x": 0.17,
                 "y": 0,
@@ -1412,7 +1412,7 @@
             {
               "id": "vannon",
               "type": "cutout",
-              "src": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
+              "src": "cutouts/vannon-desk-guarded.png",
               "rect": {
                 "x": 0.02,
                 "y": 0.3,
@@ -1456,7 +1456,7 @@
             {
               "id": "layout-silhouette",
               "type": "silhouette",
-              "src": "assets/chapter01/v2/cast/cutouts/lillith-lean-smirk.png",
+              "src": "cutouts/lillith-lean-smirk.png",
               "rect": {
                 "x": 0.42,
                 "y": 0.12,

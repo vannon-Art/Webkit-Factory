@@ -323,7 +323,7 @@
       "alphaUnchanged": true,
       "items": [
         {
-          "source": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+          "source": "cutouts/lillith-challenge.png",
           "version": "1.0.0",
           "width": 681,
           "height": 1142,
@@ -342,7 +342,7 @@
           "clean": true
         },
         {
-          "source": "assets/chapter01/v2/cast/cutouts/lillith-close-amused.png",
+          "source": "cutouts/lillith-close-amused.png",
           "version": "1.0.0",
           "width": 876,
           "height": 1206,
@@ -361,7 +361,7 @@
           "clean": true
         },
         {
-          "source": "assets/chapter01/v2/cast/cutouts/lillith-lean-smirk.png",
+          "source": "cutouts/lillith-lean-smirk.png",
           "version": "1.0.0",
           "width": 408,
           "height": 1168,
@@ -380,7 +380,7 @@
           "clean": true
         },
         {
-          "source": "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png",
+          "source": "cutouts/vannon-close-defensive.png",
           "version": "1.0.0",
           "width": 890,
           "height": 1148,
@@ -399,7 +399,7 @@
           "clean": true
         },
         {
-          "source": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
+          "source": "cutouts/vannon-desk-guarded.png",
           "version": "1.0.0",
           "width": 588,
           "height": 1163,
@@ -418,7 +418,7 @@
           "clean": true
         },
         {
-          "source": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+          "source": "cutouts/vannon-stand-wary.png",
           "version": "1.0.0",
           "width": 400,
           "height": 1182,
@@ -497,7 +497,7 @@
           ],
           "actors": [
             {
-              "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+              "src": "cutouts/vannon-stand-wary.png",
               "file": "vannon-stand-wary.png",
               "character": "vannon",
               "variant": "vannon-stand-wary",
@@ -527,7 +527,7 @@
               }
             },
             {
-              "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+              "src": "cutouts/lillith-challenge.png",
               "file": "lillith-challenge.png",
               "character": "lillith",
               "variant": "lillith-challenge",
@@ -559,8 +559,8 @@
           ],
           "plates": [
             {
-              "src": "assets/chapter01/stairwell.jpg",
-              "file": "stairwell.jpg",
+              "src": "backgrounds/stairwell-night-legacy.jpg",
+              "file": "stairwell-night-legacy.jpg",
               "kind": "image",
               "source": {
                 "w": 880,
@@ -667,7 +667,7 @@
           ],
           "actors": [
             {
-              "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+              "src": "cutouts/vannon-stand-wary.png",
               "file": "vannon-stand-wary.png",
               "character": "vannon",
               "variant": "vannon-stand-wary",
@@ -703,7 +703,7 @@
               }
             },
             {
-              "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+              "src": "cutouts/vannon-stand-wary.png",
               "file": "vannon-stand-wary.png",
               "character": "vannon",
               "variant": "vannon-stand-wary",
@@ -739,7 +739,7 @@
               }
             },
             {
-              "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+              "src": "cutouts/lillith-challenge.png",
               "file": "lillith-challenge.png",
               "character": "lillith",
               "variant": "lillith-challenge",
@@ -777,8 +777,8 @@
           ],
           "plates": [
             {
-              "src": "assets/chapter01/backstreet.jpg",
-              "file": "backstreet.jpg",
+              "src": "backgrounds/backstreet-night.jpg",
+              "file": "backstreet-night.jpg",
               "kind": "image",
               "source": {
                 "w": 880,
@@ -801,8 +801,8 @@
               }
             },
             {
-              "src": "assets/chapter01/backstreet.jpg",
-              "file": "backstreet.jpg",
+              "src": "backgrounds/backstreet-night.jpg",
+              "file": "backstreet-night.jpg",
               "kind": "image",
               "source": {
                 "w": 880,
@@ -825,8 +825,8 @@
               }
             },
             {
-              "src": "assets/chapter01/backstreet.jpg",
-              "file": "backstreet.jpg",
+              "src": "backgrounds/backstreet-night.jpg",
+              "file": "backstreet-night.jpg",
               "kind": "image",
               "source": {
                 "w": 880,
@@ -963,7 +963,7 @@
           ],
           "actors": [
             {
-              "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+              "src": "cutouts/lillith-challenge.png",
               "file": "lillith-challenge.png",
               "character": "lillith",
               "variant": "lillith-challenge",
@@ -999,7 +999,7 @@
               }
             },
             {
-              "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+              "src": "cutouts/vannon-stand-wary.png",
               "file": "vannon-stand-wary.png",
               "character": "vannon",
               "variant": "vannon-stand-wary",
@@ -1037,8 +1037,8 @@
           ],
           "plates": [
             {
-              "src": "assets/chapter01/backstreet.jpg",
-              "file": "backstreet.jpg",
+              "src": "backgrounds/backstreet-night.jpg",
+              "file": "backstreet-night.jpg",
               "kind": "image",
               "source": {
                 "w": 880,
@@ -1061,8 +1061,8 @@
               }
             },
             {
-              "src": "assets/chapter01/backstreet.jpg",
-              "file": "backstreet.jpg",
+              "src": "backgrounds/backstreet-night.jpg",
+              "file": "backstreet-night.jpg",
               "kind": "image",
               "source": {
                 "w": 880,
@@ -1085,8 +1085,8 @@
               }
             },
             {
-              "src": "assets/chapter01/backstreet.jpg",
-              "file": "backstreet.jpg",
+              "src": "backgrounds/backstreet-night.jpg",
+              "file": "backstreet-night.jpg",
               "kind": "image",
               "source": {
                 "w": 880,
@@ -1109,8 +1109,8 @@
               }
             },
             {
-              "src": "assets/chapter01/backstreet.jpg",
-              "file": "backstreet.jpg",
+              "src": "backgrounds/backstreet-night.jpg",
+              "file": "backstreet-night.jpg",
               "kind": "image",
               "source": {
                 "w": 880,
@@ -1214,7 +1214,7 @@
           ],
           "actors": [
             {
-              "src": "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png",
+              "src": "cutouts/vannon-close-defensive.png",
               "file": "vannon-close-defensive.png",
               "character": "vannon",
               "variant": "vannon-close-defensive",
@@ -1408,7 +1408,7 @@
           ],
           "actors": [
             {
-              "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+              "src": "cutouts/lillith-challenge.png",
               "file": "lillith-challenge.png",
               "character": "lillith",
               "variant": "lillith-challenge",
@@ -1444,7 +1444,7 @@
               }
             },
             {
-              "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+              "src": "cutouts/vannon-stand-wary.png",
               "file": "vannon-stand-wary.png",
               "character": "vannon",
               "variant": "vannon-stand-wary",
@@ -1480,7 +1480,7 @@
               }
             },
             {
-              "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+              "src": "cutouts/lillith-challenge.png",
               "file": "lillith-challenge.png",
               "character": "lillith",
               "variant": "lillith-challenge",
@@ -1518,8 +1518,8 @@
           ],
           "plates": [
             {
-              "src": "assets/chapter01/backstreet.jpg",
-              "file": "backstreet.jpg",
+              "src": "backgrounds/backstreet-night.jpg",
+              "file": "backstreet-night.jpg",
               "kind": "image",
               "source": {
                 "w": 880,
@@ -1566,8 +1566,8 @@
               }
             },
             {
-              "src": "assets/chapter01/backstreet.jpg",
-              "file": "backstreet.jpg",
+              "src": "backgrounds/backstreet-night.jpg",
+              "file": "backstreet-night.jpg",
               "kind": "image",
               "source": {
                 "w": 880,
@@ -1670,7 +1670,7 @@
           ],
           "actors": [
             {
-              "src": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
+              "src": "cutouts/vannon-desk-guarded.png",
               "file": "vannon-desk-guarded.png",
               "character": "vannon",
               "variant": "vannon-desk-guarded",
@@ -1706,7 +1706,7 @@
               }
             },
             {
-              "src": "assets/chapter01/v2/cast/cutouts/lillith-lean-smirk.png",
+              "src": "cutouts/lillith-lean-smirk.png",
               "file": "lillith-lean-smirk.png",
               "character": "lillith",
               "variant": "lillith-lean-smirk",
@@ -1879,7 +1879,7 @@
           ],
           "actors": [
             {
-              "src": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
+              "src": "cutouts/vannon-stand-wary.png",
               "file": "vannon-stand-wary.png",
               "character": "vannon",
               "variant": "vannon-stand-wary",
@@ -1915,7 +1915,7 @@
               }
             },
             {
-              "src": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
+              "src": "cutouts/lillith-challenge.png",
               "file": "lillith-challenge.png",
               "character": "lillith",
               "variant": "lillith-challenge",
@@ -1951,7 +1951,7 @@
               }
             },
             {
-              "src": "assets/chapter01/v2/cast/cutouts/lillith-close-amused.png",
+              "src": "cutouts/lillith-close-amused.png",
               "file": "lillith-close-amused.png",
               "character": "lillith",
               "variant": "lillith-close-amused",
@@ -1987,7 +1987,7 @@
               }
             },
             {
-              "src": "assets/chapter01/v2/cast/cutouts/lillith-close-amused.png",
+              "src": "cutouts/lillith-close-amused.png",
               "file": "lillith-close-amused.png",
               "character": "lillith",
               "variant": "lillith-close-amused",
@@ -2174,7 +2174,7 @@
       },
       "artwork-hd": {
         "ok": true,
-        "detail": "{\"id\":\"ABN-ART-01\",\"file\":\"pages/00-artwork-hd.jpg\",\"scene\":\"artwork\",\"rhythm\":\"peak\",\"width\":1600,\"height\":2200,\"hash\":\"352879c9817aa1a66c8c645c43f59aaa36a28118b43da37037dd5a58b85554b8\",\"sourceHash\":\"f172756152dbf4f54d81bb41bcfc366e85962740912578ad7df6203384627212\",\"meanAbsDiff\":6.412,\"maxDelta\":61,\"changedPixels\":3444881,\"changedRatio\":0.9787,\"layoutKind\":null,\"layout\":{\"format\":\"agent-factory.layout/1\",\"width\":1600,\"height\":2200,\"text\":[{\"kind\":\"cover-kicker\",\"box\":{\"x\":88,\"y\":103,\"w\":403,\"h\":30}},{\"kind\":\"cover-title\",\"box\":{\"x\":88,\"y\":148,\"w\":1110,\"h\":139}},{\"kind\":\"cover-subtitle\",\"box\":{\"x\":88,\"y\":1954,\"w\":625,\"h\":44}},{\"kind\":\"cover-credits\",\"box\":{\"x\":88,\"y\":2082,\"w\":365,\"h\":23}}],\"actors\":[{\"src\":\"assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png\",\"file\":\"vannon-stand-wary.png\",\"character\":\"vannon\",\"variant\":\"vannon-stand-wary\",\"slot\":\"action\",\"rect\":{\"x\":0.03,\"y\":0.4,\"w\":0.32,\"h\":0.47},\"mirror\":false,\"box\":{\"x\":48,\"y\":401,\"w\":512,\"h\":1513},\"source\":{\"w\":400,\"h\":1182},\"scale\":1.28,\"face\":{\"x\":304,\"y\":598,\"r\":106}},{\"src\":\"assets/chapter01/v2/cast/cutouts/lillith-challenge.png\",\"file\":\"lillith-challenge.png\",\"character\":\"lillith\",\"variant\":\"lillith-challenge\",\"slot\":\"action\",\"rect\":{\"x\":0.3,\"y\":0.17,\"w\":0.64,\"h\":0.75},\"mirror\":false,\"box\":{\"x\":480,\"y\":307,\"w\":1024,\"h\":1717},\"source\":{\"w\":681,\"h\":1142},\"scale\":1.5037,\"face\":{\"x\":992,\"y\":582,\"r\":120}}],\"plates\":[{\"src\":\"assets/chapter01/stairwell.jpg\",\"file\":\"stairwell.jpg\",\"kind\":\"image\",\"source\":{\"w\":880,\"h\":1184},\"box\":{\"x\":0,\"y\":0,\"w\":1600,\"h\":2200},\"scale\":1.9324}]}}"
+        "detail": "{\"id\":\"ABN-ART-01\",\"file\":\"pages/00-artwork-hd.jpg\",\"scene\":\"artwork\",\"rhythm\":\"peak\",\"width\":1600,\"height\":2200,\"hash\":\"352879c9817aa1a66c8c645c43f59aaa36a28118b43da37037dd5a58b85554b8\",\"sourceHash\":\"f172756152dbf4f54d81bb41bcfc366e85962740912578ad7df6203384627212\",\"meanAbsDiff\":6.412,\"maxDelta\":61,\"changedPixels\":3444881,\"changedRatio\":0.9787,\"layoutKind\":null,\"layout\":{\"format\":\"agent-factory.layout/1\",\"width\":1600,\"height\":2200,\"text\":[{\"kind\":\"cover-kicker\",\"box\":{\"x\":88,\"y\":103,\"w\":403,\"h\":30}},{\"kind\":\"cover-title\",\"box\":{\"x\":88,\"y\":148,\"w\":1110,\"h\":139}},{\"kind\":\"cover-subtitle\",\"box\":{\"x\":88,\"y\":1954,\"w\":625,\"h\":44}},{\"kind\":\"cover-credits\",\"box\":{\"x\":88,\"y\":2082,\"w\":365,\"h\":23}}],\"actors\":[{\"src\":\"cutouts/vannon-stand-wary.png\",\"file\":\"vannon-stand-wary.png\",\"character\":\"vannon\",\"variant\":\"vannon-stand-wary\",\"slot\":\"action\",\"rect\":{\"x\":0.03,\"y\":0.4,\"w\":0.32,\"h\":0.47},\"mirror\":false,\"box\":{\"x\":48,\"y\":401,\"w\":512,\"h\":1513},\"source\":{\"w\":400,\"h\":1182},\"scale\":1.28,\"face\":{\"x\":304,\"y\":598,\"r\":106}},{\"src\":\"cutouts/lillith-challenge.png\",\"file\":\"lillith-challenge.png\",\"character\":\"lillith\",\"variant\":\"lillith-challenge\",\"slot\":\"action\",\"rect\":{\"x\":0.3,\"y\":0.17,\"w\":0.64,\"h\":0.75},\"mirror\":false,\"box\":{\"x\":480,\"y\":307,\"w\":1024,\"h\":1717},\"source\":{\"w\":681,\"h\":1142},\"scale\":1.5037,\"face\":{\"x\":992,\"y\":582,\"r\":120}}],\"plates\":[{\"src\":\"backgrounds/stairwell-night-legacy.jpg\",\"file\":\"stairwell-night-legacy.jpg\",\"kind\":\"image\",\"source\":{\"w\":880,\"h\":1184},\"box\":{\"x\":0,\"y\":0,\"w\":1600,\"h\":2200},\"scale\":1.9324}]}}"
       },
       "action-five": {
         "ok": true,
@@ -2383,7 +2383,7 @@
       "accepted": [
         "upscale:ABN-ART-01:vannon-stand-wary.png",
         "upscale:ABN-ART-01:lillith-challenge.png",
-        "upscale:ABN-ART-01:stairwell.jpg"
+        "upscale:ABN-ART-01:stairwell-night-legacy.jpg"
       ],
       "stale": [],
       "errors": []
