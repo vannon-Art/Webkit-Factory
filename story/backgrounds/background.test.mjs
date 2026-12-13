@@ -13,6 +13,7 @@ import {
 } from './scene.schema.mjs';
 import { renderView } from './render.mjs';
 import { backgroundFor, compileBeat, compilePage } from '../recipe.mjs';
+import { ALIAS_FORMAT, PLACE_ROLES, loadPlaces, placeIds, resolvePlace } from '../places.mjs';
 import { loadStory } from '../schema.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -52,7 +53,36 @@ test('the rig fixes four views around one camera', () => {
   assert.ok(rig.eyeHeight > 0 && rig.fovDeg > 0 && rig.horizon >= 0 && rig.horizon <= 1);
 });
 
-test('the location map is the exact ten-key contract', () => {
+test('the place registry is the one source: every scene exists and every role fits', () => {
+  const { places } = loadPlaces();
+  assert.deepEqual(Object.keys(places).sort(), placeIds());
+  const scenes = new Set(entries.map(({ scene }) => scene.id));
+  const prefix = {
+    master: /^backgrounds\//,
+    room: /^backgrounds\//,
+    opening: /^props\/opening-/,
+    states: /^backgrounds\//,
+    views: /^backgrounds\//,
+    props: /^props\/prop-/,
+  };
+  for (const [id, place] of Object.entries(places)) {
+    assert.equal(place.id, id, `${id}: id-Feld`);
+    assert.ok(scenes.has(place.scene), `${id}: Kit-Szene ${place.scene} fehlt`);
+    for (const role of PLACE_ROLES) assert.ok(Object.hasOwn(place, role), `${id}: Rolle ${role} fehlt`);
+    for (const role of ['master', 'room', 'opening']) {
+      if (place[role] === null) continue;
+      assert.match(place[role], prefix[role], `${id}.${role}: ${place[role]}`);
+    }
+    for (const prop of place.props) assert.match(prop, prefix.props, `${id}.props: ${prop}`);
+    for (const state of place.states) assert.match(state, prefix.states, `${id}.states: ${state}`);
+    for (const [view, file] of Object.entries(place.views)) {
+      assert.ok(VIEW_IDS.includes(view), `${id}.views.${view}: unbekannte Ansicht`);
+      assert.match(file, prefix.views, `${id}.views.${view}: ${file}`);
+    }
+  }
+});
+
+test('the alias table names ten old spellings, each pointing at a place id', () => {
   assert.deepEqual(locations, {
     backstreet: 'backstreet',
     'city-normal': 'city-street',
@@ -66,6 +96,13 @@ test('the location map is the exact ten-key contract', () => {
     apartment: 'window-apartment',
   });
   assert.deepEqual(validateLocations(locations), { ok: true, errors: [] });
+  const known = new Set(placeIds());
+  for (const [spelling, id] of Object.entries(locations)) {
+    assert.ok(known.has(id), `${spelling} -> ${id} is not a place id`);
+  }
+  const doc = JSON.parse(fs.readFileSync(path.join(here, 'locations.json'), 'utf8'));
+  assert.equal(doc.format, ALIAS_FORMAT);
+  assert.match(doc.until, /^\d{4}-\d{2}-\d{2}$/);
 });
 
 test('the built scenes validate and map to their location', () => {
@@ -264,39 +301,67 @@ test('a light may use a palette key and a malformed scene names its file', (t) =
   assert.throws(() => checkScenes({ rig, locations, dir }), /broken\.json is not valid JSON/);
 });
 
-test('the recipe picks a scene from the location and a view from kind and emotion', () => {
-  const at = (kind, intensity, continuity = { location: 'workshop' }) => backgroundFor(beat({
-    kind, continuity, emotion: { from: null, to: null, intensity },
+test('the recipe picks a place from the location and a view from kind and emotion', () => {
+  const at = (kind, intensity, place = 'workshop') => backgroundFor(beat({
+    kind, continuity: { place }, emotion: { from: null, to: null, intensity },
   }));
-  assert.deepEqual(at('setup', null), { scene: 'workshop', view: 'front' });
-  assert.deepEqual(at('setup', 4), { scene: 'workshop', view: 'left' });
-  assert.deepEqual(at('interaction', 3), { scene: 'workshop', view: 'left' });
-  assert.deepEqual(at('interaction', 5), { scene: 'workshop', view: 'right' });
-  assert.deepEqual(at('decision', 2), { scene: 'workshop', view: 'front' });
-  assert.deepEqual(at('decision', 4), { scene: 'workshop', view: 'back' });
-  assert.deepEqual(at('reaction', null), { scene: 'workshop', view: 'right' });
-  assert.deepEqual(at('reaction', 4), { scene: 'workshop', view: 'left' });
-  assert.deepEqual(at('reveal', null), { scene: 'workshop', view: 'back' });
-  assert.deepEqual(at('reveal', 5), { scene: 'workshop', view: 'front' });
-  assert.deepEqual(at('rest', 4), { scene: 'workshop', view: 'right' });
-  assert.deepEqual(at('transition', 4), { scene: 'workshop', view: 'back' });
+  assert.deepEqual(at('setup', null), { place: 'workshop', scene: 'workshop', view: 'front' });
+  assert.deepEqual(at('setup', 4), { place: 'workshop', scene: 'workshop', view: 'left' });
+  assert.deepEqual(at('interaction', 3), { place: 'workshop', scene: 'workshop', view: 'left' });
+  assert.deepEqual(at('interaction', 5), { place: 'workshop', scene: 'workshop', view: 'right' });
+  assert.deepEqual(at('decision', 2), { place: 'workshop', scene: 'workshop', view: 'front' });
+  assert.deepEqual(at('decision', 4), { place: 'workshop', scene: 'workshop', view: 'back' });
+  assert.deepEqual(at('reaction', null), { place: 'workshop', scene: 'workshop', view: 'right' });
+  assert.deepEqual(at('reaction', 4), { place: 'workshop', scene: 'workshop', view: 'left' });
+  assert.deepEqual(at('reveal', null), { place: 'workshop', scene: 'workshop', view: 'back' });
+  assert.deepEqual(at('reveal', 5), { place: 'workshop', scene: 'workshop', view: 'front' });
+  assert.deepEqual(at('rest', 4), { place: 'workshop', scene: 'workshop', view: 'right' });
+  assert.deepEqual(at('transition', 4), { place: 'workshop', scene: 'workshop', view: 'back' });
 
   // The live payload names the field `place`; `location` is the story spelling.
-  assert.deepEqual(backgroundFor(beat({ continuity: { place: 'city-normal' } })), { scene: 'city-street', view: 'front' });
-  assert.deepEqual(backgroundFor(beat({ continuity: { location: 'city-normal' } })), { scene: 'city-street', view: 'front' });
-  assert.deepEqual(backgroundFor(beat({ continuity: { place: 'nowhere' } })), { scene: 'backstreet', view: 'front' });
-  assert.deepEqual(backgroundFor(beat({ continuity: { place: null } })), { scene: 'backstreet', view: 'front' });
+  assert.deepEqual(backgroundFor(beat({ continuity: { place: 'city-normal' } })), { place: 'city-street', scene: 'city-street', view: 'front' });
+  assert.deepEqual(backgroundFor(beat({ continuity: { location: 'city-normal' } })), { place: 'city-street', scene: 'city-street', view: 'front' });
+  // A place id is the key too: the alias table is a translation, not a gate.
+  assert.deepEqual(backgroundFor(beat({ continuity: { place: 'city-street' } })), { place: 'city-street', scene: 'city-street', view: 'front' });
 });
 
-test('every live page compiles with a scene that exists and a rig view', () => {
+test('an unknown place and a missing place both throw PLACE_UNKNOWN', () => {
+  const code = (error) => error.code === 'PLACE_UNKNOWN';
+  assert.throws(() => backgroundFor(beat({ continuity: { place: 'nowhere' } })), code);
+  assert.throws(() => backgroundFor(beat({ continuity: { location: 'nowhere' } })), code);
+  assert.throws(() => backgroundFor(beat({ continuity: { place: null } })), code);
+  assert.throws(() => backgroundFor(beat({ continuity: {} })), code);
+  assert.throws(() => backgroundFor(beat({})), code);
+  assert.throws(() => resolvePlace('nowhere'), /Unbekannter Ort/);
+  // A known place that lacks a role you ask for throws, with the role named.
+  assert.throws(
+    () => resolvePlace('backstreet', { require: ['room'] }),
+    (error) => error.code === 'PLACE_INCOMPLETE' && error.missing.join() === 'room',
+  );
+  // The roles a place lacks are reported even when the call does not require them.
+  assert.deepEqual(resolvePlace('backstreet').missingRoles.includes('room'), true);
+});
+
+test('every live page names a place except the title card', () => {
   const story = loadStory();
   const pages = [...new Set(story.beats.flatMap((entry) => entry.pages))];
   assert.equal(pages.length, 16);
-  const scenes = new Set(Object.values(locations));
+  const known = new Set(placeIds());
+  const scenes = new Set(placeIds().map((id) => resolvePlace(id).scene));
+  let compiled = 0;
   for (const page of pages) {
-    const recipe = compilePage(page, story.beats.filter((entry) => entry.pages.includes(page)));
+    const beats = story.beats.filter((entry) => entry.pages.includes(page));
+    if (page === 'P00-10') {
+      // A title card names no place. The recipe stops instead of picking one.
+      assert.throws(() => compilePage(page, beats), (error) => error.code === 'PLACE_UNKNOWN', page);
+      continue;
+    }
+    const recipe = compilePage(page, beats);
+    compiled += 1;
+    assert.ok(known.has(recipe.background.place), `${page}: ${recipe.background.place}`);
     assert.ok(scenes.has(recipe.background.scene), `${page}: ${recipe.background.scene}`);
     assert.ok(VIEW_IDS.includes(recipe.background.view), `${page}: ${recipe.background.view}`);
   }
-  assert.deepEqual(compileBeat(story.beats[0]).background, { scene: 'backstreet', view: 'front' });
+  assert.equal(compiled, 15);
+  assert.deepEqual(compileBeat(story.beats[0]).background, { place: 'workshop', scene: 'workshop', view: 'front' });
 });

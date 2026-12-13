@@ -69,7 +69,7 @@
     "layout:check": "node scripts/layout-check.mjs --check",
     "repo:size": "node scripts/repo-size.mjs",
     "repo:size:check": "node scripts/repo-size.mjs --check",
-    "verify": "node scripts/preflight.mjs && npm run story:test && npm run store:check && npm run store:catalog:check && npm run store:inventory:check && npm run templates:store:check && npm run store:test && npm run measure:test && npm run bg:check && npm run scenes:check && npm run layouts:check && npm run layouts:test && npm run bubble:test && npm run depth:test && npm run depth:gate && npm run layouts:slots && npm run review:test && npm run abnahme:check && npm run docs:build-path:check && npm run layout:check && npm run test:budget",
+    "verify": "node scripts/preflight.mjs && npm run story:test && npm run store:check && npm run store:catalog:check && npm run store:inventory:check && npm run templates:store:check && npm run store:test && npm run measure:test && npm run bg:check && npm run scenes:check && npm run layouts:sheet && npm run layouts:check && npm run layouts:test && npm run bubble:test && npm run depth:test && npm run depth:gate && npm run layouts:slots && npm run review:test && npm run store:pages && npm run store:pages:gate && npm run abnahme && npm run abnahme:check && npm run docs:build-path:check && npm run layout:check && npm run test:budget",
     "render:city": "node scripts/build-city-of-layers.mjs",
     "render:test": "node --test story/render/render.test.mjs"
   },

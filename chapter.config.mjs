@@ -59,7 +59,7 @@ export const CHAPTER = Object.freeze({
     }),
     // Cutouts the store has no copy of. The repo keeps exactly these files;
     // adding one here without a file on disk breaks the cast gate.
-    localCutouts: Object.freeze(['lhytaria-close-skeptical']),
+    localCutouts: Object.freeze([]),
     // Store ids named by builds that assemble panels in memory instead of from
     // a scene contract (ZERO, Beispiel 02). The catalog includes them like any
     // other id, so a store drift fails the same check.
@@ -76,6 +76,16 @@ export const CHAPTER = Object.freeze({
     retired: Object.freeze({
       'assets/chapter01/ad-face.jpg': 'proto/proto-bg-ad-face.jpg',
       'assets/chapter01/vannon-street-2.jpg': 'proto/proto-bg-vannon-street-2.jpg',
+      'assets/chapter01/workshop-wide.jpg': 'proto/proto-bg-workshop-wide.jpg',
+      'assets/chapter01/workshop-vertical.jpg': 'proto/proto-bg-workshop-vertical.jpg',
+      'assets/chapter01/door.jpg': 'proto/proto-bg-door.jpg',
+      'assets/chapter01/robot-rain.jpg': 'proto/proto-bg-robot-rain.jpg',
+      'assets/chapter01/vannon-desk-2.jpg': 'proto/proto-bg-vannon-desk-2.jpg',
+      'assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png': 'proto/proto-cast-lhytaria-close-skeptical.png',
+      'assets/portraits/shinon.jpg': 'references/shinon-portrait.jpg',
+      'assets/portraits/vannon.jpg': 'references/vannon-portrait.jpg',
+      'assets/portraits/lhytaria.jpg': 'references/lhytaria-portrait.jpg',
+      'assets/portraits/lillith.jpg': 'references/lillith-portrait.jpg',
     }),
   }),
   // One page that renders from the store alone. Proof, not part of Abnahme 01:
@@ -90,6 +100,9 @@ export const CHAPTER = Object.freeze({
     contract: 'chapter01/v2/scene-store-pages.json',
     out: 'out/store-pages',
     docs: 'docs/store-pages',
+    // Accepted findings of the store pages run. Same shape as the layout
+    // baseline: a page, its rules, a count, a cause, an owner and a due date.
+    baseline: 'chapter01/store-pages-baseline.json',
   }),
   pages: 7,
   // Fixed build timestamp. SOURCE_DATE_EPOCH may override it; the wall clock may not.

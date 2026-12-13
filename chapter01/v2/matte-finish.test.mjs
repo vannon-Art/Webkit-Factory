@@ -49,17 +49,3 @@ test('matte finish is deterministic for the same input', async () => {
   assert.equal(matteSha256(first.buffer), first.stats.outputHash);
 });
 
-test('the cutout the repo still holds has no bright fringe and keeps alpha', async () => {
-  // The migrated cutouts live in the store and are read through the catalog.
-  // This test stays offline on purpose: it uses the one cutout the repo keeps.
-  const file = abs(`${CHAPTER.cast.cutouts}${CHAPTER.store.localCutouts[0]}.png`);
-  const source = fs.readFileSync(file);
-  const before = matteSha256(source);
-  const result = await finishCutout(source);
-  assert.equal(result.stats.sourceHash, before);
-  assert.equal(matteSha256(source), before, 'source file must stay unchanged');
-  assert.equal(result.stats.alphaUnchanged, true);
-  assert.ok(result.stats.width > 600 && result.stats.height > 1000);
-  assert.ok(result.stats.ratioBefore > 0.1, `ratioBefore=${result.stats.ratioBefore}`);
-  assert.ok(result.stats.ratioAfter < 0.01, `ratioAfter=${result.stats.ratioAfter}`);
-});

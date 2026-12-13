@@ -2,20 +2,10 @@
 
 Erzeugt von `npm run store:inventory`. Gleicher Inhalt heißt: gleicher sha256 über die ganze Datei, nicht ähnlich, nicht gleicher Name.
 
-**10 Repo-Bilder sind Kopien einer Store-Datei.** 409 Repo-Kopien wurden insgesamt entfernt; die Quittung steht in `docs/store-inventory.json` unter `migrated`.
+**0 Repo-Bilder sind Kopien einer Store-Datei.** 420 Repo-Kopien wurden insgesamt entfernt; die Quittung steht in `docs/store-inventory.json` unter `migrated`.
 
 | Repo-Pfad | Store-Pfad | sha256 | KiB | Status |
 |---|---|---|---:|---|
-| `assets/chapter01/door.jpg` | `proto/proto-bg-door.jpg` | `0db21611c33a…` | 140.0 | bleibt (bewusst im Repo, siehe unten) |
-| `assets/chapter01/robot-rain.jpg` | `proto/proto-bg-robot-rain.jpg` | `7fb1ec7f6b22…` | 201.9 | bleibt (bewusst im Repo, siehe unten) |
-| `assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png` | `proto/proto-cast-lhytaria-close-skeptical.png` | `7f01f5826dc6…` | 1152.8 | bleibt (bewusst im Repo, siehe unten) |
-| `assets/chapter01/vannon-desk-2.jpg` | `proto/proto-bg-vannon-desk-2.jpg` | `3b57107ff61f…` | 158.9 | bleibt (bewusst im Repo, siehe unten) |
-| `assets/chapter01/workshop-vertical.jpg` | `proto/proto-bg-workshop-vertical.jpg` | `fccaa1981265…` | 169.7 | bleibt (bewusst im Repo, siehe unten) |
-| `assets/chapter01/workshop-wide.jpg` | `proto/proto-bg-workshop-wide.jpg` | `0009090a9efc…` | 182.5 | bleibt (bewusst im Repo, siehe unten) |
-| `assets/portraits/lhytaria.jpg` | `references/lhytaria-portrait.jpg` | `bc0144ff0eeb…` | 113.8 | bleibt (bewusst im Repo, siehe unten) |
-| `assets/portraits/lillith.jpg` | `references/lillith-portrait.jpg` | `b952fcb41e3f…` | 108.9 | bleibt (bewusst im Repo, siehe unten) |
-| `assets/portraits/shinon.jpg` | `references/shinon-portrait.jpg` | `2d8a34d2c447…` | 126.3 | bleibt (bewusst im Repo, siehe unten) |
-| `assets/portraits/vannon.jpg` | `references/vannon-portrait.jpg` | `0d470ec092a4…` | 109.2 | bleibt (bewusst im Repo, siehe unten) |
 
 ## Entfernt (Quittung)
 
@@ -24,10 +14,14 @@ Erzeugt von `npm run store:inventory`. Gleicher Inhalt heißt: gleicher sha256 �
 | `assets/chapter01/ad-face.jpg` | `proto/proto-bg-ad-face.jpg` | `f3295908dfa0…` | 202.5 | `bea69ab1bcc7…` |
 | `assets/chapter01/backstreet.jpg` | `backgrounds/backstreet-night.jpg` | `eca2145a3297…` | 211.2 | `75c3a5169725…` |
 | `assets/chapter01/city-normal.jpg` | `backgrounds/city-street-night-legacy.jpg` | `345cdeed0944…` | 261.1 | `75c3a5169725…` |
+| `assets/chapter01/door.jpg` | `proto/proto-bg-door.jpg` | `0db21611c33a…` | 140.0 | `97edb92c6ca2…` |
+| `assets/chapter01/robot-rain.jpg` | `proto/proto-bg-robot-rain.jpg` | `7fb1ec7f6b22…` | 201.9 | `97edb92c6ca2…` |
 | `assets/chapter01/server-room.jpg` | `backgrounds/server-room-rack.jpg` | `2130cd0b5472…` | 166.3 | `75c3a5169725…` |
 | `assets/chapter01/stairwell.jpg` | `backgrounds/stairwell-night-legacy.jpg` | `be219153c87e…` | 178.5 | `75c3a5169725…` |
 | `assets/chapter01/v2/cast/contact-sheet.jpg` | `references/chapter01-contact-sheet.jpg` | `53859d19ca0e…` | 194.1 | `75c3a5169725…` |
 | `assets/chapter01/v2/cast/cutouts/lhytaria-arms-crossed.png` | `cutouts/lhytaria-arms-crossed.png` | `8a70ea6b7cb9…` | 339.2 | `75c3a5169725…` |
+| `assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png` | `proto/proto-cast-lhytaria-close-skeptical.png` | `7f01f5826dc6…` | 1152.8 | `97edb92c6ca2…` |
+| `assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png` | `proto/proto-cast-lhytaria-close-skeptical.png` | `7f01f5826dc6…` | 1152.8 | `97edb92c6ca2…` |
 | `assets/chapter01/v2/cast/cutouts/lhytaria-edit-focused.png` | `cutouts/lhytaria-edit-focused.png` | `28ffa5a5492d…` | 415.1 | `75c3a5169725…` |
 | `assets/chapter01/v2/cast/cutouts/lillith-challenge.png` | `cutouts/lillith-challenge.png` | `7bcd646f0c11…` | 602.1 | `75c3a5169725…` |
 | `assets/chapter01/v2/cast/cutouts/lillith-close-amused.png` | `cutouts/lillith-close-amused.png` | `f4a2c0b08f29…` | 1277.2 | `75c3a5169725…` |
@@ -50,7 +44,14 @@ Erzeugt von `npm run store:inventory`. Gleicher Inhalt heißt: gleicher sha256 �
 | `assets/chapter01/v2/cast/raw/vannon-close-defensive.jpg` | `references/vannon-close-defensive-raw.jpg` | `2036b51635e1…` | 110.7 | `75c3a5169725…` |
 | `assets/chapter01/v2/cast/raw/vannon-desk-guarded.jpg` | `references/vannon-desk-guarded-raw.jpg` | `c15eb0a7b2e7…` | 86.2 | `75c3a5169725…` |
 | `assets/chapter01/v2/cast/raw/vannon-stand-wary.jpg` | `references/vannon-stand-wary-raw.jpg` | `035582de3c94…` | 59.9 | `75c3a5169725…` |
+| `assets/chapter01/vannon-desk-2.jpg` | `proto/proto-bg-vannon-desk-2.jpg` | `3b57107ff61f…` | 158.9 | `97edb92c6ca2…` |
 | `assets/chapter01/vannon-street-2.jpg` | `proto/proto-bg-vannon-street-2.jpg` | `95c2181ad7c7…` | 161.2 | `bea69ab1bcc7…` |
+| `assets/chapter01/workshop-vertical.jpg` | `proto/proto-bg-workshop-vertical.jpg` | `fccaa1981265…` | 169.7 | `97edb92c6ca2…` |
+| `assets/chapter01/workshop-wide.jpg` | `proto/proto-bg-workshop-wide.jpg` | `0009090a9efc…` | 182.5 | `97edb92c6ca2…` |
+| `assets/portraits/lhytaria.jpg` | `references/lhytaria-portrait.jpg` | `bc0144ff0eeb…` | 113.8 | `97edb92c6ca2…` |
+| `assets/portraits/lillith.jpg` | `references/lillith-portrait.jpg` | `b952fcb41e3f…` | 108.9 | `97edb92c6ca2…` |
+| `assets/portraits/shinon.jpg` | `references/shinon-portrait.jpg` | `2d8a34d2c447…` | 126.3 | `97edb92c6ca2…` |
+| `assets/portraits/vannon.jpg` | `references/vannon-portrait.jpg` | `0d470ec092a4…` | 109.2 | `97edb92c6ca2…` |
 | `assets/templates/ambiente/amb-backstreet.png` | `proto/proto-bg-amb-backstreet.png` | `6746eaf4504a…` | 257.8 | `5deabe9f4928…` |
 | `assets/templates/ambiente/amb-city-street.png` | `proto/proto-bg-amb-city-street.png` | `d76b1455ddb4…` | 271.2 | `5deabe9f4928…` |
 | `assets/templates/ambiente/amb-door.png` | `proto/proto-bg-amb-door.png` | `1fe31afa3c7d…` | 226.6 | `5deabe9f4928…` |
@@ -433,5 +434,5 @@ Erzeugt von `npm run store:inventory`. Gleicher Inhalt heißt: gleicher sha256 �
 
 ## Verweise im Vertrag
 
-Die drei Abnahme-Verträge nennen 34 Bild-Verweise: **27 Store-IDs** und **7 Repo-Pfade** (assets/chapter01/door.jpg, assets/chapter01/workshop-wide.jpg).
+Die drei Abnahme-Verträge nennen 34 Bild-Verweise: **34 Store-IDs** und **0 Repo-Pfade** (keine).
 

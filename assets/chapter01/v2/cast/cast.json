@@ -51,12 +51,12 @@
       "id": "vannon",
       "name": "Vannon",
       "role": "Entwickler / Perspektivfigur",
-      "reference": "assets/chapter01/vannon-desk-2.jpg",
+      "reference": "proto/proto-bg-vannon-desk-2.jpg",
       "variants": [
         {
           "id": "vannon-desk-guarded",
           "rawStore": "references/vannon-desk-guarded-raw.jpg",
-          "source": "assets/chapter01/vannon-desk-2.jpg",
+          "source": "proto/proto-bg-vannon-desk-2.jpg",
           "pose": "sit-guarded",
           "emotion": "tired-guarded",
           "framing": "full",
@@ -86,7 +86,7 @@
         {
           "id": "vannon-stand-wary",
           "rawStore": "references/vannon-stand-wary-raw.jpg",
-          "source": "assets/chapter01/vannon-desk-2.jpg",
+          "source": "proto/proto-bg-vannon-desk-2.jpg",
           "pose": "stand-wary",
           "emotion": "wary",
           "framing": "full",
@@ -116,7 +116,7 @@
         {
           "id": "vannon-close-defensive",
           "rawStore": "references/vannon-close-defensive-raw.jpg",
-          "source": "assets/chapter01/vannon-desk-2.jpg",
+          "source": "proto/proto-bg-vannon-desk-2.jpg",
           "pose": "close-defensive",
           "emotion": "defensive",
           "framing": "close",
@@ -149,12 +149,12 @@
       "id": "shinon",
       "name": "Shinon",
       "role": "Orchestratorin",
-      "reference": "assets/portraits/shinon.jpg",
+      "reference": "references/shinon-portrait.jpg",
       "variants": [
         {
           "id": "shinon-terminal-neutral",
           "rawStore": "references/shinon-terminal-neutral-raw.jpg",
-          "source": "assets/portraits/shinon.jpg",
+          "source": "references/shinon-portrait.jpg",
           "pose": "stand-neutral",
           "emotion": "calm",
           "framing": "full",
@@ -184,7 +184,7 @@
         {
           "id": "shinon-command",
           "rawStore": "references/shinon-command-raw.jpg",
-          "source": "assets/portraits/shinon.jpg",
+          "source": "references/shinon-portrait.jpg",
           "pose": "command",
           "emotion": "commanding",
           "framing": "full",
@@ -214,7 +214,7 @@
         {
           "id": "shinon-close-concerned",
           "rawStore": "references/shinon-close-concerned-raw.jpg",
-          "source": "assets/portraits/shinon.jpg",
+          "source": "references/shinon-portrait.jpg",
           "pose": "close",
           "emotion": "concerned",
           "framing": "close",
@@ -247,12 +247,12 @@
       "id": "lhytaria",
       "name": "Lhytaria",
       "role": "Edit-Expertin",
-      "reference": "assets/portraits/lhytaria.jpg",
+      "reference": "references/lhytaria-portrait.jpg",
       "variants": [
         {
           "id": "lhytaria-edit-focused",
           "rawStore": "references/lhytaria-edit-focused-raw.jpg",
-          "source": "assets/portraits/lhytaria.jpg",
+          "source": "references/lhytaria-portrait.jpg",
           "pose": "edit-focused",
           "emotion": "focused",
           "framing": "full",
@@ -282,7 +282,7 @@
         {
           "id": "lhytaria-arms-crossed",
           "rawStore": "references/lhytaria-arms-crossed-raw.jpg",
-          "source": "assets/portraits/lhytaria.jpg",
+          "source": "references/lhytaria-portrait.jpg",
           "pose": "arms-crossed",
           "emotion": "critical",
           "framing": "full",
@@ -311,9 +311,8 @@
         },
         {
           "id": "lhytaria-close-skeptical",
-          "file": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
           "rawStore": "references/lhytaria-close-skeptical-raw.jpg",
-          "source": "assets/portraits/lhytaria.jpg",
+          "source": "references/lhytaria-portrait.jpg",
           "pose": "close",
           "emotion": "skeptical",
           "framing": "close",
@@ -337,7 +336,8 @@
               0.7,
               0.57
             ]
-          }
+          },
+          "store": "proto/proto-cast-lhytaria-close-skeptical.png"
         }
       ]
     },
@@ -345,12 +345,12 @@
       "id": "lillith",
       "name": "Lillith",
       "role": "Adversarial Reviewer",
-      "reference": "assets/portraits/lillith.jpg",
+      "reference": "references/lillith-portrait.jpg",
       "variants": [
         {
           "id": "lillith-lean-smirk",
           "rawStore": "references/lillith-lean-smirk-raw.jpg",
-          "source": "assets/portraits/lillith.jpg",
+          "source": "references/lillith-portrait.jpg",
           "pose": "lean",
           "emotion": "smug",
           "framing": "full",
@@ -380,7 +380,7 @@
         {
           "id": "lillith-challenge",
           "rawStore": "references/lillith-challenge-raw.jpg",
-          "source": "assets/portraits/lillith.jpg",
+          "source": "references/lillith-portrait.jpg",
           "pose": "challenge",
           "emotion": "aggressive",
           "framing": "full",
@@ -410,7 +410,7 @@
         {
           "id": "lillith-close-amused",
           "rawStore": "references/lillith-close-amused-raw.jpg",
-          "source": "assets/portraits/lillith.jpg",
+          "source": "references/lillith-portrait.jpg",
           "pose": "close",
           "emotion": "amused",
           "framing": "close",

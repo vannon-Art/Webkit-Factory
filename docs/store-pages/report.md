@@ -1,7 +1,7 @@
 # Store-Seiten — Messbericht
 
 Erzeugt von `npm run store:pages`. Volle Zahlen: `out/store-pages/report.json`.
-Katalog: `chapter01/v2/store-catalog.json` mit 360 Assets. Seiten: 1080 px breit.
+Katalog: `chapter01/v2/store-catalog.json` mit 368 Assets. Seiten: 1080 px breit.
 
 ## Was der Store heute liefert
 

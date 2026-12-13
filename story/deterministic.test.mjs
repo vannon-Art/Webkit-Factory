@@ -45,7 +45,7 @@ test('the report carries every v2 beat field for all 19 beats', () => {
   const first = report.chain[0];
   assert.equal(first.g, null);
   assert.deepEqual(first.characters, ['vannon']);
-  assert.deepEqual(first.continuity, { time: null, place: null, weather: null });
+  assert.deepEqual(first.continuity, { time: null, place: 'workshop', weather: null });
   assert.deepEqual(first.emotion, { from: null, to: null, intensity: null });
   assert.deepEqual(first.dialogue, []);
   assert.deepEqual(first.caption, []);

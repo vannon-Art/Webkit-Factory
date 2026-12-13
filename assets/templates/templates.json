@@ -4303,11 +4303,11 @@
         ]
       },
       "sourceVariant": "lhytaria-close-skeptical",
-      "sourceFile": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
       "official": false,
       "derived": "source: official cast variant lhytaria-close-skeptical; framing full derived from close source; grade: saturation 0.82, brightness 1.04, blur 0.7; angle a (original)",
       "pack": "templates/characters/lhytaria-skeptical-subtle-full-a.png",
-      "store": "cutouts/tpl-lhytaria-skeptical-subtle-full-a.png"
+      "store": "cutouts/tpl-lhytaria-skeptical-subtle-full-a.png",
+      "sourceStore": "proto/proto-cast-lhytaria-close-skeptical.png"
     },
     {
       "id": "lhytaria-skeptical-subtle-full-b",
@@ -4338,11 +4338,11 @@
         ]
       },
       "sourceVariant": "lhytaria-close-skeptical",
-      "sourceFile": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
       "official": false,
       "derived": "source: official cast variant lhytaria-close-skeptical; framing full derived from close source; grade: saturation 0.82, brightness 1.04, blur 0.7; angle b = mirror of angle a",
       "pack": "templates/characters/lhytaria-skeptical-subtle-full-b.png",
-      "store": "cutouts/tpl-lhytaria-skeptical-subtle-full-b.png"
+      "store": "cutouts/tpl-lhytaria-skeptical-subtle-full-b.png",
+      "sourceStore": "proto/proto-cast-lhytaria-close-skeptical.png"
     },
     {
       "id": "lhytaria-skeptical-standard-full-a",
@@ -4373,11 +4373,11 @@
         ]
       },
       "sourceVariant": "lhytaria-close-skeptical",
-      "sourceFile": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
       "official": false,
       "derived": "source: official cast variant lhytaria-close-skeptical; framing full derived from close source; unmodified except framing resize/crop; angle a (original)",
       "pack": "templates/characters/lhytaria-skeptical-standard-full-a.png",
-      "store": "cutouts/tpl-lhytaria-skeptical-standard-full-a.png"
+      "store": "cutouts/tpl-lhytaria-skeptical-standard-full-a.png",
+      "sourceStore": "proto/proto-cast-lhytaria-close-skeptical.png"
     },
     {
       "id": "lhytaria-skeptical-standard-full-b",
@@ -4408,11 +4408,11 @@
         ]
       },
       "sourceVariant": "lhytaria-close-skeptical",
-      "sourceFile": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
       "official": false,
       "derived": "source: official cast variant lhytaria-close-skeptical; framing full derived from close source; unmodified except framing resize/crop; angle b = mirror of angle a",
       "pack": "templates/characters/lhytaria-skeptical-standard-full-b.png",
-      "store": "cutouts/tpl-lhytaria-skeptical-standard-full-b.png"
+      "store": "cutouts/tpl-lhytaria-skeptical-standard-full-b.png",
+      "sourceStore": "proto/proto-cast-lhytaria-close-skeptical.png"
     },
     {
       "id": "lhytaria-skeptical-strong-full-a",
@@ -4443,11 +4443,11 @@
         ]
       },
       "sourceVariant": "lhytaria-close-skeptical",
-      "sourceFile": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
       "official": false,
       "derived": "source: official cast variant lhytaria-close-skeptical; framing full derived from close source; grade: linear 1.14/-10, saturation 1.28, sharpen; angle a (original)",
       "pack": "templates/characters/lhytaria-skeptical-strong-full-a.png",
-      "store": "cutouts/tpl-lhytaria-skeptical-strong-full-a.png"
+      "store": "cutouts/tpl-lhytaria-skeptical-strong-full-a.png",
+      "sourceStore": "proto/proto-cast-lhytaria-close-skeptical.png"
     },
     {
       "id": "lhytaria-skeptical-strong-full-b",
@@ -4478,11 +4478,11 @@
         ]
       },
       "sourceVariant": "lhytaria-close-skeptical",
-      "sourceFile": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
       "official": false,
       "derived": "source: official cast variant lhytaria-close-skeptical; framing full derived from close source; grade: linear 1.14/-10, saturation 1.28, sharpen; angle b = mirror of angle a",
       "pack": "templates/characters/lhytaria-skeptical-strong-full-b.png",
-      "store": "cutouts/tpl-lhytaria-skeptical-strong-full-b.png"
+      "store": "cutouts/tpl-lhytaria-skeptical-strong-full-b.png",
+      "sourceStore": "proto/proto-cast-lhytaria-close-skeptical.png"
     },
     {
       "id": "lhytaria-skeptical-subtle-close-a",
@@ -4513,11 +4513,11 @@
         ]
       },
       "sourceVariant": "lhytaria-close-skeptical",
-      "sourceFile": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
       "official": false,
       "derived": "source: official cast variant lhytaria-close-skeptical; framing close = source framing; grade: saturation 0.82, brightness 1.04, blur 0.7; angle a (original)",
       "pack": "templates/characters/lhytaria-skeptical-subtle-close-a.png",
-      "store": "cutouts/tpl-lhytaria-skeptical-subtle-close-a.png"
+      "store": "cutouts/tpl-lhytaria-skeptical-subtle-close-a.png",
+      "sourceStore": "proto/proto-cast-lhytaria-close-skeptical.png"
     },
     {
       "id": "lhytaria-skeptical-subtle-close-b",
@@ -4548,11 +4548,11 @@
         ]
       },
       "sourceVariant": "lhytaria-close-skeptical",
-      "sourceFile": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
       "official": false,
       "derived": "source: official cast variant lhytaria-close-skeptical; framing close = source framing; grade: saturation 0.82, brightness 1.04, blur 0.7; angle b = mirror of angle a",
       "pack": "templates/characters/lhytaria-skeptical-subtle-close-b.png",
-      "store": "cutouts/tpl-lhytaria-skeptical-subtle-close-b.png"
+      "store": "cutouts/tpl-lhytaria-skeptical-subtle-close-b.png",
+      "sourceStore": "proto/proto-cast-lhytaria-close-skeptical.png"
     },
     {
       "id": "lhytaria-skeptical-standard-close-a",
@@ -4583,11 +4583,11 @@
         ]
       },
       "sourceVariant": "lhytaria-close-skeptical",
-      "sourceFile": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
       "official": true,
       "derived": "source: official cast variant lhytaria-close-skeptical; framing close = source framing; unmodified except framing resize/crop; angle a (original)",
       "pack": "templates/characters/lhytaria-skeptical-standard-close-a.png",
-      "store": "cutouts/tpl-lhytaria-skeptical-standard-close-a.png"
+      "store": "cutouts/tpl-lhytaria-skeptical-standard-close-a.png",
+      "sourceStore": "proto/proto-cast-lhytaria-close-skeptical.png"
     },
     {
       "id": "lhytaria-skeptical-standard-close-b",
@@ -4618,11 +4618,11 @@
         ]
       },
       "sourceVariant": "lhytaria-close-skeptical",
-      "sourceFile": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
       "official": false,
       "derived": "source: official cast variant lhytaria-close-skeptical; framing close = source framing; unmodified except framing resize/crop; angle b = mirror of angle a",
       "pack": "templates/characters/lhytaria-skeptical-standard-close-b.png",
-      "store": "cutouts/tpl-lhytaria-skeptical-standard-close-b.png"
+      "store": "cutouts/tpl-lhytaria-skeptical-standard-close-b.png",
+      "sourceStore": "proto/proto-cast-lhytaria-close-skeptical.png"
     },
     {
       "id": "lhytaria-skeptical-strong-close-a",
@@ -4653,11 +4653,11 @@
         ]
       },
       "sourceVariant": "lhytaria-close-skeptical",
-      "sourceFile": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
       "official": false,
       "derived": "source: official cast variant lhytaria-close-skeptical; framing close = source framing; grade: linear 1.14/-10, saturation 1.28, sharpen; angle a (original)",
       "pack": "templates/characters/lhytaria-skeptical-strong-close-a.png",
-      "store": "cutouts/tpl-lhytaria-skeptical-strong-close-a.png"
+      "store": "cutouts/tpl-lhytaria-skeptical-strong-close-a.png",
+      "sourceStore": "proto/proto-cast-lhytaria-close-skeptical.png"
     },
     {
       "id": "lhytaria-skeptical-strong-close-b",
@@ -4688,11 +4688,11 @@
         ]
       },
       "sourceVariant": "lhytaria-close-skeptical",
-      "sourceFile": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
       "official": false,
       "derived": "source: official cast variant lhytaria-close-skeptical; framing close = source framing; grade: linear 1.14/-10, saturation 1.28, sharpen; angle b = mirror of angle a",
       "pack": "templates/characters/lhytaria-skeptical-strong-close-b.png",
-      "store": "cutouts/tpl-lhytaria-skeptical-strong-close-b.png"
+      "store": "cutouts/tpl-lhytaria-skeptical-strong-close-b.png",
+      "sourceStore": "proto/proto-cast-lhytaria-close-skeptical.png"
     },
     {
       "id": "lhytaria-neutral-derived-subtle-full-a",
@@ -6848,7 +6848,7 @@
       "id": "amb-workshop",
       "kind": "ambiente",
       "label": "Werkstatt",
-      "source": "assets/chapter01/workshop-vertical.jpg",
+      "source": "proto/proto-bg-workshop-vertical.jpg",
       "width": 550,
       "height": 740,
       "hasAlpha": false,
@@ -6860,7 +6860,7 @@
       "id": "amb-door",
       "kind": "ambiente",
       "label": "Tür / Schwelle",
-      "source": "assets/chapter01/door.jpg",
+      "source": "proto/proto-bg-door.jpg",
       "width": 550,
       "height": 740,
       "hasAlpha": false,
@@ -6872,7 +6872,7 @@
       "id": "amb-robot-rain",
       "kind": "ambiente",
       "label": "Roboter im Regen",
-      "source": "assets/chapter01/robot-rain.jpg",
+      "source": "proto/proto-bg-robot-rain.jpg",
       "width": 550,
       "height": 740,
       "hasAlpha": false,

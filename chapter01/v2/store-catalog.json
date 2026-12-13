@@ -16,6 +16,19 @@
       "ref": "main",
       "indexed": true
     },
+    "backgrounds/city-street-night-legacy.jpg": {
+      "id": "backgrounds/city-street-night-legacy.jpg",
+      "family": "background",
+      "path": "backgrounds/city-street-night-legacy.jpg",
+      "width": 880,
+      "height": 1184,
+      "alpha": "none",
+      "sha256": "345cdeed0944f1762559d1a6595bd8b7a1058c56793106ff23a99c99f3b5bccb",
+      "bytes": 267378,
+      "license": "CC-BY-4.0",
+      "ref": "main",
+      "indexed": true
+    },
     "backgrounds/ext-window-apartment-night.jpg": {
       "id": "backgrounds/ext-window-apartment-night.jpg",
       "family": "ext",
@@ -116,19 +129,6 @@
       "alpha": "rgba",
       "sha256": "8a70ea6b7cb9d17a66776cad02424b0bb75df6ac5c9467928a58017c32b66627",
       "bytes": 347340,
-      "license": "CC-BY-4.0",
-      "ref": "main",
-      "indexed": true
-    },
-    "cutouts/lhytaria-close-skeptical.png": {
-      "id": "cutouts/lhytaria-close-skeptical.png",
-      "family": "cutout",
-      "path": "cutouts/lhytaria-close-skeptical.png",
-      "width": 832,
-      "height": 1101,
-      "alpha": "rgba",
-      "sha256": "6537286b615ee8e19eb8de7ed8806bf827f792542dfc95769cdd6353d24c5adf",
-      "bytes": 768878,
       "license": "CC-BY-4.0",
       "ref": "main",
       "indexed": true
@@ -3058,6 +3058,58 @@
       "ref": "main",
       "indexed": true
     },
+    "proto/proto-bg-door.jpg": {
+      "id": "proto/proto-bg-door.jpg",
+      "family": "proto",
+      "path": "proto/proto-bg-door.jpg",
+      "width": 880,
+      "height": 1184,
+      "alpha": "none",
+      "sha256": "0db21611c33a085528b3be2ec27356c4f3daebfc98832d6d10652ce404618861",
+      "bytes": 143333,
+      "license": "CC-BY-4.0",
+      "ref": "main",
+      "indexed": true
+    },
+    "proto/proto-bg-robot-rain.jpg": {
+      "id": "proto/proto-bg-robot-rain.jpg",
+      "family": "proto",
+      "path": "proto/proto-bg-robot-rain.jpg",
+      "width": 880,
+      "height": 1184,
+      "alpha": "none",
+      "sha256": "7fb1ec7f6b2258da740ee35881302c29b20db8a54ecf13ab0cacf64e81a2d21b",
+      "bytes": 206757,
+      "license": "CC-BY-4.0",
+      "ref": "main",
+      "indexed": true
+    },
+    "proto/proto-bg-vannon-desk-2.jpg": {
+      "id": "proto/proto-bg-vannon-desk-2.jpg",
+      "family": "proto",
+      "path": "proto/proto-bg-vannon-desk-2.jpg",
+      "width": 880,
+      "height": 1184,
+      "alpha": "none",
+      "sha256": "3b57107ff61f68fd26b499d1620d32a9dc273d2154ef17322e2a912f558a1ed7",
+      "bytes": 162691,
+      "license": "CC-BY-4.0",
+      "ref": "main",
+      "indexed": true
+    },
+    "proto/proto-bg-workshop-vertical.jpg": {
+      "id": "proto/proto-bg-workshop-vertical.jpg",
+      "family": "proto",
+      "path": "proto/proto-bg-workshop-vertical.jpg",
+      "width": 880,
+      "height": 1184,
+      "alpha": "none",
+      "sha256": "fccaa1981265de8a299145090d887bfcc7b7f7a9944a30833493ae458e540da4",
+      "bytes": 173789,
+      "license": "CC-BY-4.0",
+      "ref": "main",
+      "indexed": true
+    },
     "proto/proto-bg-workshop-wide.jpg": {
       "id": "proto/proto-bg-workshop-wide.jpg",
       "family": "proto",
@@ -4176,6 +4228,19 @@
       "ref": "main",
       "indexed": true
     },
+    "proto/proto-cast-lhytaria-close-skeptical.png": {
+      "id": "proto/proto-cast-lhytaria-close-skeptical.png",
+      "family": "proto",
+      "path": "proto/proto-cast-lhytaria-close-skeptical.png",
+      "width": 904,
+      "height": 1182,
+      "alpha": "none",
+      "sha256": "7f01f5826dc6821aaeed12fab2c351b3fb9a8c9e137c7b8698c58cd99bdbacde",
+      "bytes": 1180496,
+      "license": "CC-BY-4.0",
+      "ref": "main",
+      "indexed": true
+    },
     "proto/proto-cast-lhytaria-done.png": {
       "id": "proto/proto-cast-lhytaria-done.png",
       "family": "proto",
@@ -4566,6 +4631,19 @@
       "ref": "main",
       "indexed": true
     },
+    "references/lhytaria-portrait.jpg": {
+      "id": "references/lhytaria-portrait.jpg",
+      "family": "reference",
+      "path": "references/lhytaria-portrait.jpg",
+      "width": 880,
+      "height": 1184,
+      "alpha": "none",
+      "sha256": "bc0144ff0eeb70d8f47798d05ea03ed1ca356f95da42f50877086ab624f46c17",
+      "bytes": 116570,
+      "license": "CC-BY-4.0",
+      "ref": "main",
+      "indexed": true
+    },
     "references/lillith-challenge-raw.jpg": {
       "id": "references/lillith-challenge-raw.jpg",
       "family": "reference",
@@ -4605,6 +4683,19 @@
       "ref": "main",
       "indexed": true
     },
+    "references/lillith-portrait.jpg": {
+      "id": "references/lillith-portrait.jpg",
+      "family": "reference",
+      "path": "references/lillith-portrait.jpg",
+      "width": 880,
+      "height": 1184,
+      "alpha": "none",
+      "sha256": "b952fcb41e3f2a3ec8f495a06fe4e21f53f4ab88df6e0245f69ddc875e4f285c",
+      "bytes": 111545,
+      "license": "CC-BY-4.0",
+      "ref": "main",
+      "indexed": true
+    },
     "references/shinon-close-concerned-raw.jpg": {
       "id": "references/shinon-close-concerned-raw.jpg",
       "family": "reference",
@@ -4627,6 +4718,19 @@
       "alpha": "none",
       "sha256": "8151badad50baf7e60ff29400060f7d07a9b7865677dd6123927b2eb742a2992",
       "bytes": 54564,
+      "license": "CC-BY-4.0",
+      "ref": "main",
+      "indexed": true
+    },
+    "references/shinon-portrait.jpg": {
+      "id": "references/shinon-portrait.jpg",
+      "family": "reference",
+      "path": "references/shinon-portrait.jpg",
+      "width": 880,
+      "height": 1184,
+      "alpha": "none",
+      "sha256": "2d8a34d2c4472db4628e0724638da265766a58ea23b5b20305c75b0823951755",
+      "bytes": 129301,
       "license": "CC-BY-4.0",
       "ref": "main",
       "indexed": true

@@ -113,18 +113,11 @@ const exampleCacheExists = exampleCache ? fs.existsSync(exampleCache) : false;
 const exampleCacheHash = exampleCacheExists ? sha(fs.readFileSync(exampleCache)) : null;
 const exampleCacheOk = example ? exampleCacheHash === example.sha256 : false;
 
-let cacheFiles = [];
-if (fs.existsSync(CACHE)) {
-  const walk = (dir) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) walk(full);
-      else cacheFiles.push(path.relative(ROOT, full));
-    }
-  };
-  walk(CACHE);
-  cacheFiles.sort();
-}
+// The count is the distinct store ids the contracts name, not the files in the
+// cache directory. The cache holds whatever this machine downloaded; a document
+// that changes with the local cache can never be checked, and a fresh clone
+// would fail its own build.
+const contractStoreIds = [...new Set(panels.flatMap((panel) => panel.storeIds))].sort();
 
 // ----------------------------------------------------------------------- pdf
 let pdfPages = null;
@@ -164,10 +157,7 @@ push(
   line(['---', '---', '---', '---', '---:']),
   line(['Contract', '`chapter01/v2/story-abnahme01.mjs`', `${contracts.length} × \`chapter01/v2/scene-abnahme-*.json\``, '`npm run scenes:build`', `${panels.length} Seiten`]),
   line(['Store-Katalog', `\`${CHAPTER.store.contractGlob}*.json\` + \`${CHAPTER.cast.catalog}\``, `\`${CHAPTER.store.catalog}\``, '`npm run store:catalog`', `${catalogIds.length} IDs`]),
-  // The cache is local and gitignored: a count of its files makes this checked
-  // document depend on what this machine happened to build. The catalog is the
-  // contract, so the row counts IDs.
-  line(['Asset-Auflösung', 'ID im Contract oder im Cast', `\`${CHAPTER.store.cache}/<path>\``, 'beim Rendern (`store-resolve.mjs`)', `${catalogIds.length} IDs`]),
+  line(['Asset-Auflösung', 'ID im Contract oder im Cast', `\`${CHAPTER.store.cache}/<path>\``, 'beim Rendern (`store-resolve.mjs`)', `${contractStoreIds.length} IDs aus dem Vertrag`]),
   line(['Plan', 'Contract', 'Layer-Liste + Geometrie-Record pro Seite', '`npm run abnahme` → `layoutPanel`', `${total.sourced} Bild-Layer, ${geometry.actors} Figuren, ${geometry.plates} Platten`]),
   line(['Canvas', 'Plan + geprüfte Dateien', 'Leinwand je Seite', '`composePanel`', `${report.pages.length} Leinwände, größte ${largest.width}×${largest.height}`]),
   line(['Seiten', 'Canvas + Post-Finish', `\`${CHAPTER.out}/pages/*.jpg\``, '`npm run abnahme`', `${report.pages.length} Seiten, ${total.layers} Layer gesamt`]),
@@ -345,15 +335,15 @@ push(
   line(['Befehl', 'Wirkung', 'Beleg']),
   line(['---', '---', '---']),
   line(['`npm run scenes:build`', 'Story → Contracts', '`npm run scenes:check`: Vertrag = Story']),
-  line(['`npm run store:catalog`', 'Store-Index → Katalog', '`npm run store:catalog:check`: Katalog = Store-Index']),
+  line(['`npm run store:catalog`', 'Store-Bytes → Katalog', '`npm run store:catalog:check`: Katalog = Bytes am gepinnten Commit']),
   line(['`npm run abnahme`', 'Contracts → Seiten + PDF', `\`${CHAPTER.out}/report.json\`: ${report.pages.length} Seiten`]),
   line(['`npm run abnahme:check`', 'Report → Proof + Golden + Budget', '`out/abnahme/proof.json`, `chapter01/golden/abnahme01.json`']),
   line(['`npm test`', 'alle Tests', '`npm run test:budget` zählt die Testfälle gegen das Minimum']),
   line(['`npm run verify`', 'alles zusammen, inkl. Store-Drift', 'bündelt die Schritte oben; ein roter Schritt beendet die Kette']),
   '',
-  'Für einen frischen Clone: `npm ci`, dann `npm run scenes:build`, `npm run store:catalog`,',
-  '`npm run abnahme`, `npm run abnahme:check`. `out/` und `dist/` sind gitignored und',
-  'werden lokal neu gebaut.',
+  'Für einen frischen Clone genügt `npm ci` und danach `npm run verify`: die Kette baut',
+  'ihre Voraussetzungen selbst (`layouts:sheet`, `store:pages`, `abnahme`). `out/` und',
+  '`dist/` sind gitignored und werden dabei neu gebaut.',
   '',
   '## Was der Lauf gekostet hat',
   '',
@@ -375,8 +365,8 @@ push(
   '  und der Proof urteilen. Ändern sich die Schwellen, ändert sich dieses Dokument nicht.',
   '- **Der Golden-Snapshot ist ein Hash-Fixture.** Er beweist, dass sich keine Seite geändert',
   '  hat, nicht dass sie gut ist.',
-  '- **Store-Drift braucht Netz.** `store:check` und `store:catalog:check` lesen den Store;',
-  '  ohne Netz baut ein frischer Clone aus dem Katalog, prüft aber nicht.',
+  '- **Store-Drift braucht Netz nur beim Katalog.** `store:catalog:check` lädt die Bytes am',
+  '  gepinnten Commit; `store:check` läuft ohne Netz gegen diesen Commit.',
   '- **Der Cache ist lokal.** `out/store-cache/` ist gitignored: die Datei im Beispiel',
   '  existiert nur, wenn in diesem Arbeitsverzeichnis schon einmal gebaut wurde.',
   '',

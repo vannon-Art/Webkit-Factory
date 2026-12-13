@@ -19,8 +19,8 @@ Seiten, und am Ende steht eine PDF.
 | Stufe | Eingang | Ausgang | Befehl | Zahl |
 | --- | --- | --- | --- | ---: |
 | Contract | `chapter01/v2/story-abnahme01.mjs` | 3 × `chapter01/v2/scene-abnahme-*.json` | `npm run scenes:build` | 7 Seiten |
-| Store-Katalog | `chapter01/v2/scene-*.json` + `assets/chapter01/v2/cast/cast.json` | `chapter01/v2/store-catalog.json` | `npm run store:catalog` | 360 IDs |
-| Asset-Auflösung | ID im Contract oder im Cast | `out/store-cache/<path>` | beim Rendern (`store-resolve.mjs`) | 360 IDs |
+| Store-Katalog | `chapter01/v2/scene-*.json` + `assets/chapter01/v2/cast/cast.json` | `chapter01/v2/store-catalog.json` | `npm run store:catalog` | 368 IDs |
+| Asset-Auflösung | ID im Contract oder im Cast | `out/store-cache/<path>` | beim Rendern (`store-resolve.mjs`) | 10 IDs aus dem Vertrag |
 | Plan | Contract | Layer-Liste + Geometrie-Record pro Seite | `npm run abnahme` → `layoutPanel` | 34 Bild-Layer, 17 Figuren, 17 Platten |
 | Canvas | Plan + geprüfte Dateien | Leinwand je Seite | `composePanel` | 7 Leinwände, größte 1600×2200 |
 | Seiten | Canvas + Post-Finish | `out/abnahme/pages/*.jpg` | `npm run abnahme` | 7 Seiten, 124 Layer gesamt |
@@ -41,23 +41,20 @@ Beleg-Lauf: Status `PASS`, Proof `PASS`.
 | ABN-ART-01 | artwork | 1600×2200 | — | 11 | 3 | 0 | `352879c9817aa1a6…` | 6.412 |
 | ABN-ACT-01 | action | 1080×1600 | 3 | 23 | 6 | 0 | `4227e3c0cb3865c4…` | 7.101 |
 | ABN-ACT-02 | action | 1080×1600 | 4 | 25 | 6 | 0 | `b407530d8148f143…` | 7.254 |
-| ABN-ACT-03 | action | 1080×1600 | 2 | 13 | 1 | 2 | `714ffe2ba49f9e7a…` | 6.811 |
-| ABN-ACT-04 | action | 1080×1600 | 3 | 22 | 5 | 1 | `b7d7e3b8654675d4…` | 6.778 |
-| ABN-ACT-05 | action | 1080×1600 | 1 | 10 | 2 | 1 | `9675d4dc16fa29c6…` | 6.751 |
-| ABN-DLG-01 | dialogue | 1080×1600 | 3 | 20 | 4 | 3 | `6009a4eeecb1ca9b…` | 7.217 |
-| **Summe** |  |  | 16 | **124** | **27** | **7** |  |  |
+| ABN-ACT-03 | action | 1080×1600 | 2 | 13 | 3 | 0 | `714ffe2ba49f9e7a…` | 6.811 |
+| ABN-ACT-04 | action | 1080×1600 | 3 | 22 | 6 | 0 | `b7d7e3b8654675d4…` | 6.778 |
+| ABN-ACT-05 | action | 1080×1600 | 1 | 10 | 3 | 0 | `9675d4dc16fa29c6…` | 6.751 |
+| ABN-DLG-01 | dialogue | 1080×1600 | 3 | 20 | 7 | 0 | `6009a4eeecb1ca9b…` | 7.217 |
+| **Summe** |  |  | 16 | **124** | **34** | **0** |  |  |
 
-Layer mit einer Dateiquelle: 34 von 124. Davon 27 aus dem
-Store (ID steht im Katalog) und 7 aus einer Repo-Datei. Die übrigen
+Layer mit einer Dateiquelle: 34 von 124. Davon 34 aus dem
+Store (ID steht im Katalog) und 0 aus einer Repo-Datei. Die übrigen
 90 Layer sind Code: Text, Kamera, Effekte, Terminal, Vignette, Korn.
 Quelle: `chapter01/v2/scene-abnahme-*.json` gegen `chapter01/v2/store-catalog.json`.
 
 ### Welche Repo-Dateien noch auf einer Seite liegen
 
-| Datei | Seiten | Warum |
-| --- | ---: | --- |
-| `assets/chapter01/door.jpg` | 1 | Store hat keine Kopie; Kandidat in `docs/store-gaps.md` |
-| `assets/chapter01/workshop-wide.jpg` | 3 | Store hat keine Kopie; Kandidat in `docs/store-gaps.md` |
+Keine. Jede Bildquelle einer Abnahme-Seite ist eine Store-ID.
 
 ## Schichtfolge
 
@@ -103,7 +100,7 @@ den fünf Bändern liegen. Die Store-Anbindung ändert daran nichts; sie ändert
 
 ## Asset-Auflösung
 
-Katalog: `chapter01/v2/store-catalog.json` mit **360 IDs**: 356 über den
+Katalog: `chapter01/v2/store-catalog.json` mit **368 IDs**: 364 über den
 Store-Index auf `main` indiziert, 4 per Commit gepinnt.
 Gepinnt: `inbox/wave-2/ext-workshop-rain-night.jpg` (`978df419`), `inbox/wave-2/opening-workshop-window-wide.png` (`978df419`), `inbox/wave-2/prop-workshop-desk.png` (`978df419`), `inbox/wave-2/room-workshop-bare.jpg` (`978df419`).
 
@@ -116,7 +113,7 @@ Cache:     out/store-cache/<path>   die geprüften Bytes, gitignored
 Renderer:  absoluter Pfad auf eine Datei, deren sha256 stimmt
 ```
 
-Familien im Katalog: background 3, cutout 207, ext 3, fx 4, opening 4, prop 3, proto 120, reference 12, room 4.
+Familien im Katalog: background 4, cutout 206, ext 3, fx 4, opening 4, prop 3, proto 125, reference 15, room 4.
 
 ### Ein durchgerechnetes Beispiel
 
@@ -157,15 +154,15 @@ des Repos. Der Beleg zählt, nicht das Gefühl.
 | Befehl | Wirkung | Beleg |
 | --- | --- | --- |
 | `npm run scenes:build` | Story → Contracts | `npm run scenes:check`: Vertrag = Story |
-| `npm run store:catalog` | Store-Index → Katalog | `npm run store:catalog:check`: Katalog = Store-Index |
+| `npm run store:catalog` | Store-Bytes → Katalog | `npm run store:catalog:check`: Katalog = Bytes am gepinnten Commit |
 | `npm run abnahme` | Contracts → Seiten + PDF | `out/abnahme/report.json`: 7 Seiten |
 | `npm run abnahme:check` | Report → Proof + Golden + Budget | `out/abnahme/proof.json`, `chapter01/golden/abnahme01.json` |
 | `npm test` | alle Tests | `npm run test:budget` zählt die Testfälle gegen das Minimum |
 | `npm run verify` | alles zusammen, inkl. Store-Drift | bündelt die Schritte oben; ein roter Schritt beendet die Kette |
 
-Für einen frischen Clone: `npm ci`, dann `npm run scenes:build`, `npm run store:catalog`,
-`npm run abnahme`, `npm run abnahme:check`. `out/` und `dist/` sind gitignored und
-werden lokal neu gebaut.
+Für einen frischen Clone genügt `npm ci` und danach `npm run verify`: die Kette baut
+ihre Voraussetzungen selbst (`layouts:sheet`, `store:pages`, `abnahme`). `out/` und
+`dist/` sind gitignored und werden dabei neu gebaut.
 
 ## Was der Lauf gekostet hat
 
@@ -187,8 +184,8 @@ werden lokal neu gebaut.
   und der Proof urteilen. Ändern sich die Schwellen, ändert sich dieses Dokument nicht.
 - **Der Golden-Snapshot ist ein Hash-Fixture.** Er beweist, dass sich keine Seite geändert
   hat, nicht dass sie gut ist.
-- **Store-Drift braucht Netz.** `store:check` und `store:catalog:check` lesen den Store;
-  ohne Netz baut ein frischer Clone aus dem Katalog, prüft aber nicht.
+- **Store-Drift braucht Netz nur beim Katalog.** `store:catalog:check` lädt die Bytes am
+  gepinnten Commit; `store:check` läuft ohne Netz gegen diesen Commit.
 - **Der Cache ist lokal.** `out/store-cache/` ist gitignored: die Datei im Beispiel
   existiert nur, wenn in diesem Arbeitsverzeichnis schon einmal gebaut wurde.
 

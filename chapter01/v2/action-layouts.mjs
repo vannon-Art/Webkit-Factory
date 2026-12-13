@@ -18,6 +18,18 @@
 //   order            draw order of the slots; required when boxes overlap
 //   bubble           reserved speech-bubble area inside a cell
 import { rowsToCells, colsToCells, round } from './layout-grid.mjs';
+import { loadCast } from './cast.mjs';
+
+const _castForStoreId = loadCast();
+const _variantStore = new Map();
+for (const _ch of _castForStoreId.characters || []) {
+  for (const _v of _ch.variants || []) {
+    if (typeof _v.store === 'string') _variantStore.set(_v.id, _v.store);
+  }
+}
+function storeIdFor(cutout) {
+  return _variantStore.get(cutout) || `cutouts/${cutout}.png`;
+}
 
 export const ACTION_TECHNIQUES = Object.freeze([
   {
@@ -127,7 +139,7 @@ const slot = (id, character, cutout, cell, framing, x, baseline, h, extra = {}) 
   id,
   character,
   cutout,
-  storeId: `cutouts/${cutout}.png`,
+  storeId: storeIdFor(cutout),
   cell,
   framing,
   x: round(x),

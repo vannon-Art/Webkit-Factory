@@ -66,7 +66,7 @@ function bandFile(p) {
 // Why a repo-only image is still here. One rule per directory, no prose per
 // file: the rule is the reason, the file list is the evidence.
 function gapReason(p) {
-  if (p === `${CHAPTER.cast.cutouts}${CHAPTER.store.localCutouts[0]}.png`) {
+  if (CHAPTER.store.localCutouts.length && p === `${CHAPTER.cast.cutouts}${CHAPTER.store.localCutouts[0]}.png`) {
     return 'Der Store hat nur die Rohdatei, nicht den freigestellten PNG. Kandidat: cutouts/ (mit Alpha).';
   }
   if (p.startsWith('assets/chapter01/')) {
