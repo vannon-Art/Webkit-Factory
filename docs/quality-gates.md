@@ -42,12 +42,12 @@ Post-Finish, measured:
 | Page | Mean | Max delta | Changed |
 |---|---:|---:|---:|
 | ABN-ART-01 | 6.412 | 61 | 97.87% |
-| ABN-ACT-01 | 7.101 | 69 | 95.95% |
-| ABN-ACT-02 | 7.254 | 66 | 96.17% |
+| ABN-ACT-01 | 7.100 | 69 | 95.97% |
+| ABN-ACT-02 | 7.253 | 69 | 96.15% |
 | ABN-ACT-03 | 6.811 | 60 | 97.21% |
-| ABN-ACT-04 | 6.778 | 65 | 95.27% |
-| ABN-ACT-05 | 6.751 | 63 | 98.73% |
-| ABN-DLG-01 | 7.217 | 69 | 96.46% |
+| ABN-ACT-04 | 6.778 | 67 | 95.27% |
+| ABN-ACT-05 | 6.751 | 65 | 98.73% |
+| ABN-DLG-01 | 7.217 | 68 | 96.47% |
 <!-- POST-FINISH:END -->
 
 Known cases live in [`chapter01/layout-baseline.json`](../chapter01/layout-baseline.json) with a
