@@ -7,7 +7,7 @@
 //
 // Files:
 //   rig.json        the four views and the shared camera numbers
-//   locations.json  story location string -> scene id
+//   locations.json  old story spelling -> place id (an alias table, not a key)
 //   scenes/*.json   one place per file
 
 import fs from 'node:fs';
@@ -83,8 +83,14 @@ export function loadRig(file = RIG_FILE) {
   return readJson(file);
 }
 
+// The alias table is a document with a `format` and an `until` date. Scene
+// validation reads only the map: a story spelling in, a place id out.
 export function loadLocations(file = LOCATIONS_FILE) {
-  return readJson(file);
+  const doc = readJson(file);
+  if (!doc.aliases || typeof doc.aliases !== 'object' || Array.isArray(doc.aliases)) {
+    throw new Error(`${path.basename(file)}: „aliases“ fehlt (agent-factory.place-aliases/1)`);
+  }
+  return doc.aliases;
 }
 
 export function loadScene(file) {
