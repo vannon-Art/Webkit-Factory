@@ -26,7 +26,7 @@ The compiler reads only the story beats and the page:
 | `beat.sfx[]` | sound effects go to the POV cell |
 | `beat.emotion.intensity` | 1–5; scales key, rim and glow; `null` counts as 3; also picks the charged background view |
 | `beat.kind` | picks the calm or charged background view |
-| `beat.continuity.location` / `beat.continuity.place` | background scene through `backgrounds/locations.json`; `location` wins, `place` is the v2 spelling |
+| `beat.continuity.location` / `beat.continuity.place` | place id through `backgrounds/places.json`; `location` wins, `place` is the v2 spelling; an unknown or missing id throws `PLACE_UNKNOWN` |
 
 `contract.json` is not an input. [`recipe.mjs`](recipe.mjs) imports no contract
 and the recipe has no thread data (`promises`, `exit`). Those live in the story
@@ -55,17 +55,20 @@ Each slot has `character`, `shot` (`wide`/`medium`/`close`), `anchor` and
   first cell. Captions go to the first cell; SFX go to the POV cell.
 - Light: the POV palette, the rim of the second figure (the POV colour if there
   is only one), intensity 1–5, glow on the POV cell, camera low.
-- Background: the leading beat's location maps to a scene id. An unknown or
-  `null` location falls back to `backstreet`. `kind` and the intensity pick the
-  view: intensity 4–5 is charged, 1–3 and `null` are calm.
+- Background: the leading beat's location is a place id. An unknown id, or none
+  at all, throws `PLACE_UNKNOWN`. There is no default place and no neighbouring
+  place. `kind` and the intensity pick the view: intensity 4–5 is charged, 1–3
+  and `null` are calm.
 
 ## Background
 
-`background: { scene, view }` names the place and the camera angle. It does not
-render anything: [`backgrounds/render.mjs`](backgrounds/render.mjs) turns the
-scene into SVG, and the recipe only names it. The scene comes from
-`backgrounds/locations.json` (ten keys, one scene id each). The view comes from
-this table:
+`background: { place, scene, view }` names the place and the camera angle. It
+does not render anything: [`backgrounds/render.mjs`](backgrounds/render.mjs)
+turns the scene into SVG, and the recipe only names it. The place comes from
+[`backgrounds/places.json`](backgrounds/places.json), one id per place; `scene`
+is the kit scene of that place. [`backgrounds/locations.json`](backgrounds/locations.json)
+is only the alias table for old spellings and ends 2027-06-30. The view comes
+from this table:
 
 | kind | calm | charged |
 |---|---|---|
@@ -82,9 +85,10 @@ An unknown `kind` uses `setup`. `emotion.intensity` 4 or 5 is charged; 1–3 and
 `chapter01/v2/story-beispiel02.mjs`; the live `story-beats/2` payload names the
 same idea `place`, and the compiler reads either one. The compiler reads
 [`backgrounds/rig.json`](backgrounds/rig.json) at load time and fails if the
-table names a view the rig does not define. The 19 live beats carry
-`continuity.place: null`, so every live recipe names the scene `backstreet`
-today. The view still follows `kind` and intensity; only the scene falls back.
+table names a view the rig does not define. 18 of the 19 live beats name a
+place; B10 is a title card and names none, so `story:recipe -- P00-10` stops with
+`PLACE_UNKNOWN`. That is the intended state: a wrong background is not drawn
+silently. The view still follows `kind` and intensity.
 
 ## Multi-page beats
 
