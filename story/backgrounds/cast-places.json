@@ -25,8 +25,8 @@
  "counts": {
   "places": 18,
   "rendered": 18,
-  "keep": 17,
-  "review": 1,
+  "keep": 18,
+  "review": 0,
   "open": 0
  },
  "places": [
@@ -89,7 +89,8 @@
      "width": 410,
      "height": 640
     }
-   }
+   },
+   "state": "night"
   },
   {
    "id": "vannon-rooftop",
@@ -149,7 +150,8 @@
      "width": 410,
      "height": 640
     }
-   }
+   },
+   "state": "night"
   },
   {
    "id": "shinon-console",
@@ -174,9 +176,9 @@
     "rack rows with status LEDs"
    ],
    "light": "cold rack light, cyan screen",
-   "source": "edit of assets/chapter01/server-room.jpg",
+   "source": "new render, no local plate",
    "verdict": "keep",
-   "note": "the rack faceplates carry world lettering, which the text rule allows",
+   "note": "second render; the first had text-like labels on the rack faceplates",
    "files": {
     "wide": "out/places/shinon/shinon-console-wide.jpg",
     "close": "out/places/shinon/shinon-console-close.jpg",
@@ -192,24 +194,25 @@
    },
    "hashes": {
     "wide": {
-     "sha256": "4b7eac82d85f3975210e22066e7e175da16736e55b4f26e7fc7aa8767101069f",
-     "bytes": 327566,
+     "sha256": "caa68134cc37c02e2c49b788bac9b85596e9e1cfd68acba0f3a4ca8e888d52ed",
+     "bytes": 282459,
      "width": 880,
      "height": 1184
     },
     "close": {
-     "sha256": "b7316a82ae3cb47da81420fd40a06c93096632507f1085bd5f689d59866d2a5b",
-     "bytes": 112123,
+     "sha256": "8470e78541e1e9756a756daf21624ece1ac94a5996a4eeb6f3299ab45f9a698e",
+     "bytes": 86835,
      "width": 410,
      "height": 640
     },
     "closeDawn": {
-     "sha256": "9c87e9cadc00c458875c65f26d8e4110476cc5a984cdd9c17d02b6020b074eed",
-     "bytes": 113106,
+     "sha256": "5db5b8339bbc6333512222ddc18adbe12eebd6528cd1e4b531cef32673790404",
+     "bytes": 88000,
      "width": 410,
      "height": 640
     }
-   }
+   },
+   "state": "night"
   },
   {
    "id": "shinon-lobby",
@@ -235,41 +238,35 @@
    ],
    "light": "window band, cool floor",
    "source": "new render, no local plate",
-   "verdict": "review",
-   "note": "the frame still reads as a grey corridor; the dawn grade does not hold",
+   "verdict": "keep",
+   "note": "second render; the first was a grey corridor with a graded dawn",
    "files": {
     "wide": "out/places/shinon/shinon-lobby-wide.jpg",
     "close": "out/places/shinon/shinon-lobby-close.jpg",
-    "closeDawn": "out/places/shinon/shinon-lobby-close-dawn.jpg"
+    "closeDawn": null
    },
    "states": {
-    "night": "rendered",
-    "dawn": "graded"
+    "dawn": "rendered"
    },
    "storePath": {
-    "wide": "backgrounds/shinon-lobby-night.jpg",
-    "close": "backgrounds/shinon-lobby-night-close.jpg"
+    "wide": "backgrounds/shinon-lobby-dawn.jpg",
+    "close": "backgrounds/shinon-lobby-dawn-close.jpg"
    },
    "hashes": {
     "wide": {
-     "sha256": "e208712e0c3b5151e020f6700451c4f0751c7de89e73cc14ce2d43328e710470",
-     "bytes": 212503,
+     "sha256": "bdec4ad376fa0dba7441bd63d9048adea4f0255b138c495ee5db9e0c284946fd",
+     "bytes": 239555,
      "width": 880,
      "height": 1184
     },
     "close": {
-     "sha256": "195b4531198a39f4503257f5d1e2378f76ee5ba885f9801f31cdfe42a6c28c65",
-     "bytes": 70448,
-     "width": 410,
-     "height": 640
-    },
-    "closeDawn": {
-     "sha256": "be8b42db243db9280e8f6128464b2c8378d6375b94f0fc5cb1e57c0cfd36cb04",
-     "bytes": 71922,
+     "sha256": "6e441577d8b1c46b562ad535769e5c95f00003c998e39c1ac23beb068b5d9c8e",
+     "bytes": 84237,
      "width": 410,
      "height": 640
     }
-   }
+   },
+   "state": "dawn"
   },
   {
    "id": "lhytaria-edit-bay",
@@ -329,7 +326,8 @@
      "width": 410,
      "height": 640
     }
-   }
+   },
+   "state": "night"
   },
   {
    "id": "lhytaria-window",
@@ -389,7 +387,8 @@
      "width": 410,
      "height": 640
     }
-   }
+   },
+   "state": "night"
   },
   {
    "id": "lillith-projection",
@@ -449,7 +448,8 @@
      "width": 410,
      "height": 640
     }
-   }
+   },
+   "state": "night"
   },
   {
    "id": "lillith-backstreet",
@@ -510,7 +510,8 @@
      "height": 640
     }
    },
-   "base": "out/places/lillith/lillith-backstreet-wide.jpg"
+   "base": "out/places/lillith/lillith-backstreet-wide.jpg",
+   "state": "night"
   },
   {
    "id": "vannon-stairwell",
@@ -560,7 +561,8 @@
      "width": 410,
      "height": 640
     }
-   }
+   },
+   "state": "night"
   },
   {
    "id": "vannon-city",
@@ -612,7 +614,8 @@
      "height": 640
     }
    },
-   "base": "out/places/vannon/vannon-city-wide.jpg"
+   "base": "out/places/vannon/vannon-city-wide.jpg",
+   "state": "night"
   },
   {
    "id": "vannon-backstreet",
@@ -664,7 +667,8 @@
      "height": 640
     }
    },
-   "base": "out/places/lillith/lillith-backstreet-wide.jpg"
+   "base": "out/places/lillith/lillith-backstreet-wide.jpg",
+   "state": "night"
   },
   {
    "id": "shinon-city",
@@ -715,7 +719,8 @@
      "height": 640
     }
    },
-   "base": "out/places/vannon/vannon-city-wide.jpg"
+   "base": "out/places/vannon/vannon-city-wide.jpg",
+   "state": "night"
   },
   {
    "id": "shinon-rain",
@@ -766,7 +771,8 @@
      "width": 410,
      "height": 640
     }
-   }
+   },
+   "state": "night"
   },
   {
    "id": "lhytaria-workshop",
@@ -817,7 +823,8 @@
      "width": 410,
      "height": 640
     }
-   }
+   },
+   "state": "night"
   },
   {
    "id": "lhytaria-backstreet",
@@ -869,7 +876,8 @@
      "height": 640
     }
    },
-   "base": "out/places/lillith/lillith-backstreet-wide.jpg"
+   "base": "out/places/lillith/lillith-backstreet-wide.jpg",
+   "state": "night"
   },
   {
    "id": "lillith-city",
@@ -921,7 +929,8 @@
      "height": 640
     }
    },
-   "base": "out/places/vannon/vannon-city-wide.jpg"
+   "base": "out/places/vannon/vannon-city-wide.jpg",
+   "state": "night"
   },
   {
    "id": "lillith-door",
@@ -972,7 +981,8 @@
      "width": 410,
      "height": 640
     }
-   }
+   },
+   "state": "night"
   },
   {
    "id": "lillith-lobby",
@@ -1023,7 +1033,8 @@
      "width": 410,
      "height": 640
     }
-   }
+   },
+   "state": "night"
   }
  ],
  "license": {

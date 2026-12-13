@@ -10,7 +10,7 @@ Jeder Cast hat einen festen Satz Orte. Die Kategorien sind der Vertrag, damit je
 | `place-to-be` | Der Lieblingsort. Dort ist sie, wenn sie allein ist. |
 | `daily` | Alltagsorte für Wege, Begegnungen und kurze Szenen. |
 
-Zählung: 18 Orte, alle gerendert. 17 `keep`, 1 `review`, 0 `open`.
+Zählung: 18 Orte, alle gerendert. 18 `keep`, 0 `review`, 0 `open`.
 
 ## 1. Zwei Fehler, die nicht derselbe sind
 
@@ -52,8 +52,8 @@ Alle 880 × 1184, dazu ein Close-Ausschnitt mit 410 × 640. Angesehen, nicht nur
 |---|---|---|
 | `vannon-workshop-desk` | Edit von `assets/chapter01/vannon-desk-2.jpg` | **keep**: zwei Monitore, Tastatur, Tasse, Laptop, Jacke über dem Stuhl |
 | `vannon-rooftop` | neu | **keep**: Brüstung, Klappstuhl, dampfende Tasse, Stadtglühen |
-| `shinon-console` | Edit von `assets/chapter01/server-room.jpg` | **keep**: Racks, zwei Terminals, Kabel, Handschuh. Die Rack-Blenden tragen Schrift im Weltbild; die Textregel erlaubt das |
-| `shinon-lobby` | neu | **review**: Fenstergang, Bank, Pflanze — aber der Dawn-Grade hält nicht, das Bild liest grau |
+| `shinon-console` | neu | **keep**: Racks mit leeren Blenden, nur Lüftungsschlitze und Status-LEDs, zwei Terminals, Kabel, Handschuh. Zweiter Render — der erste trug Etiketten auf den Blenden |
+| `shinon-lobby` | neu | **keep**: Fenstergang mit hartem Morgenlicht, lange Schattenbänder auf dem Boden, Bank, Pflanzen. Zweiter Render — der erste war ein grauer Flur mit aufgelegtem Grade. Diese Platte **ist** Dawn, sie ist nicht gegradet |
 | `lhytaria-edit-bay` | Edit von `assets/chapter01/workshop-wide.jpg` | **keep**: Monitor, Tablet, Stifte, violettes Licht. Quelle war 1392 × 752, das Bild wurde auf 3:4 neu komponiert |
 | `lhytaria-window` | neu | **keep**: Regen am Glas, violette Lampe, Tablet. Zweiter Versuch, der erste Ausschnitt traf nur Wand |
 | `lillith-projection` | neu | **keep**: leere Projektionswand, Stuhl, Tisch mit Mappe und Glas, Kette. Zweiter Versuch, der erste war eine leere Fläche |
@@ -61,7 +61,7 @@ Alle 880 × 1184, dazu ein Close-Ausschnitt mit 410 × 640. Angesehen, nicht nur
 
 Dateien: `files.wide`, `files.close`, `files.closeDawn` je Eintrag. Sie liegen unter `out/places/` und sind nicht versioniert. Jede Datei trägt `sha256` und Größe unter `hashes`.
 
-Eine `review` heißt: brauchbar für eine Vorschau, nicht für den Store. Siebzehn sind es.
+Keine `review` mehr. Achtzehn sind es.
 
 ## 3b. Die zehn Alltagsorte
 
@@ -94,7 +94,7 @@ Deshalb:
 
 1. **Eine** Weitplatte pro Ort.
 2. **Close** ist ein Ausschnitt derselben Pixel: `scripts/place-crop.mjs`, Faktor 0,62 × 0,72 um den Anker, Höhe 640 px. Das ist breiter als `CLOSE_FRAC` für Gesichter (0,36 × 0,44 in `scripts/build-templates.mjs:38`) — ein Raum braucht mehr Rahmen als ein Kopf. Mit 0,36 trafen zwei von acht Orten nur Wand.
-3. **Zustand** ist ein Grade auf denselben Pixeln.
+3. **Zustand** ist ein Grade auf denselben Pixeln — außer bei `shinon-lobby`. Dort ist der Morgen das Bild selbst.
 
 Der Ausschnitt ist reproduzierbar. `node scripts/place-crop.mjs out/places/vannon/vannon-workshop-desk-wide.jpg /tmp/x.jpg --anchor=0.5,0.50` gibt byte-identische 74.648 Bytes, geprüft gegen die vorhandene Datei.
 
@@ -102,8 +102,7 @@ Der Grade ist **kein** Zustand. Er ändert Licht, nicht Wetter und nicht Geometr
 
 ## 5. Offen
 
-- **Zustände.** Acht Orte haben `night` plus `dawn` (Grade), zehn nur `night`. `dusk`, `rain`, `fog` und `aftermath` fehlen überall. Fünf von sechs Zuständen sind offen.
-- **Eine `review`.** `shinon-lobby` liest grau; der Dawn-Grade hält nicht. Braucht einen neuen Render, bevor der Store ihn nimmt.
-- **Textregel.** Platten dürfen Schrift im Weltbild tragen — die vorhandene Backstreet-Platte im Store tut es. Props nicht (`hasText: false`). `vannon-city` und `shinon-console` fallen damit auf `keep`.
+- **Zustände.** Siebzehn Platten sind `night`, eine ist `dawn` (`shinon-lobby`). Sieben der Nachtplatten haben zusätzlich ein `dawn`-Grade, zehn nicht. `dusk`, `rain`, `fog` und `aftermath` fehlen überall. Fünf von sechs Zuständen sind offen.
+- **Textregel.** Platten dürfen Schrift im Weltbild tragen — die vorhandene Backstreet-Platte im Store tut es. Props nicht (`hasText: false`). `vannon-city` fällt damit auf `keep`. `shinon-console` ist neu gerendert und trägt keine Beschriftung mehr.
 - **Store.** Nichts davon liegt dort. `storePath` nennt den Zielpfad, `hashes` trägt `sha256` und Größe je Datei, `license` steht auf CC BY 4.0 nach `LICENSING.md`. Es fehlt nur der Eintrag in `index/backgrounds.json`. Die Datei war hier nicht lesbar; ohne sie zeigt der Index ins Leere.
 - **`world.json`.** Bleibt falsch, bis jemand die vier Orte auf echte Keys setzt und die Recipe sie liest. Solange ist `world.places` Deko.
