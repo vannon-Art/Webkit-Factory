@@ -52,7 +52,7 @@ Alle 880 × 1184, dazu ein Close-Ausschnitt mit 410 × 640. Angesehen, nicht nur
 |---|---|---|
 | `vannon-workshop-desk` | Edit von `assets/chapter01/vannon-desk-2.jpg` | **keep**: zwei Monitore, Tastatur, Tasse, Laptop, Jacke über dem Stuhl |
 | `vannon-rooftop` | neu | **keep**: Brüstung, Klappstuhl, dampfende Tasse, Stadtglühen |
-| `shinon-console` | neu | **keep**: Racks mit leeren Blenden, nur Lüftungsschlitze und Status-LEDs, zwei Terminals, Kabel, Handschuh. Zweiter Render — der erste trug Etiketten auf den Blenden |
+| `shinon-console` | neu | **keep**: Racks im Gegenlicht, unscharf, nur Status-LEDs; davor Laptop, Lampe, Handschuh, Kabel. Dritter Render — die ersten zwei trugen Glyphenreihen auf den Blenden |
 | `shinon-lobby` | neu | **keep**: Fenstergang mit hartem Morgenlicht, lange Schattenbänder auf dem Boden, Bank, Pflanzen. Zweiter Render — der erste war ein grauer Flur mit aufgelegtem Grade. Diese Platte **ist** Dawn, sie ist nicht gegradet |
 | `lhytaria-edit-bay` | Edit von `assets/chapter01/workshop-wide.jpg` | **keep**: Monitor, Tablet, Stifte, violettes Licht. Quelle war 1392 × 752, das Bild wurde auf 3:4 neu komponiert |
 | `lhytaria-window` | neu | **keep**: Regen am Glas, violette Lampe, Tablet. Zweiter Versuch, der erste Ausschnitt traf nur Wand |
@@ -100,9 +100,11 @@ Der Ausschnitt ist reproduzierbar. `node scripts/place-crop.mjs out/places/vanno
 
 Der Grade ist **kein** Zustand. Er ändert Licht, nicht Wetter und nicht Geometrie. Regen bleibt Regen, Neon bleibt Neon. Wer `rain`, `fog` oder `aftermath` will, braucht eine Maskierung.
 
+**Wie „kein Text" geprüft wird.** Ein Zoom auf 2× reicht: bei 940 px Breite sind Glyphenreihen als Zeichen erkennbar, LEDs bleiben Punkte. Eine Retusche auf den Pixeln — helle Sprenkel durch den lokalen 5×5-Median ersetzen — hat die Glyphen nur dünner gemacht, nicht entfernt. Sie liegt verworfen als `out/places/_despeckle.cjs`. Der dritte Render löst es über die Tiefenschärfe: die Racks liegen unscharf, dort kann nichts lesbar sein. Jeder Eintrag trägt `textOnPlate`: `world` heißt Schrift im Weltbild (6 Platten), `none` heißt leer (12).
+
 ## 5. Offen
 
 - **Zustände.** Siebzehn Platten sind `night`, eine ist `dawn` (`shinon-lobby`). Sieben der Nachtplatten haben zusätzlich ein `dawn`-Grade, zehn nicht. `dusk`, `rain`, `fog` und `aftermath` fehlen überall. Fünf von sechs Zuständen sind offen.
-- **Textregel.** Platten dürfen Schrift im Weltbild tragen — die vorhandene Backstreet-Platte im Store tut es. Props nicht (`hasText: false`). `vannon-city` fällt damit auf `keep`. `shinon-console` ist neu gerendert und trägt keine Beschriftung mehr.
+- **Textregel.** Platten dürfen Schrift im Weltbild tragen — die vorhandene Backstreet-Platte im Store tut es. Props nicht (`hasText: false`). Die 6 Platten mit `textOnPlate: world` sind die drei Straßen und die drei Hinterhöfe; die anderen 12 tragen nichts.
 - **Store.** Nichts davon liegt dort. `storePath` nennt den Zielpfad, `hashes` trägt `sha256` und Größe je Datei, `license` steht auf CC BY 4.0 nach `LICENSING.md`. Es fehlt nur der Eintrag in `index/backgrounds.json`. Die Datei war hier nicht lesbar; ohne sie zeigt der Index ins Leere.
 - **`world.json`.** Bleibt falsch, bis jemand die vier Orte auf echte Keys setzt und die Recipe sie liest. Solange ist `world.places` Deko.

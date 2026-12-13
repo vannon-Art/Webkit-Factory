@@ -90,7 +90,8 @@
      "height": 640
     }
    },
-   "state": "night"
+   "state": "night",
+   "textOnPlate": "none"
   },
   {
    "id": "vannon-rooftop",
@@ -151,7 +152,8 @@
      "height": 640
     }
    },
-   "state": "night"
+   "state": "night",
+   "textOnPlate": "none"
   },
   {
    "id": "shinon-console",
@@ -178,7 +180,7 @@
    "light": "cold rack light, cyan screen",
    "source": "new render, no local plate",
    "verdict": "keep",
-   "note": "second render; the first had text-like labels on the rack faceplates",
+   "note": "third render; the first two had label glyphs on the rack faceplates. The racks are now out of focus against the light, only LEDs stay",
    "files": {
     "wide": "out/places/shinon/shinon-console-wide.jpg",
     "close": "out/places/shinon/shinon-console-close.jpg",
@@ -194,25 +196,26 @@
    },
    "hashes": {
     "wide": {
-     "sha256": "caa68134cc37c02e2c49b788bac9b85596e9e1cfd68acba0f3a4ca8e888d52ed",
-     "bytes": 282459,
+     "sha256": "a69970198d3d3a89f3b3c98eceae43d7ce94e53ec8ddd877c3587fc6d702b9fb",
+     "bytes": 179606,
      "width": 880,
      "height": 1184
     },
     "close": {
-     "sha256": "8470e78541e1e9756a756daf21624ece1ac94a5996a4eeb6f3299ab45f9a698e",
-     "bytes": 86835,
-     "width": 410,
+     "sha256": "0f2220b7e1529545f58210aaf8b00e06fb09634e9ec6d34152409006e7fdb3c2",
+     "bytes": 65669,
+     "width": 387,
      "height": 640
     },
     "closeDawn": {
-     "sha256": "5db5b8339bbc6333512222ddc18adbe12eebd6528cd1e4b531cef32673790404",
-     "bytes": 88000,
-     "width": 410,
+     "sha256": "536b583dd868206b7b56043f541efc3147420edb29c63742728f07adc4471720",
+     "bytes": 66355,
+     "width": 387,
      "height": 640
     }
    },
-   "state": "night"
+   "state": "night",
+   "textOnPlate": "none"
   },
   {
    "id": "shinon-lobby",
@@ -266,7 +269,8 @@
      "height": 640
     }
    },
-   "state": "dawn"
+   "state": "dawn",
+   "textOnPlate": "none"
   },
   {
    "id": "lhytaria-edit-bay",
@@ -327,7 +331,8 @@
      "height": 640
     }
    },
-   "state": "night"
+   "state": "night",
+   "textOnPlate": "none"
   },
   {
    "id": "lhytaria-window",
@@ -388,7 +393,8 @@
      "height": 640
     }
    },
-   "state": "night"
+   "state": "night",
+   "textOnPlate": "none"
   },
   {
    "id": "lillith-projection",
@@ -449,7 +455,8 @@
      "height": 640
     }
    },
-   "state": "night"
+   "state": "night",
+   "textOnPlate": "none"
   },
   {
    "id": "lillith-backstreet",
@@ -511,7 +518,8 @@
     }
    },
    "base": "out/places/lillith/lillith-backstreet-wide.jpg",
-   "state": "night"
+   "state": "night",
+   "textOnPlate": "world"
   },
   {
    "id": "vannon-stairwell",
@@ -562,7 +570,8 @@
      "height": 640
     }
    },
-   "state": "night"
+   "state": "night",
+   "textOnPlate": "none"
   },
   {
    "id": "vannon-city",
@@ -615,7 +624,8 @@
     }
    },
    "base": "out/places/vannon/vannon-city-wide.jpg",
-   "state": "night"
+   "state": "night",
+   "textOnPlate": "world"
   },
   {
    "id": "vannon-backstreet",
@@ -668,7 +678,8 @@
     }
    },
    "base": "out/places/lillith/lillith-backstreet-wide.jpg",
-   "state": "night"
+   "state": "night",
+   "textOnPlate": "world"
   },
   {
    "id": "shinon-city",
@@ -720,7 +731,8 @@
     }
    },
    "base": "out/places/vannon/vannon-city-wide.jpg",
-   "state": "night"
+   "state": "night",
+   "textOnPlate": "world"
   },
   {
    "id": "shinon-rain",
@@ -772,7 +784,8 @@
      "height": 640
     }
    },
-   "state": "night"
+   "state": "night",
+   "textOnPlate": "none"
   },
   {
    "id": "lhytaria-workshop",
@@ -824,7 +837,8 @@
      "height": 640
     }
    },
-   "state": "night"
+   "state": "night",
+   "textOnPlate": "none"
   },
   {
    "id": "lhytaria-backstreet",
@@ -877,7 +891,8 @@
     }
    },
    "base": "out/places/lillith/lillith-backstreet-wide.jpg",
-   "state": "night"
+   "state": "night",
+   "textOnPlate": "world"
   },
   {
    "id": "lillith-city",
@@ -930,7 +945,8 @@
     }
    },
    "base": "out/places/vannon/vannon-city-wide.jpg",
-   "state": "night"
+   "state": "night",
+   "textOnPlate": "world"
   },
   {
    "id": "lillith-door",
@@ -982,7 +998,8 @@
      "height": 640
     }
    },
-   "state": "night"
+   "state": "night",
+   "textOnPlate": "none"
   },
   {
    "id": "lillith-lobby",
@@ -1034,7 +1051,8 @@
      "height": 640
     }
    },
-   "state": "night"
+   "state": "night",
+   "textOnPlate": "none"
   }
  ],
  "license": {
@@ -1043,7 +1061,7 @@
   "origin": "AI-generated",
   "source": "LICENSING.md"
  },
- "textRule": "Platten duerfen Schrift im Weltbild tragen, wie die vorhandene Backstreet-Platte des Stores. Props duerfen keine Schrift tragen (hasText: false).",
+ "textRule": "Platten duerfen Schrift im Weltbild tragen (textOnPlate: world), wie die vorhandene Backstreet-Platte des Stores. Props duerfen keine Schrift tragen (hasText: false). textOnPlate: none heisst: auf der Platte steht nichts.",
  "cropGroups": [
   {
    "base": "out/places/vannon/vannon-city-wide.jpg",
