@@ -27,7 +27,9 @@
   "rendered": 18,
   "keep": 18,
   "review": 0,
-  "open": 0
+  "open": 0,
+  "states": 90,
+  "skyPlaces": 5
  },
  "places": [
   {
@@ -59,16 +61,15 @@
    "note": null,
    "files": {
     "wide": "out/places/vannon/vannon-workshop-desk-wide.jpg",
-    "close": "out/places/vannon/vannon-workshop-desk-close.jpg",
-    "closeDawn": "out/places/vannon/vannon-workshop-desk-close-dawn.jpg"
-   },
-   "states": {
-    "night": "rendered",
-    "dawn": "graded"
+    "close": "out/places/vannon/vannon-workshop-desk-close.jpg"
    },
    "storePath": {
-    "wide": "backgrounds/vannon-workshop-desk-night.jpg",
-    "close": "backgrounds/vannon-workshop-desk-night-close.jpg"
+    "night": "backgrounds/vannon-workshop-desk-night.jpg",
+    "dawn": "backgrounds/vannon-workshop-desk-dawn.jpg",
+    "dusk": "backgrounds/vannon-workshop-desk-dusk.jpg",
+    "rain": "backgrounds/vannon-workshop-desk-rain.jpg",
+    "fog": "backgrounds/vannon-workshop-desk-fog.jpg",
+    "aftermath": "backgrounds/vannon-workshop-desk-aftermath.jpg"
    },
    "hashes": {
     "wide": {
@@ -82,16 +83,59 @@
      "bytes": 74648,
      "width": 410,
      "height": 640
-    },
-    "closeDawn": {
-     "sha256": "928e5a4c98ada46e787798ae06febece68157120c5a5ad19dba05f44b8f3e1ff",
-     "bytes": 76078,
-     "width": 410,
-     "height": 640
     }
    },
    "state": "night",
-   "textOnPlate": "none"
+   "textOnPlate": "none",
+   "skyMask": {
+    "rects": 0,
+    "soft": true
+   },
+   "stateFiles": {
+    "dawn": {
+     "path": "out/places/vannon/vannon-workshop-desk-dawn.jpg",
+     "sha256": "03b37726efa51601706374b966de026ba6dada0aaa646c11d1f9c32e3841507f",
+     "bytes": 241584,
+     "width": 880,
+     "height": 1184
+    },
+    "dusk": {
+     "path": "out/places/vannon/vannon-workshop-desk-dusk.jpg",
+     "sha256": "7debc8c5112b6c63884b6bc13b2312534787e89fa89ad4cbb52b2d054c208488",
+     "bytes": 238835,
+     "width": 880,
+     "height": 1184
+    },
+    "rain": {
+     "path": "out/places/vannon/vannon-workshop-desk-rain.jpg",
+     "sha256": "f630dc46b3745e2c9e40ce0b536fd3d171905caf043124f2784cae7dba22a23a",
+     "bytes": 278322,
+     "width": 880,
+     "height": 1184
+    },
+    "fog": {
+     "path": "out/places/vannon/vannon-workshop-desk-fog.jpg",
+     "sha256": "9b55ef7b0499e9ca83c599cb2522ba5d32e7963009a71884ed8cffee71d864e9",
+     "bytes": 214463,
+     "width": 880,
+     "height": 1184
+    },
+    "aftermath": {
+     "path": "out/places/vannon/vannon-workshop-desk-aftermath.jpg",
+     "sha256": "92727611ef6301b96b7e4cad88584b0863bcd99089b09f501148e9a18f855be2",
+     "bytes": 251006,
+     "width": 880,
+     "height": 1184
+    }
+   },
+   "stateStatus": {
+    "night": "rendered",
+    "dawn": "rendered",
+    "dusk": "rendered",
+    "rain": "rendered",
+    "fog": "rendered",
+    "aftermath": "rendered"
+   }
   },
   {
    "id": "vannon-rooftop",
@@ -121,16 +165,15 @@
    "note": null,
    "files": {
     "wide": "out/places/vannon/vannon-rooftop-wide.jpg",
-    "close": "out/places/vannon/vannon-rooftop-close.jpg",
-    "closeDawn": "out/places/vannon/vannon-rooftop-close-dawn.jpg"
-   },
-   "states": {
-    "night": "rendered",
-    "dawn": "graded"
+    "close": "out/places/vannon/vannon-rooftop-close.jpg"
    },
    "storePath": {
-    "wide": "backgrounds/vannon-rooftop-night.jpg",
-    "close": "backgrounds/vannon-rooftop-night-close.jpg"
+    "night": "backgrounds/vannon-rooftop-night.jpg",
+    "dawn": "backgrounds/vannon-rooftop-dawn.jpg",
+    "dusk": "backgrounds/vannon-rooftop-dusk.jpg",
+    "rain": "backgrounds/vannon-rooftop-rain.jpg",
+    "fog": "backgrounds/vannon-rooftop-fog.jpg",
+    "aftermath": "backgrounds/vannon-rooftop-aftermath.jpg"
    },
    "hashes": {
     "wide": {
@@ -144,16 +187,59 @@
      "bytes": 91313,
      "width": 410,
      "height": 640
-    },
-    "closeDawn": {
-     "sha256": "f7d7f003db20ade4b3a2b747a2a870cdb4bff97490af34a0f5854c2a51460e99",
-     "bytes": 92493,
-     "width": 410,
-     "height": 640
     }
    },
    "state": "night",
-   "textOnPlate": "none"
+   "textOnPlate": "none",
+   "skyMask": {
+    "rects": 1,
+    "soft": true
+   },
+   "stateFiles": {
+    "dawn": {
+     "path": "out/places/vannon/vannon-rooftop-dawn.jpg",
+     "sha256": "25bcfc290a73aa836c5030cc1ddf0038e31d6445ba7a6ca124e0c4d61b1bf0bf",
+     "bytes": 273959,
+     "width": 880,
+     "height": 1184
+    },
+    "dusk": {
+     "path": "out/places/vannon/vannon-rooftop-dusk.jpg",
+     "sha256": "35fe5f4fd0fbc1bc4298769ff1001b63f304f6c3620afb6d63aeab331e4b6b8c",
+     "bytes": 272056,
+     "width": 880,
+     "height": 1184
+    },
+    "rain": {
+     "path": "out/places/vannon/vannon-rooftop-rain.jpg",
+     "sha256": "c8dbe3a9d33b7f7a159128777185d02b663f55894606c5f51c70c18b7a510cfd",
+     "bytes": 294349,
+     "width": 880,
+     "height": 1184
+    },
+    "fog": {
+     "path": "out/places/vannon/vannon-rooftop-fog.jpg",
+     "sha256": "7cda253b5adca64b3fa98a32c079137ef0763c6982942771a9f827420eaab2d5",
+     "bytes": 234653,
+     "width": 880,
+     "height": 1184
+    },
+    "aftermath": {
+     "path": "out/places/vannon/vannon-rooftop-aftermath.jpg",
+     "sha256": "621665dc18887095b4c19e174fb135b5d0c412560e435b5d01aa10a9c2bd6d27",
+     "bytes": 278898,
+     "width": 880,
+     "height": 1184
+    }
+   },
+   "stateStatus": {
+    "night": "rendered",
+    "dawn": "rendered",
+    "dusk": "rendered",
+    "rain": "rendered",
+    "fog": "rendered",
+    "aftermath": "rendered"
+   }
   },
   {
    "id": "shinon-console",
@@ -183,16 +269,15 @@
    "note": "third render; the first two had label glyphs on the rack faceplates. The racks are now out of focus against the light, only LEDs stay",
    "files": {
     "wide": "out/places/shinon/shinon-console-wide.jpg",
-    "close": "out/places/shinon/shinon-console-close.jpg",
-    "closeDawn": "out/places/shinon/shinon-console-close-dawn.jpg"
-   },
-   "states": {
-    "night": "rendered",
-    "dawn": "graded"
+    "close": "out/places/shinon/shinon-console-close.jpg"
    },
    "storePath": {
-    "wide": "backgrounds/shinon-console-night.jpg",
-    "close": "backgrounds/shinon-console-night-close.jpg"
+    "night": "backgrounds/shinon-console-night.jpg",
+    "dawn": "backgrounds/shinon-console-dawn.jpg",
+    "dusk": "backgrounds/shinon-console-dusk.jpg",
+    "rain": "backgrounds/shinon-console-rain.jpg",
+    "fog": "backgrounds/shinon-console-fog.jpg",
+    "aftermath": "backgrounds/shinon-console-aftermath.jpg"
    },
    "hashes": {
     "wide": {
@@ -206,16 +291,59 @@
      "bytes": 65669,
      "width": 387,
      "height": 640
-    },
-    "closeDawn": {
-     "sha256": "536b583dd868206b7b56043f541efc3147420edb29c63742728f07adc4471720",
-     "bytes": 66355,
-     "width": 387,
-     "height": 640
     }
    },
    "state": "night",
-   "textOnPlate": "none"
+   "textOnPlate": "none",
+   "skyMask": {
+    "rects": 0,
+    "soft": true
+   },
+   "stateFiles": {
+    "dawn": {
+     "path": "out/places/shinon/shinon-console-dawn.jpg",
+     "sha256": "fa560e179da3f74c613c9c6ee4d5832b7ba37c19846527446acd7f9f4b43495e",
+     "bytes": 185743,
+     "width": 880,
+     "height": 1184
+    },
+    "dusk": {
+     "path": "out/places/shinon/shinon-console-dusk.jpg",
+     "sha256": "9b4df3809b155f0eb5c72f56875b2c4f43976ddc0d1147b42a333d0df1f12c1a",
+     "bytes": 186053,
+     "width": 880,
+     "height": 1184
+    },
+    "rain": {
+     "path": "out/places/shinon/shinon-console-rain.jpg",
+     "sha256": "4ae8ba7e0e2cf8656cd98abc0df7935971d2aa3b0b1ef40fbbffd2ba6ac622e5",
+     "bytes": 259817,
+     "width": 880,
+     "height": 1184
+    },
+    "fog": {
+     "path": "out/places/shinon/shinon-console-fog.jpg",
+     "sha256": "8ac8a6d14550383d0b649fb1cd93dde8b4f8a19bc90de3cf43a8155cef873e21",
+     "bytes": 153722,
+     "width": 880,
+     "height": 1184
+    },
+    "aftermath": {
+     "path": "out/places/shinon/shinon-console-aftermath.jpg",
+     "sha256": "32c762b7675647af7d7f3ee0911e6ce8e44dc15665a421e7e9e78e011fea502e",
+     "bytes": 202135,
+     "width": 880,
+     "height": 1184
+    }
+   },
+   "stateStatus": {
+    "night": "rendered",
+    "dawn": "rendered",
+    "dusk": "rendered",
+    "rain": "rendered",
+    "fog": "rendered",
+    "aftermath": "rendered"
+   }
   },
   {
    "id": "shinon-lobby",
@@ -248,12 +376,13 @@
     "close": "out/places/shinon/shinon-lobby-close.jpg",
     "closeDawn": null
    },
-   "states": {
-    "dawn": "rendered"
-   },
    "storePath": {
-    "wide": "backgrounds/shinon-lobby-dawn.jpg",
-    "close": "backgrounds/shinon-lobby-dawn-close.jpg"
+    "night": "backgrounds/shinon-lobby-night.jpg",
+    "dawn": "backgrounds/shinon-lobby-dawn.jpg",
+    "dusk": "backgrounds/shinon-lobby-dusk.jpg",
+    "rain": "backgrounds/shinon-lobby-rain.jpg",
+    "fog": "backgrounds/shinon-lobby-fog.jpg",
+    "aftermath": "backgrounds/shinon-lobby-aftermath.jpg"
    },
    "hashes": {
     "wide": {
@@ -270,7 +399,56 @@
     }
    },
    "state": "dawn",
-   "textOnPlate": "none"
+   "textOnPlate": "none",
+   "skyMask": {
+    "rects": 1,
+    "soft": false
+   },
+   "stateFiles": {
+    "dawn": {
+     "path": "out/places/shinon/shinon-lobby-dawn.jpg",
+     "sha256": "9d9725e39ad913a6ef93c630123cc53965cb46a56b3ca3d235482385c660e39e",
+     "bytes": 222505,
+     "width": 880,
+     "height": 1184
+    },
+    "dusk": {
+     "path": "out/places/shinon/shinon-lobby-dusk.jpg",
+     "sha256": "581c51028373f66184f211e2882d070b019826cc856024529f9662d8e458aacc",
+     "bytes": 217198,
+     "width": 880,
+     "height": 1184
+    },
+    "rain": {
+     "path": "out/places/shinon/shinon-lobby-rain.jpg",
+     "sha256": "71fa25a456fb9b2420e5dc427435bec4abdd841c46966b32ccf3f8d8da549e4d",
+     "bytes": 242603,
+     "width": 880,
+     "height": 1184
+    },
+    "fog": {
+     "path": "out/places/shinon/shinon-lobby-fog.jpg",
+     "sha256": "17fe82d4aeb347f8054aef229907966c77c2d042f658f7f8027bc25331b1e6d6",
+     "bytes": 188123,
+     "width": 880,
+     "height": 1184
+    },
+    "aftermath": {
+     "path": "out/places/shinon/shinon-lobby-aftermath.jpg",
+     "sha256": "0c58b6173528efb10553ba9ab0b62a679829bf154a38c5a4b31686215734d6d4",
+     "bytes": 217399,
+     "width": 880,
+     "height": 1184
+    }
+   },
+   "stateStatus": {
+    "night": "rendered",
+    "dawn": "rendered",
+    "dusk": "rendered",
+    "rain": "rendered",
+    "fog": "rendered",
+    "aftermath": "rendered"
+   }
   },
   {
    "id": "lhytaria-edit-bay",
@@ -300,16 +478,15 @@
    "note": "the source plate is 1392x752, so the render re-composed it to 3:4",
    "files": {
     "wide": "out/places/lhytaria/lhytaria-edit-bay-wide.jpg",
-    "close": "out/places/lhytaria/lhytaria-edit-bay-close.jpg",
-    "closeDawn": "out/places/lhytaria/lhytaria-edit-bay-close-dawn.jpg"
-   },
-   "states": {
-    "night": "rendered",
-    "dawn": "graded"
+    "close": "out/places/lhytaria/lhytaria-edit-bay-close.jpg"
    },
    "storePath": {
-    "wide": "backgrounds/lhytaria-edit-bay-night.jpg",
-    "close": "backgrounds/lhytaria-edit-bay-night-close.jpg"
+    "night": "backgrounds/lhytaria-edit-bay-night.jpg",
+    "dawn": "backgrounds/lhytaria-edit-bay-dawn.jpg",
+    "dusk": "backgrounds/lhytaria-edit-bay-dusk.jpg",
+    "rain": "backgrounds/lhytaria-edit-bay-rain.jpg",
+    "fog": "backgrounds/lhytaria-edit-bay-fog.jpg",
+    "aftermath": "backgrounds/lhytaria-edit-bay-aftermath.jpg"
    },
    "hashes": {
     "wide": {
@@ -323,16 +500,59 @@
      "bytes": 98024,
      "width": 410,
      "height": 640
-    },
-    "closeDawn": {
-     "sha256": "6371867c892e5d70660c386d1f43e06c780712afabcdede415019282604b673d",
-     "bytes": 99607,
-     "width": 410,
-     "height": 640
     }
    },
    "state": "night",
-   "textOnPlate": "none"
+   "textOnPlate": "none",
+   "skyMask": {
+    "rects": 0,
+    "soft": true
+   },
+   "stateFiles": {
+    "dawn": {
+     "path": "out/places/lhytaria/lhytaria-edit-bay-dawn.jpg",
+     "sha256": "ca6a8002ab83684524b15813986d37e5048992ff89be17d53a783d39afce9076",
+     "bytes": 335985,
+     "width": 880,
+     "height": 1184
+    },
+    "dusk": {
+     "path": "out/places/lhytaria/lhytaria-edit-bay-dusk.jpg",
+     "sha256": "2573d53d59eb88697a1bebbc3abdfed831c034a246f06ad3aa36d082ffce0b4b",
+     "bytes": 334504,
+     "width": 880,
+     "height": 1184
+    },
+    "rain": {
+     "path": "out/places/lhytaria/lhytaria-edit-bay-rain.jpg",
+     "sha256": "c441598980f8fb485818927f3375018c2600b2a2b05ec2c39c14595af39e5dec",
+     "bytes": 366744,
+     "width": 880,
+     "height": 1184
+    },
+    "fog": {
+     "path": "out/places/lhytaria/lhytaria-edit-bay-fog.jpg",
+     "sha256": "932567015f66b18ed84ede9730182f208813c234dd5eeff21b0ae71221c86422",
+     "bytes": 284181,
+     "width": 880,
+     "height": 1184
+    },
+    "aftermath": {
+     "path": "out/places/lhytaria/lhytaria-edit-bay-aftermath.jpg",
+     "sha256": "ff84d34de500a5b6193c6bbff4c4c2048f30aab4728359e7b5a54c3ac28f69d3",
+     "bytes": 340719,
+     "width": 880,
+     "height": 1184
+    }
+   },
+   "stateStatus": {
+    "night": "rendered",
+    "dawn": "rendered",
+    "dusk": "rendered",
+    "rain": "rendered",
+    "fog": "rendered",
+    "aftermath": "rendered"
+   }
   },
   {
    "id": "lhytaria-window",
@@ -362,16 +582,15 @@
    "note": "second attempt; the first crop framed only wall",
    "files": {
     "wide": "out/places/lhytaria/lhytaria-window-wide.jpg",
-    "close": "out/places/lhytaria/lhytaria-window-close.jpg",
-    "closeDawn": "out/places/lhytaria/lhytaria-window-close-dawn.jpg"
-   },
-   "states": {
-    "night": "rendered",
-    "dawn": "graded"
+    "close": "out/places/lhytaria/lhytaria-window-close.jpg"
    },
    "storePath": {
-    "wide": "backgrounds/lhytaria-window-night.jpg",
-    "close": "backgrounds/lhytaria-window-night-close.jpg"
+    "night": "backgrounds/lhytaria-window-night.jpg",
+    "dawn": "backgrounds/lhytaria-window-dawn.jpg",
+    "dusk": "backgrounds/lhytaria-window-dusk.jpg",
+    "rain": "backgrounds/lhytaria-window-rain.jpg",
+    "fog": "backgrounds/lhytaria-window-fog.jpg",
+    "aftermath": "backgrounds/lhytaria-window-aftermath.jpg"
    },
    "hashes": {
     "wide": {
@@ -385,16 +604,59 @@
      "bytes": 80773,
      "width": 410,
      "height": 640
-    },
-    "closeDawn": {
-     "sha256": "f0b664a3673874592efb6fca7227d77fbb72f58fd4f73f312d39bb14a0ee5fa9",
-     "bytes": 81685,
-     "width": 410,
-     "height": 640
     }
    },
    "state": "night",
-   "textOnPlate": "none"
+   "textOnPlate": "none",
+   "skyMask": {
+    "rects": 1,
+    "soft": false
+   },
+   "stateFiles": {
+    "dawn": {
+     "path": "out/places/lhytaria/lhytaria-window-dawn.jpg",
+     "sha256": "9d9cb25d40d72e14d173b19dd563d438cd5739ac28ab56bc2f53c14a424b66f7",
+     "bytes": 234670,
+     "width": 880,
+     "height": 1184
+    },
+    "dusk": {
+     "path": "out/places/lhytaria/lhytaria-window-dusk.jpg",
+     "sha256": "a83134cb1faa57eae38597e484195dd0d64ee777f4a53de3f0061a4ef9097524",
+     "bytes": 225397,
+     "width": 880,
+     "height": 1184
+    },
+    "rain": {
+     "path": "out/places/lhytaria/lhytaria-window-rain.jpg",
+     "sha256": "d6eb64fad10c9d0366652d457064657d71a6864cbabb8ebbcb0f562bdafe38e6",
+     "bytes": 246169,
+     "width": 880,
+     "height": 1184
+    },
+    "fog": {
+     "path": "out/places/lhytaria/lhytaria-window-fog.jpg",
+     "sha256": "10c4066ffb24ad8e6592b74f394df75c3777533b758c611b77984ead24283f26",
+     "bytes": 189923,
+     "width": 880,
+     "height": 1184
+    },
+    "aftermath": {
+     "path": "out/places/lhytaria/lhytaria-window-aftermath.jpg",
+     "sha256": "859a079a99e773805296411962f3efa96ebc052e3ed985c773e402b39edf1a86",
+     "bytes": 221299,
+     "width": 880,
+     "height": 1184
+    }
+   },
+   "stateStatus": {
+    "night": "rendered",
+    "dawn": "rendered",
+    "dusk": "rendered",
+    "rain": "rendered",
+    "fog": "rendered",
+    "aftermath": "rendered"
+   }
   },
   {
    "id": "lillith-projection",
@@ -424,16 +686,15 @@
    "note": "second attempt; the first was an empty wall. No kit scene exists for a projection room",
    "files": {
     "wide": "out/places/lillith/lillith-projection-wide.jpg",
-    "close": "out/places/lillith/lillith-projection-close.jpg",
-    "closeDawn": "out/places/lillith/lillith-projection-close-dawn.jpg"
-   },
-   "states": {
-    "night": "rendered",
-    "dawn": "graded"
+    "close": "out/places/lillith/lillith-projection-close.jpg"
    },
    "storePath": {
-    "wide": "backgrounds/lillith-projection-night.jpg",
-    "close": "backgrounds/lillith-projection-night-close.jpg"
+    "night": "backgrounds/lillith-projection-night.jpg",
+    "dawn": "backgrounds/lillith-projection-dawn.jpg",
+    "dusk": "backgrounds/lillith-projection-dusk.jpg",
+    "rain": "backgrounds/lillith-projection-rain.jpg",
+    "fog": "backgrounds/lillith-projection-fog.jpg",
+    "aftermath": "backgrounds/lillith-projection-aftermath.jpg"
    },
    "hashes": {
     "wide": {
@@ -447,16 +708,59 @@
      "bytes": 38236,
      "width": 410,
      "height": 640
-    },
-    "closeDawn": {
-     "sha256": "49ada5a6ee18d1139d3f6e17b36b92871332c7edf56115473f2565295674bee8",
-     "bytes": 45203,
-     "width": 410,
-     "height": 640
     }
    },
    "state": "night",
-   "textOnPlate": "none"
+   "textOnPlate": "none",
+   "skyMask": {
+    "rects": 0,
+    "soft": true
+   },
+   "stateFiles": {
+    "dawn": {
+     "path": "out/places/lillith/lillith-projection-dawn.jpg",
+     "sha256": "8175567ea5c2d972e826d2960d1a7ea306d3aa5ba9317f32f6f3bae8561919db",
+     "bytes": 141314,
+     "width": 880,
+     "height": 1184
+    },
+    "dusk": {
+     "path": "out/places/lillith/lillith-projection-dusk.jpg",
+     "sha256": "ab5c6f5b597f820dde28a38af0b89873c23ed48202c2b0c9cab8d7ffb409868d",
+     "bytes": 142254,
+     "width": 880,
+     "height": 1184
+    },
+    "rain": {
+     "path": "out/places/lillith/lillith-projection-rain.jpg",
+     "sha256": "7da86e0d83da5a3907a2106563ce6d2e5c9b81e06a263460b0741278a7437169",
+     "bytes": 195452,
+     "width": 880,
+     "height": 1184
+    },
+    "fog": {
+     "path": "out/places/lillith/lillith-projection-fog.jpg",
+     "sha256": "bd7c9269ea71457f628b633b360e11c2f73c807c575cb66d853130adae2cfb02",
+     "bytes": 120871,
+     "width": 880,
+     "height": 1184
+    },
+    "aftermath": {
+     "path": "out/places/lillith/lillith-projection-aftermath.jpg",
+     "sha256": "d90adf8768ea2abae32d8a5c4391bff663cbf705809d187098a8c6f3bbbc1a94",
+     "bytes": 156057,
+     "width": 880,
+     "height": 1184
+    }
+   },
+   "stateStatus": {
+    "night": "rendered",
+    "dawn": "rendered",
+    "dusk": "rendered",
+    "rain": "rendered",
+    "fog": "rendered",
+    "aftermath": "rendered"
+   }
   },
   {
    "id": "lillith-backstreet",
@@ -486,16 +790,15 @@
    "note": null,
    "files": {
     "wide": "out/places/lillith/lillith-backstreet-wide.jpg",
-    "close": "out/places/lillith/lillith-backstreet-close.jpg",
-    "closeDawn": "out/places/lillith/lillith-backstreet-close-dawn.jpg"
-   },
-   "states": {
-    "night": "rendered",
-    "dawn": "graded"
+    "close": "out/places/lillith/lillith-backstreet-close.jpg"
    },
    "storePath": {
-    "wide": "backgrounds/lillith-backstreet-night.jpg",
-    "close": "backgrounds/lillith-backstreet-night-close.jpg"
+    "night": "backgrounds/lillith-backstreet-night.jpg",
+    "dawn": "backgrounds/lillith-backstreet-dawn.jpg",
+    "dusk": "backgrounds/lillith-backstreet-dusk.jpg",
+    "rain": "backgrounds/lillith-backstreet-rain.jpg",
+    "fog": "backgrounds/lillith-backstreet-fog.jpg",
+    "aftermath": "backgrounds/lillith-backstreet-aftermath.jpg"
    },
    "hashes": {
     "wide": {
@@ -509,17 +812,60 @@
      "bytes": 122345,
      "width": 410,
      "height": 640
-    },
-    "closeDawn": {
-     "sha256": "6a68c832ab80fb2f7625c97ee381eacd9ea72c2bfb893df38388ce2fa6e3daf8",
-     "bytes": 123589,
-     "width": 410,
-     "height": 640
     }
    },
    "base": "out/places/lillith/lillith-backstreet-wide.jpg",
    "state": "night",
-   "textOnPlate": "world"
+   "textOnPlate": "world",
+   "skyMask": {
+    "rects": 0,
+    "soft": true
+   },
+   "stateFiles": {
+    "dawn": {
+     "path": "out/places/lillith/lillith-backstreet-dawn.jpg",
+     "sha256": "f6b09d50abd407f52b99e3850cf076a2bebf4d26a4461ddf0ed04fde069f3c0c",
+     "bytes": 391806,
+     "width": 880,
+     "height": 1184
+    },
+    "dusk": {
+     "path": "out/places/lillith/lillith-backstreet-dusk.jpg",
+     "sha256": "410b14a0f401a504aacacf7631c229d1bc7f4d99b914496ab36f1c034f839c77",
+     "bytes": 389027,
+     "width": 880,
+     "height": 1184
+    },
+    "rain": {
+     "path": "out/places/lillith/lillith-backstreet-rain.jpg",
+     "sha256": "db6c7064615be6d72f3055bf1f477a6fc86216c902f9d479bd7b91c815377c49",
+     "bytes": 403370,
+     "width": 880,
+     "height": 1184
+    },
+    "fog": {
+     "path": "out/places/lillith/lillith-backstreet-fog.jpg",
+     "sha256": "2045c881627b2294be8307c333fc1e4168beb40a46066534760ecc6ba5e22b34",
+     "bytes": 344411,
+     "width": 880,
+     "height": 1184
+    },
+    "aftermath": {
+     "path": "out/places/lillith/lillith-backstreet-aftermath.jpg",
+     "sha256": "d3a2dff6df32ca3341b12211e410b9c845bd47f1ca666cf7335fc48345d4ec8a",
+     "bytes": 395039,
+     "width": 880,
+     "height": 1184
+    }
+   },
+   "stateStatus": {
+    "night": "rendered",
+    "dawn": "rendered",
+    "dusk": "rendered",
+    "rain": "rendered",
+    "fog": "rendered",
+    "aftermath": "rendered"
+   }
   },
   {
    "id": "vannon-stairwell",
@@ -549,12 +895,13 @@
     "close": "out/places/vannon/vannon-stairwell-close.jpg",
     "closeDawn": null
    },
-   "states": {
-    "night": "rendered"
-   },
    "storePath": {
-    "wide": "backgrounds/vannon-stairwell-night.jpg",
-    "close": "backgrounds/vannon-stairwell-night-close.jpg"
+    "night": "backgrounds/vannon-stairwell-night.jpg",
+    "dawn": "backgrounds/vannon-stairwell-dawn.jpg",
+    "dusk": "backgrounds/vannon-stairwell-dusk.jpg",
+    "rain": "backgrounds/vannon-stairwell-rain.jpg",
+    "fog": "backgrounds/vannon-stairwell-fog.jpg",
+    "aftermath": "backgrounds/vannon-stairwell-aftermath.jpg"
    },
    "hashes": {
     "wide": {
@@ -571,7 +918,56 @@
     }
    },
    "state": "night",
-   "textOnPlate": "none"
+   "textOnPlate": "none",
+   "skyMask": {
+    "rects": 0,
+    "soft": true
+   },
+   "stateFiles": {
+    "dawn": {
+     "path": "out/places/vannon/vannon-stairwell-dawn.jpg",
+     "sha256": "20f447c5a933e4bdac699b43dc68e91f4de84f846f57df6528a1f7ee2dd34a3d",
+     "bytes": 246049,
+     "width": 880,
+     "height": 1184
+    },
+    "dusk": {
+     "path": "out/places/vannon/vannon-stairwell-dusk.jpg",
+     "sha256": "abcb79e37bec89d02c346caca09c8d8ac5ab1a85944f8510d764c7657beef9a6",
+     "bytes": 245233,
+     "width": 880,
+     "height": 1184
+    },
+    "rain": {
+     "path": "out/places/vannon/vannon-stairwell-rain.jpg",
+     "sha256": "faabdcd631f264322548b552ddeea5f418cd8d95369fa06ff0cc39d7b788f36c",
+     "bytes": 272574,
+     "width": 880,
+     "height": 1184
+    },
+    "fog": {
+     "path": "out/places/vannon/vannon-stairwell-fog.jpg",
+     "sha256": "9eb4e5c6651c7b1bd9f7ca4d9c02d267eeb685cd419dd88cbae32efb5e95a1df",
+     "bytes": 214937,
+     "width": 880,
+     "height": 1184
+    },
+    "aftermath": {
+     "path": "out/places/vannon/vannon-stairwell-aftermath.jpg",
+     "sha256": "febb015171f71c3c22d27b1b239bd30f4981ceed1123658b1b2cdaaec3237d54",
+     "bytes": 254849,
+     "width": 880,
+     "height": 1184
+    }
+   },
+   "stateStatus": {
+    "night": "rendered",
+    "dawn": "rendered",
+    "dusk": "rendered",
+    "rain": "rendered",
+    "fog": "rendered",
+    "aftermath": "rendered"
+   }
   },
   {
    "id": "vannon-city",
@@ -602,12 +998,13 @@
     "close": "out/places/vannon/vannon-city-close.jpg",
     "closeDawn": null
    },
-   "states": {
-    "night": "rendered"
-   },
    "storePath": {
-    "wide": "backgrounds/vannon-city-night.jpg",
-    "close": "backgrounds/vannon-city-night-close.jpg"
+    "night": "backgrounds/vannon-city-night.jpg",
+    "dawn": "backgrounds/vannon-city-dawn.jpg",
+    "dusk": "backgrounds/vannon-city-dusk.jpg",
+    "rain": "backgrounds/vannon-city-rain.jpg",
+    "fog": "backgrounds/vannon-city-fog.jpg",
+    "aftermath": "backgrounds/vannon-city-aftermath.jpg"
    },
    "hashes": {
     "wide": {
@@ -625,7 +1022,56 @@
    },
    "base": "out/places/vannon/vannon-city-wide.jpg",
    "state": "night",
-   "textOnPlate": "world"
+   "textOnPlate": "world",
+   "skyMask": {
+    "rects": 0,
+    "soft": true
+   },
+   "stateFiles": {
+    "dawn": {
+     "path": "out/places/vannon/vannon-city-dawn.jpg",
+     "sha256": "a25153a4cb90b7c9560d8fbdf97c1a7456ff3de9cda3b911190e77cb298aac43",
+     "bytes": 412585,
+     "width": 880,
+     "height": 1184
+    },
+    "dusk": {
+     "path": "out/places/vannon/vannon-city-dusk.jpg",
+     "sha256": "0b9ff2a39f8d316446374c6cad10eb4596317767c6ad99c7d5da775f213059a3",
+     "bytes": 411480,
+     "width": 880,
+     "height": 1184
+    },
+    "rain": {
+     "path": "out/places/vannon/vannon-city-rain.jpg",
+     "sha256": "586f959bba71385cf8b672e66fc34f39665f8ed307375e5d412d48bada66ba5e",
+     "bytes": 427790,
+     "width": 880,
+     "height": 1184
+    },
+    "fog": {
+     "path": "out/places/vannon/vannon-city-fog.jpg",
+     "sha256": "3162587097f744354bdbc911cc2f9755a819ffad8d8f76c00f55510cb21fb6a7",
+     "bytes": 351114,
+     "width": 880,
+     "height": 1184
+    },
+    "aftermath": {
+     "path": "out/places/vannon/vannon-city-aftermath.jpg",
+     "sha256": "23699f92c5c7a0237fc7e762b4d58da189400a604f5b4f4920ae6dd18923e92a",
+     "bytes": 415837,
+     "width": 880,
+     "height": 1184
+    }
+   },
+   "stateStatus": {
+    "night": "rendered",
+    "dawn": "rendered",
+    "dusk": "rendered",
+    "rain": "rendered",
+    "fog": "rendered",
+    "aftermath": "rendered"
+   }
   },
   {
    "id": "vannon-backstreet",
@@ -656,12 +1102,13 @@
     "close": "out/places/vannon/vannon-backstreet-close.jpg",
     "closeDawn": null
    },
-   "states": {
-    "night": "rendered"
-   },
    "storePath": {
-    "wide": "backgrounds/vannon-backstreet-night.jpg",
-    "close": "backgrounds/vannon-backstreet-night-close.jpg"
+    "night": "backgrounds/vannon-backstreet-night.jpg",
+    "dawn": "backgrounds/vannon-backstreet-dawn.jpg",
+    "dusk": "backgrounds/vannon-backstreet-dusk.jpg",
+    "rain": "backgrounds/vannon-backstreet-rain.jpg",
+    "fog": "backgrounds/vannon-backstreet-fog.jpg",
+    "aftermath": "backgrounds/vannon-backstreet-aftermath.jpg"
    },
    "hashes": {
     "wide": {
@@ -679,7 +1126,56 @@
    },
    "base": "out/places/lillith/lillith-backstreet-wide.jpg",
    "state": "night",
-   "textOnPlate": "world"
+   "textOnPlate": "world",
+   "skyMask": {
+    "rects": 0,
+    "soft": true
+   },
+   "stateFiles": {
+    "dawn": {
+     "path": "out/places/vannon/vannon-backstreet-dawn.jpg",
+     "sha256": "c3d980c37b809171f03bfe842b096d5a28a93029555fea5aad99fb61fe35fa20",
+     "bytes": 326603,
+     "width": 779,
+     "height": 1184
+    },
+    "dusk": {
+     "path": "out/places/vannon/vannon-backstreet-dusk.jpg",
+     "sha256": "f914499402e8d9afe448c4c15ab701261d4c216a1392195450160028fb816219",
+     "bytes": 324664,
+     "width": 779,
+     "height": 1184
+    },
+    "rain": {
+     "path": "out/places/vannon/vannon-backstreet-rain.jpg",
+     "sha256": "e7abb5677ff48b8a46db633608ee0930fce976d11826a51a77fcf016dabee0ef",
+     "bytes": 341233,
+     "width": 779,
+     "height": 1184
+    },
+    "fog": {
+     "path": "out/places/vannon/vannon-backstreet-fog.jpg",
+     "sha256": "06de932890ae37b50654635fc0dc7080a099d5d16b201af2e0129b5b5d89c46c",
+     "bytes": 292110,
+     "width": 779,
+     "height": 1184
+    },
+    "aftermath": {
+     "path": "out/places/vannon/vannon-backstreet-aftermath.jpg",
+     "sha256": "af13e9f05c93fb83e74b19094aa15911fed7632a7cb6f6929bebc5b549b864d1",
+     "bytes": 331459,
+     "width": 779,
+     "height": 1184
+    }
+   },
+   "stateStatus": {
+    "night": "rendered",
+    "dawn": "rendered",
+    "dusk": "rendered",
+    "rain": "rendered",
+    "fog": "rendered",
+    "aftermath": "rendered"
+   }
   },
   {
    "id": "shinon-city",
@@ -709,12 +1205,13 @@
     "close": "out/places/shinon/shinon-city-close.jpg",
     "closeDawn": null
    },
-   "states": {
-    "night": "rendered"
-   },
    "storePath": {
-    "wide": "backgrounds/shinon-city-night.jpg",
-    "close": "backgrounds/shinon-city-night-close.jpg"
+    "night": "backgrounds/shinon-city-night.jpg",
+    "dawn": "backgrounds/shinon-city-dawn.jpg",
+    "dusk": "backgrounds/shinon-city-dusk.jpg",
+    "rain": "backgrounds/shinon-city-rain.jpg",
+    "fog": "backgrounds/shinon-city-fog.jpg",
+    "aftermath": "backgrounds/shinon-city-aftermath.jpg"
    },
    "hashes": {
     "wide": {
@@ -732,7 +1229,56 @@
    },
    "base": "out/places/vannon/vannon-city-wide.jpg",
    "state": "night",
-   "textOnPlate": "world"
+   "textOnPlate": "world",
+   "skyMask": {
+    "rects": 0,
+    "soft": true
+   },
+   "stateFiles": {
+    "dawn": {
+     "path": "out/places/shinon/shinon-city-dawn.jpg",
+     "sha256": "6a6c63e1c30679b09f41b254d5dd26bdf0a357adb1044c04973961c84abe6470",
+     "bytes": 343082,
+     "width": 779,
+     "height": 1184
+    },
+    "dusk": {
+     "path": "out/places/shinon/shinon-city-dusk.jpg",
+     "sha256": "244d53055a0cfe104caf347a816f4e031f7f1b881f5f930ee461e9cc6335b4ac",
+     "bytes": 341969,
+     "width": 779,
+     "height": 1184
+    },
+    "rain": {
+     "path": "out/places/shinon/shinon-city-rain.jpg",
+     "sha256": "9888ad936f238ee6dfeff9187e6a0614a9c0dfb1a06e21a51bc06c37ba8c4cc3",
+     "bytes": 360779,
+     "width": 779,
+     "height": 1184
+    },
+    "fog": {
+     "path": "out/places/shinon/shinon-city-fog.jpg",
+     "sha256": "32ab7d6c91f085bc0132cc1be10a82da2b419fe87ea49b95899e62cda3168ae2",
+     "bytes": 297801,
+     "width": 779,
+     "height": 1184
+    },
+    "aftermath": {
+     "path": "out/places/shinon/shinon-city-aftermath.jpg",
+     "sha256": "5274d4f5098bd3da121b24445496dc1545ed1158fd6d23ca4b3c2744be72e14c",
+     "bytes": 347931,
+     "width": 779,
+     "height": 1184
+    }
+   },
+   "stateStatus": {
+    "night": "rendered",
+    "dawn": "rendered",
+    "dusk": "rendered",
+    "rain": "rendered",
+    "fog": "rendered",
+    "aftermath": "rendered"
+   }
   },
   {
    "id": "shinon-rain",
@@ -763,12 +1309,13 @@
     "close": "out/places/shinon/shinon-rain-close.jpg",
     "closeDawn": null
    },
-   "states": {
-    "night": "rendered"
-   },
    "storePath": {
-    "wide": "backgrounds/shinon-rain-night.jpg",
-    "close": "backgrounds/shinon-rain-night-close.jpg"
+    "night": "backgrounds/shinon-rain-night.jpg",
+    "dawn": "backgrounds/shinon-rain-dawn.jpg",
+    "dusk": "backgrounds/shinon-rain-dusk.jpg",
+    "rain": "backgrounds/shinon-rain-rain.jpg",
+    "fog": "backgrounds/shinon-rain-fog.jpg",
+    "aftermath": "backgrounds/shinon-rain-aftermath.jpg"
    },
    "hashes": {
     "wide": {
@@ -785,7 +1332,56 @@
     }
    },
    "state": "night",
-   "textOnPlate": "none"
+   "textOnPlate": "none",
+   "skyMask": {
+    "rects": 2,
+    "soft": false
+   },
+   "stateFiles": {
+    "dawn": {
+     "path": "out/places/shinon/shinon-rain-dawn.jpg",
+     "sha256": "d2ab789af1e90035dc413dcf6f2a86e2d4ee771f25ab43480273731435017ca2",
+     "bytes": 303734,
+     "width": 880,
+     "height": 1184
+    },
+    "dusk": {
+     "path": "out/places/shinon/shinon-rain-dusk.jpg",
+     "sha256": "36bcfca714dbfe049e05ac3063c33fe9b0e3254aed97f2372af69ca66e237d14",
+     "bytes": 291920,
+     "width": 880,
+     "height": 1184
+    },
+    "rain": {
+     "path": "out/places/shinon/shinon-rain-rain.jpg",
+     "sha256": "489790a1480120c53850cb94aadbdba092f850b7e38d109270277b6e2623abb7",
+     "bytes": 317720,
+     "width": 880,
+     "height": 1184
+    },
+    "fog": {
+     "path": "out/places/shinon/shinon-rain-fog.jpg",
+     "sha256": "c04afbd324db32e0bd1d9c6c5f3ad12cc1af767fdde793ead038e0583d48b5b1",
+     "bytes": 261612,
+     "width": 880,
+     "height": 1184
+    },
+    "aftermath": {
+     "path": "out/places/shinon/shinon-rain-aftermath.jpg",
+     "sha256": "8ce1e519bb4d877b6089fbc3a82246e097d3f136682d95b2d5b41a06427fab57",
+     "bytes": 297235,
+     "width": 880,
+     "height": 1184
+    }
+   },
+   "stateStatus": {
+    "night": "rendered",
+    "dawn": "rendered",
+    "dusk": "rendered",
+    "rain": "rendered",
+    "fog": "rendered",
+    "aftermath": "rendered"
+   }
   },
   {
    "id": "lhytaria-workshop",
@@ -816,12 +1412,13 @@
     "close": "out/places/lhytaria/lhytaria-workshop-close.jpg",
     "closeDawn": null
    },
-   "states": {
-    "night": "rendered"
-   },
    "storePath": {
-    "wide": "backgrounds/lhytaria-workshop-night.jpg",
-    "close": "backgrounds/lhytaria-workshop-night-close.jpg"
+    "night": "backgrounds/lhytaria-workshop-night.jpg",
+    "dawn": "backgrounds/lhytaria-workshop-dawn.jpg",
+    "dusk": "backgrounds/lhytaria-workshop-dusk.jpg",
+    "rain": "backgrounds/lhytaria-workshop-rain.jpg",
+    "fog": "backgrounds/lhytaria-workshop-fog.jpg",
+    "aftermath": "backgrounds/lhytaria-workshop-aftermath.jpg"
    },
    "hashes": {
     "wide": {
@@ -838,7 +1435,56 @@
     }
    },
    "state": "night",
-   "textOnPlate": "none"
+   "textOnPlate": "none",
+   "skyMask": {
+    "rects": 1,
+    "soft": false
+   },
+   "stateFiles": {
+    "dawn": {
+     "path": "out/places/lhytaria/lhytaria-workshop-dawn.jpg",
+     "sha256": "479a254f02169448c4d465a5bf0f0ce7a39fc38744c134c8ca068c7fa442f2e0",
+     "bytes": 366590,
+     "width": 880,
+     "height": 1184
+    },
+    "dusk": {
+     "path": "out/places/lhytaria/lhytaria-workshop-dusk.jpg",
+     "sha256": "21739af30f356cdad03e537b93b158010f07fb75430deea926718354adf01eb0",
+     "bytes": 363446,
+     "width": 880,
+     "height": 1184
+    },
+    "rain": {
+     "path": "out/places/lhytaria/lhytaria-workshop-rain.jpg",
+     "sha256": "15db948f29f2838654e9805b3939bbe359eab6eb397ed98a8f6c3e27dba3f73b",
+     "bytes": 390100,
+     "width": 880,
+     "height": 1184
+    },
+    "fog": {
+     "path": "out/places/lhytaria/lhytaria-workshop-fog.jpg",
+     "sha256": "478912f58a5622cd7e7d9926a1eea6ce692f0e8e27a419ea2fe923fa7ab9c938",
+     "bytes": 315798,
+     "width": 880,
+     "height": 1184
+    },
+    "aftermath": {
+     "path": "out/places/lhytaria/lhytaria-workshop-aftermath.jpg",
+     "sha256": "577d831a1081e26dce9cfab3da03a43dc1648a3efebfc2e4c06e15950dd7cb28",
+     "bytes": 370304,
+     "width": 880,
+     "height": 1184
+    }
+   },
+   "stateStatus": {
+    "night": "rendered",
+    "dawn": "rendered",
+    "dusk": "rendered",
+    "rain": "rendered",
+    "fog": "rendered",
+    "aftermath": "rendered"
+   }
   },
   {
    "id": "lhytaria-backstreet",
@@ -869,12 +1515,13 @@
     "close": "out/places/lhytaria/lhytaria-backstreet-close.jpg",
     "closeDawn": null
    },
-   "states": {
-    "night": "rendered"
-   },
    "storePath": {
-    "wide": "backgrounds/lhytaria-backstreet-night.jpg",
-    "close": "backgrounds/lhytaria-backstreet-night-close.jpg"
+    "night": "backgrounds/lhytaria-backstreet-night.jpg",
+    "dawn": "backgrounds/lhytaria-backstreet-dawn.jpg",
+    "dusk": "backgrounds/lhytaria-backstreet-dusk.jpg",
+    "rain": "backgrounds/lhytaria-backstreet-rain.jpg",
+    "fog": "backgrounds/lhytaria-backstreet-fog.jpg",
+    "aftermath": "backgrounds/lhytaria-backstreet-aftermath.jpg"
    },
    "hashes": {
     "wide": {
@@ -892,7 +1539,56 @@
    },
    "base": "out/places/lillith/lillith-backstreet-wide.jpg",
    "state": "night",
-   "textOnPlate": "world"
+   "textOnPlate": "world",
+   "skyMask": {
+    "rects": 0,
+    "soft": true
+   },
+   "stateFiles": {
+    "dawn": {
+     "path": "out/places/lhytaria/lhytaria-backstreet-dawn.jpg",
+     "sha256": "5ba9c19bd71bc5ec735a65d07e681e980474303b201ca911ace4988d16405022",
+     "bytes": 328200,
+     "width": 779,
+     "height": 1184
+    },
+    "dusk": {
+     "path": "out/places/lhytaria/lhytaria-backstreet-dusk.jpg",
+     "sha256": "6fd72e09ba86d622beecbf3987346a318f50090406423cc766a043d99f357dc1",
+     "bytes": 325769,
+     "width": 779,
+     "height": 1184
+    },
+    "rain": {
+     "path": "out/places/lhytaria/lhytaria-backstreet-rain.jpg",
+     "sha256": "b41d67878b8150a989d5ae9f45af8139399b1c77541781727c41592cac52f8b2",
+     "bytes": 339525,
+     "width": 779,
+     "height": 1184
+    },
+    "fog": {
+     "path": "out/places/lhytaria/lhytaria-backstreet-fog.jpg",
+     "sha256": "959c71b7dffa03e8c54899564780fae7df6f2549e1e47b6012492c8dbdd8540c",
+     "bytes": 290494,
+     "width": 779,
+     "height": 1184
+    },
+    "aftermath": {
+     "path": "out/places/lhytaria/lhytaria-backstreet-aftermath.jpg",
+     "sha256": "ea0350c9a02cbf0ff0cbfaa0841bdb1a2ae23ec132a793ffbefb3777eb540e1b",
+     "bytes": 332941,
+     "width": 779,
+     "height": 1184
+    }
+   },
+   "stateStatus": {
+    "night": "rendered",
+    "dawn": "rendered",
+    "dusk": "rendered",
+    "rain": "rendered",
+    "fog": "rendered",
+    "aftermath": "rendered"
+   }
   },
   {
    "id": "lillith-city",
@@ -923,12 +1619,13 @@
     "close": "out/places/lillith/lillith-city-close.jpg",
     "closeDawn": null
    },
-   "states": {
-    "night": "rendered"
-   },
    "storePath": {
-    "wide": "backgrounds/lillith-city-night.jpg",
-    "close": "backgrounds/lillith-city-night-close.jpg"
+    "night": "backgrounds/lillith-city-night.jpg",
+    "dawn": "backgrounds/lillith-city-dawn.jpg",
+    "dusk": "backgrounds/lillith-city-dusk.jpg",
+    "rain": "backgrounds/lillith-city-rain.jpg",
+    "fog": "backgrounds/lillith-city-fog.jpg",
+    "aftermath": "backgrounds/lillith-city-aftermath.jpg"
    },
    "hashes": {
     "wide": {
@@ -946,7 +1643,56 @@
    },
    "base": "out/places/vannon/vannon-city-wide.jpg",
    "state": "night",
-   "textOnPlate": "world"
+   "textOnPlate": "world",
+   "skyMask": {
+    "rects": 0,
+    "soft": true
+   },
+   "stateFiles": {
+    "dawn": {
+     "path": "out/places/lillith/lillith-city-dawn.jpg",
+     "sha256": "9559c49ef00df7c35f0a1e89a984ce38d5f3062535b166aa5ff0589015a79657",
+     "bytes": 331198,
+     "width": 779,
+     "height": 1184
+    },
+    "dusk": {
+     "path": "out/places/lillith/lillith-city-dusk.jpg",
+     "sha256": "c39bbd2a896678756339570c31da1b3df50c987cca2b5fffff9f88cdec7ab37b",
+     "bytes": 330964,
+     "width": 779,
+     "height": 1184
+    },
+    "rain": {
+     "path": "out/places/lillith/lillith-city-rain.jpg",
+     "sha256": "c7b233b6be0a2a2d627db285d745cd63a2effbc0cd933eea852e5899f90a2184",
+     "bytes": 352299,
+     "width": 779,
+     "height": 1184
+    },
+    "fog": {
+     "path": "out/places/lillith/lillith-city-fog.jpg",
+     "sha256": "c81e6ac1752c6957e2e10780f226f87ec6db92fa4b7e6f3ac8ee34f42b43c84b",
+     "bytes": 290590,
+     "width": 779,
+     "height": 1184
+    },
+    "aftermath": {
+     "path": "out/places/lillith/lillith-city-aftermath.jpg",
+     "sha256": "d62aee35875a32b12236810f0e7b93336d98fe048f896fccb9bee493e699df5f",
+     "bytes": 339199,
+     "width": 779,
+     "height": 1184
+    }
+   },
+   "stateStatus": {
+    "night": "rendered",
+    "dawn": "rendered",
+    "dusk": "rendered",
+    "rain": "rendered",
+    "fog": "rendered",
+    "aftermath": "rendered"
+   }
   },
   {
    "id": "lillith-door",
@@ -977,12 +1723,13 @@
     "close": "out/places/lillith/lillith-door-close.jpg",
     "closeDawn": null
    },
-   "states": {
-    "night": "rendered"
-   },
    "storePath": {
-    "wide": "backgrounds/lillith-door-night.jpg",
-    "close": "backgrounds/lillith-door-night-close.jpg"
+    "night": "backgrounds/lillith-door-night.jpg",
+    "dawn": "backgrounds/lillith-door-dawn.jpg",
+    "dusk": "backgrounds/lillith-door-dusk.jpg",
+    "rain": "backgrounds/lillith-door-rain.jpg",
+    "fog": "backgrounds/lillith-door-fog.jpg",
+    "aftermath": "backgrounds/lillith-door-aftermath.jpg"
    },
    "hashes": {
     "wide": {
@@ -999,7 +1746,56 @@
     }
    },
    "state": "night",
-   "textOnPlate": "none"
+   "textOnPlate": "none",
+   "skyMask": {
+    "rects": 0,
+    "soft": true
+   },
+   "stateFiles": {
+    "dawn": {
+     "path": "out/places/lillith/lillith-door-dawn.jpg",
+     "sha256": "60fc4d6ef00e30d574f210baaea028c755b0307136f78e7dfd006fda1bdf0e15",
+     "bytes": 333993,
+     "width": 880,
+     "height": 1184
+    },
+    "dusk": {
+     "path": "out/places/lillith/lillith-door-dusk.jpg",
+     "sha256": "5d6cf3046057efdb16b9a0cdf6243021bb84e41c5b4d98c6b2894b8fa9fc71f4",
+     "bytes": 332544,
+     "width": 880,
+     "height": 1184
+    },
+    "rain": {
+     "path": "out/places/lillith/lillith-door-rain.jpg",
+     "sha256": "b72e59825ff67d2f02424677e1e02e6442f8b6f33093bd59f2ef73a76bf7db7d",
+     "bytes": 350784,
+     "width": 880,
+     "height": 1184
+    },
+    "fog": {
+     "path": "out/places/lillith/lillith-door-fog.jpg",
+     "sha256": "9af2e8325e5c41d18f14a9b970c80278f369b55fd5c84f37e5498e22ea5f1b32",
+     "bytes": 298654,
+     "width": 880,
+     "height": 1184
+    },
+    "aftermath": {
+     "path": "out/places/lillith/lillith-door-aftermath.jpg",
+     "sha256": "8d80ac26460d00c97c7c3ee64065b6a8f382d282683a63eac552bed4cacc903d",
+     "bytes": 340644,
+     "width": 880,
+     "height": 1184
+    }
+   },
+   "stateStatus": {
+    "night": "rendered",
+    "dawn": "rendered",
+    "dusk": "rendered",
+    "rain": "rendered",
+    "fog": "rendered",
+    "aftermath": "rendered"
+   }
   },
   {
    "id": "lillith-lobby",
@@ -1030,12 +1826,13 @@
     "close": "out/places/lillith/lillith-lobby-close.jpg",
     "closeDawn": null
    },
-   "states": {
-    "night": "rendered"
-   },
    "storePath": {
-    "wide": "backgrounds/lillith-lobby-night.jpg",
-    "close": "backgrounds/lillith-lobby-night-close.jpg"
+    "night": "backgrounds/lillith-lobby-night.jpg",
+    "dawn": "backgrounds/lillith-lobby-dawn.jpg",
+    "dusk": "backgrounds/lillith-lobby-dusk.jpg",
+    "rain": "backgrounds/lillith-lobby-rain.jpg",
+    "fog": "backgrounds/lillith-lobby-fog.jpg",
+    "aftermath": "backgrounds/lillith-lobby-aftermath.jpg"
    },
    "hashes": {
     "wide": {
@@ -1052,7 +1849,56 @@
     }
    },
    "state": "night",
-   "textOnPlate": "none"
+   "textOnPlate": "none",
+   "skyMask": {
+    "rects": 0,
+    "soft": true
+   },
+   "stateFiles": {
+    "dawn": {
+     "path": "out/places/lillith/lillith-lobby-dawn.jpg",
+     "sha256": "95770dc111b6b29456ce8de16fbb4e13ccc8d95d2bb70901bda95a794cf94c00",
+     "bytes": 142554,
+     "width": 880,
+     "height": 1184
+    },
+    "dusk": {
+     "path": "out/places/lillith/lillith-lobby-dusk.jpg",
+     "sha256": "45507139a49b517c7eaf3b051cfd2f58b3a7b2dd73a4a66b8b921f216bd22fdb",
+     "bytes": 143788,
+     "width": 880,
+     "height": 1184
+    },
+    "rain": {
+     "path": "out/places/lillith/lillith-lobby-rain.jpg",
+     "sha256": "26fc5f50d7321bad5eb414c0f1dd022f61d2c2e5cd548793616d595cac33d8c7",
+     "bytes": 216611,
+     "width": 880,
+     "height": 1184
+    },
+    "fog": {
+     "path": "out/places/lillith/lillith-lobby-fog.jpg",
+     "sha256": "bc62ce6b854280ed443dfd9dff823bb29c0c7ab659b20318915c059107586c97",
+     "bytes": 121024,
+     "width": 880,
+     "height": 1184
+    },
+    "aftermath": {
+     "path": "out/places/lillith/lillith-lobby-aftermath.jpg",
+     "sha256": "6bb7eff1ed4ed21b8964325023e3153d6f5d5f63fd4313c836857e49193065f4",
+     "bytes": 160203,
+     "width": 880,
+     "height": 1184
+    }
+   },
+   "stateStatus": {
+    "night": "rendered",
+    "dawn": "rendered",
+    "dusk": "rendered",
+    "rain": "rendered",
+    "fog": "rendered",
+    "aftermath": "rendered"
+   }
   }
  ],
  "license": {
@@ -1083,5 +1929,6 @@
    ],
    "rule": "wide 0.78x0.88, close 0.44x0.55, je eigener Anker"
   }
- ]
+ ],
+ "stateNote": "Fuenf Zustaende je Ort, gerendert aus der Nachtplatte mit scripts/place-state.mjs: Himmelsersatz (nur wo skyMask.rects>0), Lichtrichtung, Kontrastkurve, Partikel. Closes gibt es nur fuer die Nachtplatte."
 }

@@ -33,6 +33,7 @@ or call `node story/backgrounds/cli.mjs render <scene> <view>` directly.
 | [`scenes/*.json`](scenes/) | One place per file; the file name is the scene id |
 | [`background.test.mjs`](background.test.mjs) | Contract, determinism, CLI, recipe wiring |
 | [`cast-places.json`](cast-places.json) | The 18 cast places in three categories; a reference, not read by the renderer |
+| [`place-masks.json`](place-masks.json) | Sky rectangles and light direction per cast place, read by `scripts/place-state.mjs` |
 
 `rig.json` is fixed:
 

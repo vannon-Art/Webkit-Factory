@@ -1,0 +1,186 @@
+{
+ "format": "agent-factory.place-masks/1",
+ "generated": "2026-12-13",
+ "note": "Himmelsmasken und Lichtrichtung je Ort. Rechtecke in Bruchteilen der Platte, x0,y0,x1,y1, y nach unten. Leere Liste heisst: dieser Ort hat keinen maskierbaren Himmel. Dann wirkt ein Zustand nur ueber Lichtrichtung und Partikel, nicht ueber den Himmel.",
+ "unit": "fraction",
+ "angles": {
+  "note": "angle ist die Richtung, aus der das Licht kommt, in Grad. 0 = von rechts, 90 = von unten, 180 = von links, 270 = von oben.",
+  "default": 180
+ },
+ "places": {
+  "vannon-workshop-desk": {
+   "sky": [],
+   "light": {
+    "angle": 270
+   },
+   "why": "Werkstatt ohne Fenster im Bild. Zustand ueber Deckenlampe und Staub."
+  },
+  "vannon-rooftop": {
+   "sky": [
+    [
+     0,
+     0,
+     0.43,
+     0.26
+    ]
+   ],
+   "light": {
+    "angle": 180
+   },
+   "why": "Wolkenband ueber der Skyline. Die Skyline bleibt stehen, nur der Himmel wechselt."
+  },
+  "shinon-console": {
+   "sky": [],
+   "light": {
+    "angle": 270
+   },
+   "why": "Serverraum ohne Fenster. Zustand ueber Racklicht und Partikel."
+  },
+  "shinon-lobby": {
+   "sky": [
+    [
+     0.55,
+     0,
+     1,
+     0.7
+    ]
+   ],
+   "alpha": 0.7,
+   "light": {
+    "angle": 0
+   },
+   "why": "Fenstergang. Alpha 0,7, damit die Sprossen nicht uebermalt werden.",
+   "soft": false
+  },
+  "lhytaria-edit-bay": {
+   "sky": [],
+   "light": {
+    "angle": 180
+   },
+   "why": "Kein Fenster im Ausschnitt."
+  },
+  "lhytaria-window": {
+   "sky": [
+    [
+     0.25,
+     0,
+     0.86,
+     0.78
+    ]
+   ],
+   "alpha": 0.85,
+   "light": {
+    "angle": 0
+   },
+   "why": "Grosses Fenster. Alpha 0,85 wegen der Rahmen.",
+   "soft": false
+  },
+  "lillith-projection": {
+   "sky": [],
+   "light": {
+    "angle": 180
+   },
+   "why": "Projektionsraum ohne Tageslicht."
+  },
+  "lillith-backstreet": {
+   "sky": [],
+   "light": {
+    "angle": 200
+   },
+   "why": "Hof, Himmel nur als Spalt zwischen Kabeln. Zustand ueber Neon und Regen."
+  },
+  "vannon-stairwell": {
+   "sky": [],
+   "light": {
+    "angle": 0
+   },
+   "why": "Fenster ist zu klein fuer einen Himmelsersatz, die Fuellung las sich als Block. Zustand ueber Licht und Partikel.",
+   "soft": true
+  },
+  "vannon-city": {
+   "sky": [],
+   "light": {
+    "angle": 0
+   },
+   "why": "Schildwand, Himmel verdeckt. Zustand ueber Licht und Partikel."
+  },
+  "vannon-backstreet": {
+   "sky": [],
+   "light": {
+    "angle": 200
+   },
+   "why": "Wie lillith-backstreet: ein Hof, andere Ecke."
+  },
+  "shinon-city": {
+   "sky": [],
+   "light": {
+    "angle": 180
+   },
+   "why": "Schaufenster, Himmel verdeckt."
+  },
+  "shinon-rain": {
+   "sky": [
+    [
+     0,
+     0,
+     1,
+     0.1
+    ],
+    [
+     0.62,
+     0.08,
+     1,
+     0.22
+    ]
+   ],
+   "light": {
+    "angle": 200
+   },
+   "why": "Regenplatz. Himmelsband ueber dem Vordach.",
+   "soft": false
+  },
+  "lhytaria-workshop": {
+   "sky": [
+    [
+     0.87,
+     0.09,
+     1,
+     0.31
+    ]
+   ],
+   "light": {
+    "angle": 0
+   },
+   "why": "Werkzeugwand mit Fenster am rechten Rand.",
+   "soft": false
+  },
+  "lhytaria-backstreet": {
+   "sky": [],
+   "light": {
+    "angle": 200
+   },
+   "why": "Hof, andere Seite."
+  },
+  "lillith-city": {
+   "sky": [],
+   "light": {
+    "angle": 270
+   },
+   "why": "Automatenwand, Neon von oben."
+  },
+  "lillith-door": {
+   "sky": [],
+   "light": {
+    "angle": 200
+   },
+   "why": "Seitentuer, eine Wandlampe."
+  },
+  "lillith-lobby": {
+   "sky": [],
+   "light": {
+    "angle": 270
+   },
+   "why": "Aufzugsvorraum ohne Tageslicht."
+  }
+ }
+}

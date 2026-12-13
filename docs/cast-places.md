@@ -1,6 +1,6 @@
 # Cast-Orte
 
-Stand: 2026-12-13. Daten: `story/backgrounds/cast-places.json`. 18 Orte, 4 Figuren, 3 Kategorien.
+Stand: 2026-12-13. Daten: `story/backgrounds/cast-places.json`. Masken: `story/backgrounds/place-masks.json`. 18 Orte, 4 Figuren, 3 Kategorien, 90 Zustandsplatten.
 
 Jeder Cast hat einen festen Satz Orte. Die Kategorien sind der Vertrag, damit jede Szene denselben Ort wiedererkennt:
 
@@ -94,17 +94,33 @@ Deshalb:
 
 1. **Eine** Weitplatte pro Ort.
 2. **Close** ist ein Ausschnitt derselben Pixel: `scripts/place-crop.mjs`, Faktor 0,62 × 0,72 um den Anker, Höhe 640 px. Das ist breiter als `CLOSE_FRAC` für Gesichter (0,36 × 0,44 in `scripts/build-templates.mjs:38`) — ein Raum braucht mehr Rahmen als ein Kopf. Mit 0,36 trafen zwei von acht Orten nur Wand.
-3. **Zustand** ist ein Grade auf denselben Pixeln — außer bei `shinon-lobby`. Dort ist der Morgen das Bild selbst.
+3. **Zustand** ist ein eigener Render aus dieser Platte: Himmel, Lichtrichtung, Kurve, Partikel. Siehe §4b.
 
 Der Ausschnitt ist reproduzierbar. `node scripts/place-crop.mjs out/places/vannon/vannon-workshop-desk-wide.jpg /tmp/x.jpg --anchor=0.5,0.50` gibt byte-identische 74.648 Bytes, geprüft gegen die vorhandene Datei.
 
-Der Grade ist **kein** Zustand. Er ändert Licht, nicht Wetter und nicht Geometrie. Regen bleibt Regen, Neon bleibt Neon. Wer `rain`, `fog` oder `aftermath` will, braucht eine Maskierung.
+## 4b. Fünf Zustände je Ort
+
+Früher war `dawn` ein Grade auf denselben Pixeln. Das war eine Tönung, kein Zustand. Jetzt kommt jeder Zustand aus `scripts/place-state.mjs`, in vier Schritten:
+
+1. **Himmel.** `place-masks.json` nennt je Ort Rechtecke in Bruchteilen der Platte. Der Zustandsverlauf wird **mit** der vorhandenen Helligkeit multipliziert, nicht darübergelegt. Wolken, Dächer und Skyline bleiben stehen, nur die Lichtfarbe wechselt. Fünf Orte haben eine Himmelsmaske: `vannon-rooftop`, `shinon-lobby`, `lhytaria-window`, `shinon-rain`, `lhytaria-workshop`. Bei den anderen ist der Himmel verdeckt oder zu klein — dort wirken Licht, Kurve und Partikel.
+2. **Lichtrichtung.** Ein Verlauf läuft entlang `angle` aus dem Maskenfile, kubisch gewichtet. Die helle Seite wandert zwischen den Zuständen, statt dass das ganze Bild warm wird.
+3. **Kontrastkurve.** Nebel hebt die Schwarzen und flacht den Bereich ab (`contrast 0.85, lift 24`), das nimmt den Kanten die Schärfe. Regen senkt die Sättigung. Aftermath hebt den Kontrast leicht und wärmt.
+4. **Partikel.** Regenstriche (1500), Nebelbälle (30), Staub (520), alle aus einem LCG, gesät aus Ort und Zustand. Kein `Math.random`, keine Uhr.
+
+```
+node scripts/place-state.mjs vannon-rooftop rain
+```
+
+Was das **nicht** ist: ein Re-Render. Die Platte bleibt, nur die vier Eingriffe ändern sich. Ein Zustand kann den Ort deshalb nicht verfehlen — anders als der Versuch mit `backstreet` in [gap-queue.md](gap-queue.md), der eine andere Straße lieferte.
+
+Gemessen: die kleinste mittlere Abweichung zwischen Nacht und einem Zustand ist 7 von 255 (`lillith-door` bei Regen), die größte 62 (`shinon-console` bei Nebel). Aftermath liegt zwischen 9,5 (`lillith-city`) und 38 (`lhytaria-window`). Kein Ort bleibt unter 6 — sonst wäre der Zustand wieder nur eine Tönung. Am schwächsten ist Regen in fensterlosen Räumen; dort tragen nur Licht, Kurve und Striche.
 
 **Wie „kein Text" geprüft wird.** Ein Zoom auf 2× reicht: bei 940 px Breite sind Glyphenreihen als Zeichen erkennbar, LEDs bleiben Punkte. Eine Retusche auf den Pixeln — helle Sprenkel durch den lokalen 5×5-Median ersetzen — hat die Glyphen nur dünner gemacht, nicht entfernt. Sie liegt verworfen als `out/places/_despeckle.cjs`. Der dritte Render löst es über die Tiefenschärfe: die Racks liegen unscharf, dort kann nichts lesbar sein. Jeder Eintrag trägt `textOnPlate`: `world` heißt Schrift im Weltbild (6 Platten), `none` heißt leer (12).
 
 ## 5. Offen
 
-- **Zustände.** Siebzehn Platten sind `night`, eine ist `dawn` (`shinon-lobby`). Sieben der Nachtplatten haben zusätzlich ein `dawn`-Grade, zehn nicht. `dusk`, `rain`, `fog` und `aftermath` fehlen überall. Fünf von sechs Zuständen sind offen.
+- **Zustände.** Siebzehn Basisplatten sind `night`, eine ist `dawn` (`shinon-lobby`). Dazu 90 Zustandsplatten, fünf je Ort. **Closes gibt es nur für die Nacht** — ein Zustand-Close ist ein Schnitt mit `place-crop.mjs`, kein Render.
+- **Fensterlose Räume.** Dort tragen nur Licht, Kurve und Partikel. Regen und Nebel sind drinnen weniger sichtbar als am Dach. Das ist keine Maske, die fehlt, sondern die Physik.
 - **Textregel.** Platten dürfen Schrift im Weltbild tragen — die vorhandene Backstreet-Platte im Store tut es. Props nicht (`hasText: false`). Die 6 Platten mit `textOnPlate: world` sind die drei Straßen und die drei Hinterhöfe; die anderen 12 tragen nichts.
 - **Store.** Nichts davon liegt dort. `storePath` nennt den Zielpfad, `hashes` trägt `sha256` und Größe je Datei, `license` steht auf CC BY 4.0 nach `LICENSING.md`. Es fehlt nur der Eintrag in `index/backgrounds.json`. Die Datei war hier nicht lesbar; ohne sie zeigt der Index ins Leere.
 - **`world.json`.** Bleibt falsch, bis jemand die vier Orte auf echte Keys setzt und die Recipe sie liest. Solange ist `world.places` Deko.
