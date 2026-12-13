@@ -2,8 +2,10 @@
 
 Quelle: `github.com/vannon091118/agent-factory` (main `debf27a`, 2026-12-09).
 Der Cast ist geteilt: dieselben Figuren spielen im Leitstand (Factory) und im
-Manhwa-Kit (dieses Repo). Alles liegt unter `assets/templates/references/`
-und wird mitgetrackt, damit es von jedem Gerät über GitHub abrufbar ist.
+Manhwa-Kit (dieses Repo). Die Bilder liegen im Store
+`vannon-Art/factory-assets` (IDs in `templates.json`, Pfad `templates/references/…`
+im ZIP); dieses Repo hält nur den Kanon und diesen Text. Bauen und prüfen:
+`docs/template-pack.md`.
 
 ## usable/ — brauchbar, selber Stil, erkennbar zusammengehörig
 

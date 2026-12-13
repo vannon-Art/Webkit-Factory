@@ -45,6 +45,8 @@ function familyOf(id) {
   if (base.startsWith('proto-')) return 'proto';
   if (id.startsWith('cutouts/')) return 'cutout';
   if (id.startsWith('backgrounds/')) return 'background';
+  // Procedural effect plates of the template pack (rain, glow, sparks, fog).
+  if (id.startsWith('fx/')) return 'fx';
   // Raw camera sources and reference sheets. They are read by the cast gate
   // (a variant names its raw) but never drawn on a page.
   if (id.startsWith('references/')) return 'reference';
@@ -53,7 +55,7 @@ function familyOf(id) {
 
 function alphaOf(family, indexed) {
   if (family === 'opening' || family === 'prop') return 'green';
-  if (family === 'cutout') return indexed?.alpha?.hasAlpha ? 'rgba' : 'none';
+  if (family === 'cutout' || family === 'fx') return indexed?.alpha?.hasAlpha ? 'rgba' : 'none';
   return 'none';
 }
 
@@ -113,6 +115,13 @@ function referencedIds() {
     for (const panel of contract.panels || []) collect(panel);
     collect(contract);
   }
+  // The template pack is a reader too. Its canon names a store id per pack
+  // file (assets/templates/templates.json), and the pack build downloads them
+  // through this catalog. The canon is the list; this loop is the binding.
+  const canon = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/templates/templates.json'), 'utf8'));
+  for (const key of ['entries', 'ambiente', 'effects', 'references']) {
+    for (const item of canon[key] || []) if (typeof item.store === 'string') ids.add(item.store);
+  }
   return [...ids].sort();
 }
 
@@ -125,12 +134,24 @@ for (const id of referencedIds()) {
   if (!family) throw new Error(`store-catalog: ${id} passt zu keiner Familie`);
   const entry = indexEntries.get(id);
   if (entry) {
+    // The index leaves the WebP banners unmeasured (width/height null). The
+    // catalog promises dimensions for every id it names, so measure the bytes
+    // and verify the hash while it is here. No guessing, no second hash source.
+    let { width, height } = entry;
+    if (!width || !height) {
+      const bytes = await getBytes(`https://raw.githubusercontent.com/${OWNER_REPO}/${INDEX_REF}/${id}`);
+      const digest = sha256(bytes);
+      if (digest !== entry.sha256) throw new Error(`store-catalog: ${id} sha256 ${digest} != Index ${entry.sha256}`);
+      const meta = await sharp(bytes).metadata();
+      width = meta.width;
+      height = meta.height;
+    }
     assets[id] = {
       id,
       family,
       path: id,
-      width: entry.width,
-      height: entry.height,
+      width,
+      height,
       alpha: alphaOf(family, entry),
       sha256: entry.sha256,
       bytes: entry.bytes,

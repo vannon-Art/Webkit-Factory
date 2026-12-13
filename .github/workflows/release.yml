@@ -58,6 +58,12 @@ jobs:
       - name: Verify (tests, contracts, golden, layout, budget)
         run: npm run verify
 
+      # The template pack has no images in the repo: it is downloaded from the
+      # store and verified against the committed catalog. Audit it in CI, so a
+      # store drift cannot slip into a release asset.
+      - name: Audit the template pack (store-sourced)
+        run: npm run templates:audit
+
       - name: Package release (Kapitel X Teil Y)
         env:
           RELEASE_CHAPTER: ${{ inputs.chapter }}

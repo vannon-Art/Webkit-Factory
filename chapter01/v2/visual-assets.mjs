@@ -162,7 +162,9 @@ export function templateEntryToAsset(entry) {
     id: entry.id,
     kind: 'cutout',
     character: entry.character,
-    file: entry.file,
+    // Since the template migration the canon names a store id; the old local
+    // path is only accepted from fixtures that still carry one.
+    file: entry.store ?? entry.pack ?? entry.file,
     source: 'templates',
     sourceVariant: entry.sourceVariant ?? null,
     official: Boolean(entry.official),
