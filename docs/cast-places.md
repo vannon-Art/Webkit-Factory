@@ -10,7 +10,7 @@ Jeder Cast hat einen festen Satz Orte. Die Kategorien sind der Vertrag, damit je
 | `place-to-be` | Der Lieblingsort. Dort ist sie, wenn sie allein ist. |
 | `daily` | Alltagsorte für Wege, Begegnungen und kurze Szenen. |
 
-Zählung: 18 Orte, davon 8 gerendert (6 `keep`, 2 `review`) und 10 `open`.
+Zählung: 18 Orte, alle gerendert. 16 `keep`, 2 `review`, 0 `open`.
 
 ## 1. Zwei Fehler, die nicht derselbe sind
 
@@ -44,7 +44,7 @@ Folge: `world.places` ist derzeit **totes Vokabular**. Es fällt nicht auf, weil
 
 Jeder Eintrag trägt Palette, Requisiten, Licht, Anker und den Kit-Ort. Das sind die Angaben, die ein späterer Render braucht, um denselben Ort zu treffen. Sie sind aus den fertigen Bildern nachgezogen, nicht vorher als Prompt benutzt — die Prompts waren Freitext. Ab dem nächsten Render ist die Spec die Eingabe.
 
-## 3. Die acht Platten
+## 3. Die acht Hauptorte
 
 Alle 880 × 1184, dazu ein Close-Ausschnitt mit 410 × 640. Angesehen, nicht nur gebaut.
 
@@ -59,9 +59,28 @@ Alle 880 × 1184, dazu ein Close-Ausschnitt mit 410 × 640. Angesehen, nicht nur
 | `lillith-projection` | neu | **keep**: leere Projektionswand, Stuhl, Tisch mit Mappe und Glas, Kette. Zweiter Versuch, der erste war eine leere Fläche |
 | `lillith-backstreet` | Edit von `assets/chapter01/backstreet.jpg` | **keep**: Feuertreppe, Poller mit Kette, Mantel, Neon, Pfützen |
 
-Dateien: `files.wide`, `files.close`, `files.closeDawn` je Eintrag. Sie liegen unter `out/places/` und sind nicht versioniert.
+Dateien: `files.wide`, `files.close`, `files.closeDawn` je Eintrag. Sie liegen unter `out/places/` und sind nicht versioniert. Jede Datei trägt `sha256` und Größe unter `hashes`.
 
-Zwei `review` heißt: brauchbar für eine Vorschau, nicht für den Store. Sechs sind es.
+Zwei `review` heißt: brauchbar für eine Vorschau, nicht für den Store. Sechzehn sind es.
+
+## 3b. Die zehn Alltagsorte
+
+Ebenfalls 880 × 1184, Close 410 × 640. Angesehen.
+
+| Ort | Vorlage | Urteil |
+|---|---|---|
+| `vannon-stairwell` | neu | **keep**: Betonstufen, Handlauf, nackte Glühbirne, Fenster mit Nachtstadt. Zweiter Render — der erste hatte eine Zeitung mit Druck auf den Stufen |
+| `vannon-city` | neu | **keep**: Kreuzung mit Schildern, Automaten, Dampf aus dem Gitter, nasse Reflexe. Die Schilder tragen Schrift, wie die vorhandene Backstreet-Platte |
+| `vannon-backstreet` | neu | **keep**: zwei Tonnen, Stahltür mit Stufe, Paletten, Kabelbündel, Pfütze |
+| `shinon-city` | neu | **keep**: Gerüst, leere Plakatwand, Rollläden, Magenta und Cyan. Zweiter Render — der erste las Dusk, nicht Night |
+| `shinon-rain` | neu | **keep**: Lieferroboter unter Blechdach, Kisten, tiefe Pfützen, Regen, eine orange Markierungslampe |
+| `lhytaria-workshop` | neu | **keep**: Lochwand mit Werkzeug, Schraubstock, Kabelring, Sägespäne, Rohr |
+| `lhytaria-backstreet` | neu | **keep**: Stahltür, Mülleimer, Stufen, Rohre, Dampf am Boden |
+| `lillith-city` | neu | **keep**: zwei Automaten mit leerer Front, drei Poller, Pfütze, Magenta-Neon |
+| `lillith-door` | neu | **keep**: Stahltür mit Gitterfenster, Kiste, Rohr, Lampe, Gitterrost |
+| `lillith-lobby` | neu | **keep**: Aufzug, Rufpanel, Pflanze, Bank mit Jacke, langer Bodenreflex |
+
+Die drei `city`-Einträge sind **eine** Straße, drei Ecken. Die zwei `backstreet`-Einträge sind **ein** Hof, zwei Türen. Das ist Absicht: derselbe Ort, eine andere Stelle. Drei unabhängige Renders derselben Straße wären drei Straßen.
 
 ## 4. Wie die Konsistenz entsteht
 
@@ -79,7 +98,7 @@ Der Grade ist **kein** Zustand. Er ändert Licht, nicht Wetter und nicht Geometr
 
 ## 5. Offen
 
-- Zehn `daily`-Orte sind nur benannt. Keine Datei.
-- Jeder Ort kennt sechs Zustände: `night`, `dawn`, `dusk`, `rain`, `fog`, `aftermath`. Gerendert ist `night`, gegradet `dawn`. Fünf Zustände fehlen je Ort.
-- Nichts davon liegt im Store. `storePath` in der JSON nennt den Zielpfad, aber der Upload braucht `sha256`, Lizenz und einen Eintrag in `index/backgrounds.json`. Die Datei war hier nicht lesbar; ohne sie zeigt der Index ins Leere.
-- `story/world.json` bleibt falsch, bis jemand die vier Orte auf echte Keys setzt und die Recipe sie liest. Solange ist `world.places` Deko.
+- **Zustände.** Acht Orte haben `night` plus `dawn` (Grade), zehn nur `night`. `dusk`, `rain`, `fog` und `aftermath` fehlen überall. Fünf von sechs Zuständen sind offen.
+- **Zwei `review`.** `shinon-console` trägt textartige Etiketten auf den Rack-Blenden. `shinon-lobby` liest grau. Beide brauchen einen neuen Render, bevor der Store sie nimmt.
+- **Store.** Nichts davon liegt dort. `storePath` nennt den Zielpfad, `hashes` trägt `sha256` und Größe je Datei, `license` steht auf CC BY 4.0 nach `LICENSING.md`. Es fehlt nur der Eintrag in `index/backgrounds.json`. Die Datei war hier nicht lesbar; ohne sie zeigt der Index ins Leere.
+- **`world.json`.** Bleibt falsch, bis jemand die vier Orte auf echte Keys setzt und die Recipe sie liest. Solange ist `world.places` Deko.
