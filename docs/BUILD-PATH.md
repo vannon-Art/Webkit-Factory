@@ -39,12 +39,12 @@ Beleg-Lauf: Status `PASS`, Proof `PASS`.
 | Seite | Szene | Pixel | Zellen | Layer | davon Store | davon Repo | sha256 | Mean Δ |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- | ---: |
 | ABN-ART-01 | artwork | 1600×2200 | — | 11 | 3 | 0 | `352879c9817aa1a6…` | 6.412 |
-| ABN-ACT-01 | action | 1080×1600 | 3 | 23 | 6 | 0 | `4227e3c0cb3865c4…` | 7.101 |
-| ABN-ACT-02 | action | 1080×1600 | 4 | 25 | 6 | 0 | `b407530d8148f143…` | 7.254 |
+| ABN-ACT-01 | action | 1080×1600 | 3 | 23 | 6 | 0 | `4725907dfdeb14c9…` | 7.100 |
+| ABN-ACT-02 | action | 1080×1600 | 4 | 25 | 6 | 0 | `ef8a9b9909f90702…` | 7.253 |
 | ABN-ACT-03 | action | 1080×1600 | 2 | 13 | 3 | 0 | `714ffe2ba49f9e7a…` | 6.811 |
-| ABN-ACT-04 | action | 1080×1600 | 3 | 22 | 6 | 0 | `b7d7e3b8654675d4…` | 6.778 |
-| ABN-ACT-05 | action | 1080×1600 | 1 | 10 | 3 | 0 | `9675d4dc16fa29c6…` | 6.751 |
-| ABN-DLG-01 | dialogue | 1080×1600 | 3 | 20 | 7 | 0 | `6009a4eeecb1ca9b…` | 7.217 |
+| ABN-ACT-04 | action | 1080×1600 | 3 | 22 | 6 | 0 | `093e81dbe53028ea…` | 6.778 |
+| ABN-ACT-05 | action | 1080×1600 | 1 | 10 | 3 | 0 | `07b419710fdf8ae4…` | 6.751 |
+| ABN-DLG-01 | dialogue | 1080×1600 | 3 | 20 | 7 | 0 | `ab573db70d466245…` | 7.217 |
 | **Summe** |  |  | 16 | **124** | **34** | **0** |  |  |
 
 Layer mit einer Dateiquelle: 34 von 124. Davon 34 aus dem
@@ -170,7 +170,7 @@ ihre Voraussetzungen selbst (`layouts:sheet`, `store:pages`, `abnahme`). `out/` 
 | --- | ---: |
 | Seiten | 7 |
 | PDF | 7 Seiten, 4.34 MiB |
-| PDF sha256 | `22cbd70aea1cbf1ef6ce757dd876c594e449b09987661129dbf33e551f2265bb` |
+| PDF sha256 | `2ec9110dc35686eb0e4639cc7abb450b0b23165e15d0bec496f61d794f321406` |
 | Mean Δ pro Seite | 6.41 / 7.10 / 7.25 / 6.81 / 6.78 / 6.75 / 7.22 |
 | Matte-Cutouts | 6 (Ratio vorher 0.2386, nachher 0.0006) |
 | Post-Checks | sourceManifestHash ok, pageCount ok, sourceUnchanged ok, dimensionsPreserved ok, allChanged ok |
