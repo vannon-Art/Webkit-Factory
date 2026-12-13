@@ -59,8 +59,8 @@
           "reason": "Ort workshop-night, Einsatz 0"
         }
       ],
-      "renderMs": 1829.3,
-      "shaderMs": 8875.4,
+      "renderMs": 1913.9,
+      "shaderMs": 4187.7,
       "dialogue": [
         {
           "speaker": "stadt",
@@ -159,8 +159,8 @@
           "reason": "Ort workshop-night, Einsatz 1"
         }
       ],
-      "renderMs": 2128.4,
-      "shaderMs": 4433,
+      "renderMs": 2175.6,
+      "shaderMs": 4166.8,
       "dialogue": [
         {
           "speaker": "markthalle",
@@ -238,8 +238,8 @@
           "reason": "Ort workshop-night, Einsatz 2"
         }
       ],
-      "renderMs": 1325.3,
-      "shaderMs": 4198.7,
+      "renderMs": 1427.6,
+      "shaderMs": 4175.6,
       "dialogue": [
         {
           "speaker": "riss",
@@ -324,8 +324,8 @@
           "reason": "Ort vannon-desk-night, Einsatz 0"
         }
       ],
-      "renderMs": 1731,
-      "shaderMs": 4077.3,
+      "renderMs": 1856.2,
+      "shaderMs": 4163.3,
       "dialogue": [
         {
           "speaker": "schichten",
@@ -413,8 +413,8 @@
           "reason": "Ort workshop-night, Einsatz 3"
         }
       ],
-      "renderMs": 1316,
-      "shaderMs": 4125,
+      "renderMs": 1569.8,
+      "shaderMs": 8183.5,
       "dialogue": [
         {
           "speaker": "tiefe",
@@ -481,8 +481,8 @@
           "reason": "Ort window-apartment-night, Einsatz 0"
         }
       ],
-      "renderMs": 1130.4,
-      "shaderMs": 6246.9,
+      "renderMs": 851.9,
+      "shaderMs": 5809,
       "dialogue": [
         {
           "speaker": "schatten",
@@ -549,8 +549,8 @@
           "reason": "Ort vannon-desk-night, Einsatz 1"
         }
       ],
-      "renderMs": 1137.7,
-      "shaderMs": 6056.4,
+      "renderMs": 972.7,
+      "shaderMs": 6127.2,
       "dialogue": [
         {
           "speaker": "versprechen",
@@ -624,8 +624,8 @@
           "reason": "Ort window-apartment-night, Einsatz 1"
         }
       ],
-      "renderMs": 1333.9,
-      "shaderMs": 6143.1,
+      "renderMs": 1475.7,
+      "shaderMs": 6052.1,
       "dialogue": [
         {
           "speaker": "prueferin",
@@ -713,8 +713,8 @@
           "reason": "Ort workshop-night, Einsatz 4"
         }
       ],
-      "renderMs": 1072.6,
-      "shaderMs": 6186.1,
+      "renderMs": 887.6,
+      "shaderMs": 5925,
       "dialogue": [
         {
           "speaker": "mass",
@@ -781,8 +781,8 @@
           "reason": "Ort window-apartment-night, Einsatz 2"
         }
       ],
-      "renderMs": 598,
-      "shaderMs": 7884.7,
+      "renderMs": 576.1,
+      "shaderMs": 8032.9,
       "dialogue": [
         {
           "speaker": "himmel",
@@ -849,8 +849,8 @@
           "reason": "Ort workshop-night, Einsatz 5"
         }
       ],
-      "renderMs": 893.3,
-      "shaderMs": 8019.1,
+      "renderMs": 1027.2,
+      "shaderMs": 8979.6,
       "dialogue": [
         {
           "speaker": "stille",
@@ -917,8 +917,8 @@
           "reason": "Ort vannon-desk-night, Einsatz 2"
         }
       ],
-      "renderMs": 795.8,
-      "shaderMs": 7848.6,
+      "renderMs": 604.4,
+      "shaderMs": 8065.8,
       "dialogue": [
         {
           "speaker": "webstueck",
@@ -996,8 +996,8 @@
           "reason": "Ort window-apartment-night, Einsatz 3"
         }
       ],
-      "renderMs": 521.2,
-      "shaderMs": 7911.1,
+      "renderMs": 446.1,
+      "shaderMs": 8045.8,
       "dialogue": [
         {
           "speaker": "doppelten",
@@ -1068,8 +1068,8 @@
           "reason": "Ort workshop-bare, Einsatz 0"
         }
       ],
-      "renderMs": 707.2,
-      "shaderMs": 8609,
+      "renderMs": 697.8,
+      "shaderMs": 9035.8,
       "dialogue": [
         {
           "speaker": "ich",
