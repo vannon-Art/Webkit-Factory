@@ -4,11 +4,11 @@
   "ref": "main",
   "note": "Gemessen, nicht behauptet: jedes versionierte Bild wird gehasht und mit dem Store-Index verglichen. duplicates = gleiche Bytes wie eine Store-Datei. repoOnly = keine Store-Entsprechung, gelistet in docs/store-gaps.md. migrated = Quittung der Migration; der Check prüft Store-Hash und Abwesenheit der Repo-Kopie.",
   "counts": {
-    "storeAssets": 621,
-    "repoImages": 391,
-    "duplicates": 200,
-    "repoOnly": 191,
-    "migrated": 28
+    "storeAssets": 754,
+    "repoImages": 389,
+    "duplicates": 389,
+    "repoOnly": 0,
+    "migrated": 30
   },
   "references": {
     "total": 34,
@@ -21,10 +21,10 @@
   },
   "bands": {
     "chapter01": {
-      "images": 8,
-      "duplicates": 0,
-      "bytes": 2426425,
-      "duplicateBytes": 0
+      "images": 6,
+      "duplicates": 6,
+      "bytes": 2053982,
+      "duplicateBytes": 2053982
     },
     "portraits": {
       "images": 4,
@@ -34,9 +34,9 @@
     },
     "templates/ambiente": {
       "images": 7,
-      "duplicates": 0,
+      "duplicates": 7,
       "bytes": 1861333,
-      "duplicateBytes": 0
+      "duplicateBytes": 1861333
     },
     "templates/characters": {
       "images": 192,
@@ -52,1139 +52,267 @@
     },
     "templates/references": {
       "images": 176,
-      "duplicates": 0,
+      "duplicates": 176,
       "bytes": 12718776,
-      "duplicateBytes": 0
+      "duplicateBytes": 12718776
     }
   },
   "migrated": [
     {
+      "repo": "assets/chapter01/ad-face.jpg",
+      "store": "proto/proto-bg-ad-face.jpg",
+      "sha256": "f3295908dfa045e25e3e1ef1626e69c013555d6debe23d016a30c2f3e863c4e7",
+      "bytes": 207335,
+      "commit": "bea69ab1bcc733009d2ef4fb50a375e832809c9e"
+    },
+    {
       "repo": "assets/chapter01/backstreet.jpg",
       "store": "backgrounds/backstreet-night.jpg",
       "sha256": "eca2145a3297b7c735890ba590216cb257ce37c7ea1f4a3793d99aef86917546",
-      "bytes": 216231
+      "bytes": 216231,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/city-normal.jpg",
       "store": "backgrounds/city-street-night-legacy.jpg",
       "sha256": "345cdeed0944f1762559d1a6595bd8b7a1058c56793106ff23a99c99f3b5bccb",
-      "bytes": 267378
+      "bytes": 267378,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/server-room.jpg",
       "store": "backgrounds/server-room-rack.jpg",
       "sha256": "2130cd0b5472b213e04650b34cec9153b32e4fb938fa22b43760060ed40ad767",
-      "bytes": 170309
+      "bytes": 170309,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/stairwell.jpg",
       "store": "backgrounds/stairwell-night-legacy.jpg",
       "sha256": "be219153c87ecbef8d16a4f1a0d0dc9979dbc0f021f6dd174debf44367a411fb",
-      "bytes": 182733
+      "bytes": 182733,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/contact-sheet.jpg",
       "store": "references/chapter01-contact-sheet.jpg",
       "sha256": "53859d19ca0efbe7a5a318784da0c7117ae881ba055fdbf70b67b907160dab72",
-      "bytes": 198734
+      "bytes": 198734,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/cutouts/lhytaria-arms-crossed.png",
       "store": "cutouts/lhytaria-arms-crossed.png",
       "sha256": "8a70ea6b7cb9d17a66776cad02424b0bb75df6ac5c9467928a58017c32b66627",
-      "bytes": 347340
+      "bytes": 347340,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/cutouts/lhytaria-edit-focused.png",
       "store": "cutouts/lhytaria-edit-focused.png",
       "sha256": "28ffa5a5492dac46ae7e91c3f7c620a2df4729290c7e8817ef064c253168049f",
-      "bytes": 425023
+      "bytes": 425023,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/cutouts/lillith-challenge.png",
       "store": "cutouts/lillith-challenge.png",
       "sha256": "7bcd646f0c11d06b65f68b8c46a46d8df116fe5590c495fd45024806df12bdb7",
-      "bytes": 616590
+      "bytes": 616590,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/cutouts/lillith-close-amused.png",
       "store": "cutouts/lillith-close-amused.png",
       "sha256": "f4a2c0b08f299271267a3fba1a5c03bbfa122c357b91319eeb8ea4a78517c2a3",
-      "bytes": 1307880
+      "bytes": 1307880,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/cutouts/lillith-lean-smirk.png",
       "store": "cutouts/lillith-lean-smirk.png",
       "sha256": "e915ae87a475d4673041db0cfb460ea352af03a6a07477f10d22cce4a053aa59",
-      "bytes": 428967
+      "bytes": 428967,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/cutouts/shinon-close-concerned.png",
       "store": "cutouts/shinon-close-concerned.png",
       "sha256": "492e2b13729003beaaae54c6de59c88073daffa1afb066d83720ce1c33118c5e",
-      "bytes": 1052438
+      "bytes": 1052438,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/cutouts/shinon-command.png",
       "store": "cutouts/shinon-command.png",
       "sha256": "229a04e91c0e6dfd3960752ae2e44d72dc57d537ff6e890962a5e06ddee7f9ee",
-      "bytes": 349227
+      "bytes": 349227,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/cutouts/shinon-terminal-neutral.png",
       "store": "cutouts/shinon-terminal-neutral.png",
       "sha256": "8f189520e9ba935eb9a2b25103c49bc73e2f1a76dc18e84bb66b039948840fbe",
-      "bytes": 343169
+      "bytes": 343169,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/cutouts/vannon-close-defensive.png",
       "store": "cutouts/vannon-close-defensive.png",
       "sha256": "9f34a7984593baa7be6b811bbf903f246fb38dbcc02eeaf7f2afe2ad91ced8e1",
-      "bytes": 1164668
+      "bytes": 1164668,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/cutouts/vannon-desk-guarded.png",
       "store": "cutouts/vannon-desk-guarded.png",
       "sha256": "23cc210e56e182a12c1b6fd9f329a66a33c7105e06fe4551e650b5814b326b1d",
-      "bytes": 703419
+      "bytes": 703419,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/cutouts/vannon-stand-wary.png",
       "store": "cutouts/vannon-stand-wary.png",
       "sha256": "778ac2f0c1f5e11d5e5c267cc364d5f29446e9e79e9a9c35715a7f899526f716",
-      "bytes": 423870
+      "bytes": 423870,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/raw/lhytaria-arms-crossed.jpg",
       "store": "references/lhytaria-arms-crossed-raw.jpg",
       "sha256": "6c0d1dbcf8eceb6dd72532950f1dadd7fa0d3e92b367028444b015494c1ca5dc",
-      "bytes": 52131
+      "bytes": 52131,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/raw/lhytaria-close-skeptical.jpg",
       "store": "references/lhytaria-close-skeptical-raw.jpg",
       "sha256": "c471516fd438b64dd10266cff7dd82e2db2780dc9c9d6870daf3e9f7bb841842",
-      "bytes": 107952
+      "bytes": 107952,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/raw/lhytaria-edit-focused.jpg",
       "store": "references/lhytaria-edit-focused-raw.jpg",
       "sha256": "524f166fe6bb94ae7b9bf676e6235427f0dd93ccc88f2ce86fee72047301b0e3",
-      "bytes": 61538
+      "bytes": 61538,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/raw/lillith-challenge.jpg",
       "store": "references/lillith-challenge-raw.jpg",
       "sha256": "2cab33d53ed062802c70461532e1132f5866a5c35e4da643e9c5027c25eef595",
-      "bytes": 75043
+      "bytes": 75043,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/raw/lillith-close-amused.jpg",
       "store": "references/lillith-close-amused-raw.jpg",
       "sha256": "fa97a7e1bdce416c7a6f28e0ffe30d7d89ce4337117bc9c8b298d63c2b61e3ca",
-      "bytes": 122050
+      "bytes": 122050,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/raw/lillith-lean-smirk.jpg",
       "store": "references/lillith-lean-smirk-raw.jpg",
       "sha256": "37fa89ddeab3059a26765d760b4f2b4c0b8093415af45a162d6811f4cf19dd3c",
-      "bytes": 57969
+      "bytes": 57969,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/raw/shinon-close-concerned.jpg",
       "store": "references/shinon-close-concerned-raw.jpg",
       "sha256": "551c32eb0e7dda45e2285d19d9ad90135f410e29e221bb69d97defefd625ab55",
-      "bytes": 108762
+      "bytes": 108762,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/raw/shinon-command.jpg",
       "store": "references/shinon-command-raw.jpg",
       "sha256": "8151badad50baf7e60ff29400060f7d07a9b7865677dd6123927b2eb742a2992",
-      "bytes": 54564
+      "bytes": 54564,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/raw/shinon-terminal-neutral.jpg",
       "store": "references/shinon-terminal-neutral-raw.jpg",
       "sha256": "499f6c857aa2ac584c068cbb02a954661ebce4a89e8a77a57b237aef11b45570",
-      "bytes": 52232
+      "bytes": 52232,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/raw/vannon-close-defensive.jpg",
       "store": "references/vannon-close-defensive-raw.jpg",
       "sha256": "2036b51635e1f06f74bcaa7f1b1c07266571f7023cf5c6d4e2b4cff1015ba3e3",
-      "bytes": 113360
+      "bytes": 113360,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/raw/vannon-desk-guarded.jpg",
       "store": "references/vannon-desk-guarded-raw.jpg",
       "sha256": "c15eb0a7b2e7652082a9a1a43cdfa3d0f00395289426aad5d6cc3c1584d898a1",
-      "bytes": 88238
+      "bytes": 88238,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
       "repo": "assets/chapter01/v2/cast/raw/vannon-stand-wary.jpg",
       "store": "references/vannon-stand-wary-raw.jpg",
       "sha256": "035582de3c94d5c8a9c0f0b797d837cad2c71a5879a8ca4eac7430cdf4909d41",
-      "bytes": 61363
-    }
-  ],
-  "gaps": [
-    {
-      "path": "assets/chapter01/ad-face.jpg",
-      "bytes": 207335,
-      "reason": "Platte ohne Store-Kopie. Kandidat: backgrounds/ als ext- oder room-Familie, mit Herkunft im Index."
+      "bytes": 61363,
+      "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
-      "path": "assets/chapter01/door.jpg",
-      "bytes": 143333,
-      "reason": "Platte ohne Store-Kopie. Kandidat: backgrounds/ als ext- oder room-Familie, mit Herkunft im Index."
-    },
-    {
-      "path": "assets/chapter01/robot-rain.jpg",
-      "bytes": 206757,
-      "reason": "Platte ohne Store-Kopie. Kandidat: backgrounds/ als ext- oder room-Familie, mit Herkunft im Index."
-    },
-    {
-      "path": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
-      "bytes": 1180496,
-      "reason": "Der Store hat nur die Rohdatei, nicht den freigestellten PNG. Kandidat: cutouts/ (mit Alpha)."
-    },
-    {
-      "path": "assets/chapter01/vannon-desk-2.jpg",
-      "bytes": 162691,
-      "reason": "Platte ohne Store-Kopie. Kandidat: backgrounds/ als ext- oder room-Familie, mit Herkunft im Index."
-    },
-    {
-      "path": "assets/chapter01/vannon-street-2.jpg",
+      "repo": "assets/chapter01/vannon-street-2.jpg",
+      "store": "proto/proto-bg-vannon-street-2.jpg",
+      "sha256": "95c2181ad7c74b610c0a2457bc2d6330a80870cd65ffbdd475349035fe3c6057",
       "bytes": 165108,
-      "reason": "Platte ohne Store-Kopie. Kandidat: backgrounds/ als ext- oder room-Familie, mit Herkunft im Index."
-    },
-    {
-      "path": "assets/chapter01/workshop-vertical.jpg",
-      "bytes": 173789,
-      "reason": "Platte ohne Store-Kopie. Kandidat: backgrounds/ als ext- oder room-Familie, mit Herkunft im Index."
-    },
-    {
-      "path": "assets/chapter01/workshop-wide.jpg",
-      "bytes": 186916,
-      "reason": "Platte ohne Store-Kopie. Kandidat: backgrounds/ als ext- oder room-Familie, mit Herkunft im Index."
-    },
-    {
-      "path": "assets/templates/ambiente/amb-backstreet.png",
-      "bytes": 264013,
-      "reason": "Arbeitsausschnitt einer Platte, im Store nicht vorhanden. Kandidat: Ableitung, kein eigenes Asset."
-    },
-    {
-      "path": "assets/templates/ambiente/amb-city-street.png",
-      "bytes": 277744,
-      "reason": "Arbeitsausschnitt einer Platte, im Store nicht vorhanden. Kandidat: Ableitung, kein eigenes Asset."
-    },
-    {
-      "path": "assets/templates/ambiente/amb-door.png",
-      "bytes": 231991,
-      "reason": "Arbeitsausschnitt einer Platte, im Store nicht vorhanden. Kandidat: Ableitung, kein eigenes Asset."
-    },
-    {
-      "path": "assets/templates/ambiente/amb-robot-rain.png",
-      "bytes": 293210,
-      "reason": "Arbeitsausschnitt einer Platte, im Store nicht vorhanden. Kandidat: Ableitung, kein eigenes Asset."
-    },
-    {
-      "path": "assets/templates/ambiente/amb-server-room.png",
-      "bytes": 268057,
-      "reason": "Arbeitsausschnitt einer Platte, im Store nicht vorhanden. Kandidat: Ableitung, kein eigenes Asset."
-    },
-    {
-      "path": "assets/templates/ambiente/amb-stairwell.png",
-      "bytes": 287957,
-      "reason": "Arbeitsausschnitt einer Platte, im Store nicht vorhanden. Kandidat: Ableitung, kein eigenes Asset."
-    },
-    {
-      "path": "assets/templates/ambiente/amb-workshop.png",
-      "bytes": 238361,
-      "reason": "Arbeitsausschnitt einer Platte, im Store nicht vorhanden. Kandidat: Ableitung, kein eigenes Asset."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-atomizer-cut.png",
-      "bytes": 51552,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-atomizer.png",
-      "bytes": 85737,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-basher-cut.png",
-      "bytes": 68708,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-basher.png",
-      "bytes": 90721,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-code-researcher-cut.png",
-      "bytes": 61641,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-code-researcher.png",
-      "bytes": 92780,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-code-searcher-cut.png",
-      "bytes": 60987,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-code-searcher.png",
-      "bytes": 92386,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-compress-cut.png",
-      "bytes": 73762,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-compress.png",
-      "bytes": 98796,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-department-manager-cut.png",
-      "bytes": 53441,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-department-manager.png",
-      "bytes": 90477,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-distill-cut.png",
-      "bytes": 50975,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-distill.png",
-      "bytes": 87341,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-export-mapper-cut.png",
-      "bytes": 60314,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-export-mapper.png",
-      "bytes": 85258,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-file-picker-cut.png",
-      "bytes": 55974,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-file-picker.png",
-      "bytes": 92433,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-function-mapper-cut.png",
-      "bytes": 54416,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-function-mapper.png",
-      "bytes": 91328,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-gate-cut.png",
-      "bytes": 60774,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-gate.png",
-      "bytes": 92821,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-harden-cut.png",
-      "bytes": 66682,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-harden.png",
-      "bytes": 97742,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-harvest-cut.png",
-      "bytes": 43568,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-harvest.png",
-      "bytes": 101412,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-jenova-cut.png",
-      "bytes": 56291,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-jenova.png",
-      "bytes": 90266,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-kontext-cut.png",
-      "bytes": 62414,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-kontext.png",
-      "bytes": 96486,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-lhytaria-cut.png",
-      "bytes": 59621,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-lhytaria.png",
-      "bytes": 85712,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-lillith-cut.png",
-      "bytes": 61489,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-lillith.png",
-      "bytes": 94483,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-post-commit-cut.png",
-      "bytes": 42705,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-post-commit.png",
-      "bytes": 70103,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-preflight-cut.png",
-      "bytes": 64568,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-preflight.png",
-      "bytes": 92139,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-publish-cut.png",
-      "bytes": 57968,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-publish.png",
-      "bytes": 93022,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-reason-cut.png",
-      "bytes": 47151,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-reason.png",
-      "bytes": 74747,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-red-team-cut.png",
-      "bytes": 57413,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-red-team.png",
-      "bytes": 77422,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-runner-cut.png",
-      "bytes": 59952,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-runner.png",
-      "bytes": 93595,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-shinon-cut.png",
-      "bytes": 38828,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-shinon.png",
-      "bytes": 84780,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-static-analyst-cut.png",
-      "bytes": 50498,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-static-analyst.png",
-      "bytes": 82143,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-synthesize-cut.png",
-      "bytes": 57295,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-synthesize.png",
-      "bytes": 87842,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-team-lead-cut.png",
-      "bytes": 65068,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-team-lead.png",
-      "bytes": 95088,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-test-agent-cut.png",
-      "bytes": 60420,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-test-agent.png",
-      "bytes": 86834,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-thinker-cut.png",
-      "bytes": 52832,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-thinker.png",
-      "bytes": 85574,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-vannon-cut.png",
-      "bytes": 57853,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/agent-vannon.png",
-      "bytes": 85456,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/jenova-active.png",
-      "bytes": 94526,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/jenova-done.png",
-      "bytes": 86811,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/jenova-failed.png",
-      "bytes": 93775,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/jenova-idle.png",
-      "bytes": 90474,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/jenova-review.png",
-      "bytes": 88119,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/jenova-waiting.png",
-      "bytes": 91219,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/lhytaria-active.png",
-      "bytes": 57800,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/lhytaria-done.png",
-      "bytes": 47906,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/lhytaria-failed.png",
-      "bytes": 39322,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/lhytaria-idle.png",
-      "bytes": 73620,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/lhytaria-review.png",
-      "bytes": 58863,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/lhytaria-waiting.png",
-      "bytes": 38356,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/lillith-active.png",
-      "bytes": 59797,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/lillith-done.png",
-      "bytes": 55561,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/lillith-failed.png",
-      "bytes": 55603,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/lillith-idle.png",
-      "bytes": 78375,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/lillith-review.png",
-      "bytes": 50057,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/lillith-waiting.png",
-      "bytes": 55015,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/shinon-active.png",
-      "bytes": 56979,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/shinon-done.png",
-      "bytes": 50870,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/shinon-failed.png",
-      "bytes": 54847,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/shinon-idle.png",
-      "bytes": 74596,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/shinon-review.png",
-      "bytes": 61110,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/shinon-waiting.png",
-      "bytes": 53544,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/vannon-active.png",
-      "bytes": 52384,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/vannon-done.png",
-      "bytes": 61047,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/vannon-failed.png",
-      "bytes": 45607,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/vannon-idle.png",
-      "bytes": 70512,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/vannon-review.png",
-      "bytes": 60375,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/cast30/states/vannon-waiting.png",
-      "bytes": 38645,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/legacy-lhytaria-photo.png",
-      "bytes": 150389,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/legacy-lillith-photo.png",
-      "bytes": 141453,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/legacy-shinon-photo.png",
-      "bytes": 132923,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/legacy-vannon-photo.png",
-      "bytes": 132453,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/generated/jenova-stylefill.png",
-      "bytes": 130778,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/generated/lhytaria-stylefill.png",
-      "bytes": 142891,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/generated/lillith-stylefill.png",
-      "bytes": 133455,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/generated/shinon-stylefill.png",
-      "bytes": 127377,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/generated/vannon-stylefill.png",
-      "bytes": 139766,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/rejected/legacy-lhytaria-a.png",
-      "bytes": 16680,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/rejected/legacy-lhytaria-b.png",
-      "bytes": 24039,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/rejected/legacy-lillith-a.png",
-      "bytes": 22133,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/rejected/legacy-lillith-b.png",
-      "bytes": 24932,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/rejected/legacy-shinon-a.png",
-      "bytes": 38319,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/rejected/legacy-shinon-b.png",
-      "bytes": 27061,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/rejected/legacy-vannon-a.png",
-      "bytes": 24746,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/rejected/legacy-vannon-b.png",
-      "bytes": 29140,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-atomizer-cut.png",
-      "bytes": 51552,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-atomizer.png",
-      "bytes": 85737,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-basher-cut.png",
-      "bytes": 68708,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-basher.png",
-      "bytes": 90721,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-code-researcher-cut.png",
-      "bytes": 61641,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-code-researcher.png",
-      "bytes": 92780,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-code-searcher-cut.png",
-      "bytes": 60987,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-code-searcher.png",
-      "bytes": 92386,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-compress-cut.png",
-      "bytes": 73762,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-compress.png",
-      "bytes": 98796,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-department-manager-cut.png",
-      "bytes": 53441,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-department-manager.png",
-      "bytes": 90477,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-distill-cut.png",
-      "bytes": 50975,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-distill.png",
-      "bytes": 87341,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-export-mapper-cut.png",
-      "bytes": 60314,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-export-mapper.png",
-      "bytes": 85258,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-file-picker-cut.png",
-      "bytes": 55974,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-file-picker.png",
-      "bytes": 92433,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-function-mapper-cut.png",
-      "bytes": 54416,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-function-mapper.png",
-      "bytes": 91328,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-gate-cut.png",
-      "bytes": 60774,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-gate.png",
-      "bytes": 92821,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-harden-cut.png",
-      "bytes": 66682,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-harden.png",
-      "bytes": 97742,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-harvest-cut.png",
-      "bytes": 43568,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-harvest.png",
-      "bytes": 101412,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-jenova-cut.png",
-      "bytes": 56291,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-jenova.png",
-      "bytes": 90266,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-kontext-cut.png",
-      "bytes": 62414,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-kontext.png",
-      "bytes": 96486,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-lhytaria-cut.png",
-      "bytes": 59621,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-lhytaria.png",
-      "bytes": 85712,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-lillith-cut.png",
-      "bytes": 61489,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-lillith.png",
-      "bytes": 94483,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-post-commit-cut.png",
-      "bytes": 42705,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-post-commit.png",
-      "bytes": 70103,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-preflight-cut.png",
-      "bytes": 64568,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-preflight.png",
-      "bytes": 92139,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-publish-cut.png",
-      "bytes": 57968,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-publish.png",
-      "bytes": 93022,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-reason-cut.png",
-      "bytes": 47151,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-reason.png",
-      "bytes": 74747,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-red-team-cut.png",
-      "bytes": 57413,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-red-team.png",
-      "bytes": 77422,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-runner-cut.png",
-      "bytes": 59952,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-runner.png",
-      "bytes": 93595,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-shinon-cut.png",
-      "bytes": 38828,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-shinon.png",
-      "bytes": 84780,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-static-analyst-cut.png",
-      "bytes": 50498,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-static-analyst.png",
-      "bytes": 82143,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-synthesize-cut.png",
-      "bytes": 57295,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-synthesize.png",
-      "bytes": 87842,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-team-lead-cut.png",
-      "bytes": 65068,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-team-lead.png",
-      "bytes": 95088,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-test-agent-cut.png",
-      "bytes": 60420,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-test-agent.png",
-      "bytes": 86834,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-thinker-cut.png",
-      "bytes": 52832,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-thinker.png",
-      "bytes": 85574,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-vannon-cut.png",
-      "bytes": 57853,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/agent-vannon.png",
-      "bytes": 85456,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/banner-jenova.webp",
-      "bytes": 12420,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/banner-lhytaria.webp",
-      "bytes": 9728,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/banner-lillith.webp",
-      "bytes": 7440,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/banner-shinon.webp",
-      "bytes": 9172,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/banner-vannon.webp",
-      "bytes": 8380,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/legacy-lhytaria-photo.png",
-      "bytes": 150389,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/legacy-lillith-photo.png",
-      "bytes": 141453,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/legacy-shinon-photo.png",
-      "bytes": 132923,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
-    },
-    {
-      "path": "assets/templates/references/portraits-sorted/usable/legacy-vannon-photo.png",
-      "bytes": 132453,
-      "reason": "Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen."
+      "commit": "bea69ab1bcc733009d2ef4fb50a375e832809c9e"
     }
   ],
+  "gaps": [],
   "duplicates": [
+    {
+      "repo": "assets/chapter01/door.jpg",
+      "store": "proto/proto-bg-door.jpg",
+      "also": [],
+      "sha256": "0db21611c33a085528b3be2ec27356c4f3daebfc98832d6d10652ce404618861",
+      "bytes": 143333
+    },
+    {
+      "repo": "assets/chapter01/robot-rain.jpg",
+      "store": "proto/proto-bg-robot-rain.jpg",
+      "also": [],
+      "sha256": "7fb1ec7f6b2258da740ee35881302c29b20db8a54ecf13ab0cacf64e81a2d21b",
+      "bytes": 206757
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
+      "store": "proto/proto-cast-lhytaria-close-skeptical.png",
+      "also": [],
+      "sha256": "7f01f5826dc6821aaeed12fab2c351b3fb9a8c9e137c7b8698c58cd99bdbacde",
+      "bytes": 1180496
+    },
+    {
+      "repo": "assets/chapter01/vannon-desk-2.jpg",
+      "store": "proto/proto-bg-vannon-desk-2.jpg",
+      "also": [],
+      "sha256": "3b57107ff61f68fd26b499d1620d32a9dc273d2154ef17322e2a912f558a1ed7",
+      "bytes": 162691
+    },
+    {
+      "repo": "assets/chapter01/workshop-vertical.jpg",
+      "store": "proto/proto-bg-workshop-vertical.jpg",
+      "also": [],
+      "sha256": "fccaa1981265de8a299145090d887bfcc7b7f7a9944a30833493ae458e540da4",
+      "bytes": 173789
+    },
+    {
+      "repo": "assets/chapter01/workshop-wide.jpg",
+      "store": "proto/proto-bg-workshop-wide.jpg",
+      "also": [],
+      "sha256": "0009090a9efcb954e5dee226c602bedc49460ac425c457480c4671fed2dbcce6",
+      "bytes": 186916
+    },
     {
       "repo": "assets/portraits/lhytaria.jpg",
       "store": "references/lhytaria-portrait.jpg",
@@ -1212,6 +340,55 @@
       "also": [],
       "sha256": "0d470ec092a4981d40b9934a332e8975e9a1b0f060ea6e95fb1984b1b3aabbb8",
       "bytes": 111866
+    },
+    {
+      "repo": "assets/templates/ambiente/amb-backstreet.png",
+      "store": "proto/proto-bg-amb-backstreet.png",
+      "also": [],
+      "sha256": "6746eaf4504ae9954309d6775032953bdb7e72fd21ea8c977a98e5db17468669",
+      "bytes": 264013
+    },
+    {
+      "repo": "assets/templates/ambiente/amb-city-street.png",
+      "store": "proto/proto-bg-amb-city-street.png",
+      "also": [],
+      "sha256": "d76b1455ddb4d5ac8b789deb379807ce12dc0da350846c479210f45647c6587d",
+      "bytes": 277744
+    },
+    {
+      "repo": "assets/templates/ambiente/amb-door.png",
+      "store": "proto/proto-bg-amb-door.png",
+      "also": [],
+      "sha256": "1fe31afa3c7d128ce70704665407b25a8f7ee092a641a533a385122c5df2dc9c",
+      "bytes": 231991
+    },
+    {
+      "repo": "assets/templates/ambiente/amb-robot-rain.png",
+      "store": "proto/proto-bg-amb-robot-rain.png",
+      "also": [],
+      "sha256": "c9163ff47ad71a3306c7c4afe1b355ff75ed3b709f9ca7156cc943d3de76f7c7",
+      "bytes": 293210
+    },
+    {
+      "repo": "assets/templates/ambiente/amb-server-room.png",
+      "store": "proto/proto-bg-amb-server-room.png",
+      "also": [],
+      "sha256": "1bf63bf54c8c62d8b8ba60146d55d0806c006a0d8017f9a9c08d51962c37d703",
+      "bytes": 268057
+    },
+    {
+      "repo": "assets/templates/ambiente/amb-stairwell.png",
+      "store": "proto/proto-bg-amb-stairwell.png",
+      "also": [],
+      "sha256": "9b50d07ed4a46964462cff5450070751dbadf56a943c72c842296c9993e6e0b9",
+      "bytes": 287957
+    },
+    {
+      "repo": "assets/templates/ambiente/amb-workshop.png",
+      "store": "proto/proto-bg-amb-workshop.png",
+      "also": [],
+      "sha256": "7b65ddca225f894682260a818e81c3e8d74dd4e76a587e04dedace1ff3462bed",
+      "bytes": 238361
     },
     {
       "repo": "assets/templates/characters/lhytaria-critical-standard-close-a.png",
@@ -2584,6 +1761,1238 @@
       "also": [],
       "sha256": "7acbe16d2efb948e855b4087579ea656d158f75507d5750748b797ef4a27958f",
       "bytes": 8425
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-atomizer-cut.png",
+      "store": "proto/proto-cast-agent-atomizer-cut.png",
+      "also": [],
+      "sha256": "385cd02713d1a24c6551c3c72721c08b073878b3ea9c3d4f44c7fdf1c598819f",
+      "bytes": 51552
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-atomizer.png",
+      "store": "proto/proto-cast-agent-atomizer.png",
+      "also": [],
+      "sha256": "b0a792fc2310dd0a5c07694a9f7eb2a09b54ff785e5497444cca3861ffeb1e55",
+      "bytes": 85737
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-basher-cut.png",
+      "store": "proto/proto-cast-agent-basher-cut.png",
+      "also": [],
+      "sha256": "db68f1a72f0b1b76841881463c578e3fd82b5644e3e22110bf70270b8c5e6f1c",
+      "bytes": 68708
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-basher.png",
+      "store": "proto/proto-cast-agent-basher.png",
+      "also": [],
+      "sha256": "cd26e20c5bcf4dc3ba17f5ad94e855c61fb67fd3373fbe7e58f0c393c4d2d7e6",
+      "bytes": 90721
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-code-researcher-cut.png",
+      "store": "proto/proto-cast-agent-code-researcher-cut.png",
+      "also": [],
+      "sha256": "c498d2e6d3627d0ea41f593a9c538b6a60f9c5c4f0fc25d7119881ce6791b2b6",
+      "bytes": 61641
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-code-researcher.png",
+      "store": "proto/proto-cast-agent-code-researcher.png",
+      "also": [],
+      "sha256": "6a11aa51de8874701ae9892aef80c40d65df24f999b0a4d1c6d2c0221ec9229c",
+      "bytes": 92780
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-code-searcher-cut.png",
+      "store": "proto/proto-cast-agent-code-searcher-cut.png",
+      "also": [],
+      "sha256": "1b71ed69d0da9be168d791d831946ef710416a23c498214cea5efb72d8ced2b2",
+      "bytes": 60987
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-code-searcher.png",
+      "store": "proto/proto-cast-agent-code-searcher.png",
+      "also": [],
+      "sha256": "f8e34fcacba90d4737d21f15ee17b516dbf365eb3e54703ec0872ca0b35ae068",
+      "bytes": 92386
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-compress-cut.png",
+      "store": "proto/proto-cast-agent-compress-cut.png",
+      "also": [],
+      "sha256": "b483fc74bdd699ae1d74243940d899b471db0f8d17fa3ff3a05fbb46ad7c4a15",
+      "bytes": 73762
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-compress.png",
+      "store": "proto/proto-cast-agent-compress.png",
+      "also": [],
+      "sha256": "5a36355e395088f7297be2478b6ef2d5b02ee54d0a0dab3a7abbeb3d1e0b2893",
+      "bytes": 98796
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-department-manager-cut.png",
+      "store": "proto/proto-cast-agent-department-manager-cut.png",
+      "also": [],
+      "sha256": "04bae969a84c3887af26300f07c7552f9f1aa2edc7f403079a67d06b4683ebf8",
+      "bytes": 53441
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-department-manager.png",
+      "store": "proto/proto-cast-agent-department-manager.png",
+      "also": [],
+      "sha256": "df57475227ee8af10f4d6f3b3cc0beba9fbf05ebd4c0b312590cfbfa7c9dc2e7",
+      "bytes": 90477
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-distill-cut.png",
+      "store": "proto/proto-cast-agent-distill-cut.png",
+      "also": [],
+      "sha256": "d3e5138143fe4c40972489c6c9fc9b7482d66d868b0b5a0474978ece917dd5d3",
+      "bytes": 50975
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-distill.png",
+      "store": "proto/proto-cast-agent-distill.png",
+      "also": [],
+      "sha256": "fe2342cdc4075a3232dfb6e810e105db82e7e8f5a5864da22648b62f7a2598f0",
+      "bytes": 87341
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-export-mapper-cut.png",
+      "store": "proto/proto-cast-agent-export-mapper-cut.png",
+      "also": [],
+      "sha256": "5cb4972dbdc1561f5a176d58220dfc0f78c6b803808347cb57d5180ffab5f602",
+      "bytes": 60314
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-export-mapper.png",
+      "store": "proto/proto-cast-agent-export-mapper.png",
+      "also": [],
+      "sha256": "d50afbdc3cf0bce13e511b9cce2b395c3845dbbdcfd7eefc46e5651c4f14b722",
+      "bytes": 85258
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-file-picker-cut.png",
+      "store": "proto/proto-cast-agent-file-picker-cut.png",
+      "also": [],
+      "sha256": "1b9798af2fca393b904dd79cd0acbbc55d81e666212a52093b181f522ad77914",
+      "bytes": 55974
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-file-picker.png",
+      "store": "proto/proto-cast-agent-file-picker.png",
+      "also": [],
+      "sha256": "92c0c8ae9ea7cc4b8bd3abaafa57bc5d862f8ffeb449f6ea983f4ea419fd9ce2",
+      "bytes": 92433
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-function-mapper-cut.png",
+      "store": "proto/proto-cast-agent-function-mapper-cut.png",
+      "also": [],
+      "sha256": "3cd82fdfc585e0ae42a7077e5cde423cf15065670306b6ed136659f44e8b79bc",
+      "bytes": 54416
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-function-mapper.png",
+      "store": "proto/proto-cast-agent-function-mapper.png",
+      "also": [],
+      "sha256": "7517767bf55bca71c3179338c1b602e1749e61621b8ae1891411d3978cfb3671",
+      "bytes": 91328
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-gate-cut.png",
+      "store": "proto/proto-cast-agent-gate-cut.png",
+      "also": [],
+      "sha256": "41cca426f6d159d3b4f3da86898c2b2229a03b32dbc23e74d6abaa0c4e621a97",
+      "bytes": 60774
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-gate.png",
+      "store": "proto/proto-cast-agent-gate.png",
+      "also": [],
+      "sha256": "fe538b1528459181d730946ecc75a11dd616a573aec19ac216e2e9c52d03bfbc",
+      "bytes": 92821
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-harden-cut.png",
+      "store": "proto/proto-cast-agent-harden-cut.png",
+      "also": [],
+      "sha256": "5a24cad3b7e8808cba3e0529c2435cb2a27d686caea64b1e1de0fa7fde0d4e75",
+      "bytes": 66682
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-harden.png",
+      "store": "proto/proto-cast-agent-harden.png",
+      "also": [],
+      "sha256": "4d5f8c83ee9feaadae1258a25bd9304b7135c9bf55d551ab6cc99f7e7278b640",
+      "bytes": 97742
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-harvest-cut.png",
+      "store": "proto/proto-cast-agent-harvest-cut.png",
+      "also": [],
+      "sha256": "ca7274ce9179a839a6600efad913178863408eeca6e17989d1bd9e63ce027a68",
+      "bytes": 43568
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-harvest.png",
+      "store": "proto/proto-cast-agent-harvest.png",
+      "also": [],
+      "sha256": "de7d18ede3c3dad05787217e173ab3e777b0f9a062041772bbe2f6d1c8cfe45a",
+      "bytes": 101412
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-jenova-cut.png",
+      "store": "proto/proto-cast-agent-jenova-cut.png",
+      "also": [],
+      "sha256": "517245732c30a26431fbe897effc75162571b91e04774cb6fa355b82fe7966eb",
+      "bytes": 56291
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-jenova.png",
+      "store": "proto/proto-cast-agent-jenova.png",
+      "also": [],
+      "sha256": "9098e2132ac8ecbf1641923d2016b9a727ba28da0ab256b4e3b1648dcda99467",
+      "bytes": 90266
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-kontext-cut.png",
+      "store": "proto/proto-cast-agent-kontext-cut.png",
+      "also": [],
+      "sha256": "0992ad60f01ced4c24332fbdf6ee8fd63e66852173fa0ddb888ea2601fa20dbc",
+      "bytes": 62414
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-kontext.png",
+      "store": "proto/proto-cast-agent-kontext.png",
+      "also": [],
+      "sha256": "54db096d4a66446be958e1619a5248dfc5a91303c11a1ab6b4753843de13a28c",
+      "bytes": 96486
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-lhytaria-cut.png",
+      "store": "proto/proto-cast-agent-lhytaria-cut.png",
+      "also": [],
+      "sha256": "10b2a13e9510e3cad9b1bccb68c4a4b72e75cc5191e635cc4d1dbaed72acdad5",
+      "bytes": 59621
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-lhytaria.png",
+      "store": "proto/proto-cast-agent-lhytaria.png",
+      "also": [],
+      "sha256": "31118a596324b26d14ed461789dd5c8b1151bec8d8d74b94a7118a96dc929f8b",
+      "bytes": 85712
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-lillith-cut.png",
+      "store": "proto/proto-cast-agent-lillith-cut.png",
+      "also": [],
+      "sha256": "1d002d5cfad4c34fa0e44cf866ab01f1d3d6a233626d5ba25ff7cd397b6a94cd",
+      "bytes": 61489
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-lillith.png",
+      "store": "proto/proto-cast-agent-lillith.png",
+      "also": [],
+      "sha256": "8bef4cfaf2118656538d6718e7883a2740011dd947a1f3bc9bc69e9fb03fd054",
+      "bytes": 94483
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-post-commit-cut.png",
+      "store": "proto/proto-cast-agent-post-commit-cut.png",
+      "also": [],
+      "sha256": "08c3bcdf39f0c5a29fe6f5cc8b352309655fdfcad254646b272f3da40d1c9227",
+      "bytes": 42705
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-post-commit.png",
+      "store": "proto/proto-cast-agent-post-commit.png",
+      "also": [],
+      "sha256": "2a2d98cc0b474f9946e5aa191174d3bfd6e23d562b7603435051dfb7fbb1a81f",
+      "bytes": 70103
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-preflight-cut.png",
+      "store": "proto/proto-cast-agent-preflight-cut.png",
+      "also": [],
+      "sha256": "f80a9063278783580c3ff5608108e43ad5887c6d0b50518c5e176d966773c780",
+      "bytes": 64568
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-preflight.png",
+      "store": "proto/proto-cast-agent-preflight.png",
+      "also": [],
+      "sha256": "1b3f67fe0f7a057fdf0fd754ea44beb25125ed39d6442c4aaaf2731483014e39",
+      "bytes": 92139
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-publish-cut.png",
+      "store": "proto/proto-cast-agent-publish-cut.png",
+      "also": [],
+      "sha256": "eb27c8340fa6d3e1db955250348de29f5b323a66a5a64abb457f511006bdd3dd",
+      "bytes": 57968
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-publish.png",
+      "store": "proto/proto-cast-agent-publish.png",
+      "also": [],
+      "sha256": "6d34092c97ce14e68f4b4a6933c7b53e5cadc20f04436f56498db5a97cdb91e1",
+      "bytes": 93022
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-reason-cut.png",
+      "store": "proto/proto-cast-agent-reason-cut.png",
+      "also": [],
+      "sha256": "f776887fc3590f5320cfd3918b45c2337a640cd1ce5f64b997ad831cf0829225",
+      "bytes": 47151
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-reason.png",
+      "store": "proto/proto-cast-agent-reason.png",
+      "also": [],
+      "sha256": "7e6c87f628a16ac2407a6b3dcfcd7d95bdbab1c9838c6c96b7bc9e4b94a22de6",
+      "bytes": 74747
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-red-team-cut.png",
+      "store": "proto/proto-cast-agent-red-team-cut.png",
+      "also": [],
+      "sha256": "933ad220db0db8aee48953960bcd794089669b80815f7dc2b9bf58c8ca38102a",
+      "bytes": 57413
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-red-team.png",
+      "store": "proto/proto-cast-agent-red-team.png",
+      "also": [],
+      "sha256": "0d55f97223d11592a4ad66e5daccb9dc94055291c8f9f3d109b1ff44c6126666",
+      "bytes": 77422
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-runner-cut.png",
+      "store": "proto/proto-cast-agent-runner-cut.png",
+      "also": [],
+      "sha256": "2dc48c13aed3e6db283aad6cf3c60aa3d487569b34a801bf4eaf24b72ef92bd0",
+      "bytes": 59952
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-runner.png",
+      "store": "proto/proto-cast-agent-runner.png",
+      "also": [],
+      "sha256": "09a7573931722f3c7b4ae29e9f77e5c9ae4fa77651a4ddbfa94cfd345d86006d",
+      "bytes": 93595
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-shinon-cut.png",
+      "store": "proto/proto-cast-agent-shinon-cut.png",
+      "also": [],
+      "sha256": "045a347f779f1e4213bcb3c7e7a3bbda0d7a8bb3021b4486009ce8c00faf9226",
+      "bytes": 38828
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-shinon.png",
+      "store": "proto/proto-cast-agent-shinon.png",
+      "also": [],
+      "sha256": "0bf90e3ddfa3a38227cac905a8db784399578a895cda606b6d93e853eda25f23",
+      "bytes": 84780
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-static-analyst-cut.png",
+      "store": "proto/proto-cast-agent-static-analyst-cut.png",
+      "also": [],
+      "sha256": "3d19f7258981bd3a4f822dad47ae86f4f337581b07762b38d0aa55e5f1b95479",
+      "bytes": 50498
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-static-analyst.png",
+      "store": "proto/proto-cast-agent-static-analyst.png",
+      "also": [],
+      "sha256": "9c4da1c98747603b0e806c19624357877745323238884b4ee4789d96e6b7359b",
+      "bytes": 82143
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-synthesize-cut.png",
+      "store": "proto/proto-cast-agent-synthesize-cut.png",
+      "also": [],
+      "sha256": "3a0c780046ae035b46a5833e903147cd3d43d86997cf8cf42b63da92bc3d41a7",
+      "bytes": 57295
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-synthesize.png",
+      "store": "proto/proto-cast-agent-synthesize.png",
+      "also": [],
+      "sha256": "c144f6354ce67a1f734236ec2bf9616d25ddd74262722649312aa59847c9147d",
+      "bytes": 87842
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-team-lead-cut.png",
+      "store": "proto/proto-cast-agent-team-lead-cut.png",
+      "also": [],
+      "sha256": "59a6f53ef683d2a24d2249c9e5bc0e6cd84a6847f6686642c2dd229a4b61bf64",
+      "bytes": 65068
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-team-lead.png",
+      "store": "proto/proto-cast-agent-team-lead.png",
+      "also": [],
+      "sha256": "4d932428080d1bb6ea7a315d3bc1b90b100586f3ec2f7857a74f5b4013d4418d",
+      "bytes": 95088
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-test-agent-cut.png",
+      "store": "proto/proto-cast-agent-test-agent-cut.png",
+      "also": [],
+      "sha256": "f7357943dc1406a6b40363f5bae030c519d610c18bbec78d8701cead7262da5c",
+      "bytes": 60420
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-test-agent.png",
+      "store": "proto/proto-cast-agent-test-agent.png",
+      "also": [],
+      "sha256": "60ba26a5234c32611a2c6979cb4e2a9952c574f977fd208af09de771f5bcd64d",
+      "bytes": 86834
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-thinker-cut.png",
+      "store": "proto/proto-cast-agent-thinker-cut.png",
+      "also": [],
+      "sha256": "004795d824002c68cb4654a8670ccd0530c104d2f28b1df502ebe4bc62d434cb",
+      "bytes": 52832
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-thinker.png",
+      "store": "proto/proto-cast-agent-thinker.png",
+      "also": [],
+      "sha256": "0cc4f7753dad3ca8f346dcd27ed5fcc987a6e7b76091c407024156082c3ab353",
+      "bytes": 85574
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-vannon-cut.png",
+      "store": "proto/proto-cast-agent-vannon-cut.png",
+      "also": [],
+      "sha256": "5f819b74f892beeb8f39801c6076d9ff30e9a10c82dd57417d0ba9381068d993",
+      "bytes": 57853
+    },
+    {
+      "repo": "assets/templates/references/cast30/agent-vannon.png",
+      "store": "proto/proto-cast-agent-vannon.png",
+      "also": [],
+      "sha256": "72af9ef03bb0c0885fc9e2feb7377aeb7ee579993a8a85ae75bb9bdbf2691b1f",
+      "bytes": 85456
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/jenova-active.png",
+      "store": "proto/proto-cast-jenova-active.png",
+      "also": [],
+      "sha256": "6ba36ae7ac7615bd588de42eba751ace329c01a525590f8a5b64af5f55db8dac",
+      "bytes": 94526
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/jenova-done.png",
+      "store": "proto/proto-cast-jenova-done.png",
+      "also": [],
+      "sha256": "e9a8649112a421f6122aaf67f7d46784ab7d6deb30af594b27a62c420c385c44",
+      "bytes": 86811
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/jenova-failed.png",
+      "store": "proto/proto-cast-jenova-failed.png",
+      "also": [],
+      "sha256": "5eed99bf2156d51669d310b18d7ceeb12d5943722a007ee68748cfc2ed051949",
+      "bytes": 93775
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/jenova-idle.png",
+      "store": "proto/proto-cast-jenova-idle.png",
+      "also": [],
+      "sha256": "35d94e52040301290de2ae9392613713d3fc9ad718d621ab821b9ca665b2ea9d",
+      "bytes": 90474
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/jenova-review.png",
+      "store": "proto/proto-cast-jenova-review.png",
+      "also": [],
+      "sha256": "3e90f907d598bee6ffbb70a2b784d8cb408f99a2832784dc2eb2edf38d259199",
+      "bytes": 88119
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/jenova-waiting.png",
+      "store": "proto/proto-cast-jenova-waiting.png",
+      "also": [],
+      "sha256": "aa869a048c1f43ccfc8453958d3ebd720fe6e5d0d7152574627006772b343e32",
+      "bytes": 91219
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/lhytaria-active.png",
+      "store": "proto/proto-cast-lhytaria-active.png",
+      "also": [],
+      "sha256": "f89108494911fbb86e6e8e0ff522c172164cbb2a6e60f8d44aa44d692a05ec0a",
+      "bytes": 57800
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/lhytaria-done.png",
+      "store": "proto/proto-cast-lhytaria-done.png",
+      "also": [],
+      "sha256": "368a0dbae3673ab265d4372b01da054a968843aa2ca10e77e1f832c3190f94fb",
+      "bytes": 47906
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/lhytaria-failed.png",
+      "store": "proto/proto-cast-lhytaria-failed.png",
+      "also": [],
+      "sha256": "14c00763ab02a267fd11565d5f61cb85ce395a02ec8171b80ffb5f9f9f231cdc",
+      "bytes": 39322
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/lhytaria-idle.png",
+      "store": "proto/proto-cast-lhytaria-idle.png",
+      "also": [],
+      "sha256": "e0e47c749d80f75867d20a8917e42dc0ef3bd0a3e78029b5696f3c1b9efe0037",
+      "bytes": 73620
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/lhytaria-review.png",
+      "store": "proto/proto-cast-lhytaria-review.png",
+      "also": [],
+      "sha256": "2d2c8f4d0e5dc970c5ab215ad1efb10bef666737e2d140eee404c08afb9da6cd",
+      "bytes": 58863
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/lhytaria-waiting.png",
+      "store": "proto/proto-cast-lhytaria-waiting.png",
+      "also": [],
+      "sha256": "682e550c809a988e312ef5c986bd52a20adceb28bd118e834b4a1456f4a76fcf",
+      "bytes": 38356
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/lillith-active.png",
+      "store": "proto/proto-cast-lillith-active.png",
+      "also": [],
+      "sha256": "90e18b0701f160ce8a4f2bdda31104d70eae2ea6bd60bb5e0d16046d896d3449",
+      "bytes": 59797
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/lillith-done.png",
+      "store": "proto/proto-cast-lillith-done.png",
+      "also": [],
+      "sha256": "c9e5830da7c9eabb5778fe104bcd4722f3a5646facf2c576ef2caa5aedb91c45",
+      "bytes": 55561
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/lillith-failed.png",
+      "store": "proto/proto-cast-lillith-failed.png",
+      "also": [],
+      "sha256": "2c3baab3361c9894fcdaa748148060cc8d08b7d4ba310e58926bd50ffed6f607",
+      "bytes": 55603
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/lillith-idle.png",
+      "store": "proto/proto-cast-lillith-idle.png",
+      "also": [],
+      "sha256": "33e27285f120c03fac6cfc35baf4099043743146f15ecd6ae06809f57c249cc4",
+      "bytes": 78375
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/lillith-review.png",
+      "store": "proto/proto-cast-lillith-review.png",
+      "also": [],
+      "sha256": "891040e8a42c9466c0836ad3f653cab55b161a112059d36cff945968b3803c4f",
+      "bytes": 50057
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/lillith-waiting.png",
+      "store": "proto/proto-cast-lillith-waiting.png",
+      "also": [],
+      "sha256": "aaa0768ddf44ae7fb1c1cd40075fc3b59245d3c95c6975e1de0e73f5e75d7866",
+      "bytes": 55015
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/shinon-active.png",
+      "store": "proto/proto-cast-shinon-active.png",
+      "also": [],
+      "sha256": "41189d2e660d9daed16a0294da2287745187d3968fe87590ed3e8aff9b8ed4ec",
+      "bytes": 56979
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/shinon-done.png",
+      "store": "proto/proto-cast-shinon-done.png",
+      "also": [],
+      "sha256": "5fef94a8c2cfa21c80abe81b9a3a19131549b505a5903b5bad35a5e00a7aecec",
+      "bytes": 50870
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/shinon-failed.png",
+      "store": "proto/proto-cast-shinon-failed.png",
+      "also": [],
+      "sha256": "ab0d03d9d400e4c59e98695c866079e385b03d5fa2c0ecfe912a78e066ba2773",
+      "bytes": 54847
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/shinon-idle.png",
+      "store": "proto/proto-cast-shinon-idle.png",
+      "also": [],
+      "sha256": "e9f81c9e11b653bbdf61e35a67b96d3407985b4641beb6d775b88e30752e8785",
+      "bytes": 74596
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/shinon-review.png",
+      "store": "proto/proto-cast-shinon-review.png",
+      "also": [],
+      "sha256": "ee5e9743e8c99e265f8ea4799c3680265d738d4302abfae553da0893c154a030",
+      "bytes": 61110
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/shinon-waiting.png",
+      "store": "proto/proto-cast-shinon-waiting.png",
+      "also": [],
+      "sha256": "2ad67006895c8252fc68a6a53482e950e27446f6da43b0fa8ea511f41deb844b",
+      "bytes": 53544
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/vannon-active.png",
+      "store": "proto/proto-cast-vannon-active.png",
+      "also": [],
+      "sha256": "dbaebb6ffbcc0f481053ed7829dc956dfcb6ae9c2bb61f4a5095fba218462533",
+      "bytes": 52384
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/vannon-done.png",
+      "store": "proto/proto-cast-vannon-done.png",
+      "also": [],
+      "sha256": "00ea54736b38db944a2a033cb03b670fbf7b92540951ba23d9b15198a5ce8098",
+      "bytes": 61047
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/vannon-failed.png",
+      "store": "proto/proto-cast-vannon-failed.png",
+      "also": [],
+      "sha256": "167abcd0b397e641a422e2036c1922d93c43a22f63c33b184f8f8be43b73fcd7",
+      "bytes": 45607
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/vannon-idle.png",
+      "store": "proto/proto-cast-vannon-idle.png",
+      "also": [],
+      "sha256": "98e3b5536dfb8af35e4f9e388385e49fc4e8ac9a0ebd180cef1d013b535e49a0",
+      "bytes": 70512
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/vannon-review.png",
+      "store": "proto/proto-cast-vannon-review.png",
+      "also": [],
+      "sha256": "c8a4e0bae0e8adea532a43a3dec7a4c961922b04fa7f8b4992c800d7e89a188d",
+      "bytes": 60375
+    },
+    {
+      "repo": "assets/templates/references/cast30/states/vannon-waiting.png",
+      "store": "proto/proto-cast-vannon-waiting.png",
+      "also": [],
+      "sha256": "0a43e1bc5865c15fe5dfd27d48da5072142a3bef61495e3ce9d5917fd753f20a",
+      "bytes": 38645
+    },
+    {
+      "repo": "assets/templates/references/legacy-lhytaria-photo.png",
+      "store": "proto/proto-cast-legacy-lhytaria-photo.png",
+      "also": [],
+      "sha256": "8726de40645523a9657f5496453dac26e27db99bc77ef40cbc4477829da173a2",
+      "bytes": 150389
+    },
+    {
+      "repo": "assets/templates/references/legacy-lillith-photo.png",
+      "store": "proto/proto-cast-legacy-lillith-photo.png",
+      "also": [],
+      "sha256": "496ad8a502da8620d642bb7d42ef9875dcb2dc531e520a0597c353066f491636",
+      "bytes": 141453
+    },
+    {
+      "repo": "assets/templates/references/legacy-shinon-photo.png",
+      "store": "proto/proto-cast-legacy-shinon-photo.png",
+      "also": [],
+      "sha256": "c8e80c7a1cb696bff45490905f591a0e3b65d2c8f004fe29fd6f28db4da6877b",
+      "bytes": 132923
+    },
+    {
+      "repo": "assets/templates/references/legacy-vannon-photo.png",
+      "store": "proto/proto-cast-legacy-vannon-photo.png",
+      "also": [],
+      "sha256": "be7161b0e53d1cff7503d6b03a3ef1c55e1deed073199090b372486427764d77",
+      "bytes": 132453
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/generated/jenova-stylefill.png",
+      "store": "proto/proto-cast-jenova-stylefill.png",
+      "also": [],
+      "sha256": "f039e43fa881eef718d781f6bc6017a5dc8c1053915308f3b89e2dc44ea6129d",
+      "bytes": 130778
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/generated/lhytaria-stylefill.png",
+      "store": "proto/proto-cast-lhytaria-stylefill.png",
+      "also": [],
+      "sha256": "5ad42265bade772a320d0cd20e418da4bbf0364e74e469cabb4396efa7d165b5",
+      "bytes": 142891
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/generated/lillith-stylefill.png",
+      "store": "proto/proto-cast-lillith-stylefill.png",
+      "also": [],
+      "sha256": "86555b5840c66a9a0206fd44b461f3afd7b419d4e52b16bd4d105f30a9025399",
+      "bytes": 133455
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/generated/shinon-stylefill.png",
+      "store": "proto/proto-cast-shinon-stylefill.png",
+      "also": [],
+      "sha256": "7538cfa6328be39696729ff0fa087e88d60ccd06f38a2de5eb68bcb36f9f0c41",
+      "bytes": 127377
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/generated/vannon-stylefill.png",
+      "store": "proto/proto-cast-vannon-stylefill.png",
+      "also": [],
+      "sha256": "c473fe191a0ca4fbe92864b4a92a0ef4e0926a5b6f3e576f3804401199e1e39e",
+      "bytes": 139766
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/rejected/legacy-lhytaria-a.png",
+      "store": "proto/proto-cast-legacy-lhytaria-a.png",
+      "also": [],
+      "sha256": "59a8cd9d16ab59f7bfdf554eca1dc59bf03e467251b91d6780723a45c93c3356",
+      "bytes": 16680
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/rejected/legacy-lhytaria-b.png",
+      "store": "proto/proto-cast-legacy-lhytaria-b.png",
+      "also": [],
+      "sha256": "33589757acb92f143c98f1bcd8344b3dc2dec41ea503bfc7e0461013d908febf",
+      "bytes": 24039
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/rejected/legacy-lillith-a.png",
+      "store": "proto/proto-cast-legacy-lillith-a.png",
+      "also": [],
+      "sha256": "5a74a2b91664ea1e6f8bc34dec31be0c0927cd74e2f6142dcf5858b92506e738",
+      "bytes": 22133
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/rejected/legacy-lillith-b.png",
+      "store": "proto/proto-cast-legacy-lillith-b.png",
+      "also": [],
+      "sha256": "d3e5d8c4a5097ec6c68ccee6e8a10dfb9b4de02d122226ea76f743513762184d",
+      "bytes": 24932
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/rejected/legacy-shinon-a.png",
+      "store": "proto/proto-cast-legacy-shinon-a.png",
+      "also": [],
+      "sha256": "9e5b4b04a41c52a05c88df3e96735e66af3bedec7cb66453cb4d2e2743622ad5",
+      "bytes": 38319
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/rejected/legacy-shinon-b.png",
+      "store": "proto/proto-cast-legacy-shinon-b.png",
+      "also": [],
+      "sha256": "b97508f20d945f7a72150b27443f7760b605577dab73ffcc6ed8354843d9d7b9",
+      "bytes": 27061
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/rejected/legacy-vannon-a.png",
+      "store": "proto/proto-cast-legacy-vannon-a.png",
+      "also": [],
+      "sha256": "5f0ed8f2dfed6b4f07e5d2e07c976bc0bd00f7d28c809e2b1f7da5abfbd1b133",
+      "bytes": 24746
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/rejected/legacy-vannon-b.png",
+      "store": "proto/proto-cast-legacy-vannon-b.png",
+      "also": [],
+      "sha256": "459f8c89e285945b2d83fe4ec6573ad23dde80d7373f5a053c8d33aa2aec6904",
+      "bytes": 29140
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-atomizer-cut.png",
+      "store": "proto/proto-cast-agent-atomizer-cut.png",
+      "also": [],
+      "sha256": "385cd02713d1a24c6551c3c72721c08b073878b3ea9c3d4f44c7fdf1c598819f",
+      "bytes": 51552
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-atomizer.png",
+      "store": "proto/proto-cast-agent-atomizer.png",
+      "also": [],
+      "sha256": "b0a792fc2310dd0a5c07694a9f7eb2a09b54ff785e5497444cca3861ffeb1e55",
+      "bytes": 85737
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-basher-cut.png",
+      "store": "proto/proto-cast-agent-basher-cut.png",
+      "also": [],
+      "sha256": "db68f1a72f0b1b76841881463c578e3fd82b5644e3e22110bf70270b8c5e6f1c",
+      "bytes": 68708
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-basher.png",
+      "store": "proto/proto-cast-agent-basher.png",
+      "also": [],
+      "sha256": "cd26e20c5bcf4dc3ba17f5ad94e855c61fb67fd3373fbe7e58f0c393c4d2d7e6",
+      "bytes": 90721
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-code-researcher-cut.png",
+      "store": "proto/proto-cast-agent-code-researcher-cut.png",
+      "also": [],
+      "sha256": "c498d2e6d3627d0ea41f593a9c538b6a60f9c5c4f0fc25d7119881ce6791b2b6",
+      "bytes": 61641
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-code-researcher.png",
+      "store": "proto/proto-cast-agent-code-researcher.png",
+      "also": [],
+      "sha256": "6a11aa51de8874701ae9892aef80c40d65df24f999b0a4d1c6d2c0221ec9229c",
+      "bytes": 92780
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-code-searcher-cut.png",
+      "store": "proto/proto-cast-agent-code-searcher-cut.png",
+      "also": [],
+      "sha256": "1b71ed69d0da9be168d791d831946ef710416a23c498214cea5efb72d8ced2b2",
+      "bytes": 60987
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-code-searcher.png",
+      "store": "proto/proto-cast-agent-code-searcher.png",
+      "also": [],
+      "sha256": "f8e34fcacba90d4737d21f15ee17b516dbf365eb3e54703ec0872ca0b35ae068",
+      "bytes": 92386
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-compress-cut.png",
+      "store": "proto/proto-cast-agent-compress-cut.png",
+      "also": [],
+      "sha256": "b483fc74bdd699ae1d74243940d899b471db0f8d17fa3ff3a05fbb46ad7c4a15",
+      "bytes": 73762
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-compress.png",
+      "store": "proto/proto-cast-agent-compress.png",
+      "also": [],
+      "sha256": "5a36355e395088f7297be2478b6ef2d5b02ee54d0a0dab3a7abbeb3d1e0b2893",
+      "bytes": 98796
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-department-manager-cut.png",
+      "store": "proto/proto-cast-agent-department-manager-cut.png",
+      "also": [],
+      "sha256": "04bae969a84c3887af26300f07c7552f9f1aa2edc7f403079a67d06b4683ebf8",
+      "bytes": 53441
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-department-manager.png",
+      "store": "proto/proto-cast-agent-department-manager.png",
+      "also": [],
+      "sha256": "df57475227ee8af10f4d6f3b3cc0beba9fbf05ebd4c0b312590cfbfa7c9dc2e7",
+      "bytes": 90477
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-distill-cut.png",
+      "store": "proto/proto-cast-agent-distill-cut.png",
+      "also": [],
+      "sha256": "d3e5138143fe4c40972489c6c9fc9b7482d66d868b0b5a0474978ece917dd5d3",
+      "bytes": 50975
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-distill.png",
+      "store": "proto/proto-cast-agent-distill.png",
+      "also": [],
+      "sha256": "fe2342cdc4075a3232dfb6e810e105db82e7e8f5a5864da22648b62f7a2598f0",
+      "bytes": 87341
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-export-mapper-cut.png",
+      "store": "proto/proto-cast-agent-export-mapper-cut.png",
+      "also": [],
+      "sha256": "5cb4972dbdc1561f5a176d58220dfc0f78c6b803808347cb57d5180ffab5f602",
+      "bytes": 60314
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-export-mapper.png",
+      "store": "proto/proto-cast-agent-export-mapper.png",
+      "also": [],
+      "sha256": "d50afbdc3cf0bce13e511b9cce2b395c3845dbbdcfd7eefc46e5651c4f14b722",
+      "bytes": 85258
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-file-picker-cut.png",
+      "store": "proto/proto-cast-agent-file-picker-cut.png",
+      "also": [],
+      "sha256": "1b9798af2fca393b904dd79cd0acbbc55d81e666212a52093b181f522ad77914",
+      "bytes": 55974
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-file-picker.png",
+      "store": "proto/proto-cast-agent-file-picker.png",
+      "also": [],
+      "sha256": "92c0c8ae9ea7cc4b8bd3abaafa57bc5d862f8ffeb449f6ea983f4ea419fd9ce2",
+      "bytes": 92433
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-function-mapper-cut.png",
+      "store": "proto/proto-cast-agent-function-mapper-cut.png",
+      "also": [],
+      "sha256": "3cd82fdfc585e0ae42a7077e5cde423cf15065670306b6ed136659f44e8b79bc",
+      "bytes": 54416
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-function-mapper.png",
+      "store": "proto/proto-cast-agent-function-mapper.png",
+      "also": [],
+      "sha256": "7517767bf55bca71c3179338c1b602e1749e61621b8ae1891411d3978cfb3671",
+      "bytes": 91328
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-gate-cut.png",
+      "store": "proto/proto-cast-agent-gate-cut.png",
+      "also": [],
+      "sha256": "41cca426f6d159d3b4f3da86898c2b2229a03b32dbc23e74d6abaa0c4e621a97",
+      "bytes": 60774
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-gate.png",
+      "store": "proto/proto-cast-agent-gate.png",
+      "also": [],
+      "sha256": "fe538b1528459181d730946ecc75a11dd616a573aec19ac216e2e9c52d03bfbc",
+      "bytes": 92821
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-harden-cut.png",
+      "store": "proto/proto-cast-agent-harden-cut.png",
+      "also": [],
+      "sha256": "5a24cad3b7e8808cba3e0529c2435cb2a27d686caea64b1e1de0fa7fde0d4e75",
+      "bytes": 66682
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-harden.png",
+      "store": "proto/proto-cast-agent-harden.png",
+      "also": [],
+      "sha256": "4d5f8c83ee9feaadae1258a25bd9304b7135c9bf55d551ab6cc99f7e7278b640",
+      "bytes": 97742
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-harvest-cut.png",
+      "store": "proto/proto-cast-agent-harvest-cut.png",
+      "also": [],
+      "sha256": "ca7274ce9179a839a6600efad913178863408eeca6e17989d1bd9e63ce027a68",
+      "bytes": 43568
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-harvest.png",
+      "store": "proto/proto-cast-agent-harvest.png",
+      "also": [],
+      "sha256": "de7d18ede3c3dad05787217e173ab3e777b0f9a062041772bbe2f6d1c8cfe45a",
+      "bytes": 101412
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-jenova-cut.png",
+      "store": "proto/proto-cast-agent-jenova-cut.png",
+      "also": [],
+      "sha256": "517245732c30a26431fbe897effc75162571b91e04774cb6fa355b82fe7966eb",
+      "bytes": 56291
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-jenova.png",
+      "store": "proto/proto-cast-agent-jenova.png",
+      "also": [],
+      "sha256": "9098e2132ac8ecbf1641923d2016b9a727ba28da0ab256b4e3b1648dcda99467",
+      "bytes": 90266
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-kontext-cut.png",
+      "store": "proto/proto-cast-agent-kontext-cut.png",
+      "also": [],
+      "sha256": "0992ad60f01ced4c24332fbdf6ee8fd63e66852173fa0ddb888ea2601fa20dbc",
+      "bytes": 62414
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-kontext.png",
+      "store": "proto/proto-cast-agent-kontext.png",
+      "also": [],
+      "sha256": "54db096d4a66446be958e1619a5248dfc5a91303c11a1ab6b4753843de13a28c",
+      "bytes": 96486
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-lhytaria-cut.png",
+      "store": "proto/proto-cast-agent-lhytaria-cut.png",
+      "also": [],
+      "sha256": "10b2a13e9510e3cad9b1bccb68c4a4b72e75cc5191e635cc4d1dbaed72acdad5",
+      "bytes": 59621
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-lhytaria.png",
+      "store": "proto/proto-cast-agent-lhytaria.png",
+      "also": [],
+      "sha256": "31118a596324b26d14ed461789dd5c8b1151bec8d8d74b94a7118a96dc929f8b",
+      "bytes": 85712
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-lillith-cut.png",
+      "store": "proto/proto-cast-agent-lillith-cut.png",
+      "also": [],
+      "sha256": "1d002d5cfad4c34fa0e44cf866ab01f1d3d6a233626d5ba25ff7cd397b6a94cd",
+      "bytes": 61489
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-lillith.png",
+      "store": "proto/proto-cast-agent-lillith.png",
+      "also": [],
+      "sha256": "8bef4cfaf2118656538d6718e7883a2740011dd947a1f3bc9bc69e9fb03fd054",
+      "bytes": 94483
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-post-commit-cut.png",
+      "store": "proto/proto-cast-agent-post-commit-cut.png",
+      "also": [],
+      "sha256": "08c3bcdf39f0c5a29fe6f5cc8b352309655fdfcad254646b272f3da40d1c9227",
+      "bytes": 42705
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-post-commit.png",
+      "store": "proto/proto-cast-agent-post-commit.png",
+      "also": [],
+      "sha256": "2a2d98cc0b474f9946e5aa191174d3bfd6e23d562b7603435051dfb7fbb1a81f",
+      "bytes": 70103
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-preflight-cut.png",
+      "store": "proto/proto-cast-agent-preflight-cut.png",
+      "also": [],
+      "sha256": "f80a9063278783580c3ff5608108e43ad5887c6d0b50518c5e176d966773c780",
+      "bytes": 64568
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-preflight.png",
+      "store": "proto/proto-cast-agent-preflight.png",
+      "also": [],
+      "sha256": "1b3f67fe0f7a057fdf0fd754ea44beb25125ed39d6442c4aaaf2731483014e39",
+      "bytes": 92139
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-publish-cut.png",
+      "store": "proto/proto-cast-agent-publish-cut.png",
+      "also": [],
+      "sha256": "eb27c8340fa6d3e1db955250348de29f5b323a66a5a64abb457f511006bdd3dd",
+      "bytes": 57968
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-publish.png",
+      "store": "proto/proto-cast-agent-publish.png",
+      "also": [],
+      "sha256": "6d34092c97ce14e68f4b4a6933c7b53e5cadc20f04436f56498db5a97cdb91e1",
+      "bytes": 93022
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-reason-cut.png",
+      "store": "proto/proto-cast-agent-reason-cut.png",
+      "also": [],
+      "sha256": "f776887fc3590f5320cfd3918b45c2337a640cd1ce5f64b997ad831cf0829225",
+      "bytes": 47151
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-reason.png",
+      "store": "proto/proto-cast-agent-reason.png",
+      "also": [],
+      "sha256": "7e6c87f628a16ac2407a6b3dcfcd7d95bdbab1c9838c6c96b7bc9e4b94a22de6",
+      "bytes": 74747
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-red-team-cut.png",
+      "store": "proto/proto-cast-agent-red-team-cut.png",
+      "also": [],
+      "sha256": "933ad220db0db8aee48953960bcd794089669b80815f7dc2b9bf58c8ca38102a",
+      "bytes": 57413
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-red-team.png",
+      "store": "proto/proto-cast-agent-red-team.png",
+      "also": [],
+      "sha256": "0d55f97223d11592a4ad66e5daccb9dc94055291c8f9f3d109b1ff44c6126666",
+      "bytes": 77422
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-runner-cut.png",
+      "store": "proto/proto-cast-agent-runner-cut.png",
+      "also": [],
+      "sha256": "2dc48c13aed3e6db283aad6cf3c60aa3d487569b34a801bf4eaf24b72ef92bd0",
+      "bytes": 59952
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-runner.png",
+      "store": "proto/proto-cast-agent-runner.png",
+      "also": [],
+      "sha256": "09a7573931722f3c7b4ae29e9f77e5c9ae4fa77651a4ddbfa94cfd345d86006d",
+      "bytes": 93595
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-shinon-cut.png",
+      "store": "proto/proto-cast-agent-shinon-cut.png",
+      "also": [],
+      "sha256": "045a347f779f1e4213bcb3c7e7a3bbda0d7a8bb3021b4486009ce8c00faf9226",
+      "bytes": 38828
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-shinon.png",
+      "store": "proto/proto-cast-agent-shinon.png",
+      "also": [],
+      "sha256": "0bf90e3ddfa3a38227cac905a8db784399578a895cda606b6d93e853eda25f23",
+      "bytes": 84780
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-static-analyst-cut.png",
+      "store": "proto/proto-cast-agent-static-analyst-cut.png",
+      "also": [],
+      "sha256": "3d19f7258981bd3a4f822dad47ae86f4f337581b07762b38d0aa55e5f1b95479",
+      "bytes": 50498
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-static-analyst.png",
+      "store": "proto/proto-cast-agent-static-analyst.png",
+      "also": [],
+      "sha256": "9c4da1c98747603b0e806c19624357877745323238884b4ee4789d96e6b7359b",
+      "bytes": 82143
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-synthesize-cut.png",
+      "store": "proto/proto-cast-agent-synthesize-cut.png",
+      "also": [],
+      "sha256": "3a0c780046ae035b46a5833e903147cd3d43d86997cf8cf42b63da92bc3d41a7",
+      "bytes": 57295
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-synthesize.png",
+      "store": "proto/proto-cast-agent-synthesize.png",
+      "also": [],
+      "sha256": "c144f6354ce67a1f734236ec2bf9616d25ddd74262722649312aa59847c9147d",
+      "bytes": 87842
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-team-lead-cut.png",
+      "store": "proto/proto-cast-agent-team-lead-cut.png",
+      "also": [],
+      "sha256": "59a6f53ef683d2a24d2249c9e5bc0e6cd84a6847f6686642c2dd229a4b61bf64",
+      "bytes": 65068
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-team-lead.png",
+      "store": "proto/proto-cast-agent-team-lead.png",
+      "also": [],
+      "sha256": "4d932428080d1bb6ea7a315d3bc1b90b100586f3ec2f7857a74f5b4013d4418d",
+      "bytes": 95088
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-test-agent-cut.png",
+      "store": "proto/proto-cast-agent-test-agent-cut.png",
+      "also": [],
+      "sha256": "f7357943dc1406a6b40363f5bae030c519d610c18bbec78d8701cead7262da5c",
+      "bytes": 60420
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-test-agent.png",
+      "store": "proto/proto-cast-agent-test-agent.png",
+      "also": [],
+      "sha256": "60ba26a5234c32611a2c6979cb4e2a9952c574f977fd208af09de771f5bcd64d",
+      "bytes": 86834
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-thinker-cut.png",
+      "store": "proto/proto-cast-agent-thinker-cut.png",
+      "also": [],
+      "sha256": "004795d824002c68cb4654a8670ccd0530c104d2f28b1df502ebe4bc62d434cb",
+      "bytes": 52832
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-thinker.png",
+      "store": "proto/proto-cast-agent-thinker.png",
+      "also": [],
+      "sha256": "0cc4f7753dad3ca8f346dcd27ed5fcc987a6e7b76091c407024156082c3ab353",
+      "bytes": 85574
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-vannon-cut.png",
+      "store": "proto/proto-cast-agent-vannon-cut.png",
+      "also": [],
+      "sha256": "5f819b74f892beeb8f39801c6076d9ff30e9a10c82dd57417d0ba9381068d993",
+      "bytes": 57853
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/agent-vannon.png",
+      "store": "proto/proto-cast-agent-vannon.png",
+      "also": [],
+      "sha256": "72af9ef03bb0c0885fc9e2feb7377aeb7ee579993a8a85ae75bb9bdbf2691b1f",
+      "bytes": 85456
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/banner-jenova.webp",
+      "store": "proto/proto-cast-banner-jenova.webp",
+      "also": [],
+      "sha256": "752ecccd0642bdbefe53c6f6b23856241bc577b5da2ed042cb1d26c2f698c071",
+      "bytes": 12420
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/banner-lhytaria.webp",
+      "store": "proto/proto-cast-banner-lhytaria.webp",
+      "also": [],
+      "sha256": "c556d1cda5cfdd0d5dfd18cdfa1ff276ba9f5effac5aa58fb88fd8f4faaa4d09",
+      "bytes": 9728
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/banner-lillith.webp",
+      "store": "proto/proto-cast-banner-lillith.webp",
+      "also": [],
+      "sha256": "6472d9095080efa6109b77d4b0629d707cc22a390b61413abc5e609d261fdcd2",
+      "bytes": 7440
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/banner-shinon.webp",
+      "store": "proto/proto-cast-banner-shinon.webp",
+      "also": [],
+      "sha256": "2289d44ce7aec5375b036b2432e45e3133a00f4ff419cdccd76c4c7f32586d79",
+      "bytes": 9172
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/banner-vannon.webp",
+      "store": "proto/proto-cast-banner-vannon.webp",
+      "also": [],
+      "sha256": "b63e59141bad62a9b01be958c901da088fc6bf3de1e7e02555716c76fa705a4c",
+      "bytes": 8380
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/legacy-lhytaria-photo.png",
+      "store": "proto/proto-cast-legacy-lhytaria-photo.png",
+      "also": [],
+      "sha256": "8726de40645523a9657f5496453dac26e27db99bc77ef40cbc4477829da173a2",
+      "bytes": 150389
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/legacy-lillith-photo.png",
+      "store": "proto/proto-cast-legacy-lillith-photo.png",
+      "also": [],
+      "sha256": "496ad8a502da8620d642bb7d42ef9875dcb2dc531e520a0597c353066f491636",
+      "bytes": 141453
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/legacy-shinon-photo.png",
+      "store": "proto/proto-cast-legacy-shinon-photo.png",
+      "also": [],
+      "sha256": "c8e80c7a1cb696bff45490905f591a0e3b65d2c8f004fe29fd6f28db4da6877b",
+      "bytes": 132923
+    },
+    {
+      "repo": "assets/templates/references/portraits-sorted/usable/legacy-vannon-photo.png",
+      "store": "proto/proto-cast-legacy-vannon-photo.png",
+      "also": [],
+      "sha256": "be7161b0e53d1cff7503d6b03a3ef1c55e1deed073199090b372486427764d77",
+      "bytes": 132453
     }
   ]
 }

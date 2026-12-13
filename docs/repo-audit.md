@@ -275,7 +275,8 @@ entschieden ist, was bleibt.
 | `archive/.../out/portraits` | 22,15 MiB | 54 Porträts toter Figuren (siehe §8) |
 | `archive/.../legacy/**/*.mjs` | 37 Dateien | **20 starten nicht** (fehlende Imports); keine Datei ist byte-identisch mit dem Live-Renderer |
 | `assets/chapter01/v2/cast/cutouts` | 7,96 MiB | 4 von 12 benutzt; **4,61 MiB** unbenutzt |
-| `assets/chapter01/{ad-face,robot-rain,vannon-street-2}.jpg` | 0,55 MiB | von nichts referenziert (`vannon-desk-2.jpg` ist Referenz im Cast) |
+| `assets/chapter01/{ad-face,vannon-street-2}.jpg` | 0,36 MiB | **entfernt am 2026-12-13**: von nichts referenziert; Quittung in `docs/store-inventory.json` (Store: `proto/proto-bg-*`) |
+| `assets/chapter01/robot-rain.jpg` | 0,20 MiB | bleibt: Quelle für `amb-robot-rain` in `scripts/build-templates.mjs` und `templates.json` |
 | `chapter01/v2/intro/` | 53 KB | Output einer Pipeline, deren Builder nur noch im Archiv liegt; 2 referenzierte Assets fehlen |
 | `assets/fonts/LibreBaskerville.ttf` | 168 KB | nur von `LICENSE.md` erwähnt, von keinem Code registriert |
 
