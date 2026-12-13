@@ -19,8 +19,8 @@ Seiten, und am Ende steht eine PDF.
 | Stufe | Eingang | Ausgang | Befehl | Zahl |
 | --- | --- | --- | --- | ---: |
 | Contract | `chapter01/v2/story-abnahme01.mjs` | 3 × `chapter01/v2/scene-abnahme-*.json` | `npm run scenes:build` | 7 Seiten |
-| Store-Katalog | `chapter01/v2/scene-*.json` + `assets/chapter01/v2/cast/cast.json` | `chapter01/v2/store-catalog.json` | `npm run store:catalog` | 356 IDs |
-| Asset-Auflösung | ID im Contract oder im Cast | `out/store-cache/<path>` | beim Rendern (`store-resolve.mjs`) | 329 Dateien |
+| Store-Katalog | `chapter01/v2/scene-*.json` + `assets/chapter01/v2/cast/cast.json` | `chapter01/v2/store-catalog.json` | `npm run store:catalog` | 360 IDs |
+| Asset-Auflösung | ID im Contract oder im Cast | `out/store-cache/<path>` | beim Rendern (`store-resolve.mjs`) | 360 Dateien |
 | Plan | Contract | Layer-Liste + Geometrie-Record pro Seite | `npm run abnahme` → `layoutPanel` | 34 Bild-Layer, 17 Figuren, 17 Platten |
 | Canvas | Plan + geprüfte Dateien | Leinwand je Seite | `composePanel` | 7 Leinwände, größte 1600×2200 |
 | Seiten | Canvas + Post-Finish | `out/abnahme/pages/*.jpg` | `npm run abnahme` | 7 Seiten, 124 Layer gesamt |
@@ -101,7 +101,7 @@ den fünf Bändern liegen. Die Store-Anbindung ändert daran nichts; sie ändert
 
 ## Asset-Auflösung
 
-Katalog: `chapter01/v2/store-catalog.json` mit **356 IDs**: 352 über den
+Katalog: `chapter01/v2/store-catalog.json` mit **360 IDs**: 356 über den
 Store-Index auf `main` indiziert, 4 per Commit gepinnt.
 Gepinnt: `inbox/wave-2/ext-workshop-rain-night.jpg` (`978df419`), `inbox/wave-2/opening-workshop-window-wide.png` (`978df419`), `inbox/wave-2/prop-workshop-desk.png` (`978df419`), `inbox/wave-2/room-workshop-bare.jpg` (`978df419`).
 
@@ -114,7 +114,7 @@ Cache:     out/store-cache/<path>   die geprüften Bytes, gitignored
 Renderer:  absoluter Pfad auf eine Datei, deren sha256 stimmt
 ```
 
-Familien im Katalog: background 3, cutout 204, ext 3, fx 4, opening 4, prop 3, proto 119, reference 12, room 4.
+Familien im Katalog: background 3, cutout 207, ext 3, fx 4, opening 4, prop 3, proto 120, reference 12, room 4.
 
 ### Ein durchgerechnetes Beispiel
 

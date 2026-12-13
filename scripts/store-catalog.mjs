@@ -16,8 +16,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { CHAPTER, ROOT } from '../chapter.config.mjs';
+
+// The 20 action layouts are a reader too: every slot names a store cutout by
+// id, so the catalog has to know those bytes.
+const { ACTION_LAYOUTS } = await import(pathToFileURL(path.join(ROOT, CHAPTER.modules.actionLayouts)).href);
 
 const OWNER_REPO = CHAPTER.store.repo;
 const INDEX_REF = 'main';
@@ -84,6 +89,9 @@ function referencedIds() {
   const prefix = path.basename(CHAPTER.store.contractGlob);
   const files = fs.readdirSync(dir).filter((name) => name.startsWith(prefix) && name.endsWith('.json')).sort();
   const ids = new Set(CHAPTER.store.namedIds || []);
+  for (const layout of ACTION_LAYOUTS) {
+    for (const slot of layout.action.slots) ids.add(slot.storeId);
+  }
   try {
     const cast = JSON.parse(fs.readFileSync(path.join(ROOT, CHAPTER.cast.catalog), 'utf8'));
     for (const character of cast.characters || []) {
