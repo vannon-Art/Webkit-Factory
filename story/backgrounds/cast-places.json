@@ -1,13 +1,13 @@
 {
  "format": "agent-factory.cast-places/1",
  "generated": "2026-12-13",
- "note": "Jeder Cast-Ort in drei Kategorien. Grundlage: story/registry.json (Rollen), story/world.json (Orte), story/backgrounds/scenes (10 Kit-Orte), index/backgrounds.json (27 Store-Platten). Die Zuordnung zu Kit-Orten ist eine Setzung dieses Dokuments, kein Kanon.",
+ "note": "Jeder Cast-Ort in drei Kategorien. Grundlage: story/registry.json (Rollen und Merkmale), story/world.json (Orte, nicht aufloesend), story/backgrounds/scenes (10 Kit-Orte), index/backgrounds.json (27 Store-Platten). Die Zuordnung zu einem Kit-Ort ist eine Setzung dieses Dokuments.",
  "categories": {
   "home": "Wo die Figur lebt oder ihren festen Platz hat.",
-  "place-to-be": "Der Lieblingsort. Der Ort, an den sie geht, wenn sie allein ist.",
-  "daily": "Alltagsorte für Begegnungen, Wege und kurze Szenen."
+  "place-to-be": "Der Lieblingsort. Dort ist sie, wenn sie allein ist.",
+  "daily": "Alltagsorte fuer Wege, Begegnungen und kurze Szenen."
  },
- "states": [
+ "stateOrder": [
   "night",
   "dawn",
   "dusk",
@@ -15,14 +15,20 @@
   "fog",
   "aftermath"
  ],
- "closeFrac": {
-  "w": 0.62,
-  "h": 0.72,
+ "closeRule": {
+  "widthFrac": 0.62,
+  "heightFrac": 0.72,
   "cropHeightPx": 640,
-  "note": "Breiter als CLOSE_FRAC fur Gesichter (0.36 x 0.44). Ein Raum braucht mehr Rahmen als ein Kopf. 0.36 traf bei zwei Orten nur Wand."
+  "command": "node scripts/place-close.mjs <wide.jpg> <out.jpg> --w=0.62 --h=0.72 --anchor=<x>,<y> --height=640",
+  "note": "Breiter als CLOSE_FRAC fuer Gesichter (0.36 x 0.44). Ein Raum braucht mehr Rahmen als ein Kopf. Der Ausschnitt liegt auf denselben Pixeln, damit ein Close nie einen anderen Ort zeigt als sein Wide."
  },
- "rendered": 8,
- "open": 10,
+ "counts": {
+  "places": 18,
+  "rendered": 8,
+  "keep": 6,
+  "review": 2,
+  "open": 10
+ },
  "places": [
   {
    "id": "vannon-workshop-desk",
@@ -49,9 +55,18 @@
    ],
    "light": "warm desk lamp against cold monitor light",
    "source": "edit of assets/chapter01/vannon-desk-2.jpg",
-   "status": "rendered",
+   "verdict": "keep",
    "note": null,
-   "targets": {
+   "files": {
+    "wide": "out/places/vannon/vannon-workshop-desk-wide.jpg",
+    "close": "out/places/vannon/vannon-workshop-desk-close.jpg",
+    "closeDawn": "out/places/vannon/vannon-workshop-desk-close-dawn.jpg"
+   },
+   "states": {
+    "night": "rendered",
+    "dawn": "graded"
+   },
+   "storePath": {
     "wide": "backgrounds/vannon-workshop-desk-night.jpg",
     "close": "backgrounds/vannon-workshop-desk-night-close.jpg"
    }
@@ -78,11 +93,20 @@
     "antenna mast",
     "caged bulb"
    ],
-   "light": "city glow, rain just stopped, caged bulb",
+   "light": "city glow, rain just stopped, one caged bulb",
    "source": "new render, no local plate",
-   "status": "rendered",
+   "verdict": "keep",
    "note": null,
-   "targets": {
+   "files": {
+    "wide": "out/places/vannon/vannon-rooftop-wide.jpg",
+    "close": "out/places/vannon/vannon-rooftop-close.jpg",
+    "closeDawn": "out/places/vannon/vannon-rooftop-close-dawn.jpg"
+   },
+   "states": {
+    "night": "rendered",
+    "dawn": "graded"
+   },
+   "storePath": {
     "wide": "backgrounds/vannon-rooftop-night.jpg",
     "close": "backgrounds/vannon-rooftop-night-close.jpg"
    }
@@ -111,9 +135,18 @@
    ],
    "light": "cold rack light, cyan screen",
    "source": "edit of assets/chapter01/server-room.jpg",
-   "status": "rendered",
-   "note": "rack faceplates carry text-like labels; hasText must be reviewed before the store takes it",
-   "targets": {
+   "verdict": "review",
+   "note": "the rack faceplates carry text-like labels; the store requires hasText: false",
+   "files": {
+    "wide": "out/places/shinon/shinon-console-wide.jpg",
+    "close": "out/places/shinon/shinon-console-close.jpg",
+    "closeDawn": "out/places/shinon/shinon-console-close-dawn.jpg"
+   },
+   "states": {
+    "night": "rendered",
+    "dawn": "graded"
+   },
+   "storePath": {
     "wide": "backgrounds/shinon-console-night.jpg",
     "close": "backgrounds/shinon-console-night-close.jpg"
    }
@@ -140,11 +173,20 @@
     "floor strip light",
     "window band"
    ],
-   "light": "dawn through the window band, cool floor",
+   "light": "window band, cool floor",
    "source": "new render, no local plate",
-   "status": "rendered",
-   "note": "dawn grade is weak: the frame still reads as a grey corridor",
-   "targets": {
+   "verdict": "review",
+   "note": "the frame still reads as a grey corridor; the dawn grade does not hold",
+   "files": {
+    "wide": "out/places/shinon/shinon-lobby-wide.jpg",
+    "close": "out/places/shinon/shinon-lobby-close.jpg",
+    "closeDawn": "out/places/shinon/shinon-lobby-close-dawn.jpg"
+   },
+   "states": {
+    "night": "rendered",
+    "dawn": "graded"
+   },
+   "storePath": {
     "wide": "backgrounds/shinon-lobby-night.jpg",
     "close": "backgrounds/shinon-lobby-night-close.jpg"
    }
@@ -173,9 +215,18 @@
    ],
    "light": "violet screen light on brick, warm room light",
    "source": "edit of assets/chapter01/workshop-wide.jpg",
-   "status": "rendered",
-   "note": "source plate is 1392x752; the render re-composed it to 3:4",
-   "targets": {
+   "verdict": "keep",
+   "note": "the source plate is 1392x752, so the render re-composed it to 3:4",
+   "files": {
+    "wide": "out/places/lhytaria/lhytaria-edit-bay-wide.jpg",
+    "close": "out/places/lhytaria/lhytaria-edit-bay-close.jpg",
+    "closeDawn": "out/places/lhytaria/lhytaria-edit-bay-close-dawn.jpg"
+   },
+   "states": {
+    "night": "rendered",
+    "dawn": "graded"
+   },
+   "storePath": {
     "wide": "backgrounds/lhytaria-edit-bay-night.jpg",
     "close": "backgrounds/lhytaria-edit-bay-night-close.jpg"
    }
@@ -204,9 +255,18 @@
    ],
    "light": "lamp and window only, rain",
    "source": "new render, no local plate",
-   "status": "rendered",
-   "note": null,
-   "targets": {
+   "verdict": "keep",
+   "note": "second attempt; the first crop framed only wall",
+   "files": {
+    "wide": "out/places/lhytaria/lhytaria-window-wide.jpg",
+    "close": "out/places/lhytaria/lhytaria-window-close.jpg",
+    "closeDawn": "out/places/lhytaria/lhytaria-window-close-dawn.jpg"
+   },
+   "states": {
+    "night": "rendered",
+    "dawn": "graded"
+   },
+   "storePath": {
     "wide": "backgrounds/lhytaria-window-night.jpg",
     "close": "backgrounds/lhytaria-window-night-close.jpg"
    }
@@ -216,7 +276,7 @@
    "character": "lillith",
    "category": "home",
    "label": "Lilliths Projektionsraum",
-   "scene": "corridor-lobby",
+   "scene": null,
    "anchor": [
     0.5,
     0.46
@@ -235,9 +295,18 @@
    ],
    "light": "projection glow and one ceiling lamp",
    "source": "new render, no local plate",
-   "status": "rendered",
-   "note": "second attempt; the first was an empty wall",
-   "targets": {
+   "verdict": "keep",
+   "note": "second attempt; the first was an empty wall. No kit scene exists for a projection room",
+   "files": {
+    "wide": "out/places/lillith/lillith-projection-wide.jpg",
+    "close": "out/places/lillith/lillith-projection-close.jpg",
+    "closeDawn": "out/places/lillith/lillith-projection-close-dawn.jpg"
+   },
+   "states": {
+    "night": "rendered",
+    "dawn": "graded"
+   },
+   "storePath": {
     "wide": "backgrounds/lillith-projection-night.jpg",
     "close": "backgrounds/lillith-projection-night-close.jpg"
    }
@@ -266,9 +335,18 @@
    ],
    "light": "neon, rain, mist",
    "source": "edit of assets/chapter01/backstreet.jpg",
-   "status": "rendered",
+   "verdict": "keep",
    "note": null,
-   "targets": {
+   "files": {
+    "wide": "out/places/lillith/lillith-backstreet-wide.jpg",
+    "close": "out/places/lillith/lillith-backstreet-close.jpg",
+    "closeDawn": "out/places/lillith/lillith-backstreet-close-dawn.jpg"
+   },
+   "states": {
+    "night": "rendered",
+    "dawn": "graded"
+   },
+   "storePath": {
     "wide": "backgrounds/lillith-backstreet-night.jpg",
     "close": "backgrounds/lillith-backstreet-night-close.jpg"
    }
@@ -294,9 +372,11 @@
    ],
    "light": "one bulb, cold stair",
    "source": "open",
-   "status": "open",
+   "verdict": "open",
    "note": null,
-   "targets": {
+   "files": null,
+   "states": {},
+   "storePath": {
     "wide": "backgrounds/vannon-stairwell-night.jpg",
     "close": "backgrounds/vannon-stairwell-night-close.jpg"
    }
@@ -323,9 +403,11 @@
    ],
    "light": "street light, night",
    "source": "open",
-   "status": "open",
+   "verdict": "open",
    "note": null,
-   "targets": {
+   "files": null,
+   "states": {},
+   "storePath": {
     "wide": "backgrounds/vannon-city-night.jpg",
     "close": "backgrounds/vannon-city-night-close.jpg"
    }
@@ -352,9 +434,11 @@
    ],
    "light": "neon spill, rain",
    "source": "open",
-   "status": "open",
+   "verdict": "open",
    "note": null,
-   "targets": {
+   "files": null,
+   "states": {},
+   "storePath": {
     "wide": "backgrounds/vannon-backstreet-night.jpg",
     "close": "backgrounds/vannon-backstreet-night-close.jpg"
    }
@@ -380,9 +464,11 @@
    ],
    "light": "street light, night",
    "source": "open",
-   "status": "open",
+   "verdict": "open",
    "note": null,
-   "targets": {
+   "files": null,
+   "states": {},
+   "storePath": {
     "wide": "backgrounds/shinon-city-night.jpg",
     "close": "backgrounds/shinon-city-night-close.jpg"
    }
@@ -409,9 +495,11 @@
    ],
    "light": "rain, robot light",
    "source": "open",
-   "status": "open",
+   "verdict": "open",
    "note": null,
-   "targets": {
+   "files": null,
+   "states": {},
+   "storePath": {
     "wide": "backgrounds/shinon-rain-night.jpg",
     "close": "backgrounds/shinon-rain-night-close.jpg"
    }
@@ -438,9 +526,11 @@
    ],
    "light": "warm room light, night",
    "source": "open",
-   "status": "open",
+   "verdict": "open",
    "note": null,
-   "targets": {
+   "files": null,
+   "states": {},
+   "storePath": {
     "wide": "backgrounds/lhytaria-workshop-night.jpg",
     "close": "backgrounds/lhytaria-workshop-night-close.jpg"
    }
@@ -467,9 +557,11 @@
    ],
    "light": "neon spill, rain",
    "source": "open",
-   "status": "open",
+   "verdict": "open",
    "note": null,
-   "targets": {
+   "files": null,
+   "states": {},
+   "storePath": {
     "wide": "backgrounds/lhytaria-backstreet-night.jpg",
     "close": "backgrounds/lhytaria-backstreet-night-close.jpg"
    }
@@ -496,9 +588,11 @@
    ],
    "light": "street light, night",
    "source": "open",
-   "status": "open",
+   "verdict": "open",
    "note": null,
-   "targets": {
+   "files": null,
+   "states": {},
+   "storePath": {
     "wide": "backgrounds/lillith-city-night.jpg",
     "close": "backgrounds/lillith-city-night-close.jpg"
    }
@@ -507,7 +601,7 @@
    "id": "lillith-door",
    "character": "lillith",
    "category": "daily",
-   "label": "Lilliths Seitentür",
+   "label": "Lilliths Seitentuer",
    "scene": "door-alley",
    "anchor": [
     0.5,
@@ -525,9 +619,11 @@
    ],
    "light": "door lamp, night",
    "source": "open",
-   "status": "open",
+   "verdict": "open",
    "note": null,
-   "targets": {
+   "files": null,
+   "states": {},
+   "storePath": {
     "wide": "backgrounds/lillith-door-night.jpg",
     "close": "backgrounds/lillith-door-night-close.jpg"
    }
@@ -554,9 +650,11 @@
    ],
    "light": "lobby light, night",
    "source": "open",
-   "status": "open",
+   "verdict": "open",
    "note": null,
-   "targets": {
+   "files": null,
+   "states": {},
+   "storePath": {
     "wide": "backgrounds/lillith-lobby-night.jpg",
     "close": "backgrounds/lillith-lobby-night-close.jpg"
    }
