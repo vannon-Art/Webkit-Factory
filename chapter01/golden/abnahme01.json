@@ -1252,8 +1252,8 @@
           ],
           "plates": [
             {
-              "src": "assets/chapter01/workshop-wide.jpg",
-              "file": "workshop-wide.jpg",
+              "src": "proto/proto-bg-workshop-wide.jpg",
+              "file": "proto-bg-workshop-wide.jpg",
               "kind": "image",
               "source": {
                 "w": 1392,
@@ -1276,8 +1276,8 @@
               }
             },
             {
-              "src": "assets/chapter01/workshop-wide.jpg",
-              "file": "workshop-wide.jpg",
+              "src": "proto/proto-bg-workshop-wide.jpg",
+              "file": "proto-bg-workshop-wide.jpg",
               "kind": "image",
               "source": {
                 "w": 1392,
@@ -1542,8 +1542,8 @@
               }
             },
             {
-              "src": "assets/chapter01/door.jpg",
-              "file": "door.jpg",
+              "src": "proto/proto-bg-door.jpg",
+              "file": "proto-bg-door.jpg",
               "kind": "image",
               "source": {
                 "w": 880,
@@ -1744,8 +1744,8 @@
           ],
           "plates": [
             {
-              "src": "assets/chapter01/workshop-wide.jpg",
-              "file": "workshop-wide.jpg",
+              "src": "proto/proto-bg-workshop-wide.jpg",
+              "file": "proto-bg-workshop-wide.jpg",
               "kind": "image",
               "source": {
                 "w": 1392,
@@ -2025,8 +2025,8 @@
           ],
           "plates": [
             {
-              "src": "assets/chapter01/workshop-wide.jpg",
-              "file": "workshop-wide.jpg",
+              "src": "proto/proto-bg-workshop-wide.jpg",
+              "file": "proto-bg-workshop-wide.jpg",
               "kind": "image",
               "source": {
                 "w": 1392,
@@ -2049,8 +2049,8 @@
               }
             },
             {
-              "src": "assets/chapter01/workshop-wide.jpg",
-              "file": "workshop-wide.jpg",
+              "src": "proto/proto-bg-workshop-wide.jpg",
+              "file": "proto-bg-workshop-wide.jpg",
               "kind": "image",
               "source": {
                 "w": 1392,
@@ -2073,8 +2073,8 @@
               }
             },
             {
-              "src": "assets/chapter01/workshop-wide.jpg",
-              "file": "workshop-wide.jpg",
+              "src": "proto/proto-bg-workshop-wide.jpg",
+              "file": "proto-bg-workshop-wide.jpg",
               "kind": "image",
               "source": {
                 "w": 1392,

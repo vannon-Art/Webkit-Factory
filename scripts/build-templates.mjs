@@ -165,9 +165,9 @@ const AMBIENTE = [
   { id: 'amb-backstreet', source: 'backgrounds/backstreet-night.jpg', label: 'Hinterhof' },
   { id: 'amb-stairwell', source: 'backgrounds/stairwell-night-legacy.jpg', label: 'Treppenhaus' },
   { id: 'amb-server-room', source: 'backgrounds/server-room-rack.jpg', label: 'Serverraum' },
-  { id: 'amb-workshop', source: 'assets/chapter01/workshop-vertical.jpg', label: 'Werkstatt' },
-  { id: 'amb-door', source: 'assets/chapter01/door.jpg', label: 'Tür / Schwelle' },
-  { id: 'amb-robot-rain', source: 'assets/chapter01/robot-rain.jpg', label: 'Roboter im Regen' },
+  { id: 'amb-workshop', source: 'proto/proto-bg-workshop-vertical.jpg', label: 'Werkstatt' },
+  { id: 'amb-door', source: 'proto/proto-bg-door.jpg', label: 'Tür / Schwelle' },
+  { id: 'amb-robot-rain', source: 'proto/proto-bg-robot-rain.jpg', label: 'Roboter im Regen' },
 ];
 
 async function buildAmbiente() {

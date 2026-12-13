@@ -54,7 +54,7 @@ test('every slot names a cutout in the real store, verified by sha256', async ()
   for (const layout of ACTION_LAYOUTS) {
     for (const slot of layout.action.slots) {
       assert.ok(CAST.includes(slot.character), `${layout.id}: ${slot.character} ist kein belegter Cast`);
-      assert.equal(slot.storeId, `cutouts/${slot.cutout}.png`, `${layout.id}: Store-ID fehlt`);
+      assert.ok(typeof slot.storeId === 'string' && slot.storeId.length > 0, `${layout.id}: Store-ID fehlt`);
       assert.ok(store.cutouts[slot.storeId], `${layout.id}: ${slot.storeId} fehlt im Store-Profil`);
       const profile = await alphaProfile(slot.storeId);
       assert.match(profile.sha256, /^[0-9a-f]{64}$/, `${layout.id}: kein Store-Hash`);

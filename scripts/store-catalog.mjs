@@ -95,8 +95,9 @@ function referencedIds() {
   try {
     const cast = JSON.parse(fs.readFileSync(path.join(ROOT, CHAPTER.cast.catalog), 'utf8'));
     for (const character of cast.characters || []) {
+      if (typeof character.reference === 'string' && familyOf(character.reference)) ids.add(character.reference);
       for (const variant of character.variants || []) {
-        for (const key of ['store', 'rawStore']) if (typeof variant[key] === 'string') ids.add(variant[key]);
+        for (const key of ['store', 'rawStore', 'source', 'raw']) if (typeof variant[key] === 'string' && familyOf(variant[key])) ids.add(variant[key]);
       }
     }
   } catch {
@@ -128,7 +129,10 @@ function referencedIds() {
   // through this catalog. The canon is the list; this loop is the binding.
   const canon = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/templates/templates.json'), 'utf8'));
   for (const key of ['entries', 'ambiente', 'effects', 'references']) {
-    for (const item of canon[key] || []) if (typeof item.store === 'string') ids.add(item.store);
+    for (const item of canon[key] || []) {
+      if (typeof item.store === 'string') ids.add(item.store);
+      if (typeof item.source === 'string' && familyOf(item.source)) ids.add(item.source);
+    }
   }
   return [...ids].sort();
 }

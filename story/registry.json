@@ -6,7 +6,7 @@
     {
       "id": "vannon",
       "name": "Vannon",
-      "canon": "assets/chapter01/vannon-desk-2.jpg",
+      "canon": "proto/proto-bg-vannon-desk-2.jpg",
       "features": [
         "dark-brown-hair",
         "messy-hair",
@@ -26,7 +26,7 @@
     {
       "id": "shinon",
       "name": "Shinon",
-      "canon": "assets/portraits/shinon.jpg",
+      "canon": "references/shinon-portrait.jpg",
       "features": [
         "silver-white-hair",
         "high-bun",
@@ -44,7 +44,7 @@
     {
       "id": "lhytaria",
       "name": "Lhytaria",
-      "canon": "assets/portraits/lhytaria.jpg",
+      "canon": "references/lhytaria-portrait.jpg",
       "features": [
         "dark-navy-hair",
         "violet-highlights",
@@ -63,7 +63,7 @@
     {
       "id": "lillith",
       "name": "Lillith",
-      "canon": "assets/portraits/lillith.jpg",
+      "canon": "references/lillith-portrait.jpg",
       "features": [
         "magenta-violet-hair",
         "long-hair",

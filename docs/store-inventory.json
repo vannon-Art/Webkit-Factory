@@ -5,34 +5,18 @@
   "note": "Gemessen, nicht behauptet: jedes versionierte Bild wird gehasht und mit dem Store-Index verglichen. duplicates = gleiche Bytes wie eine Store-Datei. repoOnly = keine Store-Entsprechung, gelistet in docs/store-gaps.md. migrated = Quittung der Migration; der Check prüft Store-Hash und Abwesenheit der Repo-Kopie.",
   "counts": {
     "storeAssets": 754,
-    "repoImages": 10,
-    "duplicates": 10,
+    "repoImages": 0,
+    "duplicates": 0,
     "repoOnly": 0,
-    "migrated": 409
+    "migrated": 420
   },
   "references": {
     "total": 34,
-    "store": 27,
-    "repo": 7,
-    "repoPaths": [
-      "assets/chapter01/door.jpg",
-      "assets/chapter01/workshop-wide.jpg"
-    ]
+    "store": 34,
+    "repo": 0,
+    "repoPaths": []
   },
-  "bands": {
-    "chapter01": {
-      "images": 6,
-      "duplicates": 6,
-      "bytes": 2053982,
-      "duplicateBytes": 2053982
-    },
-    "portraits": {
-      "images": 4,
-      "duplicates": 4,
-      "bytes": 469282,
-      "duplicateBytes": 469282
-    }
-  },
+  "bands": {},
   "migrated": [
     {
       "repo": "assets/chapter01/ad-face.jpg",
@@ -54,6 +38,20 @@
       "sha256": "345cdeed0944f1762559d1a6595bd8b7a1058c56793106ff23a99c99f3b5bccb",
       "bytes": 267378,
       "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
+    },
+    {
+      "repo": "assets/chapter01/door.jpg",
+      "store": "proto/proto-bg-door.jpg",
+      "sha256": "0db21611c33a085528b3be2ec27356c4f3daebfc98832d6d10652ce404618861",
+      "bytes": 143333,
+      "commit": "97edb92c6ca2971c734138a2147865fe21f0dfe3"
+    },
+    {
+      "repo": "assets/chapter01/robot-rain.jpg",
+      "store": "proto/proto-bg-robot-rain.jpg",
+      "sha256": "7fb1ec7f6b2258da740ee35881302c29b20db8a54ecf13ab0cacf64e81a2d21b",
+      "bytes": 206757,
+      "commit": "97edb92c6ca2971c734138a2147865fe21f0dfe3"
     },
     {
       "repo": "assets/chapter01/server-room.jpg",
@@ -82,6 +80,20 @@
       "sha256": "8a70ea6b7cb9d17a66776cad02424b0bb75df6ac5c9467928a58017c32b66627",
       "bytes": 347340,
       "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
+      "store": "proto/proto-cast-lhytaria-close-skeptical.png",
+      "sha256": "7f01f5826dc6821aaeed12fab2c351b3fb9a8c9e137c7b8698c58cd99bdbacde",
+      "bytes": 1180496,
+      "commit": "97edb92c6ca2971c734138a2147865fe21f0dfe3"
+    },
+    {
+      "repo": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
+      "store": "proto/proto-cast-lhytaria-close-skeptical.png",
+      "sha256": "7f01f5826dc6821aaeed12fab2c351b3fb9a8c9e137c7b8698c58cd99bdbacde",
+      "bytes": 1180496,
+      "commit": "97edb92c6ca2971c734138a2147865fe21f0dfe3"
     },
     {
       "repo": "assets/chapter01/v2/cast/cutouts/lhytaria-edit-focused.png",
@@ -238,11 +250,60 @@
       "commit": "75c3a5169725eebea9cea03383c36111f88e2945"
     },
     {
+      "repo": "assets/chapter01/vannon-desk-2.jpg",
+      "store": "proto/proto-bg-vannon-desk-2.jpg",
+      "sha256": "3b57107ff61f68fd26b499d1620d32a9dc273d2154ef17322e2a912f558a1ed7",
+      "bytes": 162691,
+      "commit": "97edb92c6ca2971c734138a2147865fe21f0dfe3"
+    },
+    {
       "repo": "assets/chapter01/vannon-street-2.jpg",
       "store": "proto/proto-bg-vannon-street-2.jpg",
       "sha256": "95c2181ad7c74b610c0a2457bc2d6330a80870cd65ffbdd475349035fe3c6057",
       "bytes": 165108,
       "commit": "bea69ab1bcc733009d2ef4fb50a375e832809c9e"
+    },
+    {
+      "repo": "assets/chapter01/workshop-vertical.jpg",
+      "store": "proto/proto-bg-workshop-vertical.jpg",
+      "sha256": "fccaa1981265de8a299145090d887bfcc7b7f7a9944a30833493ae458e540da4",
+      "bytes": 173789,
+      "commit": "97edb92c6ca2971c734138a2147865fe21f0dfe3"
+    },
+    {
+      "repo": "assets/chapter01/workshop-wide.jpg",
+      "store": "proto/proto-bg-workshop-wide.jpg",
+      "sha256": "0009090a9efcb954e5dee226c602bedc49460ac425c457480c4671fed2dbcce6",
+      "bytes": 186916,
+      "commit": "97edb92c6ca2971c734138a2147865fe21f0dfe3"
+    },
+    {
+      "repo": "assets/portraits/lhytaria.jpg",
+      "store": "references/lhytaria-portrait.jpg",
+      "sha256": "bc0144ff0eeb70d8f47798d05ea03ed1ca356f95da42f50877086ab624f46c17",
+      "bytes": 116570,
+      "commit": "97edb92c6ca2971c734138a2147865fe21f0dfe3"
+    },
+    {
+      "repo": "assets/portraits/lillith.jpg",
+      "store": "references/lillith-portrait.jpg",
+      "sha256": "b952fcb41e3f2a3ec8f495a06fe4e21f53f4ab88df6e0245f69ddc875e4f285c",
+      "bytes": 111545,
+      "commit": "97edb92c6ca2971c734138a2147865fe21f0dfe3"
+    },
+    {
+      "repo": "assets/portraits/shinon.jpg",
+      "store": "references/shinon-portrait.jpg",
+      "sha256": "2d8a34d2c4472db4628e0724638da265766a58ea23b5b20305c75b0823951755",
+      "bytes": 129301,
+      "commit": "97edb92c6ca2971c734138a2147865fe21f0dfe3"
+    },
+    {
+      "repo": "assets/portraits/vannon.jpg",
+      "store": "references/vannon-portrait.jpg",
+      "sha256": "0d470ec092a4981d40b9934a332e8975e9a1b0f060ea6e95fb1984b1b3aabbb8",
+      "bytes": 111866,
+      "commit": "97edb92c6ca2971c734138a2147865fe21f0dfe3"
     },
     {
       "repo": "assets/templates/ambiente/amb-backstreet.png",
@@ -2899,76 +2960,5 @@
     }
   ],
   "gaps": [],
-  "duplicates": [
-    {
-      "repo": "assets/chapter01/door.jpg",
-      "store": "proto/proto-bg-door.jpg",
-      "also": [],
-      "sha256": "0db21611c33a085528b3be2ec27356c4f3daebfc98832d6d10652ce404618861",
-      "bytes": 143333
-    },
-    {
-      "repo": "assets/chapter01/robot-rain.jpg",
-      "store": "proto/proto-bg-robot-rain.jpg",
-      "also": [],
-      "sha256": "7fb1ec7f6b2258da740ee35881302c29b20db8a54ecf13ab0cacf64e81a2d21b",
-      "bytes": 206757
-    },
-    {
-      "repo": "assets/chapter01/v2/cast/cutouts/lhytaria-close-skeptical.png",
-      "store": "proto/proto-cast-lhytaria-close-skeptical.png",
-      "also": [],
-      "sha256": "7f01f5826dc6821aaeed12fab2c351b3fb9a8c9e137c7b8698c58cd99bdbacde",
-      "bytes": 1180496
-    },
-    {
-      "repo": "assets/chapter01/vannon-desk-2.jpg",
-      "store": "proto/proto-bg-vannon-desk-2.jpg",
-      "also": [],
-      "sha256": "3b57107ff61f68fd26b499d1620d32a9dc273d2154ef17322e2a912f558a1ed7",
-      "bytes": 162691
-    },
-    {
-      "repo": "assets/chapter01/workshop-vertical.jpg",
-      "store": "proto/proto-bg-workshop-vertical.jpg",
-      "also": [],
-      "sha256": "fccaa1981265de8a299145090d887bfcc7b7f7a9944a30833493ae458e540da4",
-      "bytes": 173789
-    },
-    {
-      "repo": "assets/chapter01/workshop-wide.jpg",
-      "store": "proto/proto-bg-workshop-wide.jpg",
-      "also": [],
-      "sha256": "0009090a9efcb954e5dee226c602bedc49460ac425c457480c4671fed2dbcce6",
-      "bytes": 186916
-    },
-    {
-      "repo": "assets/portraits/lhytaria.jpg",
-      "store": "references/lhytaria-portrait.jpg",
-      "also": [],
-      "sha256": "bc0144ff0eeb70d8f47798d05ea03ed1ca356f95da42f50877086ab624f46c17",
-      "bytes": 116570
-    },
-    {
-      "repo": "assets/portraits/lillith.jpg",
-      "store": "references/lillith-portrait.jpg",
-      "also": [],
-      "sha256": "b952fcb41e3f2a3ec8f495a06fe4e21f53f4ab88df6e0245f69ddc875e4f285c",
-      "bytes": 111545
-    },
-    {
-      "repo": "assets/portraits/shinon.jpg",
-      "store": "references/shinon-portrait.jpg",
-      "also": [],
-      "sha256": "2d8a34d2c4472db4628e0724638da265766a58ea23b5b20305c75b0823951755",
-      "bytes": 129301
-    },
-    {
-      "repo": "assets/portraits/vannon.jpg",
-      "store": "references/vannon-portrait.jpg",
-      "also": [],
-      "sha256": "0d470ec092a4981d40b9934a332e8975e9a1b0f060ea6e95fb1984b1b3aabbb8",
-      "bytes": 111866
-    }
-  ]
+  "duplicates": []
 }

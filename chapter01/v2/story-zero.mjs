@@ -20,7 +20,7 @@ import { cutoutSource } from './cast.mjs';
 // store id when the store holds the bytes, the repo file only for the few
 // exceptions the store lacks (CHAPTER.store.localCutouts / plates).
 const C = cutoutSource;
-const BG = (name) => CHAPTER.store.plates[name] || `assets/chapter01/${name}.jpg`;
+const BG = (name) => CHAPTER.store.plates[name] || ({'workshop-wide':'proto/proto-bg-workshop-wide.jpg','workshop-vertical':'proto/proto-bg-workshop-vertical.jpg','door':'proto/proto-bg-door.jpg','robot-rain':'proto/proto-bg-robot-rain.jpg','vannon-desk-2':'proto/proto-bg-vannon-desk-2.jpg'})[name] || `assets/chapter01/${name}.jpg`;
 
 const bg = (name, { focus = [0.5, 0.5], zoom = 1.05 } = {}) => ({
   id: 'bg', type: 'image', src: BG(name), rect: { x: 0, y: 0, w: 1, h: 1 }, focus, zoom, z: -100,

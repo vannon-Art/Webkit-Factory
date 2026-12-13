@@ -41,6 +41,42 @@ const index = await getJson(`https://api.github.com/repos/${OWNER}/${REPO}/conte
 const indexJson = JSON.parse(Buffer.from(index.content, 'base64').toString('utf8'));
 const byPath = new Map(indexJson.map((entry) => [entry.path, entry]));
 
+// Fallback for store ids that are not cutouts (e.g. proto/ or references/):
+// resolve them through the assets index, so a migrated cutout keeps its alpha profile.
+const assetsIndex = await getJson(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${REF}/index/assets.json`);
+const assetsByPath = new Map((assetsIndex.assets || []).map((entry) => [entry.path, entry]));
+// Map a migrated store id back to its cast character, so the alpha profile
+// keeps the right owner (the store index has no character for proto/reference).
+let castCharByStore = new Map();
+try {
+  const cast = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/chapter01/v2/cast/cast.json'), 'utf8'));
+  for (const ch of cast.characters || []) {
+    for (const v of ch.variants || []) {
+      if (typeof v.store === 'string') castCharByStore.set(v.store, ch.id);
+      if (typeof v.rawStore === 'string') castCharByStore.set(v.rawStore, ch.id);
+    }
+    if (typeof ch.reference === 'string') castCharByStore.set(ch.reference, ch.id);
+  }
+} catch { /* no cast: fall back to null */ }
+for (const id of storeIds) {
+  if (byPath.has(id)) continue;
+  const a = assetsByPath.get(id);
+  if (!a) throw new Error(`store-sync: Store-ID fehlt in beiden Indizes: ${id}`);
+  byPath.set(id, {
+    path: a.path,
+    sha256: a.sha256,
+    bytes: a.bytes,
+    width: a.width,
+    height: a.height,
+    license: a.license,
+    character: a.character || castCharByStore.get(id) || null,
+    pose: a.pose || null,
+    emotion: a.emotion || null,
+    framing: a.framing || null,
+    angle: a.angle || null,
+  });
+}
+
 const missing = storeIds.filter((id) => !byPath.has(id));
 if (missing.length) throw new Error(`store-sync: Store-IDs fehlen im Index: ${missing.join(', ')}`);
 
