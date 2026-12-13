@@ -90,6 +90,9 @@ export const CHAPTER = Object.freeze({
     contract: 'chapter01/v2/scene-store-pages.json',
     out: 'out/store-pages',
     docs: 'docs/store-pages',
+    // Accepted findings of the store pages run. Same shape as the layout
+    // baseline: a page, its rules, a count, a cause, an owner and a due date.
+    baseline: 'chapter01/store-pages-baseline.json',
   }),
   pages: 7,
   // Fixed build timestamp. SOURCE_DATE_EPOCH may override it; the wall clock may not.
