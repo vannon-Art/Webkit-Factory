@@ -10,11 +10,12 @@ import {
   ROOT, CAMERA_MODES, PALETTE, rgba, rr, wrap, image, imageCache, matteKey, getMatteStats,
   drawPlateLayer, drawImageLayer, drawCutoutLayer, drawSilhouetteLayer,
   drawCameraLayer, drawTerminalLayer, drawDiagramLayer, drawPropLayer,
+  drawSourceLayer, drawRoomLayer, drawPlaceholderLayer, getKeyStats,
   drawRadialGlow, drawLinearLayer, drawRain, drawScanlines, drawVignette, drawGrain,
 } from './composer-layers.mjs';
 
 export const LAYOUT_FORMAT = 'agent-factory.layout/1';
-export { ROOT, CAMERA_MODES, rgba, getMatteStats, image };
+export { ROOT, CAMERA_MODES, rgba, getMatteStats, getKeyStats, image };
 
 const require = createRequire(import.meta.url);
 const { createCanvas, GlobalFonts } = require('@napi-rs/canvas');
@@ -38,7 +39,15 @@ const layerList = (panelOrLayers) => Array.isArray(panelOrLayers) ? panelOrLayer
 
 export async function preloadLayers(panelOrLayers) {
   for (const layer of layerList(panelOrLayers)) {
-    if ((layer.type === 'cutout' || layer.type === 'silhouette') && layer.src) {
+    if (layer.placeholder) continue;
+    if (layer.type === 'room' && layer.src) {
+      await image(layer.src);
+      for (const hole of layer.holes || []) await image(hole.src, { key: hole.key || true });
+    } else if (layer.type === 'opening' && layer.src) {
+      await image(layer.src, { key: layer.key || true });
+    } else if (layer.type === 'prop' && layer.src) {
+      await image(layer.src, { key: layer.key || true });
+    } else if ((layer.type === 'cutout' || layer.type === 'silhouette') && layer.src) {
       await image(layer.src, { matte: layer.matteFinish !== false });
     } else if ((layer.type === 'plate' || layer.type === 'image') && layer.src) {
       await image(layer.src);
@@ -131,14 +140,17 @@ export function applyLayers(ctx, panelOrLayers, W, H) {
     ctx.globalAlpha = layer.opacity ?? 1;
     ctx.globalCompositeOperation = layer.blend || 'source-over';
     switch (layer.type) {
+      case 'placeholder': drawPlaceholderLayer(ctx, layer, W, H); break;
       case 'plate': drawPlateLayer(ctx, layer, W, H); break;
       case 'image': drawImageLayer(ctx, layer, W, H); break;
+      case 'room': drawRoomLayer(ctx, layer, W, H); break;
+      case 'opening': drawSourceLayer(ctx, layer, W, H); break;
       case 'cutout': drawCutoutLayer(ctx, layer, W, H); break;
       case 'silhouette': drawSilhouetteLayer(ctx, layer, W, H); break;
       case 'camera': drawCameraLayer(ctx, layer, W, H); break;
       case 'terminal': drawTerminalLayer(ctx, layer, W, H); break;
       case 'diagram': drawDiagramLayer(ctx, layer, W, H); break;
-      case 'prop': drawPropLayer(ctx, layer, W, H); break;
+      case 'prop': layer.src ? drawSourceLayer(ctx, layer, W, H) : drawPropLayer(ctx, layer, W, H); break;
       case 'glow': drawRadialGlow(ctx, layer, W, H); break;
       case 'linear': drawLinearLayer(ctx, layer, W, H); break;
       case 'rain': drawRain(ctx, layer, W, H); break;

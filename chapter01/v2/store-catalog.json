@@ -1,0 +1,72 @@
+{
+  "format": "agent-factory.store-catalog/1",
+  "store": "vannon-Art/factory-assets",
+  "ref": "main",
+  "assets": {
+    "cutouts/vannon-desk-guarded.png": {
+      "id": "cutouts/vannon-desk-guarded.png",
+      "family": "cutout",
+      "path": "cutouts/vannon-desk-guarded.png",
+      "width": 588,
+      "height": 1163,
+      "alpha": "rgba",
+      "sha256": "23cc210e56e182a12c1b6fd9f329a66a33c7105e06fe4551e650b5814b326b1d",
+      "bytes": 703419,
+      "license": "CC-BY-4.0",
+      "ref": "main",
+      "indexed": true
+    },
+    "inbox/wave-2/ext-workshop-rain-night.jpg": {
+      "id": "inbox/wave-2/ext-workshop-rain-night.jpg",
+      "family": "ext",
+      "path": "inbox/wave-2/ext-workshop-rain-night.jpg",
+      "width": 832,
+      "height": 1248,
+      "alpha": "none",
+      "sha256": "6bc75b0926c94f88098366681490e9f937ff1060a52d9dc5b37ba2de0f53650a",
+      "bytes": 412577,
+      "license": "CC-BY-4.0",
+      "ref": "978df419e88b716b664117298a745263776dceb0",
+      "indexed": false
+    },
+    "inbox/wave-2/opening-workshop-window-wide.png": {
+      "id": "inbox/wave-2/opening-workshop-window-wide.png",
+      "family": "opening",
+      "path": "inbox/wave-2/opening-workshop-window-wide.png",
+      "width": 832,
+      "height": 1248,
+      "alpha": "green",
+      "sha256": "1f64a442462721a6eb4f2d777078e7a85707081ef685b2947defd2df7d6a12ff",
+      "bytes": 513565,
+      "license": "CC-BY-4.0",
+      "ref": "978df419e88b716b664117298a745263776dceb0",
+      "indexed": false
+    },
+    "inbox/wave-2/prop-workshop-desk.png": {
+      "id": "inbox/wave-2/prop-workshop-desk.png",
+      "family": "prop",
+      "path": "inbox/wave-2/prop-workshop-desk.png",
+      "width": 832,
+      "height": 1248,
+      "alpha": "green",
+      "sha256": "fe058ed0e08030e63e66c5444529a3bdfd87bd83aa11f1f3e798d735ad9324b9",
+      "bytes": 780445,
+      "license": "CC-BY-4.0",
+      "ref": "978df419e88b716b664117298a745263776dceb0",
+      "indexed": false
+    },
+    "inbox/wave-2/room-workshop-bare.jpg": {
+      "id": "inbox/wave-2/room-workshop-bare.jpg",
+      "family": "room",
+      "path": "inbox/wave-2/room-workshop-bare.jpg",
+      "width": 832,
+      "height": 1248,
+      "alpha": "none",
+      "sha256": "90ccacaaea8b5b0ced93a2a2958a407a35103af9d7eec11690e466dde256ec83",
+      "bytes": 140114,
+      "license": "CC-BY-4.0",
+      "ref": "978df419e88b716b664117298a745263776dceb0",
+      "indexed": false
+    }
+  }
+}

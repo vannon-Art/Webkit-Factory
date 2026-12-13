@@ -7,6 +7,7 @@ import { mulberry32, hashString } from './random.mjs';
 import { cutoutBox } from './effects.mjs';
 import { edgeBlendConfig, buildEdgeTexture } from './edge-blend.mjs';
 import { finishCutout } from './matte-finish.mjs';
+import { keyImage, glassMask, KEY_DEFAULTS } from './greenscreen.mjs';
 import { ROOT } from '../../chapter.config.mjs';
 
 // composer.mjs imports ROOT from here; chapter.config.mjs owns the value.
@@ -86,25 +87,40 @@ function coverDraw(ctx, img, x, y, w, h, focus = [0.5, 0.5], zoom = 1) {
 
 export const imageCache = new Map();
 const matteStats = new Map();
+const keyStats = new Map();
 export const matteKey = (rel) => `matte:${rel}`;
+export const keyedKey = (rel) => `key:${rel}`;
+// A store layer carries an absolute cache path; a repo layer a relative one.
+export const localPath = (rel) => (path.isAbsolute(rel) ? rel : path.join(ROOT, rel));
+// The cache key a draw function must read for a given layer.
+export const sourceKey = (layer) => (layer.key ? keyedKey(layer.src) : layer.src);
 
 export function getMatteStats() {
   return [...matteStats.values()].sort((a, b) => a.source.localeCompare(b.source));
 }
 
-export async function image(rel, { matte = false } = {}) {
-  const key = matte ? matteKey(rel) : rel;
-  if (imageCache.has(key)) return imageCache.get(key);
+export function getKeyStats() {
+  return [...keyStats.values()].sort((a, b) => a.source.localeCompare(b.source));
+}
+
+export async function image(rel, { matte = false, key = null } = {}) {
+  const cacheKey = key ? keyedKey(rel) : matte ? matteKey(rel) : rel;
+  if (imageCache.has(cacheKey)) return imageCache.get(cacheKey);
   let img;
-  if (matte) {
-    const source = await fs.promises.readFile(path.join(ROOT, rel));
+  if (key) {
+    const source = await fs.promises.readFile(localPath(rel));
+    const keyed = await keyImage(source, typeof key === 'object' ? { ...KEY_DEFAULTS, ...key } : KEY_DEFAULTS);
+    keyStats.set(rel, { source: rel, width: keyed.width, height: keyed.height, keyedRatio: keyed.keyedRatio });
+    img = await loadImage(keyed.buffer);
+  } else if (matte) {
+    const source = await fs.promises.readFile(localPath(rel));
     const finished = await finishCutout(source);
     matteStats.set(rel, { source: rel, ...finished.stats });
     img = await loadImage(finished.buffer);
   } else {
-    img = await loadImage(path.join(ROOT, rel));
+    img = await loadImage(localPath(rel));
   }
-  imageCache.set(key, img);
+  imageCache.set(cacheKey, img);
   return img;
 }
 
@@ -124,11 +140,127 @@ export function drawPlateLayer(ctx, layer, W, H) {
 }
 
 export function drawImageLayer(ctx, layer, W, H) {
-  const img = imageCache.get(layer.src);
+  const img = imageCache.get(sourceKey(layer));
   if (!img) return;
   const r = layer.rect || { x: 0, y: 0, w: 1, h: 1 };
   ctx.save();
   coverDraw(ctx, img, r.x * W, r.y * H, r.w * W, r.h * H, layer.focus || [0.5, 0.5], layer.zoom || 1);
+  ctx.restore();
+}
+
+// An `opening` or a `prop` that ships as a greenscreen PNG is drawn from the
+// keyed copy, never from the raw file. `crop` is the source box in fractions;
+// `rect` is where it lands on the page.
+export function drawSourceLayer(ctx, layer, W, H) {
+  const img = imageCache.get(sourceKey(layer));
+  if (!img) return;
+  const r = layer.rect || { x: 0, y: 0, w: 1, h: 1 };
+  const x = r.x * W;
+  const y = r.y * H;
+  const w = r.w * W;
+  const h = r.h * H;
+  const c = layer.crop;
+  if (c) {
+    ctx.drawImage(img, c.x * img.width, c.y * img.height, c.w * img.width, c.h * img.height, x, y, w, h);
+  } else if ((layer.fit || 'stretch') === 'cover') {
+    coverDraw(ctx, img, x, y, w, h, layer.focus || [0.5, 0.5], layer.zoom || 1);
+  } else {
+    ctx.drawImage(img, x, y, w, h);
+  }
+}
+
+// The glass mask of a keyed opening, as a canvas at source resolution. Cached:
+// one opening is punched once per build, not once per panel.
+const glassMasks = new Map();
+function glassMaskCanvas(img, cacheKey) {
+  if (glassMasks.has(cacheKey)) return glassMasks.get(cacheKey);
+  const source = createCanvas(img.width, img.height);
+  const sc = source.getContext('2d');
+  sc.drawImage(img, 0, 0);
+  const image = sc.getImageData(0, 0, img.width, img.height);
+  const { mask, count } = glassMask(image.data, img.width, img.height);
+  const out = createCanvas(img.width, img.height);
+  const oc = out.getContext('2d');
+  const pixels = oc.createImageData(img.width, img.height);
+  for (let i = 0; i < mask.length; i += 1) {
+    if (!mask[i]) continue;
+    pixels.data[i * 4] = 255;
+    pixels.data[i * 4 + 1] = 255;
+    pixels.data[i * 4 + 2] = 255;
+    pixels.data[i * 4 + 3] = 255;
+  }
+  oc.putImageData(pixels, 0, 0);
+  const result = { canvas: out, count };
+  glassMasks.set(cacheKey, result);
+  return result;
+}
+
+// A room plate punches its own windows. The hole is not a guessed rectangle:
+// it is the glass of the keyed opening — the transparent region the frame
+// encloses — mapped into the opening's rect. The room is composited on its own
+// canvas first, so `destination-out` can never eat through the exterior below it.
+export function drawRoomLayer(ctx, layer, W, H) {
+  const img = imageCache.get(layer.src);
+  if (!img) throw new Error(`Raum-Platte fehlt: ${layer.src}`);
+  const holes = layer.holes || [];
+  if (!holes.length) {
+    ctx.drawImage(img, 0, 0, W, H);
+    return;
+  }
+  const room = createCanvas(W, H);
+  const rc = room.getContext('2d');
+  rc.drawImage(img, 0, 0, W, H);
+  rc.globalCompositeOperation = 'destination-out';
+  for (const hole of holes) {
+    const holeImg = imageCache.get(hole.key ? keyedKey(hole.src) : hole.src);
+    if (!holeImg) throw new Error(`Öffnung fehlt: ${hole.src}`);
+    const r = hole.rect || { x: 0, y: 0, w: 1, h: 1 };
+    const x = r.x * W;
+    const y = r.y * H;
+    const w = r.w * W;
+    const h = r.h * H;
+    const glass = glassMaskCanvas(holeImg, hole.key ? keyedKey(hole.src) : hole.src);
+    if (!glass.count) throw new Error(`Öffnung ${hole.src}: kein Glas gefunden (Rahmen nicht geschlossen?)`);
+    // Draw the glass alpha only: it is opaque exactly where the pane is, so
+    // `destination-out` removes the room there and nowhere else.
+    const c = hole.crop;
+    rc.save();
+    rc.beginPath();
+    rc.rect(x, y, w, h);
+    rc.clip();
+    if (c) {
+      rc.drawImage(glass.canvas, c.x * holeImg.width, c.y * holeImg.height, c.w * holeImg.width, c.h * holeImg.height, x, y, w, h);
+    } else {
+      rc.drawImage(glass.canvas, x, y, w, h);
+    }
+    rc.restore();
+  }
+  ctx.drawImage(room, 0, 0);
+}
+
+// The documented placeholder: a marked box with the missing id. It never draws
+// a different asset, and it never passes as art.
+export function drawPlaceholderLayer(ctx, layer, W, H) {
+  const r = layer.rect || { x: 0.1, y: 0.1, w: 0.8, h: 0.8 };
+  const x = r.x * W;
+  const y = r.y * H;
+  const w = r.w * W;
+  const h = r.h * H;
+  ctx.save();
+  ctx.fillStyle = 'rgba(255,0,214,0.14)';
+  ctx.strokeStyle = '#ff00d6';
+  ctx.lineWidth = 3;
+  ctx.setLineDash([12, 8]);
+  rr(ctx, x, y, w, h, 4);
+  ctx.fill();
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#ff00d6';
+  ctx.textAlign = 'center';
+  ctx.font = '18px Mono';
+  ctx.fillText('MISSING STORE ASSET', x + w / 2, y + h / 2 - 6);
+  ctx.font = '14px Mono';
+  ctx.fillText(String(layer.placeholder?.id || 'unknown'), x + w / 2, y + h / 2 + 18);
   ctx.restore();
 }
 

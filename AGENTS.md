@@ -24,7 +24,7 @@ Rules that follow from this:
 2. Read assets by logical id (`cast/vannon-stand-wary`), never by a path inside this repo.
 3. A new scene, cutout or mask is added to the store and to `index/assets.json` in the same change that references it here.
 4. `assets/` in this repo is the old stock. It gets migrated to the store, not extended.
-5. The sync step that fills the local cache is not built yet. Until it is, open the file from the store by hand and keep it out of git.
+5. The sync step that fills the local cache exists: `chapter01/v2/store-catalog.json` is the committed id -> file contract, `npm run store:catalog` rebuilds it from the store index, and the renderer downloads through `chapter01/v2/store-resolve.mjs` into `out/store-cache/` (gitignored). A missing id throws; a layer may opt into the documented placeholder. See `docs/store-resolution.md`.
 
 ## Work rules
 

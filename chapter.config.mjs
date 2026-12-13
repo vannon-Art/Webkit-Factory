@@ -35,6 +35,19 @@ export const CHAPTER = Object.freeze({
     cutouts: 'assets/chapter01/v2/cast/cutouts/',
     contactSheet: 'assets/chapter01/v2/cast/contact-sheet.jpg',
   }),
+  // The real asset store. The catalog is the committed contract (id -> family,
+  // path, size, alpha, sha256); the cache is the verified download, gitignored.
+  // See docs/store-resolution.md.
+  store: Object.freeze({
+    repo: 'vannon-Art/factory-assets',
+    catalog: 'chapter01/v2/store-catalog.json',
+    cache: 'out/store-cache',
+    // Every scene contract names its store ids; the catalog is built from them.
+    contractGlob: 'chapter01/v2/scene-',
+  }),
+  // One page that renders from the store alone. Proof, not part of Abnahme 01:
+  // the golden fixture stays frozen.
+  storeProof: Object.freeze({ contract: 'chapter01/v2/scene-store-proof.json', out: 'out/store-proof' }),
   pages: 7,
   // Fixed build timestamp. SOURCE_DATE_EPOCH may override it; the wall clock may not.
   generatedAt: '2026-12-09T00:00:00.000Z',
@@ -58,5 +71,8 @@ export const CHAPTER = Object.freeze({
     slotFit: 'chapter01/v2/slot-fit.mjs',
     slotAlpha: 'chapter01/v2/slot-alpha.mjs',
     pageDressing: 'chapter01/v2/page-dressing.mjs',
+    storeResolve: 'chapter01/v2/store-resolve.mjs',
+    layerStack: 'chapter01/v2/layer-stack.mjs',
+    greenscreen: 'chapter01/v2/greenscreen.mjs',
   }),
 });

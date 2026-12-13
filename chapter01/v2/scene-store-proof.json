@@ -1,0 +1,53 @@
+{
+  "format": "agent-factory.scene/2",
+  "id": "STORE-PROOF-01",
+  "chapter": "ABNAHME",
+  "scene": "store-proof",
+  "title": "Werkstatt, Nacht — ein Bild aus vier Schichten",
+  "time": "03:16",
+  "location": "Werkstatt",
+  "width": 1080,
+  "note": "Beweisseite für die Store-Auflösung. Alle vier Flächen kommen aus vannon-Art/factory-assets, nicht aus assets/chapter01. Die Schichtfolge ist Außen -> Raum -> Öffnung -> Prop -> Figur.",
+  "panels": [
+    {
+      "id": "STORE-PROOF-01",
+      "height": 1620,
+      "purpose": "Eine Seite, vier Store-Familien: Außenplatte, Raumplatte, Fensteröffnung, Tisch, Figur. Beweist, dass die Auflösung über Asset-IDs läuft und die Öffnung den Raum wirklich durchstanzt.",
+      "rhythm": "rest",
+      "stack": [
+        {
+          "role": "ext",
+          "store": "inbox/wave-2/ext-workshop-rain-night.jpg",
+          "id": "ext-workshop-rain-night"
+        },
+        {
+          "role": "room",
+          "store": "inbox/wave-2/room-workshop-bare.jpg",
+          "id": "room-workshop-bare"
+        },
+        {
+          "role": "opening",
+          "store": "inbox/wave-2/opening-workshop-window-wide.png",
+          "id": "opening-workshop-window-wide",
+          "rect": { "x": 0, "y": 0, "w": 1, "h": 1 },
+          "fit": "stretch"
+        },
+        {
+          "role": "prop",
+          "store": "inbox/wave-2/prop-workshop-desk.png",
+          "id": "prop-workshop-desk",
+          "crop": { "x": 0.1082, "y": 0.3718, "w": 0.7704, "h": 0.3061 },
+          "rect": { "x": 0.2524, "y": 0.5761, "w": 0.4856, "h": 0.1763 },
+          "fit": "stretch"
+        },
+        {
+          "role": "figure",
+          "store": "cutouts/vannon-desk-guarded.png",
+          "id": "vannon-desk-guarded",
+          "rect": { "x": 0.3, "y": 0.3, "w": 0.4, "h": 0.46 },
+          "anchor": "bottom"
+        }
+      ]
+    }
+  ]
+}
