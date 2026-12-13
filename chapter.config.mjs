@@ -63,7 +63,13 @@ export const CHAPTER = Object.freeze({
     // Store ids named by builds that assemble panels in memory instead of from
     // a scene contract (ZERO, Beispiel 02). The catalog includes them like any
     // other id, so a store drift fails the same check.
-    namedIds: Object.freeze(['backgrounds/server-room-rack.jpg']),
+    namedIds: Object.freeze([
+      'backgrounds/server-room-rack.jpg',
+      // The retro plate the action pages lay under their panels. The store
+      // keeps it as a prototype; no stack role accepts `proto`, so the page
+      // build names the id directly and the catalog verifies the bytes.
+      'proto/proto-bg-workshop-wide.jpg',
+    ]),
     // Repo images with no consumer left. Their bytes are byte-identical to a
     // store file, so the repo copy is pure ballast. Each entry here is a
     // receipt: `npm run store:inventory` proves store hash and commit.
@@ -109,6 +115,7 @@ export const CHAPTER = Object.freeze({
     layerStack: 'chapter01/v2/layer-stack.mjs',
     greenscreen: 'chapter01/v2/greenscreen.mjs',
     composerLayers: 'chapter01/v2/composer-layers.mjs',
+    bubble: 'chapter01/v2/bubble.mjs',
     pageMeasure: 'chapter01/v2/page-measure.mjs',
     effects: 'chapter01/v2/effects.mjs',
   }),
