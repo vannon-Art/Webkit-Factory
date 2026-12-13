@@ -29,7 +29,7 @@ or call `node story/backgrounds/cli.mjs render <scene> <view>` directly.
 | [`places.json`](places.json) | One id per place, with every role: scene, master plate, room, opening, props, masks, states, views |
 | [`locations.json`](locations.json) | The alias table: old story spelling to place id, ends 2027-06-30 |
 | [`scene.schema.mjs`](scene.schema.mjs) | Loader and validator; concrete error per field |
-| [`render.mjs`](render.mjs) | `renderView(scene, viewId)`; pure data to SVG |
+| [`render.mjs`](render.mjs) | The projection: one scene and one view in, one SVG out |
 | [`cli.mjs`](cli.mjs) | `bg:render`, `bg:masks`, `bg:check` |
 | [`scenes/*.json`](scenes/) | One place per file; the file name is the scene id |
 | [`background.test.mjs`](background.test.mjs) | Contract, determinism, CLI, recipe wiring |
@@ -294,7 +294,7 @@ file and one more `locations.json` key:
 
 ```json
 { "server-room": "server-room", "stairwell": "stairwell", "door": "door-alley",
-  "robot-rain": "robot-rain", "rooftop-night": "rooftop-night",
+  "robot-rain": "robot-rain", "rooftop": "rooftop-night",
   "lobby": "corridor-lobby", "apartment": "window-apartment" }
 ```
 

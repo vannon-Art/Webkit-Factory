@@ -270,6 +270,6 @@ test('15 live pages compile, the title card stops on its missing place', () => {
 test('the CLI rejects an unknown beat or page with exit 2', () => {
   assert.throws(
     () => execFileSync(process.execPath, [cli, 'B00'], { cwd: root, stdio: 'pipe' }),
-    { status: 2 },
+    (error) => error.status === 2,
   );
 });
