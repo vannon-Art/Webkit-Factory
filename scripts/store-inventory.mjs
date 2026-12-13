@@ -22,6 +22,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { CHAPTER, ROOT, abs } from '../chapter.config.mjs';
+import { loadCanon, packImages, repoPathOf } from './template-pack.mjs';
 
 const CHECK = process.argv.includes('--check');
 const STORE = CHAPTER.store.repo;
@@ -71,14 +72,8 @@ function gapReason(p) {
   if (p.startsWith('assets/chapter01/')) {
     return 'Platte ohne Store-Kopie. Kandidat: backgrounds/ als ext- oder room-Familie, mit Herkunft im Index.';
   }
-  if (p.startsWith('assets/templates/characters/')) {
-    return 'Template-Slot, im Store als cutouts/tpl-* vorhanden? Nein: dieser Slot fehlt dort. Kandidat oder Ableitung.';
-  }
-  if (p.startsWith('assets/templates/ambiente/')) {
-    return 'Arbeitsausschnitt einer Platte, im Store nicht vorhanden. Kandidat: Ableitung, kein eigenes Asset.';
-  }
-  if (p.startsWith('assets/templates/references/')) {
-    return 'Referenzpaket (30-Agenten-Cast, Porträt-Sortierung). Im Store nicht als Blatt vorhanden; Entscheidung offen: übernehmen oder löschen.';
+  if (p.startsWith('assets/templates/')) {
+    return 'Template-Pack-Bild wieder im Repo: der Pack wird aus dem Store gebaut, die Repo-Kopie ist reines Uebergewicht (npm run templates:store).';
   }
   return 'Im Store nicht vorhanden. Kandidat für den Store; Grund hier eintragen.';
 }
@@ -140,6 +135,10 @@ function deriveMigrated(indexByPath) {
   // The cast contact sheet was a build product tracked in assets/. It is now
   // written to out/ (gitignored); the store keeps the one published sheet.
   add('assets/chapter01/v2/cast/contact-sheet.jpg', 'references/chapter01-contact-sheet.jpg');
+  // The template pack: 379 images that were byte-identical store copies. The
+  // canon names both halves of the receipt (repo path -> store id), so the
+  // proof cannot drift from the pack that ships.
+  for (const image of packImages(loadCanon())) add(repoPathOf(image.pack), image.store);
   for (const [repo, store] of Object.entries(CHAPTER.store.retired || {})) add(repo, store);
   return records.sort((a, b) => a.repo.localeCompare(b.repo));
 }
@@ -251,10 +250,6 @@ function markdownGaps(entry) {
   lines.push('|---|---:|---:|---:|---|');
   const reasons = {
     chapter01: 'Abnahme-Vertraege und Cast/Template-Build lesen lokale Pfade; die Store-Kopien sind `proto/` und damit keine Abnahme-Familie.',
-    'templates/characters': 'Produkt der Template-Matrix: `templates.json` und der Template-Pack lesen lokale Dateien. Migration braucht Download-Pfad im Pack.',
-    'templates/ambiente': 'Quelle fuer `templates.json` und `scripts/build-templates.mjs`; das Pack liest lokale Dateien.',
-    'templates/effects': 'Wie characters: Teil des Template-Packs.',
-    'templates/references': 'Referenzblatt, kein Render-Input; `scripts/audit-templates.mjs` verlangt die lokalen Dateien.',
     portraits: 'Wird von `cast.json` als `source` geprueft; Migration braucht Store-Aufloesung im Cast-Gate.',
   };
   for (const [band, stats] of Object.entries(entry.bands)) {

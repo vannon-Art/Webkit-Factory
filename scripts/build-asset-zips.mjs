@@ -1,8 +1,19 @@
 // Build the two open asset packs shipped with every release:
 //
-//   assets-templates.zip        assets/templates/** (192-slot matrix,
-//                               ambiente, effects, reference pack) +
-//                               SOURCE page (license + provenance)
+//   assets-templates.zip        192-slot matrix, ambiente, effects and the
+//                               reference pack — read from the asset store
+//                               (vannon-Art/factory-assets) through the ids in
+//                               assets/templates/templates.json, plus the
+//                               canon and SORTIERUNG.md from this repo, plus
+//                               SOURCE (license + provenance).
+//
+// The templates pack no longer reads assets/templates/*.png: that tree is gone
+// and the store owns the pixels. Every download is verified against the
+// committed catalog (sha256) and cached in out/store-cache/ (gitignored), so a
+// second build is offline. If the store is unreachable and the cache is empty,
+// the build says so instead of shipping a half pack; the fallback for a user is
+// the published release asset `assets-templates.zip` (see
+// docs/template-pack.md).
 //
 //   assets-cast-production.zip  cast/cutouts + cast.json + contact sheet,
 //                               assets/portraits, assets/visual-assets,
@@ -15,6 +26,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, abs } from '../chapter.config.mjs';
+import { resolveAsset } from '../chapter01/v2/store-resolve.mjs';
+import { PACK_TEXT, loadCanon, packImages } from './template-pack.mjs';
 
 // ---- CRC32 (IEEE table, lazily built) ------------------------------------
 let crcTable = null;
@@ -105,9 +118,11 @@ function walk(dirAbs, arcPrefix, out) {
 const SOURCE_TEMPLATES = `# Templates — open asset pack
 
 192-slot template matrix (characters), 7 ambiente plates, 4 effect
-plates and the shared 30-cast reference pack. Source of truth:
-assets/templates/ in the Webkit Factory repo; provenance and the two
-Vannon variants are documented in SORTIERUNG.md.
+plates and the shared 30-cast reference pack. The pixels live in the
+public asset store vannon-Art/factory-assets; templates.json names
+the store id and the path inside this zip for every file, and the
+sha256 is pinned in chapter01/v2/store-catalog.json. Provenance and
+the two Vannon variants are documented in SORTIERUNG.md.
 
 License: assets are free to use and redistribute with attribution to
 the Webkit Factory / Agent Factory project. Fonts under their OFL
@@ -128,9 +143,26 @@ License 1.1 (texts included). Generated images carry no guarantee
 beyond the generating service's terms; see LICENSE.md.
 `;
 
-export function assetPacks() {
-  const templates = [];
-  walk(abs('assets/templates'), 'templates', templates);
+// The templates pack: every image is a store file, resolved by id and verified
+// against the catalog. The two text members stay in the repo.
+async function templatePackEntries() {
+  const canon = loadCanon();
+  const entries = [];
+  for (const image of packImages(canon)) {
+    const asset = await resolveAsset(image.store);
+    entries.push({ name: image.pack, data: fs.readFileSync(asset.file) });
+  }
+  for (const name of PACK_TEXT) {
+    const rel = `assets/templates/${name}`;
+    const file = abs(rel);
+    if (!fs.existsSync(file)) throw new Error(`${rel} fehlt — der Pack braucht diesen Text`);
+    entries.push({ name: `templates/${name}`, data: fs.readFileSync(file) });
+  }
+  return entries;
+}
+
+export async function assetPacks() {
+  const templates = await templatePackEntries();
   const cast = [];
   walk(abs('assets/chapter01/v2/cast'), 'cast', cast);
   walk(abs('assets/portraits'), 'portraits', cast);
@@ -147,10 +179,10 @@ export function assetPacks() {
   ];
 }
 
-export function writeAssetPacks(dirAbs) {
+export async function writeAssetPacks(dirAbs) {
   fs.mkdirSync(dirAbs, { recursive: true });
   const written = [];
-  for (const pack of assetPacks()) {
+  for (const pack of await assetPacks()) {
     const target = path.join(dirAbs, pack.file);
     fs.writeFileSync(target, zipStore(pack.entries));
     written.push({ file: pack.file, path: target, entries: pack.entries.length, rawBytes: pack.rawBytes, bytes: fs.statSync(target).size });
@@ -160,7 +192,7 @@ export function writeAssetPacks(dirAbs) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const dir = process.argv[2] || path.join(ROOT, 'dist', 'assets');
-  for (const w of writeAssetPacks(dir)) {
+  for (const w of await writeAssetPacks(dir)) {
     console.log(`${w.file}: ${w.entries} entries, ${(w.rawBytes / 1024).toFixed(0)} KiB raw → ${(w.bytes / 1024).toFixed(0)} KiB zip`);
   }
 }

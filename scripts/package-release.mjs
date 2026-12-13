@@ -163,7 +163,7 @@ if (DRY) {
     fs.copyFileSync(asset.from, target);
   }
   fs.writeFileSync(path.join(DIST, 'index.html'), indexHtml);
-  const packs = writeAssetPacks(DIST);
+  const packs = await writeAssetPacks(DIST);
   for (const p of packs) console.log(`  ${p.file}: ${p.entries} Einträge, ${(p.bytes / 1024 / 1024).toFixed(2)} MiB`);
   fs.mkdirSync(path.dirname(NOTES), { recursive: true });
   fs.writeFileSync(NOTES, notes);

@@ -35,7 +35,9 @@ export const CATALOG_FORMAT = 'agent-factory.store-catalog/1';
 // `reference` is a raw source or a reference sheet: read by the cast gate,
 // never drawn. `proto` is a prototype: named in the store, never accepted by
 // a stack role (ROLE_FAMILY has no entry for it).
-export const FAMILIES = Object.freeze(['cutout', 'background', 'ext', 'room', 'opening', 'prop', 'reference', 'proto']);
+// `fx` is a procedural effect plate (rain, glow, sparks, fog): an overlay,
+// never a stack role.
+export const FAMILIES = Object.freeze(['cutout', 'background', 'ext', 'room', 'opening', 'prop', 'reference', 'proto', 'fx']);
 export const ALPHA_MODES = Object.freeze(['rgba', 'green', 'none']);
 export const STORE_CACHE = CHAPTER.store.cache;
 

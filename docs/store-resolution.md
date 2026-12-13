@@ -64,9 +64,17 @@ seinen eigenen `sha256` und `ref`; nur diese Drift zählt.
 Eine ID ist ein Pfad, kein geratener Name: `cutouts/…` und `backgrounds/…`
 kommen aus `index/assets.json`, `ext-…`, `room-…`, `opening-…`, `prop-…`
 werden an ihrem Dateinamen erkannt. Eine ID, die zu keiner Familie passt, bricht
-den Katalog-Bau ab. Zwei weitere Familien: `reference` (Rohquelle oder
-Referenzblatt, gelesen vom Cast-Gate, nie gezeichnet) und `proto` (ein
-Prototyp; keine Stack-Rolle akzeptiert ihn, siehe `AGENTS.md`).
+den Katalog-Bau ab. Vier weitere Familien: `reference` (Rohquelle oder
+Referenzblatt, gelesen vom Cast-Gate, nie gezeichnet), `proto` (ein Prototyp;
+keine Stack-Rolle akzeptiert ihn, siehe `AGENTS.md`), `fx` (Effektplatte aus
+`fx/fx-…png`, ein Overlay, keine Stack-Rolle) und die Template-Matrix unter
+`cutouts/tpl-…png`.
+
+Seit 2026-12-13 liest auch das Template-Pack über diesen Katalog: 379 Bilder,
+315 Store-IDs, 19,33 MiB im Store, vorher 24,04 MiB Kopien im Repo. Der Kanon
+`assets/templates/templates.json` nennt `store` und `pack`, `npm run templates:audit`
+rechnet jeden Slot aus Store-Bytes nach, das Release-ZIP entsteht aus dem Store.
+Details, inklusive der Rückfallebene ohne Store: `docs/template-pack.md`.
 
 Ein Layer darf die ID in `store` nennen (Stack-Verträge) oder in `src`
 (Abnahme-Verträge). Beide Wege enden im selben Katalog. Ein `src`, das weder
@@ -178,8 +186,8 @@ Zahlen.
   Außenplatte, Raum und Öffnung, aber kein Möbel; `corridor-lobby`s Raumplatte
   zeigt zudem überhaupt kein Fenster, nur Türen. Die vier Altlasten in
   `inbox/wave-2/` bleiben auf Commit `978df41…` gepinnt.
-- **Der Katalog kennt nur, was das Repo liest.** 754 Assets im Store, 41 im
-  Katalog (Stand dieses Laufs). Das ist Absicht: eine ID kommt erst in den
+- **Der Katalog kennt nur, was das Repo liest.** 754 Assets im Store, 356 im
+  Katalog (Stand 2026-12-13; 315 davon gehören zum Template-Pack). Das ist Absicht: eine ID kommt erst in den
   Katalog, wenn ein Vertrag, das Cast-Gate oder ein In-Memory-Build
   (`CHAPTER.store.namedIds`) sie nennt. Ein „alles indizieren" wäre ein zweiter
   Index, der wieder veraltet. Ein Layer mit `onMissing: "placeholder"` kommt

@@ -45,6 +45,8 @@ function familyOf(id) {
   if (base.startsWith('proto-')) return 'proto';
   if (id.startsWith('cutouts/')) return 'cutout';
   if (id.startsWith('backgrounds/')) return 'background';
+  // Procedural effect plates of the template pack (rain, glow, sparks, fog).
+  if (id.startsWith('fx/')) return 'fx';
   // Raw camera sources and reference sheets. They are read by the cast gate
   // (a variant names its raw) but never drawn on a page.
   if (id.startsWith('references/')) return 'reference';
@@ -53,7 +55,7 @@ function familyOf(id) {
 
 function alphaOf(family, indexed) {
   if (family === 'opening' || family === 'prop') return 'green';
-  if (family === 'cutout') return indexed?.alpha?.hasAlpha ? 'rgba' : 'none';
+  if (family === 'cutout' || family === 'fx') return indexed?.alpha?.hasAlpha ? 'rgba' : 'none';
   return 'none';
 }
 
@@ -112,6 +114,13 @@ function referencedIds() {
     // `store` and family-shaped `src` strings enter the set, text never does.
     for (const panel of contract.panels || []) collect(panel);
     collect(contract);
+  }
+  // The template pack is a reader too. Its canon names a store id per pack
+  // file (assets/templates/templates.json), and the pack build downloads them
+  // through this catalog. The canon is the list; this loop is the binding.
+  const canon = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/templates/templates.json'), 'utf8'));
+  for (const key of ['entries', 'ambiente', 'effects', 'references']) {
+    for (const item of canon[key] || []) if (typeof item.store === 'string') ids.add(item.store);
   }
   return [...ids].sort();
 }

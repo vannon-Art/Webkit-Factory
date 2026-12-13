@@ -1,5 +1,9 @@
-// Builds the extended template library under assets/templates/ (tracked in
-// git, so it is retrievable from GitHub from any device).
+// Builds the extended template library into out/templates/ — a build product,
+// gitignored, never the repo. The pixels of the shipped pack live in the asset
+// store (vannon-Art/factory-assets); the committed canon
+// assets/templates/templates.json names the store id and the pack path per
+// file. This script produces candidates: upload a slot to the store, then bind
+// it with `node scripts/templates-store.mjs --canon out/templates/templates.json`.
 //
 // Consistency rule (after the rejected free-sheet generations): NO new
 // artwork is generated here. Every character slot is a pixel derivation of
@@ -28,8 +32,9 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { ROOT, abs } from '../chapter.config.mjs';
 import { isStoreId, resolveAsset } from '../chapter01/v2/store-resolve.mjs';
+import { CANON, loadCanon } from './template-pack.mjs';
 
-const OUT_DIR = 'assets/templates';
+const OUT_DIR = 'out/templates';
 const CHAR_DIR = path.join(OUT_DIR, 'characters');
 const AMB_DIR = path.join(OUT_DIR, 'ambiente');
 const FX_DIR = path.join(OUT_DIR, 'effects');
@@ -109,7 +114,9 @@ async function buildCharacters(cast) {
       { variant: bySlot.action, emotionId: FOURTH_EMOTION[character.id].id, emotionLabel: FOURTH_EMOTION[character.id].label, officialEmotion: false },
     ];
     for (const base of bases) {
-      const sourceBuf = fs.readFileSync(abs(base.variant.file));
+      // The cast cutouts are store files; the variant names the id.
+      const sourcePath = base.variant.store ? (await resolveAsset(base.variant.store)).file : abs(base.variant.file);
+      const sourceBuf = fs.readFileSync(sourcePath);
       const emotionBuf = base.officialEmotion ? sourceBuf : await emotionGradeBuf(sourceBuf);
       for (const framing of ['full', 'close']) {
         // Anchors/derivation refer to the emotion base; geometry of the
@@ -138,8 +145,8 @@ async function buildCharacters(cast) {
               id, character: character.id, emotion: base.emotionId, emotionLabel: base.emotionLabel,
               officialEmotion: base.officialEmotion, state: state.id, stateLabel: state.label,
               framing, angle, angleLabel: angle === 'a' ? 'Winkel A (Original)' : 'Winkel B (Spiegel-Ableitung)',
-              file, width: meta.width, height: meta.height, hasAlpha: meta.hasAlpha,
-              anchors: roundAnchors(anchors), sourceVariant: base.variant.id, sourceFile: base.variant.file,
+              file, pack: `templates/characters/${id}.png`, width: meta.width, height: meta.height, hasAlpha: meta.hasAlpha,
+              anchors: roundAnchors(anchors), sourceVariant: base.variant.id, sourceStore: base.variant.store,
               official, derived: derivedParts.join('; '),
             });
           }
@@ -172,7 +179,7 @@ async function buildAmbiente() {
     const file = `${AMB_DIR}/${item.id}.png`;
     fs.writeFileSync(abs(file), buf);
     const meta = await sharp(buf).metadata();
-    out.push({ id: item.id, kind: 'ambiente', label: item.label, source: item.source, file, width: meta.width, height: meta.height, hasAlpha: meta.hasAlpha, derived: 'plate working cut 550px wide, palette PNG (source plate remains authoritative)' });
+    out.push({ id: item.id, kind: 'ambiente', label: item.label, source: item.source, file, pack: `templates/ambiente/${item.id}.png`, width: meta.width, height: meta.height, hasAlpha: meta.hasAlpha, derived: 'plate working cut 550px wide, palette PNG (source plate remains authoritative)' });
   }
   return out;
 }
@@ -223,24 +230,16 @@ async function buildEffects() {
     const file = `${FX_DIR}/${item.id}.png`;
     fs.writeFileSync(abs(file), buf);
     const meta = await sharp(buf).metadata();
-    out.push({ id: item.id, kind: 'effect', programmatic: item.kind, file, width: meta.width, height: meta.height, hasAlpha: meta.hasAlpha, derived: 'procedural canvas, seeded mulberry32(1337)' });
+    out.push({ id: item.id, kind: 'effect', programmatic: item.kind, file, pack: `templates/effects/${item.id}.png`, width: meta.width, height: meta.height, hasAlpha: meta.hasAlpha, derived: 'procedural canvas, seeded mulberry32(1337)' });
   }
   return out;
 }
 
-// --- Reference pack (static provenance files, copied from the factory repo) -
-function walkFiles(dir, out = []) {
-  for (const e of fs.readdirSync(abs(dir), { withFileTypes: true })) {
-    const p = path.join(dir, e.name);
-    if (e.isDirectory()) walkFiles(p, out);
-    else if (!e.name.startsWith('.')) out.push(p);
-  }
-  return out;
-}
+// --- Reference pack (static provenance files, held by the store) -----------
+// This generator never produces them: the reference pack is catalog material,
+// so the committed canon is the list. Copy it over unchanged.
 function referencePack() {
-  const dir = path.join(OUT_DIR, 'references');
-  if (!fs.existsSync(abs(dir))) return [];
-  return walkFiles(dir).sort().map((f) => ({ file: f, bytes: fs.statSync(abs(f)).size }));
+  return loadCanon(abs(CANON)).references ?? [];
 }
 
 // --- main -------------------------------------------------------------------

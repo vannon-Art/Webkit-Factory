@@ -1,8 +1,8 @@
 // Build the visual-asset catalog (agent-factory.visual-assets/2) from the
 // frozen production cast + the template library. Additive only: cast.json
 // and templates.json are read, never written. Output is deterministic
-// (sorted by id) and small (JSON) — the PNGs it references are already
-// tracked in git, so the catalog stays fetchable from any device.
+// (sorted by id) and small (JSON) — the PNGs it references are store ids
+// since the template migration, so the catalog stays a list, not a copy.
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from '../chapter.config.mjs';
