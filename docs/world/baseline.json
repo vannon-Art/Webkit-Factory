@@ -1,0 +1,49 @@
+{
+  "format": "agent-factory.layout-baseline/1",
+  "note": "Befunde, die diese Geschichte absichtlich behaelt. Jeder Eintrag nennt Grund, Besitzer und Ablaufdatum; ein Eintrag, der nicht mehr auftritt, muss geloescht werden.",
+  "maxAccepted": 6,
+  "accepted": [
+    {
+      "id": "actor-unmapped:CL-01:morrow-stand-tense.png",
+      "reason": "Waechter ohne Abnahme-Cast. Die Cast-Cutouts tragen einen weissen Matte-Saum (3,4-5,9 % helle Pixel), der wie ein Sticker aussieht; dieser Cutout hat 0,22 %.",
+      "owner": "story/stadt-der-schichten",
+      "expires": "2027-06-30",
+      "cause": "cast-gap"
+    },
+    {
+      "id": "actor-unmapped:CL-02:vex-stand-neutral.png",
+      "reason": "Beamter der Markthalle ohne Abnahme-Cast, aus demselben Grund: saubere Kante statt Sticker-Saum.",
+      "owner": "story/stadt-der-schichten",
+      "expires": "2027-06-30",
+      "cause": "cast-gap"
+    },
+    {
+      "id": "duplicate-shot:CL-03:vannon-stand-wary.png",
+      "reason": "Absicht: Seite 1 und Seite 3 sind derselbe Schuss mit einer Differenz (Waechter fort, Aussenwelt fort). Die Wiederholung ist die Form der Geschichte, kein zweiter Kamerastandpunkt.",
+      "owner": "story/stadt-der-schichten",
+      "expires": "2027-06-30",
+      "cause": "deliberate-repeat"
+    },
+    {
+      "id": "actor-unmapped:CL-13:tpl-lhytaria-critical-strong-full-a.png",
+      "reason": "Die Doppelten sind absichtlich Gestalten aus dem Template-Pack ohne Cast-Eintrag: nie beanspruchte Formen, jetzt mit Platz.",
+      "owner": "story/stadt-der-schichten",
+      "expires": "2027-06-30",
+      "cause": "cast-gap"
+    },
+    {
+      "id": "actor-unmapped:CL-13:tpl-lillith-mocking-derived-subtle-full-b.png",
+      "reason": "Zweite Gestalt aus dem Template-Pack, derselbe Grund: sie hat keinen Cast-Eintrag, weil sie nie beansprucht wurde.",
+      "owner": "story/stadt-der-schichten",
+      "expires": "2027-06-30",
+      "cause": "cast-gap"
+    },
+    {
+      "id": "duplicate-shot:CL-14:vannon-stand-wary.png",
+      "reason": "Absicht: Seite 1, 3 und 14 sind derselbe Schuss; der Bote steht an derselben Stelle, das Fenster ist dunkel, die Strasse bleibt draussen. Die Wiederholung ist die McGuire-Geste (derselbe Raum, fehlende Figur), kein zweiter Kamerastandpunkt.",
+      "owner": "story/stadt-der-schichten",
+      "expires": "2027-06-30",
+      "cause": "deliberate-repeat"
+    }
+  ]
+}

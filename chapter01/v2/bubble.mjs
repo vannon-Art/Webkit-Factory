@@ -55,12 +55,24 @@ export function fitBubble(ctx, line, reserve, style) {
   for (let size = style.size; size >= RESERVE.minSize; size -= 1) {
     ctx.font = `${size}px ${style.font}`;
     const lines = wrap(ctx, line.text, textWidth);
-    const widest = Math.max(...lines.map((text) => ctx.measureText(text).width));
+    // The name line is part of the bubble. A short line next to a long label
+    // gave the label half the box; the width is the wider of the two.
+    const bodyWidest = Math.max(...lines.map((text) => ctx.measureText(text).width));
+    let labelWidth = 0;
+    if (style.label && line.label !== false) {
+      ctx.font = `${style.labelSize || 11}px BarlowSemi`;
+      labelWidth = ctx.measureText(style.label).width + 8;
+      ctx.font = `${size}px ${style.font}`;
+    }
+    const widest = Math.max(bodyWidest, labelWidth);
     const lineH = Math.round(size * RESERVE.lineHeight * 10) / 10;
     // A single word wider than the band cannot be broken: the bubble would
     // overflow horizontally, so this size is not a fit.
     const tooWide = widest > textWidth + EPS;
-    const bodyH = RESERVE.padTop + RESERVE.labelH + lines.length * lineH + RESERVE.padBottom;
+    // A follow-up bubble of the same speaker carries no name line. The caller
+    // says so; the space is then really free, not reserved and left empty.
+    const labelH = style.label === false ? 0 : RESERVE.labelH;
+    const bodyH = RESERVE.padTop + labelH + lines.length * lineH + RESERVE.padBottom;
     const tail = bodyH + RESERVE.tail <= reserve.h + EPS ? RESERVE.tail : 0;
     last = { size, lines, lineH, bodyH, tail, needed: bodyH + tail };
     if (tooWide) continue;
@@ -79,7 +91,7 @@ export function fitBubble(ctx, line, reserve, style) {
       padX: RESERVE.padX,
       padTop: RESERVE.padTop,
       padBottom: RESERVE.padBottom,
-      labelH: RESERVE.labelH,
+      labelH,
       shrunkBy: style.size - size,
       reserve: { ...reserve },
     };

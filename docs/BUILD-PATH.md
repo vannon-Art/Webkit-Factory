@@ -20,7 +20,7 @@ Seiten, und am Ende steht eine PDF.
 | --- | --- | --- | --- | ---: |
 | Contract | `chapter01/v2/story-abnahme01.mjs` | 3 × `chapter01/v2/scene-abnahme-*.json` | `npm run scenes:build` | 7 Seiten |
 | Store-Katalog | `chapter01/v2/scene-*.json` + `assets/chapter01/v2/cast/cast.json` | `chapter01/v2/store-catalog.json` | `npm run store:catalog` | 360 IDs |
-| Asset-Auflösung | ID im Contract oder im Cast | `out/store-cache/<path>` | beim Rendern (`store-resolve.mjs`) | 360 Dateien |
+| Asset-Auflösung | ID im Contract oder im Cast | `out/store-cache/<path>` | beim Rendern (`store-resolve.mjs`) | 360 IDs |
 | Plan | Contract | Layer-Liste + Geometrie-Record pro Seite | `npm run abnahme` → `layoutPanel` | 34 Bild-Layer, 17 Figuren, 17 Platten |
 | Canvas | Plan + geprüfte Dateien | Leinwand je Seite | `composePanel` | 7 Leinwände, größte 1600×2200 |
 | Seiten | Canvas + Post-Finish | `out/abnahme/pages/*.jpg` | `npm run abnahme` | 7 Seiten, 124 Layer gesamt |

@@ -164,7 +164,10 @@ push(
   line(['---', '---', '---', '---', '---:']),
   line(['Contract', '`chapter01/v2/story-abnahme01.mjs`', `${contracts.length} × \`chapter01/v2/scene-abnahme-*.json\``, '`npm run scenes:build`', `${panels.length} Seiten`]),
   line(['Store-Katalog', `\`${CHAPTER.store.contractGlob}*.json\` + \`${CHAPTER.cast.catalog}\``, `\`${CHAPTER.store.catalog}\``, '`npm run store:catalog`', `${catalogIds.length} IDs`]),
-  line(['Asset-Auflösung', 'ID im Contract oder im Cast', `\`${CHAPTER.store.cache}/<path>\``, 'beim Rendern (`store-resolve.mjs`)', `${cacheFiles.length} Dateien`]),
+  // The cache is local and gitignored: a count of its files makes this checked
+  // document depend on what this machine happened to build. The catalog is the
+  // contract, so the row counts IDs.
+  line(['Asset-Auflösung', 'ID im Contract oder im Cast', `\`${CHAPTER.store.cache}/<path>\``, 'beim Rendern (`store-resolve.mjs`)', `${catalogIds.length} IDs`]),
   line(['Plan', 'Contract', 'Layer-Liste + Geometrie-Record pro Seite', '`npm run abnahme` → `layoutPanel`', `${total.sourced} Bild-Layer, ${geometry.actors} Figuren, ${geometry.plates} Platten`]),
   line(['Canvas', 'Plan + geprüfte Dateien', 'Leinwand je Seite', '`composePanel`', `${report.pages.length} Leinwände, größte ${largest.width}×${largest.height}`]),
   line(['Seiten', 'Canvas + Post-Finish', `\`${CHAPTER.out}/pages/*.jpg\``, '`npm run abnahme`', `${report.pages.length} Seiten, ${total.layers} Layer gesamt`]),

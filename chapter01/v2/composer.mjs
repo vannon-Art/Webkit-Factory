@@ -5,6 +5,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { drawEffect, effectSource, cutoutBox } from './effects.mjs';
 import { fitBubble, BubbleOverflowError } from './bubble.mjs';
+import { mulberry32, hashString } from './random.mjs';
 import { contactShadowBox } from './contact-shadow.mjs';
 import { loadCast } from './cast.mjs';
 import { drawShade, drawTornDivider, pageDressing } from './page-dressing.mjs';
@@ -74,6 +75,10 @@ function reservePx(reserve, W, H) {
   return { x: reserve.x * W, y: reserve.y * H, w: reserve.w * W, h: reserve.h * H };
 }
 
+// A reserved band is left-aligned: the bubbles form one straight edge, the
+// reading path does not zigzag. The gutter keeps the accent border off the band.
+const RESERVE_GUTTER = 14;
+
 function dialoguePlacements(ctx, lines, W, H, reserve = null) {
   if (!lines?.length) return [];
   if (reserve) {
@@ -83,8 +88,14 @@ function dialoguePlacements(ctx, lines, W, H, reserve = null) {
     }
     const out = [];
     let y = reserveBox.y;
+    // The bubble is fitted into the band minus the gutter, so a left-aligned
+    // bubble can never leave the reserve on the right.
+    const fitBox = { ...reserveBox, x: reserveBox.x + RESERVE_GUTTER, w: reserveBox.w - RESERVE_GUTTER };
     for (const line of lines) {
-      const m = fitBubble(ctx, line, reserveBox, speakerStyle(line.speaker));
+      const fitted = fitBubble(ctx, line, fitBox, speakerStyle(line.speaker));
+      // The story may shorten or drop the tail: a place that speaks has no
+      // mouth to point at, and a tail into nothing accuses the wrong figure.
+      const m = { ...fitted, tail: Number.isFinite(line.tail) ? line.tail : fitted.tail };
       if (y + m.h + m.tail > reserveBox.y + reserveBox.h + 0.5) {
         throw new BubbleOverflowError({
           speaker: line.speaker,
@@ -95,8 +106,10 @@ function dialoguePlacements(ctx, lines, W, H, reserve = null) {
           reason: `${out.length + 1} Blase(n) brauchen ${Math.round(y + m.h + m.tail - reserveBox.y)}px, reserviert sind ${Math.round(reserveBox.h)}px`,
         });
       }
-      out.push({ line, x: m.x, y, m });
-      y += m.h + m.tail + 10;
+      out.push({ line, x: reserveBox.x + RESERVE_GUTTER, y, m });
+      // Two boxes with a paper edge need air between them; without the edge
+      // they read as one bubble with a divider. Frozen pages keep 10 px.
+      y += m.h + m.tail + (speakerStyle(line.speaker).edge ? 18 : 10);
     }
     return out;
   }
@@ -228,6 +241,25 @@ function speakerStyle(id) {
   return SPEAKER_STYLE[id] || SPEAKER_STYLE.vannon;
 }
 
+// A story that is not Abnahme 01 brings its own voices. The story data names
+// label and colours; nothing here invents a speaker for an unknown id (that
+// would put the wrong name on a page). Registration is inert for the seven
+// frozen pages: they only ever ask for ids that already exist.
+export function registerSpeakerStyle(id, style = {}) {
+  if (!id || typeof id !== 'string') throw new Error('registerSpeakerStyle: id fehlt');
+  const base = SPEAKER_STYLE.vannon;
+  SPEAKER_STYLE[id] = {
+    ...base,
+    ...style,
+    label: String(style.label || id).toUpperCase(),
+    size: Number.isFinite(style.size) ? style.size : base.size,
+    font: style.font || base.font,
+  };
+  return SPEAKER_STYLE[id];
+}
+
+export const speakerIds = () => Object.keys(SPEAKER_STYLE);
+
 function bubbleMetrics(ctx, line, maxW) {
   const style = speakerStyle(line.speaker);
   const size = style.size;
@@ -258,12 +290,36 @@ function fillIsDark(fill) {
   return (r * 0.299 + g * 0.587 + b * 0.114) < 96;
 }
 
-function bubblePath(ctx, x, y, w, h, tail = 20) {
+function bubblePath(ctx, x, y, w, h, tail = 20, side = 'left', wobble = 0) {
+  // A hand-drawn edge: the outline is sampled and jittered with a seed taken
+  // from the box, so fill, clip and stroke share one path. Only a tailless
+  // bubble can wobble; a tail needs the straight bottom edge it grows from.
+  if (wobble > 0 && !(tail > 0)) {
+    const rnd = mulberry32(hashString(`bubble:${Math.round(x)}:${Math.round(y)}:${Math.round(w)}:${Math.round(h)}`));
+    const j = () => (rnd() - 0.5) * 2 * wobble;
+    const steps = 10 + Math.round(wobble * 2) + (Math.round(x) % 3);
+    const pts = [];
+    const edge = (x0, y0, x1, y1) => {
+      for (let i = 0; i < steps; i += 1) {
+        const t = i / steps;
+        pts.push([x0 + (x1 - x0) * t + j(), y0 + (y1 - y0) * t + j()]);
+      }
+    };
+    edge(x + 10, y, x + w - 10, y);
+    edge(x + w, y + 10, x + w, y + h - 10);
+    edge(x + w - 10, y + h, x + 10, y + h);
+    edge(x, y + h - 10, x, y + 10);
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (const p of pts) ctx.lineTo(p[0], p[1]);
+    ctx.closePath();
+    return;
+  }
   const r = 13;
-  const tailLeft = x + 36;
-  const tailRight = x + 56;
-  const tipX = x + 20;
-  const tipY = y + h + 20;
+  // The tail points down-left or down-right, whichever side the speaker is on.
+  const first = side === 'right' ? x + w - 36 : x + 56;
+  const second = side === 'right' ? x + w - 56 : x + 36;
+  const tipX = side === 'right' ? x + w - 20 : x + 20;
   ctx.beginPath();
   ctx.moveTo(x + r, y);
   ctx.lineTo(x + w - r, y);
@@ -271,9 +327,9 @@ function bubblePath(ctx, x, y, w, h, tail = 20) {
   ctx.lineTo(x + w, y + h - r);
   ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
   if (tail > 0) {
-    ctx.lineTo(tailRight, y + h);
+    ctx.lineTo(first, y + h);
     ctx.lineTo(tipX, y + h + tail);
-    ctx.lineTo(tailLeft, y + h);
+    ctx.lineTo(second, y + h);
   }
   ctx.lineTo(x + r, y + h);
   ctx.arcTo(x, y + h, x, y + h - r, r);
@@ -314,23 +370,36 @@ function drawBubble(ctx, x, y, line, m) {
   ctx.lineWidth = line.speaker === 'shinon' ? 2 : 3;
   ctx.lineJoin = 'round';
   const tail = m.tail ?? 20;
-  bubblePath(ctx, x, y, m.w, m.h, tail);
+  const side = line.tailSide === 'right' ? 'right' : 'left';
+  const wobble = Number.isFinite(style.wobble) ? style.wobble : 0;
+  bubblePath(ctx, x, y, m.w, m.h, tail, side, wobble);
   ctx.fill();
   ctx.shadowColor = 'transparent';
   ctx.save();
-  bubblePath(ctx, x, y, m.w, m.h, tail);
+  bubblePath(ctx, x, y, m.w, m.h, tail, side, wobble);
   ctx.clip();
   bubbleShade(ctx, x, y, m.w, m.h, fill, Math.max(0, tail));
   ctx.restore();
-  bubblePath(ctx, x, y, m.w, m.h, tail);
+  // A dark bubble on a dark page has no edge of its own. A paper ring under
+  // the accent border gives the shape a boundary without changing the night.
+  if (style.edge) {
+    bubblePath(ctx, x, y, m.w, m.h, tail, side, wobble);
+    ctx.strokeStyle = style.edge;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+  }
+  bubblePath(ctx, x, y, m.w, m.h, tail, side, wobble);
   ctx.stroke();
   ctx.textAlign = 'left';
-  ctx.font = '11px BarlowSemi';
-  ctx.fillStyle = accent;
-  ctx.fillText(style.label, x + m.padX, y + m.padTop + 11);
+  const labelH = line.label === false ? 0 : m.labelH;
+  if (line.label !== false) {
+    ctx.font = `${style.labelSize || 11}px BarlowSemi`;
+    ctx.fillStyle = accent;
+    ctx.fillText(style.label, x + m.padX, y + m.padTop + 11);
+  }
   ctx.font = `${m.size}px ${m.font}`;
   ctx.fillStyle = ink;
-  m.lines.forEach((l, i) => ctx.fillText(l, x + m.padX, y + m.padTop + m.labelH + m.size + i * m.lineH));
+  m.lines.forEach((l, i) => ctx.fillText(l, x + m.padX, y + m.padTop + labelH + m.size + i * m.lineH));
   ctx.restore();
 }
 
@@ -338,6 +407,15 @@ function drawDialogue(ctx, lines, W, H, reserve = null) {
   for (const place of dialoguePlacements(ctx, lines, W, H, reserve)) {
     drawBubble(ctx, place.x, place.y, place.line, place.m);
   }
+}
+
+// The drawn tail tip, in panel pixels. The build uses it to prove a tail is
+// not pointing at a face; nothing else reads it.
+export function tailTip(place) {
+  const tail = place.m.tail ?? 20;
+  if (!(tail > 0)) return null;
+  const side = place.line.tailSide === 'right' ? 'right' : 'left';
+  return { x: side === 'right' ? place.x + place.m.w - 20 : place.x + 20, y: place.y + place.m.h + tail };
 }
 
 function drawCaption(ctx, data, W, H) {
