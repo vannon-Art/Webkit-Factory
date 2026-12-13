@@ -10,10 +10,10 @@
 //      with the state gradient and feathered into the plate, so dawn and dusk
 //      change the light source itself. A place without a sky rectangle keeps
 //      its own sky; the state then works through light and particles only.
-//   2. Light direction. A gradient runs across the frame along `angle`, so the
-//      lit side moves between states instead of the whole image getting warmer.
-//   3. Particles. Rain streaks, fog haze or aftermath dust are drawn as
-//      geometry, not as noise.
+//   2. Light direction. The place owns the source angle; each state tilts it,
+//      so the lit side moves instead of the whole image getting warmer.
+//   3. Particles. Rain streaks, fog haze, aftermath smoke and scorch are drawn
+//      as geometry, not as noise. A windowless room gets no rain streaks.
 //
 // Everything is deterministic: positions come from a seeded LCG keyed by place
 // and state, never from Math.random or the clock. The same input gives the
@@ -35,36 +35,36 @@ const MASKS = path.join(ROOT, 'story/backgrounds/place-masks.json');
 // `angle` is the direction the light comes from, in degrees, 0 = from the right.
 export const STATES = {
   dawn: {
-    sky: ['#4a6aa8', '#ffcf9e'],
-    light: { color: '#ffb070', strength: 0.36, angle: -25 },
+    sky: ['#5a6f9e', '#ffb07a'],
+    light: { color: '#ffb070', strength: 0.36, angle: -25, tilt: -12 },
     particles: null,
     grade: { brightness: 1.05, saturation: 1.0 },
     curve: { contrast: 1.02, lift: 6 },
   },
   dusk: {
     sky: ['#1e1840', '#ff8a63'],
-    light: { color: '#ff7a4a', strength: 0.4, angle: 200 },
+    light: { color: '#ff7a4a', strength: 0.4, angle: 200, tilt: 14 },
     particles: null,
     grade: { brightness: 0.98, saturation: 1.06 },
     curve: { contrast: 1.04, lift: 0 },
   },
   rain: {
     sky: ['#141b24', '#37414d'],
-    light: { color: '#7d9cb6', strength: 0.14, angle: 250 },
+    light: { color: '#7d9cb6', strength: 0.14, angle: 250, tilt: 0 },
     particles: { kind: 'rain', count: 1500 },
     grade: { brightness: 0.94, saturation: 0.82 },
     curve: { contrast: 0.94, lift: 2 },
   },
   fog: {
     sky: ['#6b747d', '#c2c8cc'],
-    light: { color: '#d7dde2', strength: 0.12, angle: 180 },
+    light: { color: '#d7dde2', strength: 0.12, angle: 180, tilt: -6 },
     particles: { kind: 'fog' },
     grade: { brightness: 1.0, saturation: 0.78 },
     curve: { contrast: 0.85, lift: 24 },
   },
   aftermath: {
     sky: ['#241a14', '#7a4227'],
-    light: { color: '#c05a2a', strength: 0.32, angle: 160 },
+    light: { color: '#c05a2a', strength: 0.32, angle: 160, tilt: 8 },
     particles: { kind: 'dust' },
     grade: { brightness: 1.02, saturation: 1.08 },
     curve: { contrast: 1.02, lift: 4 },
@@ -160,8 +160,12 @@ function skyGradient(W, H, top, bottom) {
   return buf;
 }
 
-function drawParticles(buf, W, H, particle, rand) {
+function drawParticles(buf, W, H, particle, rand, interior = false) {
   if (!particle) return;
+  // Inside there is no sky to rain from. Streaks on a wall read as a bug, so
+  // a windowless room gets no rain geometry at all; the state then works
+  // through light and curve only.
+  if (particle.kind === 'rain' && interior) return;
   if (particle.kind === 'rain') {
     const count = particle.count ?? 1000;
     for (let i = 0; i < count; i += 1) {
@@ -186,7 +190,7 @@ function drawParticles(buf, W, H, particle, rand) {
   }
   if (particle.kind === 'fog') {
     // Low-frequency haze from smooth blobs, plus a floor lift.
-    const blobs = 30;
+    const blobs = interior ? 14 : 30;
     for (let b = 0; b < blobs; b += 1) {
       const cx = rand() * W;
       const cy = H * (0.3 + rand() * 0.8);
@@ -218,9 +222,9 @@ function drawParticles(buf, W, H, particle, rand) {
     const smoke = 18;
     for (let b = 0; b < smoke; b += 1) {
       const cx = rand() * W;
-      const cy = H * (0.55 + rand() * 0.5);
+      const cy = H * (0.62 + rand() * 0.42);
       const r = W * (0.16 + rand() * 0.28);
-      const lift = 0.07 + rand() * 0.12;
+      const lift = 0.05 + rand() * 0.09;
       const x0 = Math.max(0, Math.round(cx - r));
       const x1 = Math.min(W, Math.round(cx + r));
       const y0 = Math.max(0, Math.round(cy - r * 0.45));
@@ -236,6 +240,52 @@ function drawParticles(buf, W, H, particle, rand) {
           buf[i] += (150 - buf[i]) * a;
           buf[i + 1] += (118 - buf[i + 1]) * a;
           buf[i + 2] += (98 - buf[i + 2]) * a;
+        }
+      }
+    }
+    // Scorch and debris. Light alone could never separate aftermath from an
+    // evening plate; the state needs geometry in the frame.
+    // Only on the ground. Soot on a wall or a ceiling reads as a dirty lens,
+    // not as a room after a fire.
+    const scorch = 16;
+    for (let s = 0; s < scorch; s += 1) {
+      const cx = rand() * W;
+      const cy = H * (0.75 + rand() * 0.24);
+      const rx = W * (0.05 + rand() * 0.1);
+      const ry = rx * (0.22 + rand() * 0.22);
+      const depth = 0.22 + rand() * 0.28;
+      const x0 = Math.max(0, Math.round(cx - rx));
+      const x1 = Math.min(W, Math.round(cx + rx));
+      const y0 = Math.max(0, Math.round(cy - ry));
+      const y1 = Math.min(H, Math.round(cy + ry));
+      for (let y = y0; y < y1; y += 1) {
+        for (let x = x0; x < x1; x += 1) {
+          const dx = (x - cx) / rx;
+          const dy = (y - cy) / ry;
+          const d = 1 - (dx * dx + dy * dy);
+          if (d <= 0) continue;
+          const a = depth * d * d;
+          const i = (y * W + x) * 3;
+          buf[i] += (16 - buf[i]) * a;
+          buf[i + 1] += (12 - buf[i + 1]) * a;
+          buf[i + 2] += (10 - buf[i + 2]) * a;
+        }
+      }
+    }
+    for (let s = 0; s < 90; s += 1) {
+      const x = Math.round(rand() * W);
+      const y = Math.round(H * (0.6 + rand() * 0.38));
+      const w = 2 + Math.round(rand() * 3);
+      const a = 0.3 + rand() * 0.4;
+      for (let dy = 0; dy < 2; dy += 1) {
+        for (let dx = 0; dx < w; dx += 1) {
+          const px = x + dx;
+          const py = y + dy;
+          if (px < 0 || px >= W || py < 0 || py >= H) continue;
+          const i = (py * W + px) * 3;
+          buf[i] += (128 - buf[i]) * a;
+          buf[i + 1] += (110 - buf[i + 1]) * a;
+          buf[i + 2] += (94 - buf[i + 2]) * a;
         }
       }
     }
@@ -307,7 +357,7 @@ if (skyMask) {
     // pasted block; multiplying the state colour with the plate luminance
     // keeps clouds, roofs and skyline in place and only moves the light.
     const l = (0.299 * buf[i] + 0.587 * buf[i + 1] + 0.114 * buf[i + 2]) / 255;
-    const k = 0.25 + 0.95 * l;
+    const k = 0.42 + 0.78 * l;
     for (let c = 0; c < 3; c += 1) {
       const target = Math.min(255, sky[i + c] * k);
       buf[i + c] += (target - buf[i + c]) * a;
@@ -316,7 +366,9 @@ if (skyMask) {
 }
 
 // 2. Light direction
-const lightAngle = mask.light?.angle ?? state.light.angle;
+// The place owns the light source; the state only tilts it. Without the tilt
+// the five state angles were dead code and every state lit from one side.
+const lightAngle = (mask.light?.angle ?? 180) + (state.light.tilt ?? 0);
 const rad = (lightAngle * Math.PI) / 180;
 const lx = Math.cos(rad);
 const ly = Math.sin(rad);
@@ -345,7 +397,7 @@ for (let i = 0; i < W * H * 3; i += 1) {
 }
 
 // 4. Particles
-drawParticles(buf, W, H, state.particles, lcg(seedOf(`${placeId}:${stateId}`)));
+drawParticles(buf, W, H, state.particles, lcg(seedOf(`${placeId}:${stateId}`)), mask.interior === true);
 
 const outBuf = Buffer.alloc(W * H * 3);
 for (let i = 0; i < W * H * 3; i += 1) outBuf[i] = Math.max(0, Math.min(255, Math.round(buf[i])));

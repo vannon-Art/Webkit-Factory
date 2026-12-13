@@ -13,7 +13,8 @@
    "light": {
     "angle": 270
    },
-   "why": "Werkstatt ohne Fenster im Bild. Zustand ueber Deckenlampe und Staub."
+   "why": "Werkstatt ohne Fenster im Bild. Zustand ueber Deckenlampe und Staub.",
+   "interior": true
   },
   "vannon-rooftop": {
    "sky": [
@@ -34,7 +35,8 @@
    "light": {
     "angle": 270
    },
-   "why": "Serverraum ohne Fenster. Zustand ueber Racklicht und Partikel."
+   "why": "Serverraum ohne Fenster. Zustand ueber Racklicht und Partikel.",
+   "interior": true
   },
   "shinon-lobby": {
    "sky": [
@@ -57,7 +59,8 @@
    "light": {
     "angle": 180
    },
-   "why": "Kein Fenster im Ausschnitt."
+   "why": "Kein Fenster im Ausschnitt.",
+   "interior": true
   },
   "lhytaria-window": {
    "sky": [
@@ -80,7 +83,8 @@
    "light": {
     "angle": 180
    },
-   "why": "Projektionsraum ohne Tageslicht."
+   "why": "Projektionsraum ohne Tageslicht.",
+   "interior": true
   },
   "lillith-backstreet": {
    "sky": [],
@@ -95,7 +99,8 @@
     "angle": 0
    },
    "why": "Fenster ist zu klein fuer einen Himmelsersatz, die Fuellung las sich als Block. Zustand ueber Licht und Partikel.",
-   "soft": true
+   "soft": true,
+   "interior": true
   },
   "vannon-city": {
    "sky": [],
@@ -180,7 +185,8 @@
    "light": {
     "angle": 270
    },
-   "why": "Aufzugsvorraum ohne Tageslicht."
+   "why": "Aufzugsvorraum ohne Tageslicht.",
+   "interior": true
   }
  }
 }

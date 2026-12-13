@@ -59,7 +59,7 @@ Alle 880 × 1184. Close 410 × 640, bei `shinon-console` 387 × 640, weil der Au
 | `lillith-projection` | neu | **keep**: leere Projektionswand, Stuhl, Tisch mit Mappe und Glas, Kette. Zweiter Versuch, der erste war eine leere Fläche |
 | `lillith-backstreet` | Edit von `assets/chapter01/backstreet.jpg` | **keep**: Feuertreppe, Poller mit Kette, Mantel, Neon, Pfützen |
 
-Dateien: `files.wide`, `files.close`, `files.closeDawn` je Eintrag. Sie liegen unter `out/places/` und sind nicht versioniert. Jede Datei trägt `sha256` und Größe unter `hashes`.
+Dateien: `files.wide` und `files.close` je Eintrag, dazu `stateFiles` mit den fünf Zuständen. Alles liegt unter `out/places/` und ist nicht versioniert. Nachtdateien tragen `sha256` und Größe unter `hashes`, Zustände unter `stateFiles`.
 
 Keine `review` mehr. Achtzehn sind es.
 
@@ -103,9 +103,11 @@ Der Ausschnitt ist reproduzierbar. `node scripts/place-crop.mjs out/places/vanno
 Früher war `dawn` ein Grade auf denselben Pixeln. Das war eine Tönung, kein Zustand. Jetzt kommt jeder Zustand aus `scripts/place-state.mjs`, in vier Schritten:
 
 1. **Himmel.** `place-masks.json` nennt je Ort Rechtecke in Bruchteilen der Platte. Der Zustandsverlauf wird **mit** der vorhandenen Helligkeit multipliziert, nicht darübergelegt. Wolken, Dächer und Skyline bleiben stehen, nur die Lichtfarbe wechselt. Fünf Orte haben eine Himmelsmaske: `vannon-rooftop`, `shinon-lobby`, `lhytaria-window`, `shinon-rain`, `lhytaria-workshop`. Bei den anderen ist der Himmel verdeckt oder zu klein — dort wirken Licht, Kurve und Partikel.
-2. **Lichtrichtung.** Ein Verlauf läuft entlang `angle` aus dem Maskenfile, kubisch gewichtet. Die helle Seite wandert zwischen den Zuständen, statt dass das ganze Bild warm wird.
+2. **Lichtrichtung.** Ein Verlauf läuft entlang `angle` aus dem Maskenfile, kubisch gewichtet. Der Ort besitzt die Lichtquelle, der Zustand kippt sie um seinen `tilt` (−12° bei Dawn bis +14° bei Dusk). Das Licht kommt also von derselben Seite wie der Raum, nur die Neigung wandert.
 3. **Kontrastkurve.** Nebel hebt die Schwarzen und flacht den Bereich ab (`contrast 0.85, lift 24`), das nimmt den Kanten die Schärfe. Regen senkt die Sättigung. Aftermath hebt den Kontrast leicht und wärmt.
-4. **Partikel.** Regenstriche (1500), Nebelbälle (30), Staub (520), alle aus einem LCG, gesät aus Ort und Zustand. Kein `Math.random`, keine Uhr.
+4. **Partikel.** Regenstriche (1500), Nebelbälle (30), Staub (520), Rußflecken und Splitter auf dem Boden. Alles aus einem LCG, gesät aus Ort und Zustand. Kein `Math.random`, keine Uhr.
+
+Sechs Orte tragen `interior: true` (`vannon-workshop-desk`, `shinon-console`, `lhytaria-edit-bay`, `lillith-projection`, `lillith-lobby`, `vannon-stairwell`). Dort gibt es **keine** Regenstriche — sie hingen sonst auf Wänden und Tischen — und halb so viele Nebelbälle. Drinnen wirkt der Zustand über Licht und Kurve. Nachgemessen mit einem Kantenmaß (Sobel gegen die Nachtplatte): Nebel senkt die Kantenenergie auf 0,54–0,85, Aftermath bleibt bei 0,86–1,06, weil Ruß weich ist.
 
 ```
 node scripts/place-state.mjs vannon-rooftop rain
@@ -113,14 +115,14 @@ node scripts/place-state.mjs vannon-rooftop rain
 
 Was das **nicht** ist: ein Re-Render. Die Platte bleibt, nur die vier Eingriffe ändern sich. Ein Zustand kann den Ort deshalb nicht verfehlen — anders als der Versuch mit `backstreet` in [gap-queue.md](gap-queue.md), der eine andere Straße lieferte.
 
-Gemessen: die kleinste mittlere Abweichung zwischen Nacht und einem Zustand ist 7 von 255 (`lillith-door` bei Regen), die größte 62 (`shinon-console` bei Nebel). Aftermath liegt zwischen 9,5 (`lillith-city`) und 38 (`lhytaria-window`). Kein Ort bleibt unter 6 — sonst wäre der Zustand wieder nur eine Tönung. Am schwächsten ist Regen in fensterlosen Räumen; dort tragen nur Licht, Kurve und Striche.
+Gemessen: die kleinste mittlere Abweichung zwischen Nacht und einem Zustand ist 6,6 von 255 (`vannon-stairwell` bei Regen), die größte 54 (`shinon-console` bei Nebel). Aftermath liegt zwischen 9,2 (`lillith-city`) und 38 (`lhytaria-window`). Kein Ort bleibt unter 6 — sonst wäre der Zustand wieder nur eine Tönung. Am schwächsten ist Regen in fensterlosen Räumen; dort tragen nur Licht und Kurve.
 
 **Wie „kein Text" geprüft wird.** Ein Zoom auf 2× reicht: bei 940 px Breite sind Glyphenreihen als Zeichen erkennbar, LEDs bleiben Punkte. Eine Retusche auf den Pixeln — helle Sprenkel durch den lokalen 5×5-Median ersetzen — hat die Glyphen nur dünner gemacht, nicht entfernt. Sie liegt verworfen als `out/places/_despeckle.cjs`. Der dritte Render löst es über die Tiefenschärfe: die Racks liegen unscharf, dort kann nichts lesbar sein. Jeder Eintrag trägt `textOnPlate`: `world` heißt Schrift im Weltbild (6 Platten), `none` heißt leer (12).
 
 ## 5. Offen
 
 - **Zustände.** Siebzehn Basisplatten sind `night`, eine ist `dawn` (`shinon-lobby`). Dazu 90 Zustandsplatten, fünf je Ort. **Closes gibt es nur für die Nacht** — ein Zustand-Close ist ein Schnitt mit `place-crop.mjs`, kein Render.
-- **Fensterlose Räume.** Dort tragen nur Licht, Kurve und Partikel. Regen und Nebel sind drinnen weniger sichtbar als am Dach. Das ist keine Maske, die fehlt, sondern die Physik.
+- **Fensterlose Räume.** Sechs Orte sind `interior: true`. Regen fällt dort gar nicht, Nebel ist halbiert. Das ist keine fehlende Maske, sondern die Physik — und es macht Regen drinnen zum schwächsten Zustand der Sammlung (6,6 bis 13).
 - **Textregel.** Platten dürfen Schrift im Weltbild tragen — die vorhandene Backstreet-Platte im Store tut es. Props nicht (`hasText: false`). Die 6 Platten mit `textOnPlate: world` sind die drei Straßen und die drei Hinterhöfe; die anderen 12 tragen nichts.
 - **Store.** Nichts davon liegt dort. `storePath` nennt den Zielpfad, `hashes` trägt `sha256` und Größe je Datei, `license` steht auf CC BY 4.0 nach `LICENSING.md`. Es fehlt nur der Eintrag in `index/backgrounds.json`. Die Datei war hier nicht lesbar; ohne sie zeigt der Index ins Leere.
 - **`world.json`.** Bleibt falsch, bis jemand die vier Orte auf echte Keys setzt und die Recipe sie liest. Solange ist `world.places` Deko.
