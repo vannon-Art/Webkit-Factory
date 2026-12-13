@@ -76,7 +76,11 @@ function referencedIds() {
   const collect = (value) => {
     if (Array.isArray(value)) { for (const item of value) collect(item); return; }
     if (!value || typeof value !== 'object') return;
-    if (typeof value.store === 'string') ids.add(value.store);
+    // A layer that opts into the documented placeholder names an id on
+    // purpose that the store does not have. It must not enter the catalog:
+    // the catalog holds assets, the placeholder holds the fact that one is
+    // missing.
+    if (typeof value.store === 'string' && value.onMissing !== 'placeholder') ids.add(value.store);
     for (const item of Object.values(value)) collect(item);
   };
   for (const name of files) {

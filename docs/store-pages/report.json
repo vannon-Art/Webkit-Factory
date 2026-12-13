@@ -1,0 +1,1009 @@
+{
+  "format": "agent-factory.store-pages/1",
+  "contract": "chapter01/v2/scene-store-pages.json",
+  "catalog": {
+    "file": "chapter01/v2/store-catalog.json",
+    "assets": 17
+  },
+  "width": 1080,
+  "storeCoverage": {
+    "fetched": true,
+    "files": {
+      "ext": 3,
+      "room": 10,
+      "opening": 5,
+      "prop": 7
+    },
+    "rooms": [
+      {
+        "room": "backgrounds/room-corridor-lobby-night.jpg",
+        "place": "corridor-lobby-night",
+        "families": {
+          "ext": [
+            "corridor-lobby-night"
+          ],
+          "room": [
+            "corridor-lobby-night"
+          ],
+          "opening": [],
+          "prop": []
+        },
+        "complete": false
+      },
+      {
+        "room": "backgrounds/room-delivery-robot-rain.jpg",
+        "place": "delivery-robot",
+        "families": {
+          "ext": [],
+          "room": [
+            "delivery-robot-rain"
+          ],
+          "opening": [],
+          "prop": [
+            "delivery-robot-robot"
+          ]
+        },
+        "complete": false
+      },
+      {
+        "room": "backgrounds/room-door-alley-night.jpg",
+        "place": "door-alley",
+        "families": {
+          "ext": [],
+          "room": [
+            "door-alley-night"
+          ],
+          "opening": [],
+          "prop": [
+            "door-alley-dumpster"
+          ]
+        },
+        "complete": false
+      },
+      {
+        "room": "backgrounds/room-robot-rain-night.jpg",
+        "place": "robot-rain",
+        "families": {
+          "ext": [],
+          "room": [
+            "robot-rain-night"
+          ],
+          "opening": [],
+          "prop": [
+            "robot-rain-robot"
+          ]
+        },
+        "complete": false
+      },
+      {
+        "room": "backgrounds/room-service-door-night.jpg",
+        "place": "service-door",
+        "families": {
+          "ext": [],
+          "room": [
+            "service-door-night"
+          ],
+          "opening": [],
+          "prop": [
+            "service-door-door"
+          ]
+        },
+        "complete": false
+      },
+      {
+        "room": "backgrounds/room-vannon-desk-night.jpg",
+        "place": "vannon-desk",
+        "families": {
+          "ext": [],
+          "room": [
+            "vannon-desk-night"
+          ],
+          "opening": [
+            "vannon-desk-window-wide"
+          ],
+          "prop": [
+            "vannon-desk-desk"
+          ]
+        },
+        "complete": false
+      },
+      {
+        "room": "backgrounds/room-vannon-street-night.jpg",
+        "place": "vannon",
+        "families": {
+          "ext": [],
+          "room": [
+            "vannon-desk-night",
+            "vannon-street-night"
+          ],
+          "opening": [
+            "vannon-desk-window-wide"
+          ],
+          "prop": [
+            "vannon-desk-desk"
+          ]
+        },
+        "complete": false
+      },
+      {
+        "room": "backgrounds/room-window-apartment-night.jpg",
+        "place": "window-apartment-night",
+        "families": {
+          "ext": [
+            "window-apartment-night"
+          ],
+          "room": [
+            "window-apartment-night"
+          ],
+          "opening": [],
+          "prop": []
+        },
+        "complete": false
+      },
+      {
+        "room": "backgrounds/room-workshop-desk.jpg",
+        "place": "workshop",
+        "families": {
+          "ext": [
+            "workshop-night"
+          ],
+          "room": [
+            "workshop-desk",
+            "workshop-night"
+          ],
+          "opening": [
+            "workshop-window-narrow",
+            "workshop-window-wide"
+          ],
+          "prop": [
+            "workshop-bench",
+            "workshop-monitors"
+          ]
+        },
+        "complete": true
+      },
+      {
+        "room": "backgrounds/room-workshop-night.jpg",
+        "place": "workshop-night",
+        "families": {
+          "ext": [
+            "workshop-night"
+          ],
+          "room": [
+            "workshop-night"
+          ],
+          "opening": [],
+          "prop": []
+        },
+        "complete": false
+      }
+    ],
+    "complete": [
+      "workshop"
+    ]
+  },
+  "pages": [
+    {
+      "id": "STORE-PAGE-01",
+      "place": "workshop",
+      "file": "store-page-01-workshop.jpg",
+      "width": 1080,
+      "height": 1620,
+      "outputSha256": "7974a2919db9cab7f38c0d9db6e2c7a7daa0e957d09e67313a03b597b9f656f4",
+      "warnings": [],
+      "roles": [
+        "ext",
+        "room",
+        "opening",
+        "prop",
+        "figure"
+      ],
+      "stack": [
+        {
+          "role": "ext",
+          "z": 0,
+          "family": "ext",
+          "storeId": "backgrounds/ext-workshop-night.jpg",
+          "storePath": "backgrounds/ext-workshop-night.jpg",
+          "file": "out/store-cache/backgrounds/ext-workshop-night.jpg",
+          "sha256": "e946588efbe443e0f81bd09042d6572ce2525c79c3ab587d5fa408fa935c628d",
+          "ref": "main"
+        },
+        {
+          "role": "room",
+          "z": 100,
+          "family": "room",
+          "storeId": "backgrounds/room-workshop-night.jpg",
+          "storePath": "backgrounds/room-workshop-night.jpg",
+          "file": "out/store-cache/backgrounds/room-workshop-night.jpg",
+          "sha256": "db8110c57209fba29d2cd1abf35838ce35ff1fc702a5963662a57fcffbc2f86b",
+          "ref": "main"
+        },
+        {
+          "role": "opening",
+          "z": 200,
+          "family": "opening",
+          "storeId": "props/opening-workshop-window-narrow.png",
+          "storePath": "props/opening-workshop-window-narrow.png",
+          "file": "out/store-cache/props/opening-workshop-window-narrow.png",
+          "sha256": "53cea3d2cc818f454727570bd2556c8feb57d07c379c889e2b6917df19210230",
+          "ref": "main"
+        },
+        {
+          "role": "prop",
+          "z": 300,
+          "family": "prop",
+          "storeId": "props/prop-workshop-bench.png",
+          "storePath": "props/prop-workshop-bench.png",
+          "file": "out/store-cache/props/prop-workshop-bench.png",
+          "sha256": "61d19697590528a728961bfa685a269dc28b43b4478f332a698f37ab74e309a2",
+          "ref": "main"
+        },
+        {
+          "role": "figure",
+          "z": 400,
+          "family": "cutout",
+          "storeId": "cutouts/vannon-stand-wary.png",
+          "storePath": "cutouts/vannon-stand-wary.png",
+          "file": "out/store-cache/cutouts/vannon-stand-wary.png",
+          "sha256": "778ac2f0c1f5e11d5e5c267cc364d5f29446e9e79e9a9c35715a7f899526f716",
+          "ref": "main"
+        }
+      ],
+      "placeholders": [],
+      "camera": {
+        "scaleX": 1.2981,
+        "scaleY": 1.2981,
+        "anisotropy": 1
+      },
+      "window": {
+        "probe": {
+          "threshold": 55,
+          "region": {
+            "x": 0.45,
+            "y": 0.08,
+            "w": 0.55,
+            "h": 0.42
+          },
+          "minArea": 8000
+        },
+        "apertureSource": {
+          "x0": 458,
+          "y0": 140,
+          "x1": 776,
+          "y1": 595,
+          "w": 319,
+          "h": 456,
+          "source": "832x1248"
+        },
+        "aperturePage": {
+          "x0": 595,
+          "y0": 182,
+          "x1": 1008,
+          "y1": 773,
+          "w": 414,
+          "h": 592,
+          "scaleX": 1.2981,
+          "scaleY": 1.2981,
+          "anisotropy": 1
+        },
+        "apertureComponents": [
+          {
+            "x0": 458,
+            "y0": 140,
+            "w": 319,
+            "h": 456,
+            "pixels": 11202
+          }
+        ],
+        "glassSource": {
+          "x0": 53,
+          "y0": 56,
+          "x1": 274,
+          "y1": 774,
+          "w": 222,
+          "h": 719
+        },
+        "glassPage": {
+          "x0": 594,
+          "y0": 182,
+          "x1": 1008,
+          "y1": 773,
+          "w": 414,
+          "h": 592,
+          "scaleX": 1.8653,
+          "scaleY": 0.8233,
+          "anisotropy": 2.27
+        },
+        "delta": {
+          "left": -1,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "centerX": 0,
+          "centerY": 0,
+          "width": 0,
+          "height": 0
+        },
+        "coverage": {
+          "share": 1,
+          "overlapPx": 245088
+        },
+        "openingScale": {
+          "x": 1.8653,
+          "y": 0.8233,
+          "anisotropy": 2.27
+        },
+        "framePage": {
+          "x0": 503,
+          "y0": 139,
+          "x1": null,
+          "y1": null,
+          "w": null,
+          "h": null,
+          "scaleX": 1.8653,
+          "scaleY": 0.8233,
+          "anisotropy": 2.27
+        },
+        "frameClipPx": {
+          "left": 0,
+          "top": 0,
+          "right": null,
+          "bottom": null
+        },
+        "glassPixels": 124347
+      },
+      "exterior": {
+        "present": true,
+        "pixels": 124347,
+        "shareToExt": 0.985,
+        "shareToRoom": 0.015,
+        "meanAbsToExt": 1.68,
+        "meanAbsToRoom": 56.68,
+        "shift": {
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "count": 124347,
+            "error": 1.68
+          },
+          "zero": {
+            "dx": 0,
+            "dy": 0,
+            "count": 124347,
+            "error": 1.68
+          },
+          "maxShift": 6
+        }
+      },
+      "prop": {
+        "present": true,
+        "box": {
+          "x0": 57,
+          "y0": 1165,
+          "x1": 665,
+          "y1": 1551,
+          "w": 609,
+          "h": 387
+        },
+        "baseRow": 1551,
+        "farFloorEdge": {
+          "y": 877,
+          "strength": 31.1,
+          "median": 5.14
+        },
+        "edgeToBasePx": 674,
+        "cutByPagePx": 0,
+        "verdict": "base 674 px inside the floor band"
+      },
+      "figure": {
+        "box": {
+          "x0": 461,
+          "y0": 599,
+          "x1": 730,
+          "y1": 1425,
+          "w": 270,
+          "h": 827
+        },
+        "drawnBox": {
+          "x": 454,
+          "y": 591,
+          "w": 285,
+          "h": 843
+        },
+        "feet": 1425,
+        "placedAt": {
+          "x": 0.42,
+          "y": 0.365,
+          "w": 0.264,
+          "h": 0.52
+        },
+        "anchor": "bottom",
+        "z": 400,
+        "layersAboveZ": [],
+        "occludedFromAbovePx": 0,
+        "overlapWithPropPx": 15368,
+        "figurePaintsOverPropPx": 15368,
+        "propZ": 300,
+        "farFloorEdge": {
+          "y": 764,
+          "strength": 58.2,
+          "median": 8.41
+        },
+        "edgeToBasePx": 661,
+        "cutByPagePx": 0,
+        "verdict": "base 661 px inside the floor band"
+      }
+    },
+    {
+      "id": "STORE-PAGE-02",
+      "place": "vannon-desk",
+      "file": "store-page-02-vannon-desk.jpg",
+      "width": 1080,
+      "height": 1620,
+      "outputSha256": "3e5f422ceb335e7fdb870064ca00a017c9eec4eec90eefa37936a209d9656e20",
+      "warnings": [
+        "backgrounds/ext-vannon-desk-night.jpg: Platzhalter gerendert (Store-Asset fehlt: backgrounds/ext-vannon-desk-night.jpg — nicht im Katalog (npm run store:catalog))"
+      ],
+      "roles": [
+        "ext",
+        "room",
+        "opening",
+        "prop",
+        "figure"
+      ],
+      "stack": [
+        {
+          "role": "room",
+          "z": 100,
+          "family": "room",
+          "storeId": "backgrounds/room-vannon-desk-night.jpg",
+          "storePath": "backgrounds/room-vannon-desk-night.jpg",
+          "file": "out/store-cache/backgrounds/room-vannon-desk-night.jpg",
+          "sha256": "6c61079ebe7a5dac799e07c92d0e04d5407c1a7975a9b768211e7c184f28cc15",
+          "ref": "main"
+        },
+        {
+          "role": "opening",
+          "z": 200,
+          "family": "opening",
+          "storeId": "props/opening-vannon-desk-window-wide.png",
+          "storePath": "props/opening-vannon-desk-window-wide.png",
+          "file": "out/store-cache/props/opening-vannon-desk-window-wide.png",
+          "sha256": "c216b36dc335407a22334751996bfcf3cb29252e50a1e8d0a717fffa1dae3de1",
+          "ref": "main"
+        },
+        {
+          "role": "prop",
+          "z": 300,
+          "family": "prop",
+          "storeId": "props/prop-vannon-desk-desk.png",
+          "storePath": "props/prop-vannon-desk-desk.png",
+          "file": "out/store-cache/props/prop-vannon-desk-desk.png",
+          "sha256": "029caae99c50645c908d0c578b1893855a6e9e91a148f7fe37b52b1ff40494c9",
+          "ref": "main"
+        },
+        {
+          "role": "figure",
+          "z": 400,
+          "family": "cutout",
+          "storeId": "cutouts/vannon-desk-guarded.png",
+          "storePath": "cutouts/vannon-desk-guarded.png",
+          "file": "out/store-cache/cutouts/vannon-desk-guarded.png",
+          "sha256": "23cc210e56e182a12c1b6fd9f329a66a33c7105e06fe4551e650b5814b326b1d",
+          "ref": "main"
+        }
+      ],
+      "placeholders": [
+        {
+          "role": "ext",
+          "id": "backgrounds/ext-vannon-desk-night.jpg",
+          "reason": "Store-Asset fehlt: backgrounds/ext-vannon-desk-night.jpg — nicht im Katalog (npm run store:catalog)"
+        }
+      ],
+      "camera": {
+        "scaleX": 1.2981,
+        "scaleY": 1.2981,
+        "anisotropy": 1
+      },
+      "window": {
+        "probe": {
+          "threshold": 20,
+          "region": {
+            "x": 0.08,
+            "y": 0.3,
+            "w": 0.84,
+            "h": 0.32
+          },
+          "minArea": 20000
+        },
+        "apertureSource": {
+          "x0": 92,
+          "y0": 420,
+          "x1": 738,
+          "y1": 747,
+          "w": 647,
+          "h": 328,
+          "source": "832x1248"
+        },
+        "aperturePage": {
+          "x0": 119,
+          "y0": 545,
+          "x1": 958,
+          "y1": 970,
+          "w": 840,
+          "h": 426,
+          "scaleX": 1.2981,
+          "scaleY": 1.2981,
+          "anisotropy": 1
+        },
+        "apertureComponents": [
+          {
+            "x0": 310,
+            "y0": 424,
+            "w": 215,
+            "h": 275,
+            "pixels": 53073
+          },
+          {
+            "x0": 92,
+            "y0": 423,
+            "w": 217,
+            "h": 325,
+            "pixels": 48376
+          },
+          {
+            "x0": 535,
+            "y0": 420,
+            "w": 204,
+            "h": 312,
+            "pixels": 47678
+          }
+        ],
+        "glassSource": {
+          "x0": 50,
+          "y0": 34,
+          "x1": 603,
+          "y1": 432,
+          "w": 554,
+          "h": 399
+        },
+        "glassPage": {
+          "x0": 119,
+          "y0": 545,
+          "x1": 958,
+          "y1": 970,
+          "w": 840,
+          "h": 426,
+          "scaleX": 1.516,
+          "scaleY": 1.0672,
+          "anisotropy": 1.42
+        },
+        "delta": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "centerX": 0,
+          "centerY": 0,
+          "width": 0,
+          "height": 0
+        },
+        "coverage": {
+          "share": 1,
+          "overlapPx": 357840
+        },
+        "openingScale": {
+          "x": 1.516,
+          "y": 1.0672,
+          "anisotropy": 1.42
+        },
+        "framePage": {
+          "x0": 50,
+          "y0": 513,
+          "x1": null,
+          "y1": null,
+          "w": null,
+          "h": null,
+          "scaleX": 1.516,
+          "scaleY": 1.0672,
+          "anisotropy": 1.42
+        },
+        "frameClipPx": {
+          "left": 0,
+          "top": 0,
+          "right": null,
+          "bottom": null
+        },
+        "glassPixels": 199271
+      },
+      "exterior": {
+        "present": false,
+        "pixels": 199271,
+        "share": 0.8024,
+        "hits": 159903,
+        "missingId": "backgrounds/ext-vannon-desk-night.jpg"
+      },
+      "prop": {
+        "present": true,
+        "box": {
+          "x0": 317,
+          "y0": 1093,
+          "x1": 762,
+          "y1": 1518,
+          "w": 446,
+          "h": 426
+        },
+        "baseRow": 1518,
+        "farFloorEdge": {
+          "y": 908,
+          "strength": 88.99,
+          "median": 1.6
+        },
+        "edgeToBasePx": 610,
+        "cutByPagePx": 0,
+        "verdict": "base 610 px inside the floor band"
+      },
+      "figure": {
+        "box": {
+          "x0": 68,
+          "y0": 632,
+          "x1": 509,
+          "y1": 1522,
+          "w": 442,
+          "h": 891
+        },
+        "drawnBox": {
+          "x": 59,
+          "y": 624,
+          "w": 459,
+          "h": 907
+        },
+        "feet": 1522,
+        "placedAt": {
+          "x": 0.055,
+          "y": 0.385,
+          "w": 0.4246,
+          "h": 0.56
+        },
+        "anchor": "bottom",
+        "z": 400,
+        "layersAboveZ": [],
+        "occludedFromAbovePx": 0,
+        "overlapWithPropPx": 40894,
+        "figurePaintsOverPropPx": 40894,
+        "propZ": 300,
+        "farFloorEdge": {
+          "y": 939,
+          "strength": 37.69,
+          "median": 4.85
+        },
+        "edgeToBasePx": 583,
+        "cutByPagePx": 0,
+        "verdict": "base 583 px inside the floor band"
+      }
+    },
+    {
+      "id": "STORE-PAGE-03",
+      "place": "window-apartment",
+      "file": "store-page-03-window-apartment.jpg",
+      "width": 1080,
+      "height": 1620,
+      "outputSha256": "ef947dcdd104237c3fc34605b31b194d759696fcbb5af39543c79da00b6ecf25",
+      "warnings": [
+        "props/prop-window-apartment-bed.png: Platzhalter gerendert (Store-Asset fehlt: props/prop-window-apartment-bed.png — nicht im Katalog (npm run store:catalog))"
+      ],
+      "roles": [
+        "ext",
+        "room",
+        "opening",
+        "prop",
+        "figure"
+      ],
+      "stack": [
+        {
+          "role": "ext",
+          "z": 0,
+          "family": "ext",
+          "storeId": "backgrounds/ext-window-apartment-night.jpg",
+          "storePath": "backgrounds/ext-window-apartment-night.jpg",
+          "file": "out/store-cache/backgrounds/ext-window-apartment-night.jpg",
+          "sha256": "1a029e5f766f6fdc4be8ea91c0c63d491da0ab809033b16e4d22f81947e077c8",
+          "ref": "main"
+        },
+        {
+          "role": "room",
+          "z": 100,
+          "family": "room",
+          "storeId": "backgrounds/room-window-apartment-night.jpg",
+          "storePath": "backgrounds/room-window-apartment-night.jpg",
+          "file": "out/store-cache/backgrounds/room-window-apartment-night.jpg",
+          "sha256": "13d1daf578faf8599231fb4501315118292dcc5cf54ecd370cce750f52c91fbd",
+          "ref": "main"
+        },
+        {
+          "role": "opening",
+          "z": 200,
+          "family": "opening",
+          "storeId": "props/opening-window-apartment-window-wide.png",
+          "storePath": "props/opening-window-apartment-window-wide.png",
+          "file": "out/store-cache/props/opening-window-apartment-window-wide.png",
+          "sha256": "7d7de9640beb25726ad779dc6c07d9b288718341710c54ea3b7df886397e8b42",
+          "ref": "main"
+        },
+        {
+          "role": "figure",
+          "z": 400,
+          "family": "cutout",
+          "storeId": "cutouts/lhytaria-stand-neutral.png",
+          "storePath": "cutouts/lhytaria-stand-neutral.png",
+          "file": "out/store-cache/cutouts/lhytaria-stand-neutral.png",
+          "sha256": "092a574d29b51b86badd60b9e763009a39eaba43f5c6d04d48ca1260f69220b8",
+          "ref": "main"
+        }
+      ],
+      "placeholders": [
+        {
+          "role": "prop",
+          "id": "props/prop-window-apartment-bed.png",
+          "reason": "Store-Asset fehlt: props/prop-window-apartment-bed.png — nicht im Katalog (npm run store:catalog)"
+        }
+      ],
+      "camera": {
+        "scaleX": 1.2981,
+        "scaleY": 1.2981,
+        "anisotropy": 1
+      },
+      "window": {
+        "probe": {
+          "threshold": 100,
+          "region": {
+            "x": 0.28,
+            "y": 0.14,
+            "w": 0.5,
+            "h": 0.36
+          },
+          "minArea": 20000
+        },
+        "apertureSource": {
+          "x0": 232,
+          "y0": 174,
+          "x1": 634,
+          "y1": 623,
+          "w": 403,
+          "h": 450,
+          "source": "832x1248"
+        },
+        "aperturePage": {
+          "x0": 301,
+          "y0": 226,
+          "x1": 823,
+          "y1": 809,
+          "w": 523,
+          "h": 584,
+          "scaleX": 1.2981,
+          "scaleY": 1.2981,
+          "anisotropy": 1
+        },
+        "apertureComponents": [
+          {
+            "x0": 232,
+            "y0": 174,
+            "w": 403,
+            "h": 450,
+            "pixels": 158249
+          }
+        ],
+        "glassSource": {
+          "x0": 60,
+          "y0": 51,
+          "x1": 408,
+          "y1": 440,
+          "w": 349,
+          "h": 390
+        },
+        "glassPage": {
+          "x0": 301,
+          "y0": 226,
+          "x1": 823,
+          "y1": 809,
+          "w": 523,
+          "h": 584,
+          "scaleX": 1.4988,
+          "scaleY": 1.4978,
+          "anisotropy": 1
+        },
+        "delta": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "centerX": 0,
+          "centerY": 0,
+          "width": 0,
+          "height": 0
+        },
+        "coverage": {
+          "share": 1,
+          "overlapPx": 305432
+        },
+        "openingScale": {
+          "x": 1.4988,
+          "y": 1.4978,
+          "anisotropy": 1
+        },
+        "framePage": {
+          "x0": 217,
+          "y0": 156,
+          "x1": null,
+          "y1": null,
+          "w": null,
+          "h": null,
+          "scaleX": 1.4988,
+          "scaleY": 1.4978,
+          "anisotropy": 1
+        },
+        "frameClipPx": {
+          "left": 0,
+          "top": 0,
+          "right": null,
+          "bottom": null
+        },
+        "glassPixels": 120092
+      },
+      "exterior": {
+        "present": true,
+        "pixels": 120092,
+        "shareToExt": 0.9581,
+        "shareToRoom": 0.0419,
+        "meanAbsToExt": 6.02,
+        "meanAbsToRoom": 47.8,
+        "shift": {
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "count": 120092,
+            "error": 6.02
+          },
+          "zero": {
+            "dx": 0,
+            "dy": 0,
+            "count": 120092,
+            "error": 6.02
+          },
+          "maxShift": 6
+        }
+      },
+      "prop": {
+        "present": false,
+        "placeholderId": "props/prop-window-apartment-bed.png"
+      },
+      "figure": {
+        "box": {
+          "x0": 672,
+          "y0": 617,
+          "x1": 911,
+          "y1": 1503,
+          "w": 240,
+          "h": 887
+        },
+        "drawnBox": {
+          "x": 670,
+          "y": 614,
+          "w": 245,
+          "h": 892
+        },
+        "feet": 1503,
+        "placedAt": {
+          "x": 0.62,
+          "y": 0.38,
+          "w": 0.227,
+          "h": 0.55
+        },
+        "anchor": "bottom",
+        "z": 400,
+        "layersAboveZ": [],
+        "occludedFromAbovePx": 0,
+        "overlapWithPropPx": 0,
+        "figurePaintsOverPropPx": 0,
+        "propZ": 300,
+        "farFloorEdge": {
+          "y": 820,
+          "strength": 83.96,
+          "median": 2.28
+        },
+        "edgeToBasePx": 683,
+        "cutByPagePx": 0,
+        "verdict": "base 683 px inside the floor band"
+      }
+    }
+  ],
+  "used": [
+    {
+      "id": "backgrounds/ext-vannon-desk-night.jpg",
+      "family": "unknown"
+    },
+    {
+      "id": "backgrounds/ext-window-apartment-night.jpg",
+      "family": "ext",
+      "sha256": "1a029e5f766f6fdc4be8ea91c0c63d491da0ab809033b16e4d22f81947e077c8",
+      "ref": "main"
+    },
+    {
+      "id": "backgrounds/ext-workshop-night.jpg",
+      "family": "ext",
+      "sha256": "e946588efbe443e0f81bd09042d6572ce2525c79c3ab587d5fa408fa935c628d",
+      "ref": "main"
+    },
+    {
+      "id": "backgrounds/room-vannon-desk-night.jpg",
+      "family": "room",
+      "sha256": "6c61079ebe7a5dac799e07c92d0e04d5407c1a7975a9b768211e7c184f28cc15",
+      "ref": "main"
+    },
+    {
+      "id": "backgrounds/room-window-apartment-night.jpg",
+      "family": "room",
+      "sha256": "13d1daf578faf8599231fb4501315118292dcc5cf54ecd370cce750f52c91fbd",
+      "ref": "main"
+    },
+    {
+      "id": "backgrounds/room-workshop-night.jpg",
+      "family": "room",
+      "sha256": "db8110c57209fba29d2cd1abf35838ce35ff1fc702a5963662a57fcffbc2f86b",
+      "ref": "main"
+    },
+    {
+      "id": "cutouts/lhytaria-stand-neutral.png",
+      "family": "cutout",
+      "sha256": "092a574d29b51b86badd60b9e763009a39eaba43f5c6d04d48ca1260f69220b8",
+      "ref": "main"
+    },
+    {
+      "id": "cutouts/vannon-desk-guarded.png",
+      "family": "cutout",
+      "sha256": "23cc210e56e182a12c1b6fd9f329a66a33c7105e06fe4551e650b5814b326b1d",
+      "ref": "main"
+    },
+    {
+      "id": "cutouts/vannon-stand-wary.png",
+      "family": "cutout",
+      "sha256": "778ac2f0c1f5e11d5e5c267cc364d5f29446e9e79e9a9c35715a7f899526f716",
+      "ref": "main"
+    },
+    {
+      "id": "props/opening-vannon-desk-window-wide.png",
+      "family": "opening",
+      "sha256": "c216b36dc335407a22334751996bfcf3cb29252e50a1e8d0a717fffa1dae3de1",
+      "ref": "main"
+    },
+    {
+      "id": "props/opening-window-apartment-window-wide.png",
+      "family": "opening",
+      "sha256": "7d7de9640beb25726ad779dc6c07d9b288718341710c54ea3b7df886397e8b42",
+      "ref": "main"
+    },
+    {
+      "id": "props/opening-workshop-window-narrow.png",
+      "family": "opening",
+      "sha256": "53cea3d2cc818f454727570bd2556c8feb57d07c379c889e2b6917df19210230",
+      "ref": "main"
+    },
+    {
+      "id": "props/prop-vannon-desk-desk.png",
+      "family": "prop",
+      "sha256": "029caae99c50645c908d0c578b1893855a6e9e91a148f7fe37b52b1ff40494c9",
+      "ref": "main"
+    },
+    {
+      "id": "props/prop-window-apartment-bed.png",
+      "family": "unknown"
+    },
+    {
+      "id": "props/prop-workshop-bench.png",
+      "family": "prop",
+      "sha256": "61d19697590528a728961bfa685a269dc28b43b4478f332a698f37ab74e309a2",
+      "ref": "main"
+    }
+  ]
+}

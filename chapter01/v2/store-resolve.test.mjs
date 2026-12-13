@@ -63,7 +63,9 @@ test('every store id named in a scene contract exists in the catalog', () => {
   const collect = (value) => {
     if (Array.isArray(value)) { for (const item of value) collect(item); return; }
     if (!value || typeof value !== 'object') return;
-    if (typeof value.store === 'string' && !catalog.assets[value.store]) missing.push(value.store);
+    // A placeholder names a missing id on purpose (docs/store-resolution.md).
+    // Every other id must resolve.
+    if (typeof value.store === 'string' && value.onMissing !== 'placeholder' && !catalog.assets[value.store]) missing.push(value.store);
     for (const item of Object.values(value)) collect(item);
   };
   for (const name of files) collect(JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8')));
