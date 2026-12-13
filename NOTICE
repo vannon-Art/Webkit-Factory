@@ -1,0 +1,21 @@
+Webkit-Factory
+Copyright (C) 2026 Vannon (vannon-Art)
+
+This repository holds material under two licenses:
+
+1. Code — renderer, scripts, layouts, everything executable:
+   GNU Affero General Public License v3.0 or later. See LICENSE.
+
+2. Story texts — beats, threads, world state, prose, chapter text:
+   Creative Commons Attribution 4.0 International (CC BY 4.0).
+   See story/LICENSE.
+
+Generated output (pages, PDF, contact sheets, chapter files) is owned by the
+story owner and is licensed CC BY 4.0, not AGPL. Fonts in assets/fonts/ stay
+under the SIL Open Font License 1.1.
+
+A license grants use. It does not transfer ownership. The copyright stays
+with the human author.
+
+Full map: LICENSING.md
+Contact: https://github.com/vannon-Art
