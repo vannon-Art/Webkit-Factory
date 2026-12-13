@@ -12,7 +12,7 @@ Damit gilt für dieses Dokument:
 - **Nicht** gelesen sind `index/cutouts.json` (389 KB), `index/fx.json`, `index/props.json`, `index/extras.json`, `index/fonts.json`, `index/palettes.json` und die fünf `cast/*.json` außer `vannon`.
 - Jede Zahl unten hat eine Herkunft. Wo keine Herkunft da ist, steht `nicht gemessen`. Es wurde nichts geschätzt.
 
-Die Dateien der sechs Pässe liegen als Rohdaten in `out/store-audit/` (nicht versioniert).
+Die Rohausgaben der sechs Pässe liegen in `out/store-audit/`. Dieses Verzeichnis ist nicht versioniert und steht nicht auf `main`. Was zählt, steht in `docs/gap-queue.json` und in `docs/gap-queue.md`.
 
 ## 2. Hintergründe — 27 Platten
 
@@ -53,7 +53,7 @@ Store-Notiz wörtlich: „Legacy: a different alley from the canonical generated
 
 ### 2.3 Risiko, kein Ausschuss
 
-Vier Platten tragen `risk: drift` (Modell-Edits, keine gemessene Drehung): `backstreet-dawn`, `backstreet-fog-night`, `backstreet-clear-night`, die vier `backstreet-rain-night-*`-Ansichten. Sie sind als Einzelbild brauchbar und als Parallaxe schwach.
+**Sieben** Platten tragen `risk: drift` (Modell-Edits, keine gemessene Drehung): `backstreet-dawn`, `backstreet-fog-night`, `backstreet-clear-night` und die vier `backstreet-rain-night-*`-Ansichten. Sie sind als Einzelbild brauchbar und als Parallaxe schwach.
 
 Vier Platten haben eine Figur oder ein Detail eingebacken: `delivery-robot-rain`, `robot-rain-night`, `server-room-rack` (Detailplatte), `workshop-desk-close` (Detailplatte).
 
@@ -62,6 +62,8 @@ Vier Platten haben eine Figur oder ein Detail eingebacken: `delivery-robot-rain`
 Ein Löschen ohne `index/backgrounds.json` zu ändern macht den Index falsch. Fünf Einträge zeigen dann auf fehlende Dateien. Die 19-KB-Datei war nur teilweise lesbar. Deshalb steht die Liste hier und wird nicht vollzogen.
 
 Ablauf beim Vollzug: Dateien löschen, `index/backgrounds.json` neu bauen, `assets.json` neu bauen, prüfen, dass die Repo-Seiten weiter bauen. Die Repo-Seiten lesen `assets/chapter01/`, nicht den Store.
+
+Was den Vollzug freigibt: `index/backgrounds.json` vollständig lesbar, damit Löschen und Neuindizieren in einen Commit passen.
 
 ## 3. FX, Props, Extras, Fonts, Palette
 
@@ -82,8 +84,8 @@ Ein Widerspruch ist belegt: `index/assets.json` erklärt **1** Familie mit **12*
 ## 4. Cutouts
 
 - **12 lokale Master** mit `sharp` gemessen: alle mit echtem Alpha (`minAlpha 0`), Höhe 1142–1206 px.
-- **Bright-Fringe-Anteil** im Halbtransparenz-Band, größte Werte: `shinon-close-concerned` 0.3106, `vannon-desk-guarded` 0.2588, `lillith-close-amused` 0.2565. Bester Wert: `vannon-close-defensive` 0.1388. Der Store nennt für dieselben Figuren 0.2049–0.2859, weil er auf Rohdateien misst, nicht auf den ausgelieferten PNGs. Kein Ausschussgrund, ein Messunterschied.
-- **8 Ausschuss-Bilder** liegen schon im Repo unter `assets/templates/references/portraits-sorted/rejected/` (`legacy-<figur>-a|b.png`). 95–99 % dunkle Silhouette oder Strichzeichnung. Sie sind bereits einsortiert und stören nicht.
+- **Bright-Fringe-Anteil** im Halbtransparenz-Band, größte Werte: `shinon-close-concerned` 0.3106, `vannon-desk-guarded` 0.2588, `lillith-close-amused` 0.2565. Bester Wert: `vannon-close-defensive` 0.1388. Der Store nennt für dieselben Figuren 0.2049–0.2859, weil er auf Rohdateien misst, nicht auf den ausgelieferten PNGs. Kein Ausschussgrund, ein Messunterschied. Das Messskript ist nicht abgelegt; die Werte sind ein Einzellauf und nicht wiederholbar.
+- **8 Ausschuss-Bilder** liegen schon im Repo unter `assets/templates/references/portraits-sorted/rejected/` (`legacy-<figur>-a|b.png`). 95–99 % dunkle Silhouette oder Strichzeichnung. Sie sind vor diesem Lauf einsortiert worden und brauchen keine Arbeit.
 - **64 byte-identische Gruppen** unter `assets/`, 4,72 MiB Überschuss. Fast alle: `references/cast30/*` gegen `references/portraits-sorted/usable/*`. Kandidat für eine Aufräumrunde im Repo, nicht im Store.
 
 Vannon-Matrix (`cast/vannon.json`, Close-Grid vollständig): 9 Posen × 13 Emotionen = 117 Zellen. **11 gefüllt, 106 leer.** Angle-Verteilung der 19 Dateien: front 13, unknown 6 (Spiegel), three-quarter 0, profile 0, back 0.
@@ -95,4 +97,4 @@ Vannon-Matrix (`cast/vannon.json`, Close-Grid vollständig): 9 Posen × 13 Emoti
 3. `index/fx|props|extras.json` lesen, dann Ausschuss belegen.
 4. Fringe auf den Store-Rohdateien nachmessen, damit die 0.20–0.29 des Stores und die 0.14–0.31 der PNGs vergleichbar werden.
 
-Punkt 1 bis 3 brauchen eine Sitzung mit Connector-Zugriff im Hauptagenten. Sie sind nicht durch mehr Agenten zu lösen.
+Punkt 1 bis 3 brauchen den Connector im Hauptagenten. Der hat ihn, hier wie dort. Sie scheitern an der Kürzung der Antworten, nicht an Rechten: die Dateien müssen in Scheiben gelesen werden. Mehr Agenten lösen das nicht, weil sie den Connector gar nicht erst bekommen.
