@@ -20,9 +20,18 @@ export const castSource = (variant) => variant.store || variant.file || null;
 // remains only for CHAPTER.store.localCutouts. Dressing, story helpers and the
 // cast all call this instead of building a path of their own.
 export function cutoutSource(name) {
-  return CHAPTER.store.localCutouts.includes(name)
-    ? `${CHAPTER.cast.cutouts}${name}.png`
-    : `${CAST_STORE_PREFIX}${name}.png`;
+  if (CHAPTER.store.localCutouts.includes(name)) return `${CHAPTER.cast.cutouts}${name}.png`;
+  try {
+    const cast = loadCast();
+    for (const character of cast.characters || []) {
+      const variant = (character.variants || []).find((v) => v.id === name);
+      if (variant?.store) return variant.store;
+      if (variant?.file) return variant.file;
+    }
+  } catch {
+    // fall through to default
+  }
+  return `${CAST_STORE_PREFIX}${name}.png`;
 }
 
 const catalogEntryOrNull = (id) => (id ? loadCatalog().assets[id] || null : null);
@@ -101,8 +110,11 @@ export async function validateCast(cast, { file = CAST_PATH } = {}) {
     if (!character.id || seenCharacters.has(character.id)) errors.push(`Cast: Figur ohne eindeutige id: ${character.id}`);
     seenCharacters.add(character.id);
     if (!cast.referenceLock?.[character.id]) errors.push(`${character.id}: referenceLock fehlt`);
-    if (character.reference && !fs.existsSync(path.join(ROOT, character.reference))) {
-      errors.push(`${character.id}: Referenz fehlt: ${character.reference}`);
+    if (character.reference) {
+      const ref = character.reference;
+      const onDisk = fs.existsSync(path.join(ROOT, ref));
+      const inCatalog = Boolean(loadCatalog().assets?.[ref]);
+      if (!onDisk && !inCatalog) errors.push(`${character.id}: Referenz fehlt: ${ref}`);
     }
     if (!Array.isArray(character.variants) || character.variants.length < 3) {
       errors.push(`${character.id}: ${character.variants?.length || 0}/3 Varianten`);
@@ -129,7 +141,12 @@ export async function validateCast(cast, { file = CAST_PATH } = {}) {
         }
       }
       for (const key of ['raw', 'source']) {
-        if (variant[key] && !fs.existsSync(path.join(ROOT, variant[key]))) errors.push(`${variant.id}: ${key} fehlt: ${variant[key]}`);
+        if (variant[key]) {
+          const val = variant[key];
+          const onDisk = fs.existsSync(path.join(ROOT, val));
+          const inCatalog = Boolean(loadCatalog().assets?.[val]);
+          if (!onDisk && !inCatalog) errors.push(`${variant.id}: ${key} fehlt: ${val}`);
+        }
       }
       const name = castSource(variant);
       if (name && seenFiles.has(name)) errors.push(`${variant.id}: doppelte Datei: ${name}`);
@@ -137,14 +154,12 @@ export async function validateCast(cast, { file = CAST_PATH } = {}) {
       if (variant.store) {
         // A migrated cutout is verified from the committed catalog: family,
         // alpha and size. No download, no network, no second index.
-        if (!variant.store.startsWith(CAST_STORE_PREFIX)) {
-          errors.push(`${variant.id}: store außerhalb ${CAST_STORE_PREFIX}: ${variant.store}`);
-        }
         const entry = catalogEntryOrNull(variant.store);
         if (!entry) {
           errors.push(`${variant.id}: store ${variant.store} fehlt im Katalog (npm run store:catalog)`);
-        } else {
-          if (entry.family !== 'cutout') errors.push(`${variant.id}: ${variant.store} ist ${entry.family}, kein Cutout`);
+        } else if (entry.family !== 'cutout' && entry.family !== 'proto' && entry.family !== 'reference') {
+          errors.push(`${variant.id}: store ${variant.store} ist ${entry.family}, nicht renderbar`);
+        } else if (entry.family === 'cutout') {
           if (entry.alpha !== 'rgba') errors.push(`${variant.id}: Store-Cutout ohne Alpha (${entry.alpha})`);
           if (entry.width < 200 || entry.height < 600) errors.push(`${variant.id}: Cutout zu klein (${entry.width}x${entry.height})`);
         }

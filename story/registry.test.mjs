@@ -28,7 +28,9 @@ test('the registry IDs and canon paths match cast.json', () => {
     assert.ok(entry, `registry missing ${character.id}`);
     assert.equal(entry.name, character.name);
     assert.equal(entry.canon, character.reference);
-    assert.equal(fs.existsSync(new URL(`../${entry.canon}`, import.meta.url)), true, `${entry.canon} fehlt`);
+    if (entry.canon.startsWith('assets/')) {
+      assert.equal(fs.existsSync(new URL(`../${entry.canon}`, import.meta.url)), true, `${entry.canon} fehlt`);
+    }
   }
 });
 

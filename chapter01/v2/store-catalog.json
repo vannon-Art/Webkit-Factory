@@ -3019,6 +3019,32 @@
       "ref": "main",
       "indexed": true
     },
+    "proto/proto-bg-door.jpg": {
+      "id": "proto/proto-bg-door.jpg",
+      "family": "proto",
+      "path": "proto/proto-bg-door.jpg",
+      "width": 880,
+      "height": 1184,
+      "alpha": "none",
+      "sha256": "0db21611c33a085528b3be2ec27356c4f3daebfc98832d6d10652ce404618861",
+      "bytes": 143333,
+      "license": "CC-BY-4.0",
+      "ref": "main",
+      "indexed": true
+    },
+    "proto/proto-bg-workshop-wide.jpg": {
+      "id": "proto/proto-bg-workshop-wide.jpg",
+      "family": "proto",
+      "path": "proto/proto-bg-workshop-wide.jpg",
+      "width": 1392,
+      "height": 752,
+      "alpha": "none",
+      "sha256": "0009090a9efcb954e5dee226c602bedc49460ac425c457480c4671fed2dbcce6",
+      "bytes": 186916,
+      "license": "CC-BY-4.0",
+      "ref": "main",
+      "indexed": true
+    },
     "proto/proto-cast-agent-atomizer-cut.png": {
       "id": "proto/proto-cast-agent-atomizer-cut.png",
       "family": "proto",
@@ -4120,6 +4146,19 @@
       "alpha": "none",
       "sha256": "f89108494911fbb86e6e8e0ff522c172164cbb2a6e60f8d44aa44d692a05ec0a",
       "bytes": 57800,
+      "license": "CC-BY-4.0",
+      "ref": "main",
+      "indexed": true
+    },
+    "proto/proto-cast-lhytaria-close-skeptical.png": {
+      "id": "proto/proto-cast-lhytaria-close-skeptical.png",
+      "family": "proto",
+      "path": "proto/proto-cast-lhytaria-close-skeptical.png",
+      "width": 904,
+      "height": 1182,
+      "alpha": "none",
+      "sha256": "7f01f5826dc6821aaeed12fab2c351b3fb9a8c9e137c7b8698c58cd99bdbacde",
+      "bytes": 1180496,
       "license": "CC-BY-4.0",
       "ref": "main",
       "indexed": true

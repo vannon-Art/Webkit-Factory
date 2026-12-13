@@ -200,7 +200,7 @@
       {
         "id": "vannon",
         "name": "Vannon",
-        "canon": "assets/chapter01/vannon-desk-2.jpg",
+        "canon": "proto/proto-bg-vannon-desk-2.jpg",
         "features": [
           "dark-brown-hair",
           "amber-eyes",
@@ -224,7 +224,7 @@
       {
         "id": "lillith",
         "name": "Lillith",
-        "canon": "assets/portraits/lillith.jpg",
+        "canon": "references/lillith-portrait.jpg",
         "features": [
           "magenta-violet-hair",
           "violet-eyes",

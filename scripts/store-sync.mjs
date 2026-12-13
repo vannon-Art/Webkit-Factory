@@ -41,6 +41,29 @@ const index = await getJson(`https://api.github.com/repos/${OWNER}/${REPO}/conte
 const indexJson = JSON.parse(Buffer.from(index.content, 'base64').toString('utf8'));
 const byPath = new Map(indexJson.map((entry) => [entry.path, entry]));
 
+// Fallback for store ids that are not cutouts (e.g. proto/ or references/):
+// resolve them through the assets index, so a migrated cutout keeps its alpha profile.
+const assetsIndex = await getJson(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${REF}/index/assets.json`);
+const assetsByPath = new Map((assetsIndex.assets || []).map((entry) => [entry.path, entry]));
+for (const id of storeIds) {
+  if (byPath.has(id)) continue;
+  const a = assetsByPath.get(id);
+  if (!a) throw new Error(`store-sync: Store-ID fehlt in beiden Indizes: ${id}`);
+  byPath.set(id, {
+    path: a.path,
+    sha256: a.sha256,
+    bytes: a.bytes,
+    width: a.width,
+    height: a.height,
+    license: a.license,
+    character: a.character || null,
+    pose: a.pose || null,
+    emotion: a.emotion || null,
+    framing: a.framing || null,
+    angle: a.angle || null,
+  });
+}
+
 const missing = storeIds.filter((id) => !byPath.has(id));
 if (missing.length) throw new Error(`store-sync: Store-IDs fehlen im Index: ${missing.join(', ')}`);
 
