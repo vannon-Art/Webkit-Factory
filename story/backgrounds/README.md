@@ -5,10 +5,9 @@ camera angles. Every place is a full 360° room, not four unrelated pictures: th
 same layers produce the front, left, back and right view. No image API, no
 network, no font and no clock are involved.
 
-The first three places are built: [`backstreet`](scenes/backstreet.json),
-[`city-street`](scenes/city-street.json) and [`workshop`](scenes/workshop.json).
-The other seven scene files are added by other agents against this exact
-contract. The location map is already complete.
+All ten places are built: one file per id in [`scenes/`](scenes/).
+`npm run bg:check` renders 10 × 4 views and 160 masks. The location map is
+complete; no scene id is missing.
 
 ```bash
 npm run bg:check                                  # validate, render, assert
@@ -284,9 +283,10 @@ so every live page recipe names the scene `backstreet` until a beat names a
 location. The view still follows `kind` and intensity; only the scene uses the
 fallback.
 
-## Adding scenes 4–10
+## Adding a scene
 
-Use the ids in `locations.json`, one file per scene:
+All ten ids in `locations.json` already have a file. A new place needs one more
+file and one more `locations.json` key:
 
 ```json
 { "server-room": "server-room", "stairwell": "stairwell", "door": "door-alley",

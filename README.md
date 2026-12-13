@@ -129,9 +129,11 @@
 | **Lhytaria** | `lhytaria-edit-focused` | `lhytaria-arms-crossed` | `lhytaria-close-skeptical` |
 | **Lillith** | `lillith-lean-smirk` | `lillith-challenge` | `lillith-close-amused` |
 
-<sub>Jede Variante trägt Slot, Pose, Emotion, Gaze (`camera` / Figur / Objekt /
-`off_frame`) und Anker. `cast-matrix.mjs` prüft die 4×3-Vollständigkeit —
-ZERO nutzt dieselben 12 Cutouts, neu generiert wurde nichts.</sub>
+<sub>Jede Variante trägt Slot, Pose, Emotion und drei Anker (`face`,
+`leftShoulder`, `rightShoulder`). Eine Blickrichtung ist **nicht** erfasst:
+`cast.json` hat kein `gaze`-Feld, und im Katalog ist die Spalte bei allen 204
+Einträgen leer. `cast-matrix.mjs` prüft die 4×3-Vollständigkeit — ZERO nutzt
+dieselben 12 Cutouts, neu generiert wurde nichts.</sub>
 
 ## Neueste Ergebnisse
 
