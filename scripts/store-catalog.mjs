@@ -134,12 +134,24 @@ for (const id of referencedIds()) {
   if (!family) throw new Error(`store-catalog: ${id} passt zu keiner Familie`);
   const entry = indexEntries.get(id);
   if (entry) {
+    // The index leaves the WebP banners unmeasured (width/height null). The
+    // catalog promises dimensions for every id it names, so measure the bytes
+    // and verify the hash while it is here. No guessing, no second hash source.
+    let { width, height } = entry;
+    if (!width || !height) {
+      const bytes = await getBytes(`https://raw.githubusercontent.com/${OWNER_REPO}/${INDEX_REF}/${id}`);
+      const digest = sha256(bytes);
+      if (digest !== entry.sha256) throw new Error(`store-catalog: ${id} sha256 ${digest} != Index ${entry.sha256}`);
+      const meta = await sharp(bytes).metadata();
+      width = meta.width;
+      height = meta.height;
+    }
     assets[id] = {
       id,
       family,
       path: id,
-      width: entry.width,
-      height: entry.height,
+      width,
+      height,
       alpha: alphaOf(family, entry),
       sha256: entry.sha256,
       bytes: entry.bytes,
