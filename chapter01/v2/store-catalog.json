@@ -133,19 +133,6 @@
       "ref": "main",
       "indexed": true
     },
-    "cutouts/lhytaria-close-skeptical.png": {
-      "id": "cutouts/lhytaria-close-skeptical.png",
-      "family": "cutout",
-      "path": "cutouts/lhytaria-close-skeptical.png",
-      "width": 832,
-      "height": 1101,
-      "alpha": "rgba",
-      "sha256": "6537286b615ee8e19eb8de7ed8806bf827f792542dfc95769cdd6353d24c5adf",
-      "bytes": 768878,
-      "license": "CC-BY-4.0",
-      "ref": "main",
-      "indexed": true
-    },
     "cutouts/lhytaria-edit-focused.png": {
       "id": "cutouts/lhytaria-edit-focused.png",
       "family": "cutout",
