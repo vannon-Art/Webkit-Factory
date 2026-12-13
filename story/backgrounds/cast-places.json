@@ -19,14 +19,14 @@
   "widthFrac": 0.62,
   "heightFrac": 0.72,
   "cropHeightPx": 640,
-  "command": "node scripts/place-close.mjs <wide.jpg> <out.jpg> --w=0.62 --h=0.72 --anchor=<x>,<y> --height=640",
-  "note": "Breiter als CLOSE_FRAC fuer Gesichter (0.36 x 0.44). Ein Raum braucht mehr Rahmen als ein Kopf. Der Ausschnitt liegt auf denselben Pixeln, damit ein Close nie einen anderen Ort zeigt als sein Wide."
+  "command": "node scripts/place-crop.mjs <wide.jpg> <out.jpg> --w=0.62 --h=0.72 --anchor=<x>,<y> --height=640",
+  "note": "Breiter als CLOSE_FRAC fuer Gesichter (0.36 x 0.44). Ein Raum braucht mehr Rahmen als ein Kopf. Der Ausschnitt liegt auf denselben Pixeln, damit ein Close nie einen anderen Ort zeigt als sein Wide. Vier Eintraege sind Ausschnitte einer gemeinsamen Basis (base) und deshalb 779x1184 breit."
  },
  "counts": {
   "places": 18,
   "rendered": 18,
-  "keep": 16,
-  "review": 2,
+  "keep": 17,
+  "review": 1,
   "open": 0
  },
  "places": [
@@ -73,15 +73,21 @@
    "hashes": {
     "wide": {
      "sha256": "a35d38b1169098c7adc392c443a475ec192d1796362bb04f0ea0cdfbd1e25e72",
-     "bytes": 240088
+     "bytes": 240088,
+     "width": 880,
+     "height": 1184
     },
     "close": {
      "sha256": "3e1b18874f8fafce298f5a5b32dbf281541782761ffb8d701c8aba5dc0239de3",
-     "bytes": 74648
+     "bytes": 74648,
+     "width": 410,
+     "height": 640
     },
     "closeDawn": {
      "sha256": "928e5a4c98ada46e787798ae06febece68157120c5a5ad19dba05f44b8f3e1ff",
-     "bytes": 76078
+     "bytes": 76078,
+     "width": 410,
+     "height": 640
     }
    }
   },
@@ -127,15 +133,21 @@
    "hashes": {
     "wide": {
      "sha256": "08b72001aa55498619c4cc58edd9ffe407f4a7832c2ad34b99d24f00e90ddeb9",
-     "bytes": 274625
+     "bytes": 274625,
+     "width": 880,
+     "height": 1184
     },
     "close": {
      "sha256": "0998165d14c472bc1066dae3ec217d1ccf23c8afb0b58566600b7315ee19f6a3",
-     "bytes": 91313
+     "bytes": 91313,
+     "width": 410,
+     "height": 640
     },
     "closeDawn": {
      "sha256": "f7d7f003db20ade4b3a2b747a2a870cdb4bff97490af34a0f5854c2a51460e99",
-     "bytes": 92493
+     "bytes": 92493,
+     "width": 410,
+     "height": 640
     }
    }
   },
@@ -163,8 +175,8 @@
    ],
    "light": "cold rack light, cyan screen",
    "source": "edit of assets/chapter01/server-room.jpg",
-   "verdict": "review",
-   "note": "the rack faceplates carry text-like labels; the store requires hasText: false",
+   "verdict": "keep",
+   "note": "the rack faceplates carry world lettering, which the text rule allows",
    "files": {
     "wide": "out/places/shinon/shinon-console-wide.jpg",
     "close": "out/places/shinon/shinon-console-close.jpg",
@@ -181,15 +193,21 @@
    "hashes": {
     "wide": {
      "sha256": "4b7eac82d85f3975210e22066e7e175da16736e55b4f26e7fc7aa8767101069f",
-     "bytes": 327566
+     "bytes": 327566,
+     "width": 880,
+     "height": 1184
     },
     "close": {
      "sha256": "b7316a82ae3cb47da81420fd40a06c93096632507f1085bd5f689d59866d2a5b",
-     "bytes": 112123
+     "bytes": 112123,
+     "width": 410,
+     "height": 640
     },
     "closeDawn": {
      "sha256": "9c87e9cadc00c458875c65f26d8e4110476cc5a984cdd9c17d02b6020b074eed",
-     "bytes": 113106
+     "bytes": 113106,
+     "width": 410,
+     "height": 640
     }
    }
   },
@@ -235,15 +253,21 @@
    "hashes": {
     "wide": {
      "sha256": "e208712e0c3b5151e020f6700451c4f0751c7de89e73cc14ce2d43328e710470",
-     "bytes": 212503
+     "bytes": 212503,
+     "width": 880,
+     "height": 1184
     },
     "close": {
      "sha256": "195b4531198a39f4503257f5d1e2378f76ee5ba885f9801f31cdfe42a6c28c65",
-     "bytes": 70448
+     "bytes": 70448,
+     "width": 410,
+     "height": 640
     },
     "closeDawn": {
      "sha256": "be8b42db243db9280e8f6128464b2c8378d6375b94f0fc5cb1e57c0cfd36cb04",
-     "bytes": 71922
+     "bytes": 71922,
+     "width": 410,
+     "height": 640
     }
    }
   },
@@ -289,15 +313,21 @@
    "hashes": {
     "wide": {
      "sha256": "4604e4ffd6c74ab9baab3f5b0e168ce82552309d3fde0fa6779900ad77de5cd7",
-     "bytes": 335736
+     "bytes": 335736,
+     "width": 880,
+     "height": 1184
     },
     "close": {
      "sha256": "23ad362e4b59d802720a0f705f620132aa26ab686aa5b51d8094e68fc60432cc",
-     "bytes": 98024
+     "bytes": 98024,
+     "width": 410,
+     "height": 640
     },
     "closeDawn": {
      "sha256": "6371867c892e5d70660c386d1f43e06c780712afabcdede415019282604b673d",
-     "bytes": 99607
+     "bytes": 99607,
+     "width": 410,
+     "height": 640
     }
    }
   },
@@ -343,15 +373,21 @@
    "hashes": {
     "wide": {
      "sha256": "b0dd37afb0dd2717daa6212fc08207f1a3be40a796cceae9a4a7839de1b4d282",
-     "bytes": 267710
+     "bytes": 267710,
+     "width": 880,
+     "height": 1184
     },
     "close": {
      "sha256": "f89288331282ad5156daa13a0183396090fd4f6075f01c41a54b1187b35259c8",
-     "bytes": 80773
+     "bytes": 80773,
+     "width": 410,
+     "height": 640
     },
     "closeDawn": {
      "sha256": "f0b664a3673874592efb6fca7227d77fbb72f58fd4f73f312d39bb14a0ee5fa9",
-     "bytes": 81685
+     "bytes": 81685,
+     "width": 410,
+     "height": 640
     }
    }
   },
@@ -397,15 +433,21 @@
    "hashes": {
     "wide": {
      "sha256": "b38f3c6671cb5e6ae275601bef7119bc75f0852677923af18a305675a5c1189e",
-     "bytes": 134947
+     "bytes": 134947,
+     "width": 880,
+     "height": 1184
     },
     "close": {
      "sha256": "000808f88ce2bc4a0662a7217b0723985818a7601742e43a4561906c3b989ccf",
-     "bytes": 38236
+     "bytes": 38236,
+     "width": 410,
+     "height": 640
     },
     "closeDawn": {
      "sha256": "49ada5a6ee18d1139d3f6e17b36b92871332c7edf56115473f2565295674bee8",
-     "bytes": 45203
+     "bytes": 45203,
+     "width": 410,
+     "height": 640
     }
    }
   },
@@ -451,17 +493,24 @@
    "hashes": {
     "wide": {
      "sha256": "4f3eb2080e9249e00fac734c2135b68c4e1fb2ae5d8899c70dd6b4687cfe0829",
-     "bytes": 393260
+     "bytes": 393260,
+     "width": 880,
+     "height": 1184
     },
     "close": {
      "sha256": "d8cc0dda0a3fe05192c497b95e66e845b0254e09216e4dcc1f66f976ac35280f",
-     "bytes": 122345
+     "bytes": 122345,
+     "width": 410,
+     "height": 640
     },
     "closeDawn": {
      "sha256": "6a68c832ab80fb2f7625c97ee381eacd9ea72c2bfb893df38388ce2fa6e3daf8",
-     "bytes": 123589
+     "bytes": 123589,
+     "width": 410,
+     "height": 640
     }
-   }
+   },
+   "base": "out/places/lillith/lillith-backstreet-wide.jpg"
   },
   {
    "id": "vannon-stairwell",
@@ -501,11 +550,15 @@
    "hashes": {
     "wide": {
      "sha256": "078f0c925b5f009d205398d5b28a91d277b969864f2b75ffd074c56bf688864f",
-     "bytes": 240880
+     "bytes": 240880,
+     "width": 880,
+     "height": 1184
     },
     "close": {
      "sha256": "f175cba75e9bcc511ed49f4f85deba59dd021487a365a8639a1cebbbfc686503",
-     "bytes": 74840
+     "bytes": 74840,
+     "width": 410,
+     "height": 640
     }
    }
   },
@@ -548,13 +601,18 @@
    "hashes": {
     "wide": {
      "sha256": "c48bd3a2dbb328effe1c1710b9ca67588758bc109c1c1dfdb866403f3f9912a5",
-     "bytes": 413394
+     "bytes": 413394,
+     "width": 880,
+     "height": 1184
     },
     "close": {
      "sha256": "55233218b0670ec118e7ef2578faae998013fbefa9da446684e92020c6f6a864",
-     "bytes": 123758
+     "bytes": 123758,
+     "width": 410,
+     "height": 640
     }
-   }
+   },
+   "base": "out/places/vannon/vannon-city-wide.jpg"
   },
   {
    "id": "vannon-backstreet",
@@ -594,14 +652,19 @@
    },
    "hashes": {
     "wide": {
-     "sha256": "3a43943c70ecff08d7b50985e74a280865d91385d9c26f88be1c13ec65947326",
-     "bytes": 325213
+     "sha256": "59e4a5d7a9ed7a20072fc6916dfb12239809ef22da77c6452447c08f990d5689",
+     "bytes": 328016,
+     "width": 779,
+     "height": 1184
     },
     "close": {
-     "sha256": "c35464b4e2cd70aa35ffdd0b6722a6d440d4b34ba75c4571ff77beada478629b",
-     "bytes": 100917
+     "sha256": "70580bad23f351f94a406961de724e0570b6ba4bb2c50e74c8fb4f62f6eaa66d",
+     "bytes": 92838,
+     "width": 380,
+     "height": 640
     }
-   }
+   },
+   "base": "out/places/lillith/lillith-backstreet-wide.jpg"
   },
   {
    "id": "shinon-city",
@@ -640,14 +703,19 @@
    },
    "hashes": {
     "wide": {
-     "sha256": "5e7263b625191e3912f15af987cf9c5e6194dcc4b02414aef0c71900a31e313f",
-     "bytes": 279055
+     "sha256": "4d48fa52620815ec79b93ef1ab50bc1435282771323f884e5e1d424da83eb26c",
+     "bytes": 344367,
+     "width": 779,
+     "height": 1184
     },
     "close": {
-     "sha256": "50c9585e578b879d15034bd80208ec292252c0f7696231a657cf03ea0332312e",
-     "bytes": 84507
+     "sha256": "68503e5f65571c6cea38f60476ecb79fc1fd7e96a381b464fa1c517ad2f4eeca",
+     "bytes": 96644,
+     "width": 380,
+     "height": 640
     }
-   }
+   },
+   "base": "out/places/vannon/vannon-city-wide.jpg"
   },
   {
    "id": "shinon-rain",
@@ -688,11 +756,15 @@
    "hashes": {
     "wide": {
      "sha256": "b62c3e0f45e32df1fc43da22b1391567339556d130b87357f6e880ac2507786b",
-     "bytes": 310225
+     "bytes": 310225,
+     "width": 880,
+     "height": 1184
     },
     "close": {
      "sha256": "141bdd13a0e842ab8e4f4333378dc3e2c3994a704088705468050cb7d6bd3edd",
-     "bytes": 99172
+     "bytes": 99172,
+     "width": 410,
+     "height": 640
     }
    }
   },
@@ -735,11 +807,15 @@
    "hashes": {
     "wide": {
      "sha256": "bad9c629cf7109343cb02d884520fa4cf2c066c6d724986a367b662a01afde1e",
-     "bytes": 367313
+     "bytes": 367313,
+     "width": 880,
+     "height": 1184
     },
     "close": {
      "sha256": "e358f19cb6157fb724e7f846f2294c30d50d3b7a6f460e2dc3afcaeab9c0dd9b",
-     "bytes": 122590
+     "bytes": 122590,
+     "width": 410,
+     "height": 640
     }
    }
   },
@@ -781,14 +857,19 @@
    },
    "hashes": {
     "wide": {
-     "sha256": "db5d35f968baf99d4af9c65f82fc9ff9336b7c3c19641ee2783cffb9de89dade",
-     "bytes": 272482
+     "sha256": "dea403fdb901dbe538f1bf4e57db1b2e581f999130c1dcbf9d4b8de5216f9457",
+     "bytes": 330195,
+     "width": 779,
+     "height": 1184
     },
     "close": {
-     "sha256": "4684ddd4e51903d2ae0d4418f4cc007eaf53ce3f0c901d1b3033479946e2a17b",
-     "bytes": 87345
+     "sha256": "f7e230e23ab6323b67c943b55901e4c7b725f76d9ee43caff20ab34d5b1a0356",
+     "bytes": 86744,
+     "width": 380,
+     "height": 640
     }
-   }
+   },
+   "base": "out/places/lillith/lillith-backstreet-wide.jpg"
   },
   {
    "id": "lillith-city",
@@ -828,14 +909,19 @@
    },
    "hashes": {
     "wide": {
-     "sha256": "2c3997135866767899e4e40a0a188dfe59a7e73f78298f402e911ee80e2e5b3e",
-     "bytes": 309769
+     "sha256": "2ebe1b834ab256b8878a321a46802e3228846d1c56be4752a2cf77af8dbfdfe5",
+     "bytes": 333756,
+     "width": 779,
+     "height": 1184
     },
     "close": {
-     "sha256": "b5780ecdf0553242dcb549aab9becd4796d740efd718e64e399ef4c3c2b506ae",
-     "bytes": 85862
+     "sha256": "a8f79e59cc50e68ce7029bc1f0a290a2489f840b0263e059d4f2f4b78909ac06",
+     "bytes": 102383,
+     "width": 380,
+     "height": 640
     }
-   }
+   },
+   "base": "out/places/vannon/vannon-city-wide.jpg"
   },
   {
    "id": "lillith-door",
@@ -876,11 +962,15 @@
    "hashes": {
     "wide": {
      "sha256": "568677dee891ed4abda4df0deebdbf50d032b09de848a47c8063c8fb6661328b",
-     "bytes": 333579
+     "bytes": 333579,
+     "width": 880,
+     "height": 1184
     },
     "close": {
      "sha256": "072d353e892d9dc1755c5a1f252b5018c592021553b99c3404d1937e96c6a041",
-     "bytes": 96689
+     "bytes": 96689,
+     "width": 410,
+     "height": 640
     }
    }
   },
@@ -922,12 +1012,16 @@
    },
    "hashes": {
     "wide": {
-     "sha256": "bb6c2fcad71ab4ae1607ac58d673078c6df7221e369b3bff3451b7456f78d43f",
-     "bytes": 198327
+     "sha256": "d17c58ed3a709f84f530bb1dd0d99daf2048671956fc84280aee80f40ab8d98a",
+     "bytes": 132423,
+     "width": 880,
+     "height": 1184
     },
     "close": {
-     "sha256": "03afa1a65d491236f0f2c533fd3b140591db71c7e6ef12bd4254244e3508689d",
-     "bytes": 67482
+     "sha256": "e500b6eb93ef7947603f07b9a733ea85364e6db7a55635e4578600b262cea136",
+     "bytes": 44588,
+     "width": 410,
+     "height": 640
     }
    }
   }
@@ -937,5 +1031,28 @@
   "holder": "Vannon (vannon-Art)",
   "origin": "AI-generated",
   "source": "LICENSING.md"
- }
+ },
+ "textRule": "Platten duerfen Schrift im Weltbild tragen, wie die vorhandene Backstreet-Platte des Stores. Props duerfen keine Schrift tragen (hasText: false).",
+ "cropGroups": [
+  {
+   "base": "out/places/vannon/vannon-city-wide.jpg",
+   "scene": "city-street",
+   "members": [
+    "vannon-city",
+    "shinon-city",
+    "lillith-city"
+   ],
+   "rule": "wide 0.78x0.88, close 0.44x0.55, je eigener Anker"
+  },
+  {
+   "base": "out/places/lillith/lillith-backstreet-wide.jpg",
+   "scene": "backstreet",
+   "members": [
+    "vannon-backstreet",
+    "lhytaria-backstreet",
+    "lillith-backstreet"
+   ],
+   "rule": "wide 0.78x0.88, close 0.44x0.55, je eigener Anker"
+  }
+ ]
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Close crop for place plates. One crop of one existing plate, no new render.
+// Crop for place plates: one framing cut out of one existing plate, no new render.
 //
-//   node scripts/place-close.mjs <wide.jpg> <out.jpg> [options]
+//   node scripts/place-crop.mjs <wide.jpg> <out.jpg> [options]
 //
 // Options
 //   --w=0.62          crop width as a fraction of the plate
@@ -20,13 +20,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 function fail(message) {
-  console.error(`place-close: ${message}`);
+  console.error(`place-crop: ${message}`);
   process.exit(2);
 }
 
 const args = process.argv.slice(2);
 const positional = args.filter((arg) => !arg.startsWith('--'));
-if (positional.length !== 2) fail('usage: place-close <wide.jpg> <out.jpg> [--w] [--h] [--anchor] [--height] [--quality]');
+if (positional.length !== 2) fail('usage: place-crop <wide.jpg> <out.jpg> [--w] [--h] [--anchor] [--height] [--quality]');
 
 const opt = (name, fallback) => {
   const hit = args.find((arg) => arg.startsWith(`--${name}=`));
