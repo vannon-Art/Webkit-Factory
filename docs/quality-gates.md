@@ -79,6 +79,21 @@ the build immediately and force an unplanned composition rewrite. The cap is the
 set at the current count. A higher count fails. A lower count is allowed and encouraged.
 The target values show the intended direction.
 
+## 3b. Action-slot rules
+
+`chapter01/v2/action-layouts.mjs` adds 20 action layouts to the same registry.
+Each carries slot markers. `chapter01/v2/slot-fit.mjs` judges every marker
+against the real alpha channel of its cutout (`slot-alpha.mjs`), and
+`npm run layouts:slots` fails on any break:
+
+| Rule | Trigger |
+|---|---|
+| `single-bleed` | a figure leaves its panel through two edges, or through an edge it did not declare |
+| `overlap-order` | two slot boxes overlap without a declared draw order that matches `z` |
+| `hands-visible` | the hand band (28–82 % of the figure) is cut by the panel edge |
+| `headroom-4pct` | less than 4 % of the panel height clear on an edge that does not bleed |
+| `bubble-clear` | the reserved speech-bubble area leaves its cell or cuts a figure |
+
 ## 4. Human review
 
 `chapter01/review.json` is the human sign-off. It names the reviewer, the date and

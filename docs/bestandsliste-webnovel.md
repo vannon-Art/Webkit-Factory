@@ -22,7 +22,7 @@ Die drei Sätze, die man sich merken muss:
    12 von 146 sind 8 %.
 2. **192 Template-Slots sind keine 192 Motive.** 96 davon sind Spiegel, 84 Grade oder
    Crops, 12 sind offiziell. Und sie liegen als `tpl-*`-Kopien mitten in `cutouts/`.
-3. **Ein Web-Novel braucht Höhe, keine Seiten.** 19 Layouts, 0 davon scrollend.
+3. **Ein Web-Novel braucht Höhe, keine Seiten.** 39 Layouts (19 fest + 20 Action), 0 davon scrollend.
 
 ## 1. Zwei Lager
 
@@ -160,7 +160,7 @@ Die IDs sind stabile Etiketten, keine Reihenfolge.
 |---|---|---|---|
 | F26 | Ein Reader | Die Ausgabe ist eine Datei am GitHub-Release: JPG, PDF, HTML-Spalte. Ein vertikaler Strip in einem PDF bleibt ein PDF. Ohne Seitenhülle scrollt niemand. | Eine `reader.html` mit Scroll-Container, Fortschrittsleiste und Kapitelwechsel; Bilder aus dem Release laden |
 | F27 | Deterministische Zeit | `AGENTS.md` verbietet `Date`, `Math.random`, Locale und Zeitzone. Jede Animation braucht aber eine Zeit. Wer `Date.now()` einführt, bricht die Reproduzierbarkeit und den Golden-Test. | Frame-Index als Eingabe: `--t=0.35` im Build, Frames aus festen Schritten, Seed wie in `effects.mjs` |
-| F1 | Vertikales Format | 19 Layouts, 0 scrollend; jede Seite hat Rand und Kante. Web-Novel ist eine Spalte. | Ein Layout `strip-scroll`: 800 px breit, Panelhöhen in Beats, Gutter 200/600/1200 px, keine Seitenkante |
+| F1 | Vertikales Format | 39 Layouts, 0 scrollend; jede Seite hat Rand und Kante. Web-Novel ist eine Spalte. | Ein Layout `strip-scroll`: 800 px breit, Panelhöhen in Beats, Gutter 200/600/1200 px, keine Seitenkante |
 | F2 | Posen-Auswahl statt Posen-Mangel | Der Store hat ≥ 24 Kombinationen je Hauptfigur, aber keinen State-Machine-Vertrag: kein Feld sagt „nimm bei Beat X Pose Y". Der Composer kennt nur 12 feste Slots. | Ein `poseState`-Feld im Beat: `pose`, `emotion`, `view`; Composer wählt daraus die Store-Datei |
 | F3 | Schichten | Jede Figur ist ein flaches PNG. Kein Auge, Mund, Braue, Haar. Kein Blinzeln, kein Lippensync. | Je Kernpose Augen/Mund als eigene PNG, 3 Mundformen, 3 Blinzelzustände |
 | F4 | Timeline | 0 Treffer für Video, APNG, Lottie, CSS-Keyframes. Nichts kann sich bewegen. | Ein Canvas/CSS-Timeline-Modul: 2 Keys, Ease, Dauer; Kamera-Push und Panel-Reveal |

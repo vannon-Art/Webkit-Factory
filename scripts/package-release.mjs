@@ -11,7 +11,7 @@
 //                                 downloading every asset into one folder.
 //     zero-contact-sheet.jpg      ZERO preview sheet
 //     contact-sheet.jpg           Abnahme preview sheet
-//     19-layouts.jpg              layout catalog sheet
+//     <n>-layouts.jpg             layout catalog sheet (19 fixed + 20 action)
 //     zero.pdf                    ZERO chapter pdf
 //     <slug>.pdf                  Abnahme 01 chapter pdf
 //     index.html                  vertical webtoon scroll view (ZERO first)
@@ -27,6 +27,10 @@ import sharp from 'sharp';
 import { CHAPTER, ROOT, abs } from '../chapter.config.mjs';
 import { releaseIdentity } from './release-config.mjs';
 import { writeAssetPacks } from './build-asset-zips.mjs';
+import { loadChapterModule } from './chapter-modules.mjs';
+
+const { PAGE_SHEET } = await loadChapterModule('pageLayouts');
+const layoutsSheetName = path.basename(PAGE_SHEET);
 
 const DRY = process.argv.includes('--dry-run');
 const identity = releaseIdentity();
@@ -50,7 +54,7 @@ if (!Array.isArray(report.pages) || !report.pages.length) {
 }
 const pdfPath = requireFile(path.join(OUT, 'abnahme.pdf'), 'PDF');
 const contactPath = requireFile(path.join(OUT, 'contact-sheet.jpg'), 'Kontaktbogen');
-const layoutsSheet = path.join(ROOT, 'out/layouts/19-layouts.jpg');
+const layoutsSheet = abs(PAGE_SHEET);
 
 // ZERO v0.01 is the primary story of this release (built by
 // scripts/build-zero.mjs in CI/local preview). The frozen Abnahme 01 pages
@@ -97,7 +101,7 @@ const assets = [
   ...(hasZero ? [{ from: zeroPdfPath, to: 'zero.pdf' }] : []),
   { from: contactPath, to: 'contact-sheet.jpg' },
   ...(fs.existsSync(zeroContactPath) && hasZero ? [{ from: zeroContactPath, to: 'zero-contact-sheet.jpg' }] : []),
-  ...(fs.existsSync(layoutsSheet) ? [{ from: layoutsSheet, to: '19-layouts.jpg' }] : []),
+  ...(fs.existsSync(layoutsSheet) ? [{ from: layoutsSheet, to: layoutsSheetName }] : []),
 ];
 
 const figure = (file, caption) => `  <figure><img src="${file}" alt="${caption}" loading="lazy"><figcaption>${caption}</figcaption></figure>`;
@@ -136,7 +140,7 @@ ZERO — v0.01 · ${CHAPTER.title} · ${pageEntries.length} Abnahme-Seiten${hasZ
 Von oben nach unten lesen: \`index.html\` ist die Scroll-Ansicht (ZERO zuerst, dann der eingefrorene Abnahme-01-Schnitt), die PDFs sind die Kapitel als ein Dokument, die JPGs die einzelnen Seiten.
 
 - ZERO v0.01: \`zero-01.jpg\` … \`zero-04.jpg\`, \`zero.pdf\`, \`zero-contact-sheet.jpg\` — Vorstellung, zufällige Begegnung Shinon × Vannon im Forum, mysteriöser Evil Twin, harte Cuts, offenes Ende.
-- Abnahme 01 (Golden, unverändert): die flachen Seiten-JPGs (\`00-artwork-hd.jpg\` … \`06-dialogue.jpg\`), \`${identity.slug}.pdf\`, \`contact-sheet.jpg\`, \`19-layouts.jpg\`.
+- Abnahme 01 (Golden, unverändert): die flachen Seiten-JPGs (\`00-artwork-hd.jpg\` … \`06-dialogue.jpg\`), \`${identity.slug}.pdf\`, \`contact-sheet.jpg\`, \`${layoutsSheetName}\`.
 - Offene Asset-Packs (ZIP, mit SOURCE-Lizenzseite): \`assets-templates.zip\` (192er-Template-Matrix, Ambiente/Effekte, Referenzpack) und \`assets-cast-production.zip\` (Cast 4×3, Porträts, Visual-Assets-Katalog, Fonts mit OFL-Texten).
 - Gebaut aus dem Repo-Commit, nicht von Hand zusammengestellt.
 - Agent Factory (Daemon/Swarm): https://github.com/vannon091118/agent-factory.git — dieses Repo ist das Manhwa-Kit dazu (Webkit Factory).

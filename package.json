@@ -25,6 +25,8 @@
     "layout:test": "node --test chapter01/v2/layout-guard.test.mjs chapter01/v2/layout-panel.test.mjs",
     "layouts:sheet": "node scripts/build-layout-sheet.mjs",
     "layouts:check": "node scripts/build-layout-sheet.mjs --check",
+    "layouts:slots": "node scripts/action-layouts-report.mjs --check",
+    "layouts:slots:write": "node scripts/action-layouts-report.mjs --write",
     "layouts:test": "node --test chapter01/v2/page-layouts.test.mjs",
     "dressing:test": "node --test chapter01/v2/page-dressing.test.mjs",
     "golden:check": "node scripts/golden-check.mjs",
@@ -37,7 +39,7 @@
     "bg:check": "node story/backgrounds/cli.mjs check",
     "story:test": "node --test story/schema.test.mjs story/engine.test.mjs story/registry.test.mjs story/parser.test.mjs story/bands.test.mjs story/contract.test.mjs story/recipe.test.mjs story/deterministic.test.mjs story/backgrounds/background.test.mjs",
     "preflight": "node scripts/preflight.mjs",
-    "test": "node scripts/preflight.mjs && npm run story:test && npm run review:test && npm run post:test && npm run matte:test && npm run quality:test && npm run layout:test && npm run layouts:test && npm run dressing:test && npm run test:budget",
+    "test": "node scripts/preflight.mjs && npm run story:test && npm run review:test && npm run post:test && npm run matte:test && npm run quality:test && npm run layout:test && npm run layouts:test && npm run layouts:slots && npm run dressing:test && npm run test:budget",
     "readme:update": "node scripts/update-readme-results.mjs",
     "docs:sync": "node scripts/sync-docs.mjs --write",
     "docs:check": "node scripts/sync-docs.mjs --check",
@@ -45,7 +47,7 @@
     "layout:check": "node scripts/layout-check.mjs --check",
     "repo:size": "node scripts/repo-size.mjs",
     "repo:size:check": "node scripts/repo-size.mjs --check",
-    "verify": "node scripts/preflight.mjs && npm run story:test && npm run bg:check && npm run scenes:check && npm run layouts:check && npm run layouts:test && npm run review:test && npm run abnahme:check && npm run layout:check && npm run test:budget"
+    "verify": "node scripts/preflight.mjs && npm run story:test && npm run bg:check && npm run scenes:check && npm run layouts:check && npm run layouts:test && npm run layouts:slots && npm run review:test && npm run abnahme:check && npm run layout:check && npm run test:budget"
   },
   "keywords": [
     "webtoon",
