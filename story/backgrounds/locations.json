@@ -1,12 +1,17 @@
 {
-  "backstreet": "backstreet",
-  "city-normal": "city-street",
-  "workshop": "workshop",
-  "server-room": "server-room",
-  "stairwell": "stairwell",
-  "door": "door-alley",
-  "robot-rain": "robot-rain",
-  "rooftop": "rooftop-night",
-  "lobby": "corridor-lobby",
-  "apartment": "window-apartment"
+  "format": "agent-factory.place-aliases/1",
+  "until": "2027-06-30",
+  "note": "Altnamen auf Orts-IDs. Der Schlüssel ist ein Story-Name, der Wert die Orts-ID aus places.json. Neue Daten nennen die ID direkt. Nach dem Stichtag wird diese Datei gelöscht.",
+  "aliases": {
+    "backstreet": "backstreet",
+    "city-normal": "city-street",
+    "workshop": "workshop",
+    "server-room": "server-room",
+    "stairwell": "stairwell",
+    "door": "door-alley",
+    "robot-rain": "robot-rain",
+    "rooftop": "rooftop-night",
+    "lobby": "corridor-lobby",
+    "apartment": "window-apartment"
+  }
 }

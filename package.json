@@ -41,7 +41,8 @@
     "docs:presentation": "node docs/make-presentation.mjs",
     "store:test": "node --test chapter01/v2/store-resolve.test.mjs",
     "measure:test": "node --test chapter01/v2/page-measure.test.mjs",
-    "store:pages": "node scripts/build-store-pages.mjs",
+            "store:pages": "node scripts/build-store-pages.mjs",
+    "store:pages:gate": "node scripts/store-pages-gate.mjs",
     "store:proof": "node scripts/build-store-proof.mjs",
     "layouts:slots:write": "node scripts/action-layouts-report.mjs --write",
     "layouts:pages": "node scripts/build-action-page.mjs",
@@ -69,7 +70,7 @@
     "layout:check": "node scripts/layout-check.mjs --check",
     "repo:size": "node scripts/repo-size.mjs",
     "repo:size:check": "node scripts/repo-size.mjs --check",
-    "verify": "node scripts/preflight.mjs && npm run story:test && npm run store:check && npm run store:catalog:check && npm run store:inventory:check && npm run templates:store:check && npm run store:test && npm run measure:test && npm run bg:check && npm run scenes:check && npm run layouts:check && npm run layouts:test && npm run bubble:test && npm run depth:test && npm run depth:gate && npm run layouts:slots && npm run review:test && npm run abnahme:check && npm run docs:build-path:check && npm run layout:check && npm run test:budget"
+    "verify": "node scripts/preflight.mjs && npm run story:test && npm run store:check && npm run store:catalog:check && npm run store:inventory:check && npm run templates:store:check && npm run store:test && npm run measure:test && npm run bg:check && npm run scenes:check && npm run layouts:sheet && npm run layouts:check && npm run layouts:test && npm run bubble:test && npm run depth:test && npm run depth:gate && npm run layouts:slots && npm run review:test && npm run store:pages && npm run store:pages:gate && npm run abnahme && npm run abnahme:check && npm run docs:build-path:check && npm run layout:check && npm run test:budget"
   },
   "keywords": [
     "webtoon",

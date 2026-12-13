@@ -315,12 +315,13 @@ Die Seitenform (`story:recipe -- <page-id>`) nimmt die Seite, die du nennst; ein
 Beat mit zwei Seiten kann so in zwei Rezepten stehen. Ein Lauf macht ein Rezept;
 die 19 Live-Beats nennen je eine Seite.
 
-Das Rezept nennt auch den Hintergrund: `background: { scene, view }`. Die Szene
+Das Rezept nennt auch den Hintergrund: `background: { place, scene, view }`. Der Ort
 kommt aus `continuity.location` (oder `place`) über
-[`backgrounds/locations.json`](backgrounds/locations.json), die Ansicht aus `kind`
-und `emotion.intensity`. Die Regel steht in [`RECIPE.md`](RECIPE.md). Die Live-Beats
-tragen keinen Ort; deshalb ist die Szene heute überall `backstreet`. Die Ansicht
-folgt weiter aus `kind` und `emotion.intensity`. Das Rezept rendert sie nicht.
+[`backgrounds/places.json`](backgrounds/places.json): eine ID je Ort, alle Rollen an
+dieser ID. Die Ansicht kommt aus `kind` und `emotion.intensity`. Die Regel steht in
+[`RECIPE.md`](RECIPE.md). Ein unbekannter Ort und ein fehlender Ort brechen mit
+`PLACE_UNKNOWN` ab; es gibt keinen Ersatzort. 18 der 19 Live-Beats nennen einen Ort;
+nur B10 (Titelkarte) nennt keinen, deshalb stoppt `story:recipe -- P00-10`. Das Rezept rendert nichts.
 
 | Pace | Layout | Shot |
 |---|---|---|
