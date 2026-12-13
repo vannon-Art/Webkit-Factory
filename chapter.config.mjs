@@ -48,6 +48,13 @@ export const CHAPTER = Object.freeze({
   // One page that renders from the store alone. Proof, not part of Abnahme 01:
   // the golden fixture stays frozen.
   storeProof: Object.freeze({ contract: 'chapter01/v2/scene-store-proof.json', out: 'out/store-proof' }),
+  // Three real pages for three places, each one measured against the room plate.
+  // The report names every store path; the contact sheet ships in docs/.
+  storePages: Object.freeze({
+    contract: 'chapter01/v2/scene-store-pages.json',
+    out: 'out/store-pages',
+    docs: 'docs/store-pages',
+  }),
   pages: 7,
   // Fixed build timestamp. SOURCE_DATE_EPOCH may override it; the wall clock may not.
   generatedAt: '2026-12-09T00:00:00.000Z',
@@ -74,5 +81,8 @@ export const CHAPTER = Object.freeze({
     storeResolve: 'chapter01/v2/store-resolve.mjs',
     layerStack: 'chapter01/v2/layer-stack.mjs',
     greenscreen: 'chapter01/v2/greenscreen.mjs',
+    composerLayers: 'chapter01/v2/composer-layers.mjs',
+    pageMeasure: 'chapter01/v2/page-measure.mjs',
+    effects: 'chapter01/v2/effects.mjs',
   }),
 });

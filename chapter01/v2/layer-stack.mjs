@@ -88,8 +88,10 @@ function stackLayer(item, index, depth) {
     blend: item.blend,
   };
   if (item.role === 'ext') {
-    // A full-bleed exterior is the bottom plate; h × w are the page.
-    return { ...base, type: 'plate' };
+    // A full-bleed exterior is the bottom plate; h × w are the page. `fit`
+    // decides whether the 3:2 plate is stretched (old) or cover-cropped; the
+    // rect only matters when the plate is missing and a placeholder is drawn.
+    return { ...base, type: 'plate', fit: item.fit || null, focus: item.focus, rect: item.rect };
   }
   if (item.role === 'room') {
     return { ...base, type: 'room', holes: [] };

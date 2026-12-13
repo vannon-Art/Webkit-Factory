@@ -5,6 +5,8 @@ Code: `chapter01/v2/store-resolve.mjs`, `chapter01/v2/layer-stack.mjs`,
 `chapter01/v2/greenscreen.mjs`. Katalog: `chapter01/v2/store-catalog.json`.
 Bauen: `npm run store:catalog`. Prüfen: `npm run store:catalog:check`.
 Beweis: `npm run store:proof` → `out/store-proof/`.
+Drei gemessene Seiten: `npm run store:pages` → `out/store-pages/` und
+`docs/store-pages/` (Contact-Sheet + `report.json`).
 
 ## Vorher
 
@@ -31,7 +33,7 @@ einem Bild.
 Drei Schritte, jeder mit einer klaren Aufgabe:
 
 ```
-Contract           scene-*.json        { "role": "room", "store": "inbox/wave-2/room-workshop-bare.jpg" }
+Contract           scene-*.json        { "role": "room", "store": "backgrounds/room-workshop-night.jpg" }
 Katalog            store-catalog.json  id -> Familie, Pfad, Maße, Alpha, sha256, ref
 Cache              out/store-cache/    die geprüften Bytes, gitignored
 ```
@@ -48,7 +50,7 @@ Mehr gibt es nicht. Sieben Felder, ein Eintrag pro ID:
 |---|---|---|
 | `id` | der Schlüssel, den ein Contract nennt. Heute identisch mit `path`. | `cutouts/vannon-desk-guarded.png` |
 | `family` | `cutout`, `background`, `ext`, `room`, `opening`, `prop` | `room` |
-| `path` | Pfad im Store | `inbox/wave-2/room-workshop-bare.jpg` |
+| `path` | Pfad im Store | `backgrounds/room-workshop-night.jpg` |
 | `width` / `height` | Maße der Quelldatei in Pixeln | `832` / `1248` |
 | `alpha` | `rgba` (echter Alphakanal), `green` (Greenscreen, wird beim Composen gekeyt), `none` | `none` |
 | `sha256` / `bytes` | Hash und Größe genau dieses Blobs | `90ccac…` |
@@ -130,17 +132,48 @@ Die Seite ist ein Beweis, kein Teil von Abnahme 01. Die sieben Golden-Seiten
 bleiben unverändert und lesen weiter `assets/chapter01/`; deshalb ändert sich
 keine Golden-Datei.
 
+## Drei Seiten, vier Messwerte
+
+`chapter01/v2/scene-store-pages.json` hält drei Seiten: `workshop`,
+`vannon-desk`, `window-apartment`. `npm run store:pages` rendert sie und misst
+jede mit `chapter01/v2/page-measure.mjs`:
+
+| Frage | Messung | Code |
+|---|---|---|
+| Sitzt die Öffnung im Fenster? | Glasbox gegen Fensterfläche, px pro Kante | `darkComponents`, `mapBox`, `boxDelta`, `coverage` |
+| Zeigt das Loch die Außenplatte? | Anteil der Lochpixel, die der Außenplatte näher liegen als dem Raum; bester Versatz | `closestToExt`, `bestShift` |
+| Steht der Prop auf dem Boden? | Unterkante gegen die starke Bodenkante im Streifen | `alphaBox`, `floorLine` |
+| Wird die Figur von oben verdeckt? | Schnitt der Figuren-Alpha mit jedem Layer über ihr | `alphaMask`, `maskOverlap` |
+
+Die Fensterfläche wird **nicht** geraten: der Contract nennt je Seite eine
+Schwelle und ein Suchfenster, `darkComponents` findet die dunklen Blenden und
+vereinigt ihre Box. Das Contact-Sheet zeichnet diese Box in Cyan — stimmt sie
+nicht, sieht man es im Bild. Die Figuren-Alpha kommt aus dem gekeyten Matte ohne
+den Kontaktschatten, sonst misst man, wo der Schatten aufhört.
+
+Fehlt eine Familie im Store, steht das im Bericht und der Layer zeichnet den
+dokumentierten Platzhalter. `store:pages` ist kein Gate; es ist ein Beweis mit
+Zahlen.
+
 ## Was noch offen ist
 
-- **Die Layer-Familien liegen nicht auf `main`.** `ext-`, `room-`, `opening-`,
-  `prop-` gibt es nur in `inbox/wave-2/` auf `feat/wave-2-layers`. Der Katalog
-  pinnt sie deshalb auf einen Commit (`978df41…`), nicht auf die Branch. Sobald
-  sie im Store-Index stehen, ändert sich ihre ID und `npm run store:catalog`
-  schreibt den Katalog neu.
-- **Der Katalog kennt nur, was ein Contract nennt.** 592 Assets im Store, 5 im
-  Katalog. Das ist Absicht: eine ID kommt erst in den Katalog, wenn eine Seite
-  sie braucht. Ein „alles indizieren" wäre ein zweiter Index, der wieder
-  veraltet.
+- **Die Layer-Familien liegen auf `main`, aber nicht beieinander.** Der Store
+  ist während dieser Arbeit weitergezogen: `main` = `b84732db` (Merge #44),
+  621 Dateien. Davon 15 `ext-`, 10 `room-`, 5 `opening-`, 7 `prop-`. Die
+  Außenplatten verteilen sich auf fünf Orte: `backstreet` und `city-street` je
+  sechs Wettervarianten (832x1248, Seitenformat), dazu je eine Nachtplatte für
+  `corridor-lobby`, `window-apartment` und `workshop` (832x624, Querformat).
+  Die Fenster-PNGs liegen unter `props/`, nicht unter `cutouts/`:
+  `props/opening-<place>-<type>.png`. Nur ein Ort hat alle vier Familien
+  (`workshop`, 2 Räume); `corridor-lobby` und `window-apartment` haben
+  Außenplatte, Raum und Öffnung, aber kein Möbel; `corridor-lobby`s Raumplatte
+  zeigt zudem überhaupt kein Fenster, nur Türen. Die vier Altlasten in
+  `inbox/wave-2/` bleiben auf Commit `978df41…` gepinnt.
+- **Der Katalog kennt nur, was ein Contract nennt.** 621 Assets im Store, 17
+  im Katalog. Das ist Absicht: eine ID kommt erst in den Katalog, wenn eine
+  Seite sie braucht. Ein „alles indizieren" wäre ein zweiter Index, der wieder
+  veraltet. Ein Layer mit `onMissing: "placeholder"` kommt bewusst **nicht** in
+  den Katalog: er benennt eine Lücke, kein Asset.
 - **Kein automatischer Sync-Commit.** `store:check` und `store:catalog:check`
   brauchen Netz. Ein frischer Clone ohne Netz kann bauen, weil der Katalog im
   Repo liegt — aber nicht prüfen, ob der Store weitergezogen ist.
@@ -149,6 +182,22 @@ keine Golden-Datei.
   setzt den Prop in das gemessene Zielrechteck; sie repariert die Kamera nicht.
   Das muss die Generierung liefern, nicht die Runtime.
 - **`layout-guard` sieht die neuen Layer nicht.** Er prüft Text, Figuren und
-  Platten. `room`, `opening` und `prop` erzeugen keine Geometrie-Sätze. Für
-  Seiten mit Text ist das ausreichend; eine Prüfung „Öffnung liegt im Fenster"
-  fehlt.
+  Platten. `room`, `opening` und `prop` erzeugen keine Geometrie-Sätze. Die
+  Messung „Öffnung liegt im Fenster" existiert in
+  `chapter01/v2/page-measure.mjs` und läuft in `npm run store:pages`, aber sie
+  ist kein Gate: sie meldet Zahlen, sie bricht keinen Build ab.
+- **Die Öffnungen passen nicht zu ihren Fenstern.** Gemessen über
+  `store:pages`: `window-apartment` 1,001:1 (Öffnung und Fenster haben dieselbe
+  Form), `vannon-desk` 1,42:1, `workshop` 2,27:1. Der Autor kann die Öffnung nur
+  durch anisotropes Strecken in das Fenster setzen; die Verzerrung ist der
+  Preis für 0 px Randabweichung.
+- **Kein Prop kann vor einer Figur stehen.** Das z-Band ist fest
+  (`prop` 300 < `figure` 400). Ein Tisch, hinter dem jemand sitzt, wird von der
+  Figur übermalt: gemessen 40 894 px auf `vannon-desk`, 15 368 px auf
+  `workshop`. Abhilfe wäre eine zweite Prop-Rolle über der Figur.
+- **Props haben keinen Kontaktschatten.** `drawSourceLayer` malt nur das
+  gekeyte Objekt; der Bodenkontakt ist reine Geometrie. Cutouts haben einen
+  (`floorShadow`), Props nicht.
+- **Außenplatten sind 3:2, Seiten sind 2:3.** Ohne `fit: "cover"` streckt
+  `drawPlateLayer` die Außenplatte um Faktor 2 in die Seite. `layer-stack`
+  reicht `fit` jetzt durch; `cover` hält einen Maßstab für beide Achsen.

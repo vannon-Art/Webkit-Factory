@@ -136,6 +136,14 @@ function hexToRgb(hex) {
 export function drawPlateLayer(ctx, layer, W, H) {
   const img = imageCache.get(layer.src);
   if (!img) throw new Error(`Plate fehlt: ${layer.src}`);
+  // A store interior plate is 2:3 like the page; an exterior plate is 3:2. A
+  // stretch turns the street into a smear. `fit: cover` keeps one scale for
+  // both axes, which is also the scale `layoutPanel` already reports for a
+  // plate. Without the flag the old stretch behaviour stays byte-identical.
+  if (layer.fit === 'cover') {
+    coverDraw(ctx, img, 0, 0, W, H, layer.focus || [0.5, 0.5], layer.zoom || 1);
+    return;
+  }
   ctx.drawImage(img, 0, 0, W, H);
 }
 

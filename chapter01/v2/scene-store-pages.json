@@ -1,0 +1,133 @@
+{
+  "format": "agent-factory.scene/2",
+  "id": "STORE-PAGES-01",
+  "chapter": "ABNAHME",
+  "scene": "store-pages",
+  "title": "Drei Orte, drei Schichtenstapel — aus dem Store, nicht aus dem Repo",
+  "time": "03:16",
+  "location": "Werkstatt / Vannons Schreibtisch / Apartmentfenster",
+  "width": 1080,
+  "note": "Drei echte Seiten, jede Schicht per Store-ID aufgelöst und per sha256 geprüft. Die Öffnung wird auf die Fensterfläche der Raumplatte gesetzt; die Abweichung steht im Bericht. Fehlt eine Familie im Store, zeichnet der Layer den dokumentierten Platzhalter (onMissing: placeholder), nie ein anderes Bild.",
+  "panels": [
+    {
+      "id": "STORE-PAGE-01",
+      "place": "workshop",
+      "height": 1620,
+      "purpose": "Werkstatt bei Nacht: Außenplatte, Raum, Fenster, Werkbank, Figur. Die Öffnung ist die schmale Werkstattvariante; sie passt nur mit 2,27:1-Verzerrung in das Fenster der Raumplatte.",
+      "rhythm": "rest",
+      "measure": {
+        "aperture": { "threshold": 55, "region": { "x": 0.45, "y": 0.08, "w": 0.55, "h": 0.42 }, "minArea": 8000 }
+      },
+      "stack": [
+        {
+          "role": "ext",
+          "store": "backgrounds/ext-workshop-night.jpg",
+          "fit": "cover",
+          "focus": [0.5, 0.45]
+        },
+        {
+          "role": "room",
+          "store": "backgrounds/room-workshop-night.jpg"
+        },
+        {
+          "role": "opening",
+          "store": "props/opening-workshop-window-narrow.png",
+          "rect": { "x": 0.4589, "y": 0.0837, "w": 0.5665, "h": 0.4269 },
+          "fit": "stretch"
+        },
+        {
+          "role": "prop",
+          "store": "props/prop-workshop-bench.png",
+          "rect": { "x": 0.05, "y": 0.7168, "w": 0.57, "h": 0.2432 },
+          "fit": "stretch"
+        },
+        {
+          "role": "figure",
+          "store": "cutouts/vannon-stand-wary.png",
+          "rect": { "x": 0.42, "y": 0.365, "w": 0.264, "h": 0.52 },
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "STORE-PAGE-02",
+      "place": "vannon-desk",
+      "height": 1620,
+      "purpose": "Büro bei Nacht: Der Store hat für diesen Ort keine Außenplatte. Der dokumentierte Platzhalter steht im Loch, wo die Außenplatte stehen müsste — sichtbar, mit ID, nicht als Ersatzbild.",
+      "rhythm": "rest",
+      "measure": {
+        "aperture": { "threshold": 20, "region": { "x": 0.08, "y": 0.3, "w": 0.84, "h": 0.32 }, "minArea": 20000 }
+      },
+      "stack": [
+        {
+          "role": "ext",
+          "store": "backgrounds/ext-vannon-desk-night.jpg",
+          "onMissing": "placeholder",
+          "rect": { "x": 0, "y": 0, "w": 1, "h": 1 }
+        },
+        {
+          "role": "room",
+          "store": "backgrounds/room-vannon-desk-night.jpg"
+        },
+        {
+          "role": "opening",
+          "store": "props/opening-vannon-desk-window-wide.png",
+          "rect": { "x": 0.0404, "y": 0.3141, "w": 0.9124, "h": 0.3083 },
+          "fit": "stretch"
+        },
+        {
+          "role": "prop",
+          "store": "props/prop-vannon-desk-desk.png",
+          "rect": { "x": 0.29, "y": 0.6722, "w": 0.42, "h": 0.2678 },
+          "fit": "stretch"
+        },
+        {
+          "role": "figure",
+          "store": "cutouts/vannon-desk-guarded.png",
+          "rect": { "x": 0.055, "y": 0.385, "w": 0.4246, "h": 0.56 },
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "STORE-PAGE-03",
+      "place": "window-apartment",
+      "height": 1620,
+      "purpose": "Apartment bei Nacht: die einzige Paarung, in der Öffnung und Fenster dieselbe Form haben (1,001:1). Für ein Möbelstück hat der Store an diesem Ort nichts — dokumentierter Platzhalter.",
+      "rhythm": "rest",
+      "measure": {
+        "aperture": { "threshold": 100, "region": { "x": 0.28, "y": 0.14, "w": 0.5, "h": 0.36 }, "minArea": 20000 }
+      },
+      "stack": [
+        {
+          "role": "ext",
+          "store": "backgrounds/ext-window-apartment-night.jpg",
+          "fit": "cover",
+          "focus": [0.5, 0.5]
+        },
+        {
+          "role": "room",
+          "store": "backgrounds/room-window-apartment-night.jpg"
+        },
+        {
+          "role": "opening",
+          "store": "props/opening-window-apartment-window-wide.png",
+          "rect": { "x": 0.1956, "y": 0.0923, "w": 0.6481, "h": 0.4558 },
+          "fit": "stretch"
+        },
+        {
+          "role": "prop",
+          "store": "props/prop-window-apartment-bed.png",
+          "onMissing": "placeholder",
+          "rect": { "x": 0.02, "y": 0.75, "w": 0.22, "h": 0.18 }
+        },
+        {
+          "role": "figure",
+          "store": "cutouts/lhytaria-stand-neutral.png",
+          "rect": { "x": 0.62, "y": 0.38, "w": 0.227, "h": 0.55 },
+          "anchor": "bottom"
+        }
+      ]
+    }
+  ]
+}
