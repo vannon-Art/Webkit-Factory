@@ -1,6 +1,6 @@
 # Store-Lücken: Repo-Bilder ohne Store-Entsprechung
 
-Erzeugt von `npm run store:inventory` aus `git ls-files` und dem Store-Index (`vannon-Art/factory-assets@main`, 621 Dateien). Prüfen: `npm run store:inventory:check`.
+Erzeugt von `npm run store:inventory` aus `git ls-files` und dem Store-Index (`vannon-Art/factory-assets@main`). Prüfen: `npm run store:inventory:check`.
 
 **191 von 391 Repo-Bildern haben keine Store-Entsprechung.** Keines davon wird gelöscht: ein Bild ohne Store-Kopie würde beim Löschen verschwinden, und der Store ist in diesem Job nur lesbar.
 

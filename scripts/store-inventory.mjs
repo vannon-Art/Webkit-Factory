@@ -201,7 +201,7 @@ function markdownGaps(entry) {
   const lines = [
     '# Store-Lücken: Repo-Bilder ohne Store-Entsprechung',
     '',
-    `Erzeugt von \`npm run store:inventory\` aus \`git ls-files\` und dem Store-Index (\`${STORE}@${REF}\`, ${entry.counts.storeAssets} Dateien). Prüfen: \`npm run store:inventory:check\`.`,
+    `Erzeugt von \`npm run store:inventory\` aus \`git ls-files\` und dem Store-Index (\`${STORE}@${REF}\`). Prüfen: \`npm run store:inventory:check\`.`,
     '',
     `**${entry.counts.repoOnly} von ${entry.counts.repoImages} Repo-Bildern haben keine Store-Entsprechung.** Keines davon wird gelöscht: ein Bild ohne Store-Kopie würde beim Löschen verschwinden, und der Store ist in diesem Job nur lesbar.`,
     '',
@@ -267,10 +267,18 @@ function markdownDuplicates(entry) {
 
 if (CHECK) {
   const current = fs.existsSync(abs(INVENTORY)) ? fs.readFileSync(abs(INVENTORY), 'utf8') : '';
-  if (current !== text) {
+  const stripContext = (json) => {
+    const copy = JSON.parse(json);
+    if (copy?.counts) delete copy.counts.storeAssets;
+    return `${JSON.stringify(copy, null, 2)}\n`;
+  };
+  if (!current || stripContext(current) !== stripContext(text)) {
     console.error(`STORE INVENTORY FAIL: ${INVENTORY} weicht von der Messung ab (npm run store:inventory)`);
     const before = current ? JSON.parse(current).counts : {};
+    // `storeAssets` is context, not a signal: the store may gain files this
+    // chapter never reads. Every other count is about this repo and must match.
     for (const key of Object.keys(counts)) {
+      if (key === 'storeAssets') continue;
       if (before[key] !== counts[key]) console.error(`  ${key}: ${before[key]} -> ${counts[key]}`);
     }
     process.exit(1);

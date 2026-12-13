@@ -13,6 +13,7 @@ import sharp from 'sharp';
 import { PDFDocument } from 'pdf-lib';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { hashString, mulberry32 } from './v2/random.mjs';
+import { CHAPTER } from '../chapter.config.mjs';
 
 export const ROOT = path.resolve(import.meta.dirname, '..');
 export const POST_VERSION = '1.0.0';
@@ -220,7 +221,13 @@ function loadTarget(outDir) {
   return { manifest, manifestPath, pages };
 }
 
+// A PDF carries two dates (created, modified). pdf-lib fills them from the wall
+// clock, so two builds of the same bytes produced two different PDF files and
+// any hash in a doc was a lie. The release timestamp comes from the config;
+// SOURCE_DATE_EPOCH overrides it, the same rule the reports follow.
 async function buildPdf(postDir, outDir, manifest, pageResults) {
+  const epoch = process.env.SOURCE_DATE_EPOCH;
+  const releaseDate = new Date(/^\d+$/.test(epoch || '') ? Number(epoch) * 1000 : CHAPTER.generatedAt);
   const pdf = await PDFDocument.create();
   const title = manifest.title ? `Agent Factory — ${manifest.title} (Post-Production)` : 'Agent Factory — Post-Production';
   pdf.setTitle(title);
@@ -228,6 +235,8 @@ async function buildPdf(postDir, outDir, manifest, pageResults) {
   pdf.setAuthor('Vannon / vannon-Art');
   pdf.setCreator('chapter01/post-production.mjs');
   pdf.setProducer('Agent Factory Post-Production');
+  pdf.setCreationDate(releaseDate);
+  pdf.setModificationDate(releaseDate);
   for (const page of pageResults) {
     const abs = path.join(postDir, page.output);
     const jpg = await pdf.embedJpg(fs.readFileSync(abs));
