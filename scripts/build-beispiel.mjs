@@ -21,6 +21,7 @@ import { loadCast, validateCast } from '../chapter01/v2/cast.mjs';
 import { guardLayout } from '../chapter01/v2/layout-guard.mjs';
 import { processTarget } from '../chapter01/post-production.mjs';
 import { beispielScenes } from '../chapter01/v2/story-beispiel02.mjs';
+import { generatedAt } from './generated-at.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
@@ -166,7 +167,7 @@ for (const finding of guard.findings) byRule[finding.rule] = (byRule[finding.rul
 
 const report = {
   format: 'agent-factory.beispiel/1',
-  generatedAt: new Date().toISOString(),
+  generatedAt: generatedAt(),
   version,
   status: REBUILD ? 'REBUILD' : 'BUILD',
   chapter: 'BEISPIEL 02 — Der dritte Stuhl',

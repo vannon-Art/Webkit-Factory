@@ -60,6 +60,14 @@ export function loadCatalog(file = CATALOG_PATH) {
   const catalog = JSON.parse(fs.readFileSync(file, 'utf8'));
   if (catalog.format !== CATALOG_FORMAT) throw new Error(`Store-Katalog: format ${catalog.format} != ${CATALOG_FORMAT}`);
   if (!catalog.assets || typeof catalog.assets !== 'object') throw new Error('Store-Katalog: keine assets');
+  // A tampered or truncated catalog must fail loudly here, not render a wrong
+  // image later. This is the same per-entry contract fetchAsset enforces.
+  for (const [id, entry] of Object.entries(catalog.assets)) {
+    if (!/^[0-9a-f]{64}$/.test(entry?.sha256 || '')) throw new Error(`Store-Katalog: ${id} sha256 ungültig (npm run store:catalog)`);
+    if (!Number.isInteger(entry.bytes) || entry.bytes <= 0) throw new Error(`Store-Katalog: ${id} bytes ungültig (npm run store:catalog)`);
+    if (!(entry.width > 0) || !(entry.height > 0)) throw new Error(`Store-Katalog: ${id} Maße ungültig (npm run store:catalog)`);
+    if (!/^([0-9a-f]{40}|main)$/.test(entry.ref || '')) throw new Error(`Store-Katalog: ${id} ref ungültig: ${entry.ref} (npm run store:catalog)`);
+  }
   if (file === CATALOG_PATH) catalogCache = catalog;
   return catalog;
 }
@@ -92,25 +100,92 @@ export function isStoreId(rel) {
 const cachePath = (entry) => path.join(ROOT, STORE_CACHE, entry.path);
 const rawUrl = (entry) => `https://raw.githubusercontent.com/${STORE}/${entry.ref}/${entry.path}`;
 
+// The cache path must stay under the cache dir, even if an entry's `path`
+// were `../..`. A catalog is committed input, but a renderer must never write
+// outside its cache.
+function cacheTarget(entry) {
+  const cacheAbs = path.resolve(ROOT, STORE_CACHE);
+  const target = path.resolve(cachePath(entry));
+  if (target !== cacheAbs && !target.startsWith(cacheAbs + path.sep)) {
+    throw new Error(`Store-Asset ${entry.id}: Cache-Pfad außerhalb von ${STORE_CACHE}: ${entry.path}`);
+  }
+  return target;
+}
+
+// Download hardening: a hung or oversized response fails fast instead of
+// blocking the build or exhausting memory. sha256 + byte length must both
+// match the catalog before anything is written, and the write is atomic
+// (temp file + rename), so a killed build never leaves a poisoned cache.
+// STORE_FETCH_TIMEOUT_MS / STORE_FETCH_RETRIES override only the timing; the
+// integrity checks are not configurable.
+const FETCH_TIMEOUT_MS = Number(process.env.STORE_FETCH_TIMEOUT_MS) || 30000;
+const FETCH_RETRIES = Number.isInteger(Number(process.env.STORE_FETCH_RETRIES))
+  ? Math.max(0, Math.min(3, Number(process.env.STORE_FETCH_RETRIES)))
+  : 2;
+
+async function fetchBytesOnce(entry, url, fetchImpl) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+  try {
+    const response = await fetchImpl(url, { headers: { 'User-Agent': 'webkit-factory-store-resolve' }, signal: controller.signal });
+    if (!response.ok) throw new StoreAssetMissingError(entry.id, `${response.status} ${url}`);
+    if (!response.body) throw new StoreAssetMissingError(entry.id, `kein Body ${url}`);
+    // Stream first and cap while reading: a lying content-length (0, missing,
+    // too large) must not decide the outcome. Wrong length is caught after
+    // the loop by the byte-count check in fetchAsset.
+    const chunks = [];
+    let total = 0;
+    for await (const chunk of response.body) {
+      total += chunk.length;
+      if (total > entry.bytes) throw new Error(`Store-Asset ${entry.id}: Download größer als Katalog (${total} > ${entry.bytes} Bytes)`);
+      chunks.push(chunk);
+    }
+    const declared = Number(response.headers?.get?.('content-length'));
+    if (Number.isFinite(declared) && declared > 0 && declared !== entry.bytes) {
+      throw new Error(`Store-Asset ${entry.id}: content-length ${declared} != Katalog ${entry.bytes}`);
+    }
+    return Buffer.concat(chunks, total);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 // Read the bytes for one entry. A cache hit is verified again: a stale or
 // truncated cache file is the cheapest way to render the wrong image.
-export async function fetchAsset(entry) {
-  const target = cachePath(entry);
+export async function fetchAsset(entry, { fetchImpl = globalThis.fetch } = {}) {
+  const target = cacheTarget(entry);
   if (fs.existsSync(target)) {
     const cached = fs.readFileSync(target);
-    if (sha256(cached) === entry.sha256) return target;
+    if (cached.length === entry.bytes && sha256(cached) === entry.sha256) return target;
     fs.rmSync(target, { force: true });
   }
-  const response = await fetch(rawUrl(entry), { headers: { 'User-Agent': 'webkit-factory-store-resolve' } });
-  if (!response.ok) throw new StoreAssetMissingError(entry.id, `${response.status} ${rawUrl(entry)}`);
-  const bytes = Buffer.from(await response.arrayBuffer());
-  const digest = sha256(bytes);
-  if (digest !== entry.sha256) {
-    throw new Error(`Store-Asset ${entry.id}: sha256 ${digest} != Katalog ${entry.sha256}`);
+  const url = rawUrl(entry);
+  let lastError = null;
+  for (let attempt = 0; attempt <= FETCH_RETRIES; attempt += 1) {
+    try {
+      const bytes = await fetchBytesOnce(entry, url, fetchImpl);
+      if (bytes.length !== entry.bytes) {
+        throw new Error(`Store-Asset ${entry.id}: Länge ${bytes.length} != Katalog ${entry.bytes}`);
+      }
+      const digest = sha256(bytes);
+      if (digest !== entry.sha256) {
+        throw new Error(`Store-Asset ${entry.id}: sha256 ${digest} != Katalog ${entry.sha256}`);
+      }
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      const tmp = `${target}.tmp-${process.pid}-${attempt}`;
+      fs.writeFileSync(tmp, bytes);
+      fs.renameSync(tmp, target);
+      return target;
+    } catch (error) {
+      lastError = error;
+      // A missing asset or a hash mismatch is a fact, not a flake: retrying
+      // would only repeat it. Timeouts and network errors retry.
+      if (error instanceof StoreAssetMissingError) throw error;
+      if (/sha256|content-length|größer als Katalog|Länge /.test(error.message)) throw error;
+      if (attempt === FETCH_RETRIES) throw error;
+    }
   }
-  fs.mkdirSync(path.dirname(target), { recursive: true });
-  fs.writeFileSync(target, bytes);
-  return target;
+  throw lastError;
 }
 
 /**

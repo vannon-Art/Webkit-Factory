@@ -58,6 +58,12 @@ async function grainLayer(width, height, seed, strength) {
  * @returns {Promise<{buffer:Buffer, passes:{name:string, ms:number}[], ms:number}>}
  */
 export async function runShader(input, { passes = DEFAULT_PASSES, seed = 'page', quality = 92 } = {}) {
+  // The shader line is the last encode before the PDF: a quality below the
+  // floor would band the gradients and soften the ink, and no gate downstream
+  // could see it. Fail loud instead of shipping a soft page.
+  if (!Number.isInteger(quality) || quality < 88 || quality > 100) {
+    throw new Error(`shader: quality muss eine ganze Zahl zwischen 88 und 100 sein (bekommen: ${quality})`);
+  }
   const started = performance.now();
   const meta = await sharp(input).metadata();
   const width = meta.width;

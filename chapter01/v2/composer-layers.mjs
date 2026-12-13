@@ -166,6 +166,10 @@ export function drawImageLayer(ctx, layer, W, H) {
   if (!img) return;
   const r = layer.rect || { x: 0, y: 0, w: 1, h: 1 };
   ctx.save();
+  // FX overlays (rain, sparks, speed lines) ride on this layer type. Without
+  // opacity they would cover the page at full strength; the layer's alpha was
+  // ignored before, so a transparent plate read as a solid one.
+  ctx.globalAlpha = layer.opacity ?? 1;
   coverDraw(ctx, img, r.x * W, r.y * H, r.w * W, r.h * H, layer.focus || [0.5, 0.5], layer.zoom || 1);
   ctx.restore();
 }
@@ -191,6 +195,8 @@ export function drawSourceLayer(ctx, layer, W, H) {
     });
   }
   const c = layer.crop;
+  ctx.save();
+  ctx.globalAlpha = layer.opacity ?? 1;
   if (c) {
     ctx.drawImage(img, c.x * img.width, c.y * img.height, c.w * img.width, c.h * img.height, x, y, w, h);
   } else if ((layer.fit || 'stretch') === 'cover') {
@@ -198,6 +204,7 @@ export function drawSourceLayer(ctx, layer, W, H) {
   } else {
     ctx.drawImage(img, x, y, w, h);
   }
+  ctx.restore();
 }
 
 // The glass mask of a keyed opening, as a canvas at source resolution. Cached:

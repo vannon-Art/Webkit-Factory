@@ -37,7 +37,12 @@ const FORMAT = 'agent-factory.store-catalog/1';
 const sha256 = (buffer) => crypto.createHash('sha256').update(buffer).digest('hex');
 
 function alphaOf(family, indexed) {
-  if (family === 'opening' || family === 'prop') return 'green';
+  // Openings are keyed green by construction. Props are mixed in the store:
+  // the workshop/desk plates ship on green, badge/data-drive/door-handle ship
+  // with a real alpha channel. Keying a real-alpha prop would eat every green
+  // pixel of the object, so the index decides per file.
+  if (family === 'opening') return 'green';
+  if (family === 'prop') return indexed?.alpha?.hasAlpha ? 'rgba' : 'green';
   if (family === 'cutout' || family === 'fx') return indexed?.alpha?.hasAlpha ? 'rgba' : 'none';
   return 'none';
 }

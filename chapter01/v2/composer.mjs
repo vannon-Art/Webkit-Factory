@@ -35,7 +35,11 @@ const FONTS = [
 ];
 for (const [file, alias] of FONTS) {
   const abs = path.join(FONT_DIR, file);
-  if (fs.existsSync(abs)) GlobalFonts.registerFromPath(abs, alias);
+  // A missing TTF must fail the build, not fall back to a system font: glyph
+  // shapes and text metrics differ per machine, so the page would no longer
+  // be the page the layout guard measured. The fonts are tracked inputs.
+  if (!fs.existsSync(abs)) throw new Error(`composer: Font fehlt: assets/fonts/${file} (npm ci / checkout unvollständig)`);
+  if (!GlobalFonts.registerFromPath(abs, alias)) throw new Error(`composer: Font nicht lesbar: assets/fonts/${file}`);
 }
 
 const layerList = (panelOrLayers) => Array.isArray(panelOrLayers) ? panelOrLayers : (panelOrLayers?.layers || []);

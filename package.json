@@ -5,6 +5,10 @@
   "author": "Vannon / vannon-Art",
   "license": "AGPL-3.0-or-later",
   "type": "commonjs",
+  "engines": {
+    "node": ">=24 <25",
+    "npm": ">=10"
+  },
   "scripts": {
     "preview": "node scripts/build-scenes.mjs && node scripts/build-acceptance.mjs && node scripts/build-zero.mjs && node scripts/package-release.mjs && echo Vorschau: dist/release/kapitel-01-teil-01/index.html",
     "zero": "node scripts/build-zero.mjs",

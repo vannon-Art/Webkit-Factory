@@ -7,8 +7,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { CHAPTER, ROOT } from '../../chapter.config.mjs';
+import crypto from 'node:crypto';
 import {
-  loadCatalog, catalogEntry, listCatalog, resolveAsset, resolveLayer,
+  loadCatalog, catalogEntry, listCatalog, resolveAsset, resolveLayer, fetchAsset,
   StoreAssetMissingError, FAMILIES, ALPHA_MODES, CATALOG_FORMAT,
 } from './store-resolve.mjs';
 import { validateStack, validateFamilies, compileStack, ROLE_Z, STACK_ROLES } from './layer-stack.mjs';
@@ -216,4 +217,36 @@ test('the resolver modules carry no clock and no random', () => {
 test('the catalog file on disk is the one the renderer reads', () => {
   const disk = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
   assert.deepEqual(Object.keys(disk.assets).sort(), Object.keys(catalog.assets).sort());
+});
+
+test('fetchAsset streams, caps and hash-checks a download (offline fake fetch)', async () => {
+  const payload = Buffer.from('fake-png-bytes-for-the-store-test');
+  const id = 'cutouts/vannon-stand-wary.png';
+  const base = catalogEntry(id);
+  const entry = {
+    ...base,
+    path: 'cutouts/test-fetchasset-hardening.png',
+    bytes: payload.length,
+    sha256: crypto.createHash('sha256').update(payload).digest('hex'),
+  };
+  const body = async function* () { yield payload.subarray(0, 5); yield payload.subarray(5); };
+  const okFetch = async () => ({ ok: true, status: 200, body: body(), headers: { get: () => String(payload.length) } });
+  const file = await fetchAsset(entry, { fetchImpl: okFetch });
+  assert.equal(fs.readFileSync(file, 'utf8'), payload.toString('utf8'));
+  fs.rmSync(file, { force: true });
+
+  // Oversized body: the stream is refused before it can exhaust memory.
+  const bigBody = async function* () { yield Buffer.alloc(entry.bytes + 1); };
+  await assert.rejects(
+    fetchAsset(entry, { fetchImpl: async () => ({ ok: true, status: 200, body: bigBody(), headers: { get: () => null } }) }),
+    /größer als Katalog/,
+  );
+
+  // Wrong hash: a hard error, and nothing is written to the cache.
+  const wrongEntry = { ...entry, sha256: '0'.repeat(64) };
+  await assert.rejects(fetchAsset(wrongEntry, { fetchImpl: okFetch }), /sha256/);
+  assert.equal(fs.existsSync(file), false, 'ein abgelehnter Download darf nichts in den Cache schreiben');
+
+  // A cache path that escapes the cache dir is refused before any fetch.
+  await assert.rejects(fetchAsset({ ...entry, path: '../escape.png' }, { fetchImpl: okFetch }), /außerhalb/);
 });
