@@ -157,15 +157,19 @@ Zahlen.
 
 ## Was noch offen ist
 
-- **Die Layer-Familien liegen auf `main`, aber nicht beieinander.** Stand
-  `main` = `2bb31c1`: 609 Dateien, davon 3 `ext-`, 10 `room-`, 5 `opening-`,
-  7 `prop-`. Die Fenster-PNGs liegen unter `props/`, nicht unter `cutouts/`:
+- **Die Layer-Familien liegen auf `main`, aber nicht beieinander.** Der Store
+  ist während dieser Arbeit weitergezogen: `main` = `b84732db` (Merge #44),
+  621 Dateien. Davon 15 `ext-`, 10 `room-`, 5 `opening-`, 7 `prop-`. Die
+  Außenplatten verteilen sich auf fünf Orte: `backstreet` und `city-street` je
+  sechs Wettervarianten (832x1248, Seitenformat), dazu je eine Nachtplatte für
+  `corridor-lobby`, `window-apartment` und `workshop` (832x624, Querformat).
+  Die Fenster-PNGs liegen unter `props/`, nicht unter `cutouts/`:
   `props/opening-<place>-<type>.png`. Nur ein Ort hat alle vier Familien
-  (`workshop`); `corridor-lobby` hat Außenplatte, Raum und Öffnung, aber kein
-  Möbel, und seine Raumplatte zeigt überhaupt kein Fenster. Die vier Altlasten
-  in `inbox/wave-2/` bleiben auf Commit `978df41…` gepinnt, weil nur diese
-  Dateien außerhalb des Index existieren.
-- **Der Katalog kennt nur, was ein Contract nennt.** 609 Assets im Store, 17
+  (`workshop`, 2 Räume); `corridor-lobby` und `window-apartment` haben
+  Außenplatte, Raum und Öffnung, aber kein Möbel; `corridor-lobby`s Raumplatte
+  zeigt zudem überhaupt kein Fenster, nur Türen. Die vier Altlasten in
+  `inbox/wave-2/` bleiben auf Commit `978df41…` gepinnt.
+- **Der Katalog kennt nur, was ein Contract nennt.** 621 Assets im Store, 17
   im Katalog. Das ist Absicht: eine ID kommt erst in den Katalog, wenn eine
   Seite sie braucht. Ein „alles indizieren" wäre ein zweiter Index, der wieder
   veraltet. Ein Layer mit `onMissing: "placeholder"` kommt bewusst **nicht** in

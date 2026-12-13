@@ -134,18 +134,16 @@ async function storeCoverage() {
     if (match) files[match[1]].push(match[2]);
   }
   const rooms = files.room.map((name) => {
-    // Longest place prefix that at least one other family recognises.
+    // The last token of a room name is its variant (`night`, `desk`), the
+    // rest is the place. A family file belongs to the room when its name is
+    // either that exact variant or starts with `<place>-`. `room-vannon-street`
+    // therefore does NOT inherit `opening-vannon-desk-…`: the place is the same
+    // word, the room is not.
     const parts = name.split('-');
-    let place = parts.join('-');
-    for (let end = parts.length; end >= 1; end -= 1) {
-      const candidate = parts.slice(0, end).join('-');
-      const hit = families.some((family) => family !== 'room' && files[family].some((other) => other === candidate || other.startsWith(`${candidate}-`)));
-      if (hit) { place = candidate; break; }
-      if (end === 1) place = candidate;
-    }
+    const place = parts.length > 1 ? parts.slice(0, -1).join('-') : name;
     const has = {};
     for (const family of families) {
-      has[family] = files[family].filter((other) => other === place || other.startsWith(`${place}-`));
+      has[family] = files[family].filter((other) => other === name || other.startsWith(`${place}-`));
     }
     return { room: `backgrounds/room-${name}.jpg`, place, families: has, complete: families.every((family) => has[family].length > 0) };
   });
@@ -153,7 +151,7 @@ async function storeCoverage() {
     fetched: true,
     files: Object.fromEntries(families.map((family) => [family, files[family].length])),
     rooms,
-    complete: rooms.filter((room) => room.complete).map((room) => room.place),
+    complete: [...new Set(rooms.filter((room) => room.complete).map((room) => room.place))].sort(),
   };
 }
 
@@ -190,7 +188,10 @@ for (const [index, panel] of contract.panels.entries()) {
   const glass = await glassOf(opening);
   const glassBoxSrc = bboxOfMask(glass.mask, glass.width, glass.height);
   const glassBoxPage = glassBoxSrc ? M.mapBox(glassBoxSrc, glass.width, glass.height, opening.rect, W, height, opening.crop) : null;
-  const frameBoxPage = glass.bbox ? M.mapBox(glass.bbox, glass.width, glass.height, opening.rect, W, height, opening.crop) : null;
+  const frameSrc = glass.bbox
+    ? { ...glass.bbox, w: glass.bbox.x1 - glass.bbox.x0 + 1, h: glass.bbox.y1 - glass.bbox.y0 + 1 }
+    : null;
+  const frameBoxPage = frameSrc ? M.mapBox(frameSrc, glass.width, glass.height, opening.rect, W, height, opening.crop) : null;
   const holeMask = M.glassMaskToPage({ mask: glass.mask, srcW: glass.width, srcH: glass.height, rect: opening.rect, pageW: W, pageH: height, crop: opening.crop });
 
   const extPixels = layerPixels(ext, W, height);
@@ -321,23 +322,34 @@ for (const [index, panel] of contract.panels.entries()) {
 }
 
 // ---------------------------------------------------------------- contact sheet
-const CARD = 520;
-const LABEL = 64;
-const GAP = 12;
+// The tracked proof has to live inside the repo byte budget (repo-budget.json):
+// one sheet, one markdown report, no page JPEGs. Measured, not guessed.
+const CARD = 320;
+const JPEG_QUALITY = 66;
+const HEAD = 30;
+const CAPTION = 34;
+const FOOTNOTE = 58;
+const GAP = 10;
+const cardHeight = CARD * (pages[0].height / pages[0].width);
 const sheetWidth = GAP + pages.length * (CARD + GAP);
-const sheetHeight = LABEL + CARD * (1620 / 1080) + GAP;
+const sheetHeight = HEAD + CAPTION + cardHeight + FOOTNOTE + GAP;
 const sheet = createCanvas(sheetWidth, Math.round(sheetHeight));
 const sctx = sheet.getContext('2d');
 sctx.fillStyle = '#0b1018';
 sctx.fillRect(0, 0, sheet.width, sheet.height);
 sctx.fillStyle = '#f4efe3';
-sctx.font = '22px BarlowSemi';
-sctx.fillText('STORE PAGES — die Öffnung im Fenster, der Prop auf dem Boden, die Figur unter allen Schichten', GAP + 4, 34);
+sctx.font = '15px BarlowSemi';
+sctx.fillText('STORE PAGES — Öffnung im Fenster, Prop auf dem Boden, Figur unter allen Schichten', GAP, 20);
 
 for (const [index, page] of pages.entries()) {
   const x = GAP + index * (CARD + GAP);
-  const y = LABEL;
-  const cardHeight = CARD * (page.height / page.width);
+  const y = HEAD + CAPTION;
+  sctx.fillStyle = '#f4efe3';
+  sctx.font = '12px BarlowSemi';
+  sctx.fillText(`${page.id}  ${page.place}  ·  ${page.stack.length} Store-Schichten`, x, HEAD + 14);
+  sctx.fillStyle = '#9fb0c6';
+  sctx.font = '11px Barlow';
+  sctx.fillText(`${page.width}x${page.height}  ·  ${page.stack.map((layer) => layer.role).join(' > ')}`, x, HEAD + 28);
   const jpeg = fs.readFileSync(path.join(OUT, page.file));
   const card = await sharp(jpeg).resize(CARD, Math.round(cardHeight), { fit: 'fill' }).png().toBuffer();
   sctx.drawImage(await require('@napi-rs/canvas').loadImage(card), x, y, CARD, cardHeight);
@@ -368,23 +380,71 @@ for (const [index, page] of pages.entries()) {
   }
   sctx.stroke();
   sctx.fillStyle = '#9fb0c6';
-  sctx.font = '12px Barlow';
+  sctx.font = '11px Barlow';
   const lines = [
-    `${page.id}  ${page.place}  ${page.stack.length} store layers`,
-    page.window.delta ? `window dL ${page.window.delta.left} dT ${page.window.delta.top} dR ${page.window.delta.right} dB ${page.window.delta.bottom} px | cover ${(page.window.coverage.share * 100).toFixed(0)}% | aniso ${page.window.openingScale.anisotropy}` : 'window: not measured',
-    page.exterior.present ? `outside ${(page.exterior.shareToExt * 100).toFixed(0)}% | shift ${page.exterior.shift.best.dx},${page.exterior.shift.best.dy}` : `outside missing: ${page.exterior.missingId}`,
-    page.prop.present ? `prop base ${page.prop.edgeToBasePx} px in front of the floor edge` : `prop missing: ${page.prop.placeholderId}`,
-    `figure occluded from above ${page.figure.occludedFromAbovePx} px | over prop ${page.figure.overlapWithPropPx} px`,
+    page.window.delta ? `Fenster dL${page.window.delta.left} dT${page.window.delta.top} dR${page.window.delta.right} dB${page.window.delta.bottom} px · ${(page.window.coverage.share * 100).toFixed(0)} % · ${page.window.openingScale.anisotropy}:1` : 'Fenster: nicht gemessen',
+    page.exterior.present ? `Außen ${(page.exterior.shareToExt * 100).toFixed(0)} % · Versatz ${page.exterior.shift.best.dx},${page.exterior.shift.best.dy}` : `Außen fehlt: ${page.exterior.missingId.split('/').pop()}`,
+    page.prop.present ? `Prop ${page.prop.edgeToBasePx} px vor der Bodenkante` : `Prop fehlt: ${page.prop.placeholderId.split('/').pop()}`,
+    `Figur oben verdeckt ${page.figure.occludedFromAbovePx} px · über Prop ${page.figure.overlapWithPropPx} px`,
   ];
-  lines.forEach((line, lineIndex) => sctx.fillText(line, x + 2, y + cardHeight + 14 + lineIndex * 14));
+  lines.forEach((line, lineIndex) => sctx.fillText(line, x, y + cardHeight + 13 + lineIndex * 11));
 }
-await sharp(sheet.toBuffer('image/png')).jpeg({ quality: 90, chromaSubsampling: '4:4:4', mozjpeg: true }).toFile(path.join(DOCS, 'contact-sheet.jpg'));
+sctx.fillStyle = '#6b7c92';
+sctx.font = '10px Barlow';
+sctx.fillText('Cyan = Fensterfläche der Raumplatte · Magenta = Glaskante der Öffnung · Grün = Prop · Weiß = Figur · Gelb = ferne Bodenkante', GAP, sheet.height - 6);
+await sharp(sheet.toBuffer('image/png')).jpeg({ quality: JPEG_QUALITY, chromaSubsampling: '4:2:0', mozjpeg: true }).toFile(path.join(DOCS, 'contact-sheet.jpg'));
 
 const coverage = await storeCoverage();
 if (coverage.fetched) {
   console.log(`store coverage: ${coverage.files.ext} ext, ${coverage.files.room} room, ${coverage.files.opening} opening, ${coverage.files.prop} prop; places with all four: ${coverage.complete.join(', ') || 'none'}`);
 } else {
   console.log(`store coverage: not fetched (${coverage.reason})`);
+}
+
+/** A short, generated report. The full numbers stay in out/store-pages/report.json. */
+function markdown(entry) {
+  const lines = [
+    '# Store-Seiten — Messbericht',
+    '',
+    `Erzeugt von \`npm run store:pages\`. Volle Zahlen: \`out/store-pages/report.json\`.`,
+    `Katalog: \`${entry.catalog.file}\` mit ${entry.catalog.assets} Assets. Seiten: ${entry.width} px breit.`,
+    '',
+    '## Was der Store heute liefert',
+    '',
+    `Store-Stand beim Lauf: ${entry.storeCoverage.fetched ? `${entry.storeCoverage.files.ext} Außenplatten, ${entry.storeCoverage.files.room} Räume, ${entry.storeCoverage.files.opening} Öffnungen, ${entry.storeCoverage.files.prop} Möbel. Orte mit allen vier Familien: ${entry.storeCoverage.complete.join(', ') || 'keine'}` : `nicht abrufbar (${entry.storeCoverage.reason})`}.`,
+    '',
+  ];
+  if (entry.storeCoverage.fetched) {
+    lines.push('| Raum | Außen | Raum | Öffnung | Möbel | komplett |', '|---|---:|---:|---:|---:|:--:|');
+    const seen = new Set();
+    for (const room of entry.storeCoverage.rooms) {
+      const key = `${room.place}/${room.families.ext.length}${room.families.opening.length}${room.families.prop.length}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      lines.push(`| ${room.place} | ${room.families.ext.length} | ${room.families.room.length} | ${room.families.opening.length} | ${room.families.prop.length} | ${room.complete ? 'ja' : 'nein'} |`);
+    }
+    lines.push('');
+  }
+  for (const page of entry.pages) {
+    lines.push(`## ${page.id} — ${page.place}`, '', `\`${page.file}\` · ${page.width}x${page.height} · sha256 \`${page.outputSha256.slice(0, 16)}…\``, '');
+    lines.push('| Rolle | z | Store-Pfad | sha256 |', '|---|---:|---|---|');
+    for (const layer of page.stack) lines.push(`| ${layer.role} | ${layer.z} | \`${layer.storePath}\` | \`${layer.sha256.slice(0, 12)}…\` |`);
+    for (const missing of page.placeholders) lines.push(`| ${missing.role} | — | fehlt: \`${missing.id}\` (Platzhalter) | — |`);
+    lines.push('', '| Messwert | Ergebnis |', '|---|---|');
+    if (page.window.delta) {
+      lines.push(`| Öffnung im Fenster | Kanten links ${page.window.delta.left} / oben ${page.window.delta.top} / rechts ${page.window.delta.right} / unten ${page.window.delta.bottom} px; Fläche ${(page.window.coverage.share * 100).toFixed(1)} %; Achsenverzerrung ${page.window.openingScale.anisotropy}:1 |`);
+      lines.push(`| Rahmen am Seitenrand | links ${page.window.frameClipPx.left} / oben ${page.window.frameClipPx.top} / rechts ${page.window.frameClipPx.right} / unten ${page.window.frameClipPx.bottom} px abgeschnitten |`);
+    }
+    lines.push(page.exterior.present
+      ? `| Außenplatte im Loch | ${(page.exterior.shareToExt * 100).toFixed(1)} % der ${page.exterior.pixels} Lochpixel näher an der Außenplatte als am Raum; bester Versatz ${page.exterior.shift.best.dx},${page.exterior.shift.best.dy} px (Fehler ${page.exterior.shift.best.error} gegen ${page.exterior.shift.zero.error} bei 0,0) |`
+      : `| Außenplatte im Loch | fehlt: \`${page.exterior.missingId}\` — Platzhalter in ${(page.exterior.share * 100).toFixed(1)} % der Lochpixel |`);
+    lines.push(page.prop.present
+      ? `| Prop auf dem Boden | Unterkante Zeile ${page.prop.baseRow}, ferne Bodenkante ${page.prop.farFloorEdge.y}, ${page.prop.edgeToBasePx} px davor; ${page.prop.verdict} |`
+      : `| Prop auf dem Boden | fehlt: \`${page.prop.placeholderId}\` — Platzhalter gezeichnet |`);
+    lines.push(`| Figur verdeckt | ${page.figure.occludedFromAbovePx} px von oben verdeckt (Layer über z ${page.figure.z}: ${page.figure.layersAboveZ.length}); ${page.figure.overlapWithPropPx} px malt die Figur über den Prop (z ${page.figure.z} > ${page.figure.propZ}) |`);
+    lines.push('');
+  }
+  return lines.join('\n');
 }
 
 const report = {
@@ -397,6 +457,6 @@ const report = {
   used: usedStoreAssets().map((entry) => ({ id: entry.id, family: entry.family, sha256: entry.sha256, ref: entry.ref })),
 };
 fs.writeFileSync(path.join(OUT, 'report.json'), `${JSON.stringify(report, null, 2)}\n`);
-fs.writeFileSync(path.join(DOCS, 'report.json'), `${JSON.stringify(report, null, 2)}\n`);
+fs.writeFileSync(path.join(DOCS, 'report.md'), `${markdown(report)}\n`);
 console.log(`STORE PAGES: ${pages.length} page(s), ${pages.reduce((sum, page) => sum + page.stack.length, 0)} store layers, ${pages.reduce((sum, page) => sum + page.placeholders.length, 0)} placeholder(s) -> ${path.relative(ROOT, OUT)}`);
 console.log(`contact sheet: ${path.relative(ROOT, path.join(DOCS, 'contact-sheet.jpg'))}`);
