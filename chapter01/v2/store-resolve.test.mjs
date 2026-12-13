@@ -72,6 +72,23 @@ test('every store id named in a scene contract exists in the catalog', () => {
   assert.deepEqual(missing, [], `unbekannte Store-IDs (npm run store:catalog): ${missing.join(', ')}`);
 });
 
+// The other direction, and the one that was missing: the catalog may not keep
+// an id that no reader names any more. A cutout that leaves the cast, a layer
+// that is dropped, an entry that moves out of the template canon — all of them
+// leave a catalog entry behind until someone runs `npm run store:catalog`.
+// This test proves that debt before the push, offline.
+test('the committed catalog names exactly the ids the readers name', async () => {
+  const { readerIds } = await import('./store-refs.mjs');
+  const named = new Set(readerIds());
+  const committed = new Set(Object.keys(catalog.assets));
+  const stale = [...committed].filter((id) => !named.has(id)).sort();
+  const missing = [...named].filter((id) => !committed.has(id)).sort();
+  const report = [...stale.map((id) => `  Katalog kennt ${id}, kein Leser nennt ihn mehr`),
+    ...missing.map((id) => `  Leser nennt ${id}, der Katalog kennt ihn nicht`)];
+  assert.deepEqual(report, [], `Katalog und Leser passen nicht zusammen (npm run store:catalog):\n${report.join('\n')}`);
+  assert.ok(named.size > 0, 'die Leserliste darf nicht leer sein');
+});
+
 test('a missing store id throws instead of picking another file', async () => {
   assert.throws(() => catalogEntry('cutouts/gibt-es-nicht.png'), (error) => {
     assert.ok(error instanceof StoreAssetMissingError);
@@ -189,7 +206,7 @@ test('glassMask finds the pane a frame encloses, not the backdrop behind it', ()
 });
 
 test('the resolver modules carry no clock and no random', () => {
-  for (const rel of ['chapter01/v2/store-resolve.mjs', 'chapter01/v2/layer-stack.mjs', 'chapter01/v2/greenscreen.mjs', 'scripts/store-catalog.mjs', 'scripts/build-store-proof.mjs']) {
+  for (const rel of ['chapter01/v2/store-resolve.mjs', 'chapter01/v2/layer-stack.mjs', 'chapter01/v2/greenscreen.mjs', 'chapter01/v2/store-refs.mjs', 'scripts/store-catalog.mjs', 'scripts/build-store-proof.mjs']) {
     const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     assert.ok(!/Math\.random/.test(text), `${rel}: Math.random ist verboten`);
     assert.ok(!/new Date\(|Date\.now/.test(text), `${rel}: Zeit ist verboten`);
