@@ -177,6 +177,10 @@ veröffentlicht das Ergebnis als Release „Kapitel X Teil Y“ — Scrollen wie
 ein Manga, neueste Seite oben. Inputs bleiben getrackt, Artefakte wandern
 in Releases.</sub>
 
+## Lizenz
+
+Code: AGPL-3.0-or-later ([`LICENSE`](LICENSE)). Story-Texte: CC BY 4.0 ([`story/LICENSE`](story/LICENSE)). Die erzeugten Seiten stehen unter CC BY 4.0, nicht unter AGPL. Eine Lizenz überträgt kein Eigentum. Alles in [`LICENSING.md`](LICENSING.md).
+
 ## Weiterlesen
 
 - [`chapter01/v2/story-zero.mjs`](chapter01/v2/story-zero.mjs) — ZERO als Daten

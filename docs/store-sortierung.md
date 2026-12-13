@@ -1,10 +1,10 @@
 # Store-Sortierung
 
-Stand: 2026-12-13. Store: `vannon-Art/factory-assets` (privat, Branch `main`).
+Stand: 2026-12-13. Store: `vannon-Art/factory-assets` (öffentlich, Branch `main`).
 
 ## 1. Grenze der Messung
 
-Sechs Agenten haben den Store geprüft. Keiner konnte ihn lesen. Grund: die GitHub-Connector-Werkzeuge sind im Subagenten nicht vorhanden. `git ls-remote` scheitert ohne Zugangsdaten. `raw.githubusercontent.com` gibt 404, weil das Repo privat ist.
+Sechs Agenten haben den Store geprüft. Keiner konnte ihn lesen. Grund: die GitHub-Connector-Werkzeuge sind im Subagenten nicht vorhanden. `git ls-remote` scheiterte ohne Zugangsdaten, `raw.githubusercontent.com` gab 404, weil das Repo damals privat war. Heute ist der Store öffentlich; der Stand unten bleibt der Stand der Messung.
 
 Damit gilt für dieses Dokument:
 

@@ -1,17 +1,17 @@
 # Lizenzhinweise
 
-## Code
+Die vollständige Zuordnung steht in [`LICENSING.md`](LICENSING.md).
 
-`dossier/render.mjs`, `kit/*.mjs`, `index.html`, `kit/serve.mjs`: MIT.
+| Material | Lizenz | Datei |
+|---|---|---|
+| Code — Renderer, Skripte, Layouts, alles Ausführbare | AGPL-3.0-or-later | [`LICENSE`](LICENSE) |
+| Story-Texte — Beats, Fäden, Weltzustand, Prosa | CC BY 4.0 | [`story/LICENSE`](story/LICENSE) |
+| Bilder unter `assets/` (KI-generiert) | CC BY 4.0 | [`LICENSING.md`](LICENSING.md) |
+| Schriften in `assets/fonts/` | SIL OFL 1.1 | `assets/fonts/OFL-*.txt` |
+| Erzeugte Ausgabe — Seiten, PDF, Contact-Sheets, Kapiteldateien | CC BY 4.0 | [`LICENSING.md`](LICENSING.md) |
 
-## Fonts
+Eine Lizenz überträgt kein Eigentum. Die Urheberrechte bleiben beim Menschen. Eine Lizenz erlaubt nur Nutzung.
 
-- **Barlow / Barlow Condensed** — SIL Open Font License 1.1, siehe `assets/fonts/OFL-Barlow.txt`.
-- **Libre Baskerville** (Legacy Gekiga) — SIL Open Font License 1.1, siehe `assets/fonts/OFL-LibreBaskerville.txt`.
-- **Courier Prime** (Legacy Gekiga) — SIL Open Font License 1.1, siehe `assets/fonts/OFL-CourierPrime.txt`.
+Die Code-Lizenz färbt nicht auf die Ausgabe ab: was der Renderer erzeugt, steht unter CC BY 4.0, nicht unter AGPL.
 
-## Generierte Bilder
-
-Die Porträts in `assets/portraits/` wurden mit Freebuff `generate_image` erzeugt. Prompts und Quell-URLs stehen in `assets/portraits/sources.json`. Es gibt keine Garantie auf bestimmte Nutzungsrechte über die Bedingungen des erzeugenden Dienstes hinaus.
-
-Reine KI-Ausgaben genießen in Deutschland/EU keinen Urheberrechtsschutz. Die menschliche Auswahl, Anordnung und Nachbearbeitung (Dossier-Layout, Texte, Akzente, Komposition) kann Schutz genießen. Keine Rechtsberatung.
+Keine Rechtsberatung. Reine KI-Ausgaben genießen in Deutschland/EU keinen Urheberrechtsschutz; die menschliche Auswahl, Anordnung und Nachbearbeitung kann Schutz genießen. Der KI-Status der Bilder steht in [`docs/AI-NOTICE.md`](https://github.com/vannon-Art/factory-assets/blob/main/docs/AI-NOTICE.md) im Store.
