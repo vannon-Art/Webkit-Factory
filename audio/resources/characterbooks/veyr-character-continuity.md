@@ -1,0 +1,5 @@
+# Kontinuität / Widersprüche / OFFEN
+Geprüft gegen Welt 1.0: Orte Sahl/Brunnmarkt/Höhen/Delta, Institutionen, Abgleich-Regeln, Zeugenmark, Widerspruchsverfahren — keine Weltregel geändert.
+Chronologie geprüft: Gegenwart 260, Geburtsjahre Shinon 222, Lhytaria 224, Lillith 225, Jenova 226, Vannon 227; Ereignisse 241–258 altersplausibel (Jenova 241 = 15). Gegen Abgleich geprüft: Unabhängigkeit>Anzahl, Freundeskreis=ein Cluster, bezahlte Zeugen makelhaft, Namensdrift langsam, Korrektur braucht Zeugen+Spuren. Luna/Nala OFFEN. Lillith Eid OFFEN. Shinon Mutter Aufenthalt OFFEN. Ursache der Ordnung, Stille Stellen, 'feste Menschen', Tiere als Zeugen, Außenwelt: OFFEN/HYPOTHESE/GERÜCHT, keiner der fünf als fest deklariert, keine Festschreibung.
+Offen: Liebschaften/Kinder/Krankheiten nur bei dramaturgischem Bedarf; genaue Gebühren/Einkommen; Archivbrand-Erinnerungen der Familien (vor Geburt, Überlieferung).
+Gate-Beitrag: Figuren unabhängig lebensfähig, Beziehungen datiert, Welt ohne Cast funktionsfähig.

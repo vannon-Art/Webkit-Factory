@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "grundsatz": "Muse kreative Autonomie, Runtime technische Kontrolle. Keine erfundenen Fähigkeiten.",
+ "stimmen": {
+  "anzahl": 6,
+  "sprache": "de",
+  "figuren": [
+   "Ich",
+   "System",
+   "Kim",
+   "Bruno",
+   "Horst",
+   "Leo"
+  ],
+  "grenze": "TTS, stellenweise unperfekt"
+ },
+ "filter": {
+  "loudnorm": true,
+  "sidechaincompress": true,
+  "deesser": true,
+  "aecho": true,
+  "afir": true,
+  "headphone": true,
+  "sofalizer": true,
+  "afftdn": true,
+  "astats": true,
+  "pan": true,
+  "crossfeed": true
+ },
+ "synthese": {
+  "musik": "numpy, Akkorde/Bass/Arp/Drums/Leitmotive",
+  "foley": "synthetisiert: Klopfen/Tuer/Tasse/Papier/Schritte/Schnurren",
+  "grenze": "Schritte/Stoff echte Aufnahmen besser"
+ },
+ "raeume": [
+  "kueche",
+  "flur",
+  "treppenhaus",
+  "wand"
+ ],
+ "export": {
+  "mp3": "192k, 48kHz, Cover, Kapitel, Metadaten",
+  "gate": {
+   "lufs": -16,
+   "tol": 1,
+   "tp_max": -1
+  }
+ },
+ "nicht_verfuegbar": [
+  "sox",
+  "librosa",
+  "pedalboard",
+  "HRTF/SOFA-Dateien",
+  "echte Sprecher",
+  "Dolby Atmos"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "webkit-audio-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ein Produkt, zwei Formate: Webkit Scene-Contract -> Storyboard + Kapitel-Audio. Kein Daemon.",
+  "type": "module",
+  "engines": { "node": ">=24 <25", "python": ">=3.11" },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "setup:check": "node scripts/setup.mjs --check",
+    "setup:core": "node scripts/setup.mjs --core",
+    "story": "node scripts/story.mjs",
+    "audio": "node scripts/audio.mjs",
+    "studio": "python3 studio.py",
+    "studio:ui": "node scripts/studio-server.mjs",
+    "test": "python3 test_runtime_audit.py && python3 test_sicherungen.py && python3 test_provenienz.py && python3 test_contracts.py && python3 test_lhytaria_mapping.py && node test_story.mjs && node test_studio_server.mjs"
+  }
+}

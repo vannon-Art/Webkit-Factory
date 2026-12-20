@@ -1,0 +1,5 @@
+{"auftrag":{"felder":["skript","cast","manifest","titel","out"],"validierung":"Manifest + unbekannte Sprecher/FX fail-closed"},
+ "ausfuehrung":{"schritte":["TTS","Segmentpegel","Persona-FX","Musik/Foley","Mix","Two-Pass","QS","Metadaten"]},
+ "ergebnis":{"felder":["datei","dauer_s","lufs_i","true_peak","lra","gate"],"regel":"Gate rot = Fehler melden, nicht als fertig ausgeben"},
+ "fehler":{"regel":"Ursache + betroffener Schritt + nächster Versuch, keine stillen Fehlschläge"},
+ "revision":"Ergebnisse protokollieren, gute nur nach Prüfung als Ressource übernehmen"}

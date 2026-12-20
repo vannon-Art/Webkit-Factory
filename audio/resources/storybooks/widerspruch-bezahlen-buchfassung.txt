@@ -1,0 +1,161 @@
+[BEAT:zeugnis-eins:0.35]
+[FX: Szene 1. Sahl, Hafenbezirk, Morgen. Namensruf von Haus zu Haus, fern. Eimer, Holz, Wasser.]
+Jenova: Aussage eins. Aufgenommen am Morgen nach der Schwebe. Wer spricht, sagt seinen Namen selbst. Ich schreibe nur mit, was gesagt wird, und markiere, was fehlt.
+Vannon: Vannon. Schmied, Reparierer, der Mann, der Tam Brenners Mühle kennt, weil er sie zusammenhält. Und bevor du fragst, Jenova, ja, ich weiß, dass ich als Beteiligter zähle. Schreib es hin. Groß.
+Gedanke: Großartiger Anfang. Ich bezeuge einen Mann, der mich bezahlt hat, gegen eine Schuld, die es nie gab, in einer Stadt, die Namen verliest, damit sie nicht verschwinden. Was soll schiefgehen.
+System: Verlesung. Tam Brenner. Vierzig Zeugenmark. Kornlieferung, festgeschrieben, unbestritten. Neuer Erfolg für den Zuhörer: Du hast eine Lüge gehört, die sich wie eine Tatsache anhört. Die Stadt gratuliert. Die Stadt weiß es besser.
+Vannon: Da ist sie wieder, die Verlesung. Jeden Morgen liest Sahl sich selbst laut vor, Namen, Schulden, Preise, Tote, damit nichts driftet. Und jeden Morgen steht Tam ganz oben, mit einer Schuld für Korn, das nie angekommen ist.
+Shinon: Tam Brenner.
+Vannon: Er hört dich nicht. Er ist seit Sonnenaufgang in der Mühle.
+Shinon: Dann rufst du ihn, wenn er zurückkommt. Jeden Morgen. Auch wenn er genervt ist.
+Vannon: Er ist immer genervt. Das ist bei Tam so eine Art Lebenszeichen.
+Shinon: Gut. Dann lebt er wenigstens eindeutig.
+[FX: Papier wird entfaltet. Eine Verlesung beginnt zwei Straßen weiter, Worte noch unverständlich.]
+Vannon: Da. Hörst du das? Seine Schuld, gleich am Anfang. Vierzig Zeugenmark.
+Shinon: Weißt du, dass das Korn nie kam, oder glaubst du ihm?
+Vannon: Ich habe seine Mühle repariert. Die Säcke, die da standen, waren seine eigenen. Mit seinem Zeichen. Kein fremdes Korn, keine Lieferung, nichts.
+Shinon: Das macht dich zu einem Zeugen mit Interesse. Du hast bei ihm gearbeitet.
+Vannon: Ich habe bei ihm gearbeitet, weil er mich bezahlt hat. Mit Reparaturen, nicht mit vierzig Mark.
+Shinon: Genau das wird die andere Seite sagen.
+[BEAT:lillith-zeugnis:0.6]
+[FX: Die ferne Verlesung wird deutlicher, bleibt aber Hintergrund. Ein Name, eine Summe, dann weiter.]
+Jenova: Aussage zwei. Lillith wollte ihren Namen nicht verlesen hören. Ich habe ihn trotzdem aufgeschrieben. Sie hat es gesehen und nichts gesagt. Das ist bei ihr Zustimmung.
+Lillith: Vierzig. Letzte Woche waren es noch vierzig. Die Woche davor auch. Hübsch stabil, für eine Lüge.
+Shinon: Du weißt, dass es eine ist?
+Lillith: Ich weiß, wer dafür bezahlt wurde, es zu bezeugen.
+Shinon: Wer?
+Lillith: Das sage ich nicht auf einer Straße, auf der gerade Namen verlesen werden.
+Vannon: Lillith.
+Lillith: Nein. Meine Quelle bleibt meine Quelle. Wenn ich sie verbrenne, erfahre ich nie wieder etwas.
+Shinon: Dann hast du einen Verdacht. Keinen Beleg.
+Lillith: Ich habe mehr als ihr. Ich habe nur nichts, was ich euch geben kann, ohne jemanden zu verraten.
+Gedanke: Das ist Lillith in einem Satz. Sie trägt die Wahrheit wie ein Messer in der Tasche und wundert sich, dass alle auf ihre Hand schauen.
+System: Beziehungsstatus aktualisiert. Lillith weiß etwas. Lillith sagt es nicht. Der Zuhörer weiß jetzt mehr als der Held und weniger als Lillith. Das ist keine Panne. Das ist der Vertrag.
+[BEAT:werkstatt-zeugnis:0.45]
+[FX: Szene 2. Vannons Werkstatt-Ecke, Hinterhof. Metall auf Holz, ein Werkzeug wird abgelegt. Straße fern.]
+Jenova: Aussage drei. Werkstatt, Mittag. Lhytaria hat darauf bestanden, dass der Tisch abgewischt wird, bevor wir über eine Schuld sprechen. Sie sagt, Form ist kein Zaun, wenn man sie richtig baut.
+Vannon: Tam kann den Widerspruch nicht bezahlen. Kaution, Gebühr, Zeugen für beide Seiten, wenn er verliert. Er hat nicht mal die Kaution.
+Lhytaria: Wie viel fehlt?
+Vannon: Alles. Er besitzt eine Mühle, die nicht richtig läuft, und einen Namen, den die halbe Straße falsch ausspricht.
+Lhytaria: Dann schreiben wir den Widerspruch so, dass er nicht mehr kostet als nötig.
+Vannon: Ein Widerspruch ist ein Widerspruch.
+Lhytaria: Nein. Ein schlecht formulierter Widerspruch ist ein teures Geständnis, dass man die Regeln nicht kennt. Ein guter zwingt die andere Seite, ihre Zeugen zu zeigen.
+Jenova: Ihre Zeugen sind das Problem. Zwei Berufszeugen, bezahlt, getrennte Haushalte. Auf dem Papier unabhängig.
+Shinon: Auf dem Papier.
+Jenova: Ich habe die Eintragung verglichen. Beide haben denselben Fehler in der Summe. Nicht dieselbe Zahl. Denselben Schreibfehler.
+Lhytaria: Eine Abschrift.
+Jenova: Oder ein gemeinsamer Patron, der beiden diktiert hat. Beweisen kann ich es nicht. Noch nicht.
+Lillith: Du brauchst keinen Beweis für den Patron. Du brauchst eine Spur, die der Schuld widerspricht.
+Jenova: Die habe ich vielleicht. Die Liefersäcke in Tams Mühle tragen sein Zeichen und das Zeichen der Mühle, aus der das Korn angeblich kam. Aber die Nähte sind alt. Älter als die angebliche Lieferung.
+Vannon: Das habe ich doch gesagt.
+Jenova: Du hast gesagt, du glaubst ihm. Ich sage, die Säcke waren schon da, bevor die Schuld entstand. Das ist ein Unterschied.
+Gedanke: Sie hat recht. Sie hat fast immer recht, und sie sagt es so ruhig, dass man sich nicht mal darüber ärgern kann. Fast.
+Shinon: Reicht das für einen Widerspruch?
+Jenova: Für die Schwebe, ja. Öffentlich, mit Beleg. Für eine neue Festschreibung brauchen wir unabhängige Zeugen.
+Shinon: Die Nachbarn.
+Vannon: Die haben Angst. Tam ist unbezeugt, der Gläubiger ist es nicht. Wenn sie für Tam sprechen und verlieren, zahlen sie mit.
+Lhytaria: Sie zahlen nicht. Der Verlierer zahlt.
+Vannon: Sag das jemandem, der seine Miete in Korn zahlt.
+[FX: Stille. Nur Straße, fern ein Karren.]
+Shinon: Ich spreche mit ihnen.
+Lillith: Und sagst ihnen, was sie sagen sollen?
+Shinon: Nein. Ich sage ihnen, wann die Verlesung ist. Und dass sie kommen können. Mehr nicht.
+Lillith: Kontrolle, die sich als Einladung verkleidet.
+Shinon: Wenn ich sie bezahle oder ihnen Worte in den Mund lege, sind sie nichts mehr wert. Das weißt du.
+Lillith: Ich weiß. Ich wollte nur hören, ob du es auch weißt.
+[BEAT:registratur:0.55]
+[FX: Szene 3. Registratur-Nebenstraße, Mittag. Warteschlange, Papier, ein Stempel, immer wieder. Gespräche im Hintergrund.]
+Jenova: Aussage vier. Registratur. Hier wird Wahrheit nicht gefunden, sie wird eingetragen, gestempelt und bezahlt. In dieser Reihenfolge, wenn man Glück hat.
+Lhytaria: Name des Schuldners?
+Vannon: Tam Brenner. Mit einem N. Die Verlesung sagt Brenner mit zwei.
+Lhytaria: Dann ist das schon der erste Fehler, den wir nicht benutzen.
+Vannon: Warum nicht? Falscher Name, falsche Schuld, fertig.
+Lhytaria: Weil sie dann nur den Namen korrigieren und die Schuld stehen lassen. Schöner, sauberer, fester. Ich schreibe den Widerspruch gegen die Lieferung, nicht gegen die Schreibweise.
+Jenova: Die Kaution.
+Shinon: Acht Zeugenmark. Gebühr vier.
+Vannon: Ich habe drei.
+Lhytaria: Ich nehme für die Schrift nichts.
+Shinon: Das ist deine Arbeit.
+Lhytaria: Und meine Entscheidung. Eine Form, die nur Reiche sich leisten können, ist keine Form. Es ist ein Zaun.
+Vannon: Bleiben neun.
+Shinon: Ich lege fünf dazu.
+Lillith: Aus dem Bezirkstopf?
+Shinon: Aus meiner Tasche.
+Lillith: Dann bist du Partei.
+Shinon: Ich bezahle keine Zeugen. Ich bezahle die Kaution, damit ein Verfahren überhaupt stattfindet. Die Zeugen bleiben unbezahlt.
+Jenova: Das ist vertretbar. Es wird trotzdem gegen dich verwendet werden.
+Shinon: Alles wird gegen irgendwen verwendet. Weiter.
+Vannon: Vier fehlen noch.
+Lillith: Hier.
+Vannon: Du hast vier Zeugenmark übrig?
+Lillith: Ich habe vier Zeugenmark, die ich für Informationen zurückgelegt hatte. Jetzt sind es Informationen. Zufrieden?
+Shinon: Warum?
+Lillith: Weil ich weiß, wer bezahlt wurde. Und weil ich es nicht sagen werde. Das hier ist das, was ich stattdessen tun kann.
+[FX: Münzen auf Holz. Der Stempel schlägt einmal, dann nicht mehr.]
+System: Neuer Erfolg. Fünf Menschen haben eine Kaution zusammengelegt, damit ein sechster nicht verschwindet. Die Stadt nennt das ein Verfahren. Der Zuhörer darf es nennen, wie er will. Die Stadt hört zu.
+Jenova: Dann fehlt nur noch, wer den Widerspruch öffentlich ausspricht.
+Lillith: Ich.
+Shinon: Dein Wort allein trägt keine Korrektur.
+Lillith: Es muss sie nicht tragen. Es muss sie auslösen. Jenova hat die Spur. Ihr habt die Nachbarn, vielleicht. Ich habe den Verdacht, und ich bin die Einzige hier, deren Ruf schon kaputt genug ist.
+Vannon: Das ist nicht wahr.
+Lillith: Doch. Und es ist nützlich. Lass es nützlich sein.
+[BEAT:abend-zeugnis:0.5]
+[FX: Szene 4. Abend, Hafenbezirk. Wasser gegen Holz, ein Seil, ferne Stimmen. Shinons Wohnung über der Straße, Fenster offen.]
+Jenova: Aussage fünf. Diese hier wollte Shinon zuerst nicht aufnehmen lassen. Dann hat sie gesagt, gerade deshalb. Ich habe nichts gestrichen.
+Shinon: Du hast heute Morgen gesagt, du weißt, wer bezahlt wurde.
+Lillith: Ich habe viel gesagt.
+Shinon: War es meine Mutter?
+[FX: Lange Pause. Nur Wasser.]
+Lillith: Deine Mutter ist Berufszeugin. Weißer Streifen, vereidigt, haftbar. Wenn sie eine falsche Lieferung bezeugt hat, verliert sie alles.
+Shinon: Das ist keine Antwort.
+Lillith: Es ist die einzige, die ich dir geben kann, ohne meine Quelle zu nennen.
+Shinon: Du schützt deine Quelle. Oder du schützt mich?
+Lillith: Vielleicht beides. Vielleicht keins. Du wirst es nicht aus mir herausprüfen, Shinon.
+Shinon: Wenn sie es war, muss sie es zurücknehmen. Eine Rücknahme durch den Urheber löst mehr als zehn Gegenzeugen.
+Lillith: Und wenn sie es nicht war, hast du deine Mutter öffentlich verdächtigt. Vor einem Verfahren. In einer Straße, die Namen verliest.
+Shinon: Ich frage sie nicht.
+Lillith: Gut.
+Shinon: Nicht, weil ich Angst vor der Antwort habe. Sondern weil ich sie nicht zu einer Aussage zwingen werde, die dann nichts wert ist.
+Lillith: Das ist fast Weisheit. Pass auf, dass es nicht zur Gewohnheit wird.
+Gedanke: Ich war nicht dabei, als das gesagt wurde. Ich höre es jetzt zum ersten Mal, wie du. Jenova hat es mir vorgelesen und gefragt, ob es drinbleiben soll. Es bleibt drin. Alles bleibt drin, das ist ja der Punkt.
+[BEAT:verfahren:0.85]
+[FX: Szene 5. Widerspruchsverfahren, Halle am Bezirk. Viele Menschen, Papier, Bänke. Verlesung. Stille ist Teil des Raums.]
+Jenova: Aussage sechs. Das Verfahren. Wer hier war, erinnert sich anders. Ich schreibe die Fassung auf, die alle fünf unterschrieben haben, und markiere die Stelle, an der wir uns nicht einig sind.
+Lhytaria: Widerspruch gegen die Festschreibung einer Schuld. Vierzig Zeugenmark, angebliche Kornlieferung an Tam Brenner.
+Jenova: Beleg: Die Säcke in der Mühle des Schuldners tragen Nähte und Zeichen, die älter sind als die eingetragene Lieferung. Eine Lieferung, die nie ankam, kann keine alten Säcke hinterlassen.
+Vannon: Ich habe die Mühle repariert. Ich habe die Säcke gesehen. Ich weiß, dass ich hier als Beteiligter zähle. Sagt es ruhig laut, dann ist es wenigstens ehrlich.
+Lillith: Und ich sage öffentlich: Diese Schuld wurde nicht bezeugt. Sie wurde gekauft.
+[FX: Unruhe im Raum, dann Stille.]
+Shinon: Die Nachbarn von Tam Brenner sind hier. Niemand hat sie bezahlt. Niemand hat ihnen gesagt, was sie sagen sollen. Sie können sprechen. Oder gehen.
+[FX: Pause. Ein Stuhl rückt. Schritte, die sich entfernen. Dann bleibt es still.]
+Jenova: Einer ist gegangen.
+Vannon: Der andere?
+Jenova: Steht noch da.
+Lhytaria: Dann reicht es nicht für eine neue Festschreibung. Aber der Widerspruch steht. Die Schuld schwebt.
+Shinon: Was heißt das für Tam?
+Jenova: Sie darf nicht weiter verlesen werden. Nicht verstärkt. Aber sie ist auch nicht widerlegt. Beide Seiten zahlen ihre Zeugen, solange die Schwebe dauert.
+Vannon: Er kann seine Zeugen nicht zahlen.
+Lillith: Dann zahlen wir. Weiter. Bis einer der beiden Berufszeugen seine Aussage zurücknimmt oder der Gläubiger aufgibt.
+Shinon: Das kann Monate dauern.
+Lillith: Ja. Wahrheit ist hier kein Ereignis. Sie ist eine Rechnung, die jeden Tag neu gestellt wird.
+[FX: Der Stempel. Einmal. Papier wird weggelegt.]
+System: Verlesung, korrigierte Fassung. Tam Brenner. Schuld schwebend. Nicht widerlegt, nicht verstärkt, nicht vergessen. Neuer Erfolg für die Stadt: Sie hat eine Lüge angehalten, indem fünf Menschen dafür bezahlen. Der Zuhörer darf klatschen. Leise. Die Zeugen schlafen nicht.
+[BEAT:naechster-morgen:0.3]
+[FX: Szene 6. Nächster Morgen, Hafenbezirk. Namensruf, wie am Anfang. Eimer, Holz, Wasser.]
+Jenova: Letzte Aussage. Der nächste Morgen. Danach habe ich die Sammlung geschlossen, aber nicht versiegelt. Wer etwas hinzufügen will, muss es öffentlich tun. So sind die Regeln. So war es immer.
+Vannon: Tam Brenner.
+Shinon: Mit einem N.
+Vannon: Mit einem N. Er hat heute Morgen geantwortet. Genervt, wie immer.
+Shinon: Gut.
+Lhytaria: Die Verlesung hat seine Schuld heute ausgelassen. Zum ersten Mal seit Wochen.
+Jenova: Schwebe. Kein Sieg. Nur ein Anhalten.
+Lillith: Und eine Rechnung, die weiterläuft. Kaution weg, Gebühr weg, Zeugen jeden Tag.
+Vannon: Ich verkaufe das zweite Werkzeugset. Dann reicht es für die nächsten Wochen.
+Shinon: Das brauchst du für deine Arbeit.
+Vannon: Ich brauche auch, dass Tam noch Tam ist, wenn das Verfahren endet. Werkzeuge kann ich neu bauen. Einen Namen nicht.
+Shinon: Dann rufen wir ihn. Jeden Morgen. Bis die Schwebe endet. Egal, wie sie endet.
+Lillith: Und wenn deine Mutter doch die Zeugin war?
+Shinon: Dann wird sie es selbst sagen müssen. Öffentlich. Freiwillig. Sonst ist es nichts wert, und wir haben umsonst bezahlt.
+Gedanke: Das ist das Ende der Aufnahme. Nicht das Ende der Geschichte. Die Rechnung läuft, der Name wird gerufen, und irgendwo in dieser Stadt sitzt eine Berufszeugin mit weißem Streifen und entscheidet, ob sie morgen etwas sagt. Ich würde gern behaupten, ich hätte keine Angst davor. Aber Jenova schreibt alles auf, und Lügen driften hier nicht. Sie werden festgeschrieben.
+[FX: Namensruf von Haus zu Haus, fern. Wasser. Ende.]
+System: Sammlung geschlossen, Felix. Ja, ich kenne deinen Namen. Ich verlese alle Namen. Bis zur nächsten Aussage.

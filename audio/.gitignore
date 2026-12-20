@@ -1,0 +1,30 @@
+# Cache / generiert
+segment-cache/
+__pycache__/
+*.pyc
+# Audio-Ausgaben / Zwischenstände
+*.mp3
+*.wav
+*.mix.wav
+*.report.json
+*.revision.json
+ausgaben/*.mp3
+# Sample-Archive (entpackte CC0-Samples + LICENSES.md bleiben versioniert)
+samples/*.zip
+# Lokales
+.env
+.DS_Store
+/tmp/
+.venv-tts/
+.venv/
+# Modelle/Gewichte nicht ins Repo, Lizenzdoku aber schon
+models/*
+!models/piper/
+!models/pocket/
+models/piper/*
+models/pocket/*
+!models/piper/LIZENZEN.md
+!models/pocket/LIZENZEN.md
+.tmp/
+ausgaben/
+legacy/removed*/

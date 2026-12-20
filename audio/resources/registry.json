@@ -1,0 +1,65 @@
+{
+ "version": 2,
+ "collections": {
+  "audiobooks": [
+   "audiobooks/audio-toolkit.md",
+   "audiobooks/audio-world-state.json",
+   "audiobooks/capability-registry.json",
+   "audiobooks/execution-contract.json",
+   "audiobooks/immersion-contract.json",
+   "audiobooks/veyr-audio-bible-1.0.md"
+  ],
+  "characterbooks": [
+   "characterbooks/main-cast.json",
+   "characterbooks/veyr-cast-1.0.md",
+   "characterbooks/veyr-cast-canon.md",
+   "characterbooks/veyr-character-continuity.md",
+   "characterbooks/veyr-character-voices.md",
+   "characterbooks/veyr-relationship-history.md",
+   "characterbooks/veyr-shared-history.md"
+  ],
+  "storybooks": [
+   "storybooks/serial-hooks.md",
+   "storybooks/sogkompass.md",
+   "storybooks/veyr-audio-world-guide.md",
+   "storybooks/veyr-conflict-landscape.md",
+   "storybooks/veyr-narrative-framework.md",
+   "storybooks/veyr-story-concepts.md",
+   "storybooks/veyr-story-readiness.md",
+   "storybooks/widerspruch-bezahlen-skript.txt"
+  ],
+  "toolkits": [
+   "../ambience.py",
+   "../audio_director.py",
+   "../compose.py",
+   "../hoerbuch.py",
+   "../immersion.py",
+   "../licenses.py",
+   "../segment_cache.py",
+   "../struktur_lint.py"
+  ],
+  "worldbooks": [
+   "worldbooks/nachtbibliothek.json",
+   "worldbooks/story-state.json",
+   "worldbooks/veyr-abgleich-rules.md",
+   "worldbooks/veyr-current-state.md",
+   "worldbooks/veyr-geography-and-regions.md",
+   "worldbooks/veyr-lore-bibel-0.1.md",
+   "worldbooks/veyr-society-and-economy.md",
+   "worldbooks/veyr-welt-1.0.md",
+   "worldbooks/veyr-world-foundation.md"
+  ],
+  "casts": [
+   "../cast.json"
+  ],
+  "examples": [
+   "../examples/adlibs.txt",
+   "../examples/kapitel-eins-beats-skript.txt",
+   "../examples/kapitel-eins-ego-skript.txt",
+   "../examples/kapitel-eins-skript.txt"
+  ]
+ },
+ "rule": "Runtime besitzt Wissen/Werkzeuge, Muse nutzt/kombiniert. Gute Ergebnisse nur nach Prüfung als Ressource übernehmen, nicht jede Entscheidung als Regel.",
+ "cast_truth": "../cast.json (cast.factory.json/cast.ego.json sind Legacy-Snapshots)",
+ "script_format": "Sprecher: Text; [BEAT:name:0.0-1.0]; [FX:cue] oder [FX: Freitext-Beschreibung]"
+}

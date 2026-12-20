@@ -1,0 +1,5 @@
+# Kern ohne lokale TTS-Provider (Validierung, Mix, Master, Storyboard).
+numpy==2.5.5
+scipy==1.18.1
+pedalboard==0.9.26
+pydub==0.25.1

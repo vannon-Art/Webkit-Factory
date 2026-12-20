@@ -1,0 +1,4 @@
+{"raeume":{"kueche":"warm, trocken, wet 0.05","flur":"enger, wet 0.12","wand":"fern, wet 0.25"},
+ "figuren_positionen":{"Ich":"vorne mitte","Kim":"links","Bruno":"rechts","Horst":"links nah","Leo":"rechts nah","System":"mitte fern"},
+ "leitmotive":"immersion.py LEITMOTIFS, Identitaet stabil, Variation erlaubt",
+ "ffmpeg_geprueft":{"headphone":true,"sofalizer":true,"afir":true,"hrtf_dateien":"keine vorhanden, binaural optional spaeter"}}

@@ -213,3 +213,8 @@ Seiten-Binärdateien liegen im Store, nicht in diesem Repo.
 <br>
 
 <p align="center"><sub>ZERO · v0.01 · Webkit Factory — gebaut, nicht gezeichnet. · <a href="https://github.com/vannon091118/agent-factory.git">Agent Factory</a></sub></p>
+
+
+## Audio Studio (`audio/`)
+
+Eine Story-Quelle, zwei Formate: Derselbe Scene-Contract erzeugt Storyboard und Kapitel-Audio mit Panel-Timing-Manifest. Einstieg: `npm run audio:setup:check`, Produktion: `npm run audio:story -- --contract <scene.json> --out-dir <dir>`, Tests: `npm run audio:test`. Details, Contracts, Gates und ehrliche Grenzen in `audio/README.md`. Kein Daemon; TTS-Provider sind extern bzw. lokal (Piper/Pocket) und werden per Setup installiert, Modelle und Binär-Samples liegen nicht im Repo.

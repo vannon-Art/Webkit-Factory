@@ -1,0 +1,51 @@
+{
+  "format": "agent-factory.scene/2",
+  "id": "FADEN-AUDIO-DEMO",
+  "chapter": "FADEN",
+  "scene": "S1",
+  "title": "Schichtbetrieb",
+  "audio": { "scene": "archiv-nacht", "tts": "mix", "dauer_s": 78 },
+  "panels": [
+    { "id": "FADEN-01", "height": 1600, "cells": [
+      { "audio": { "beat": { "name": "intro", "intensitaet": 0.3 }, "fx": "funk" },
+        "dialogue": [{ "speaker": "shinon", "side": "left",
+          "text": "Liste drei ist voll, Liste vier auch, und der Funk sagt mir seit einer Stunde dieselben drei Namen, als wäre das ein Plan." }],
+        "layers": [] },
+      { "audio": { "fx": "auftritt:vannon" },
+        "dialogue": [{ "speaker": "vannon", "side": "right",
+          "text": "Entschuldigung, ich suche die Schichtleitung, mir wurde gesagt, ich soll mich hier melden." }],
+        "layers": [] },
+      { "dialogue": [{ "speaker": "shinon", "side": "left",
+          "text": "Dann bist du bei mir richtig, aber du stehst auf keiner Liste, und ohne Liste teile ich niemanden ein." }],
+        "layers": [] }
+    ]},
+    { "id": "FADEN-02", "height": 1600, "cells": [
+      { "dialogue": [{ "speaker": "vannon", "side": "right",
+          "text": "Ich weiß, mein Name ist gestern wohl untergegangen, aber ich bin da und ich kann arbeiten." }],
+        "thought": [{ "speaker": "shinon",
+          "text": "Auf keiner Liste, aber da. Die drei Namen im Funk sind das nicht." }],
+        "layers": [] },
+      { "audio": { "beat": { "name": "konflikt", "intensitaet": 0.55 } },
+        "dialogue": [{ "speaker": "shinon", "side": "left",
+          "text": "Arbeiten kann hier jeder behaupten, ich brauche jemanden, der bleibt, wenn es langweilig wird und der Funk nicht aufhört." }],
+        "layers": [] },
+      { "dialogue": [{ "speaker": "vannon", "side": "right",
+          "text": "Dann gib mir die langweiligste Aufgabe, die du hast, und schau dir an, ob ich noch da bin, wenn sie fertig ist." }],
+        "layers": [] }
+    ]},
+    { "id": "FADEN-03", "height": 1600, "cells": [
+      { "audio": { "fx": "auftritt:lhytaria",
+                   "reaction": { "speaker": "lhytaria", "art": "seufzen" } },
+        "dialogue": [{ "speaker": "lhytaria", "side": "right",
+          "text": "Mein Vater würde jetzt einfach mehr Leute kaufen, mehr Budget, mehr Druck, und nennen würde er es dann eine Lösung." }],
+        "layers": [] },
+      { "dialogue": [{ "speaker": "shinon", "side": "left",
+          "text": "Und du, was würdest du machen, wenn du nicht seine Tochter wärst, sondern einfach nur du?" }],
+        "layers": [] },
+      { "audio": { "pause_s": 0.8 },
+        "dialogue": [{ "speaker": "lhytaria", "side": "right",
+          "text": "Ich würde euch beiden die Idee erzählen, die ich seit Wochen mit mir herumtrage, und dann sehen wir, ob sie trägt." }],
+        "layers": [] }
+    ]}
+  ]
+}
