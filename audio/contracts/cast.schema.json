@@ -1,0 +1,7 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"webkit-audio.cast/1 (normalisiert)",
+ "type":"object","required":["format","characters"],
+ "properties":{"format":{"const":"webkit-audio.cast/1"},
+  "characters":{"type":"array","items":{"type":"object","required":["id","name"],
+   "properties":{"id":{"type":"string"},"name":{"type":"string"},
+    "voices":{"type":"object","properties":{"legacy":{"type":"string"},"piper":{"type":"string"},"pocket":{"type":"string"}}},
+    "fx":{"type":["string","null"]},"role":{"type":["string","null"]},"status":{"type":["string","null"]}}}}}}

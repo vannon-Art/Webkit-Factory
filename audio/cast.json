@@ -1,0 +1,144 @@
+{
+ "version": 2,
+ "source": "konsolidiert 2026-12-19 aus cast.factory.json + cast.ego.json + resources/characterbooks/main-cast.json",
+ "speakers": {
+  "Aoi": {
+   "fx": "none",
+   "role": "department-manager",
+   "voice": "avocado_v2:vd_c8_de_de_dda441af87aa"
+  },
+  "Fenn": {
+   "fx": "none",
+   "role": "runner",
+   "voice": "avocado_v2:vd_c8_de_de_e08bcd18302d"
+  },
+  "Hana": {
+   "fx": "warmth",
+   "role": "static-analyst",
+   "voice": "avocado_v2:vd_c8_de_de_30dcf091bca0"
+  },
+  "Jenova": {
+   "fx": "stereo_double",
+   "role": "crosscheck",
+   "voice": "avocado_v2:vd2_r8_rep1k_0228_v068_28k_g5k"
+  },
+  "Lhytaria": {
+   "fx": "slap",
+   "role": "editor",
+   "voice": "avocado_v2:vd2_r82_rep5k_1996_v068_28k_g5k",
+   "piper_voice": "piper:de_DE-ramona-low",
+   "piper_status": "Eigene Piper-Stimme (distinkt von kerstin/eva_k); M-AILABS Lizenz 'See URL', nicht CC0 belegt, vor kommerzieller Nutzung klaeren",
+   "pocket_voice": "pocket:anna",
+   "pocket_status": "CC-BY-4.0 (VCTK); nur anna/vera lizenzsauber, Kollision mit Erzähler/Shinon im Pocket-Einzelmodus; Mix nutzt Legacy-Stimme",
+   "mix_status": "Mix-Modus: Legacy-Stimme aus dieser cast.json, fail-closed wenn fehlend (director.MIX_CAST)"
+  },
+  "Lillith": {
+   "fx": "echo",
+   "role": "evil-twin",
+   "voice": "avocado_v2:vd_c8_de_de_9ad863b3a32f"
+  },
+  "Mio": {
+   "fx": "none",
+   "role": "atomizer",
+   "voice": "avocado_v2:vd2_r8_rep1k_a086_v068_28k_g5k"
+  },
+  "Mira": {
+   "fx": "presence",
+   "role": "art-director",
+   "voice": "avocado_v2:MAI_01_de_at_42e5df80"
+  },
+  "Ren": {
+   "fx": "none",
+   "role": "team-lead",
+   "voice": "avocado_v2:vd_c8_de_de_734c6753c436"
+  },
+  "Rin": {
+   "fx": "none",
+   "role": "test-agent",
+   "voice": "avocado_v2:vdc_NOID59_de_at_8a44f899"
+  },
+  "Shinon": {
+   "fx": "presence",
+   "role": "orchestrator",
+   "voice": "avocado_v2:MAI_01_de_de_65b9ed32"
+  },
+  "Sora": {
+   "fx": "none",
+   "role": "thinker",
+   "voice": "avocado_v2:vd_c8_de_de_5d5393f1ddde"
+  },
+  "Vannon": {
+   "fx": "warmth",
+   "role": "main",
+   "voice": "avocado_v2:vd2_r8_rep1k_a085_v068_28k_g5k",
+   "piper_voice": "piper:de_DE-thorsten-medium",
+   "piper_status": "Felix 2026-12-20: Männerstimme geht, kann rein; CC0"
+  },
+  "Gedanke": {
+   "voice": "avocado_v2:vd2_r8_rep1k_a085_v068_28k_g5k",
+   "fx": "stereo_double",
+   "role": "inner-voice"
+  },
+  "System": {
+   "voice": "avocado_v2:MAI_01_de_de_65b9ed32",
+   "fx": "echo",
+   "role": "meta-ai"
+  },
+  "Ich": {
+   "voice": null,
+   "fx": "none",
+   "role": "nachtbibliothek",
+   "personality": "Nachtportier, trocken, loyal",
+   "status": "UNVERIFIED: keine Voice-ID zugeordnet"
+  },
+  "Kim": {
+   "voice": null,
+   "fx": "none",
+   "role": "nachtbibliothek",
+   "personality": "Gamerin, liest Regeln schnell",
+   "status": "UNVERIFIED: keine Voice-ID zugeordnet"
+  },
+  "Bruno": {
+   "voice": null,
+   "fx": "none",
+   "role": "nachtbibliothek",
+   "personality": "Choleriker, Herz",
+   "status": "UNVERIFIED: keine Voice-ID zugeordnet"
+  },
+  "Horst": {
+   "voice": null,
+   "fx": "none",
+   "role": "nachtbibliothek",
+   "personality": "Senior, macht es nur weil er muss",
+   "status": "UNVERIFIED: keine Voice-ID zugeordnet"
+  },
+  "Leo": {
+   "voice": null,
+   "fx": "none",
+   "role": "nachtbibliothek",
+   "personality": "Code-Anfänger, Trotz+Angst",
+   "status": "UNVERIFIED: keine Voice-ID zugeordnet"
+  },
+  "Luna": {
+   "voice": null,
+   "fx": "none",
+   "role": "nachtbibliothek",
+   "personality": "stellv. Hausverwaltung",
+   "status": "UNVERIFIED: keine Voice-ID zugeordnet"
+  },
+  "Nala": {
+   "voice": null,
+   "fx": "none",
+   "role": "nachtbibliothek",
+   "personality": "Königin Treppenhaus",
+   "status": "UNVERIFIED: keine Voice-ID zugeordnet"
+  },
+  "Frau Nacht": {
+   "voice": null,
+   "fx": "echo",
+   "role": "nachtbibliothek-meta",
+   "personality": "Frau Nacht, Hausverwaltung, Meta/Vierte Wand (im Nachtbibliothek-Skript als 'System' gefuehrt)",
+   "status": "UNVERIFIED: keine Voice-ID zugeordnet"
+  }
+ }
+}

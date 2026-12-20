@@ -1,0 +1,13 @@
+# Gemeinsame Python-Abhaengigkeiten, Versionen gepinnt (Stand 2026-12-20, .venv-tts verifiziert).
+# Reihenfolge: torch CPU zuerst, sonst zieht pocket-tts die CUDA-Variante:
+#   .venv-tts/bin/pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+# Danach: .venv-tts/bin/pip install -r requirements.txt
+numpy==2.5.5
+scipy==1.18.1
+pedalboard==0.9.26
+pydub==0.25.1
+piper-tts==1.9.2
+pocket-tts==4.0.1
+tokenizers==0.23.3
+# tokenizers 1.0.0 bricht pocket-tts 4.0.1 (Tokenizer.get_vocab_size fehlt) -> Pin <1.0.
+# librosa/sox bewusst nicht: Analyse/CLI, von numpy/scipy/ffmpeg abgedeckt.

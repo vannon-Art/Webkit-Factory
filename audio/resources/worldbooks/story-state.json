@@ -1,0 +1,23 @@
+{
+ "gesichert": [
+  "Name des Mieters 4B zurückgegeben, Wohnung wieder bewohnt",
+  "Brief an Portier lag auf Küchentisch, Frau Nacht schwieg dazu",
+  "Regel: vergessener Name hängt an oft berührtem Gegenstand",
+  "Brief enthält Liste von sieben Gegenständen, Autor unbekannt, nicht Frau Nacht",
+  "Mieter 4B kennt jetzt Kims Namen, brachte Bruno Kaffee",
+  "Tasse mit blauem Rand steht in Portiers Küche, warm ohne Tee"
+ ],
+ "offen": [
+  "Wer schrieb den Brief",
+  "Warum schwieg Frau Nacht",
+  "Was verändert sich durch geretteten Namen",
+  "Wem gehört die Tasse",
+  "Warum verbreiten sich Namen weiter"
+ ],
+ "figuren": {
+  "Leo": "schreibt Namen auf",
+  "Bruno": "wohnt neben 4B",
+  "Kim": "hat Mieterliste",
+  "Horst": "kennt Hausregeln"
+ }
+}

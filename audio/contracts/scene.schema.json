@@ -1,0 +1,11 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"agent-factory.scene/2",
+ "type":"object","required":["format","panels"],
+ "properties":{"format":{"const":"agent-factory.scene/2"},
+  "audio":{"type":"object","properties":{"scene":{"type":"string"},"tts":{"type":"string"},"dauer_s":{"type":"number"}}},
+  "panels":{"type":"array","minItems":1,"items":{"type":"object","required":["id","cells"],
+   "properties":{"cells":{"type":"array","items":{"type":"object","required":["id"],
+    "properties":{"id":{"type":"string"},"caption":{"type":"string"},
+     "dialogue":{"type":"array","items":{"type":"object","required":["speaker","text"]}},
+     "thought":{"type":"array","items":{"type":"object","required":["speaker","text"]}},
+     "sfx":{"type":"array","items":{"type":"object","required":["text"]}},
+     "audio":{"type":"object"}}}}}}}}}

@@ -1,0 +1,73 @@
+[BEAT:wache-um-zwei-siebzehn:0.35]
+Vannon: Ich wache auf, weil Luna meinen Napf umwirft. Nicht ihren. Meinen. Den mit dem letzten Rest Suppe, den ich mir für später aufgehoben hatte, wie ein Idiot, der Katzen kennt und trotzdem an später glaubt.
+Gedanke: Großartiger Anfang, Vannon. Held der Werkstatt, besiegt von einer schwarzen Katze mit weißen Pfoten.
+Vannon: Nala sitzt auf meinem Stuhl und schaut mich an, als hätte sie ihn geerbt. Ich stehe barfuß in kalter Suppe, es ist siebzehn Minuten nach zwei in der Nacht, und der schwarze Spiegel an der Wand leuchtet. Niemand hat ihn berührt. Niemand sollte ihn berühren können, ohne dass die Glocken der Gilde läuten.
+[FX:beep]
+System: Neuer Erfolg. Barfuß in Suppe. Du hast eine Mahlzeit verloren und eine Geschichte gewonnen. Die Gilde ist stolz auf dich. Die Gilde lügt.
+Vannon: Da ist sie wieder. Die Stimme. Shinon nennt sich die Stimme, wenn sie so spricht, und tut danach so, als wäre sie eine ganz normale Frau mit silberweißem Haar und einem Problem mit meinen Entscheidungen.
+Shinon: Ich habe kein Problem mit deinen Entscheidungen, Vannon. Ich habe ein Verzeichnis davon. Es ist lang. Es hat Fußnoten.
+Vannon: Warum leuchtet der Spiegel?
+Shinon: Weil jemand eine Quest an die Tafel gehängt hat.
+Vannon: Um diese Zeit?
+Shinon: Vor drei Stunden.
+Gedanke: Drei Stunden. Da habe ich noch geschlafen. Da hat die ganze Stadt geschlafen, außer der Stadt, die bekanntlich nie schläft und trotzdem immer müde aussieht.
+[BEAT:quest-ohne-absender:0.55]
+Vannon: Ich gehe näher ran. Die Quest hängt mitten auf der Tafel, zwischen „Verlorene Laterne suchen“ und „Bitte hört auf, den Brunnen zu füttern“. Kein Siegel. Kein Name. Nur ein Satz in sauberer Schrift. Finde heraus, wer die Sitzung begonnen hat.
+Lhytaria: Lies den Rest.
+Vannon: Lhytaria steht hinter mir, lautlos wie immer, das große Buch der Welt unter dem Arm. Sie ist die Einzige, die darin schreiben darf. Nicht, weil wir ihr vertrauen. Weil das Buch jeden anderen beißt.
+Lhytaria: Der Rest, Vannon.
+Vannon: Da steht, Abnahme durch die Zeugin. Belohnung, ein offenes Tor. Strafe bei Scheitern, die Tür bleibt zu.
+Gedanke: Ein offenes Tor. In dieser Stadt ist das entweder ein Schatz oder eine Drohung mit guter Beleuchtung.
+System: Neue Quest angenommen. Du hast sie nicht angenommen, aber sie hat dich angenommen. Das ist ein Unterschied, den die Gilde gern verwischt. Viel Glück. Du wirst es brauchen, und zwar in dieser Reihenfolge.
+[BEAT:lillith-aus-dem-schatten:0.75]
+Lillith: Wie rührend. Der Schmiedemeister starrt auf eine Quest ohne Absender und tut so, als wäre das der seltsame Teil der Nacht.
+Vannon: Lillith löst sich aus dem Schatten neben dem Ofen, Magenta im Haar, Lächeln wie ein Messer, das sich für ein Kompliment hält. Sie ist mein Schattenzwilling, sagen die Leute. Ich sage, sie ist die Gegenrede mit Beinen.
+Lillith: Der seltsame Teil ist, dass du die Quest schon dreimal gelesen hast und immer noch hier stehst. Wer eine Tür sucht, sollte nicht den Türrahmen anbeten.
+Vannon: Und wer aus dem Schatten kommt, sollte nicht so tun, als hätte er den Raum erfunden.
+Lillith: Ich habe ihn nicht erfunden. Ich habe nur die Stellen markiert, an denen er lügt.
+System: Beziehungsstatus aktualisiert. Lillith mag dich. Auf ihre Art. Ihre Art ist ein Hinterhalt mit Blumen.
+[BEAT:jenova-zeugnis:0.6]
+Jenova: Dann fangen wir mit dem an, was wahr ist.
+Vannon: Jenova sitzt auf der Werkbank, Beine baumelnd, zwei Blicke, einer auf mich, einer auf etwas, das nur sie sieht. In den alten Chroniken der Bilderwerkstatt steht ihr Name nicht. In unserer Gilde steht er überall. Das ärgert sie mehr, als sie zugibt.
+Jenova: Wahr ist, der Spiegel leuchtet. Wahr ist, die Quest ist drei Stunden alt. Wahr ist, Luna hat deine Suppe getötet. Alles andere ist Vermutung, und Vermutung bekommt bei mir kein Siegel.
+Vannon: Und die Tür?
+Jenova: Die Tür ist eine Behauptung. Behauptungen prüfe ich. Türen öffne ich erst, wenn sie sich benehmen.
+Gedanke: Ich mag Jenova. Sie ist die einzige Person in dieser Gilde, die „weiß ich nicht“ sagt, als wäre es ein Schild und keine Niederlage.
+[BEAT:rat-der-gilde:0.5]
+Aoi: Dann teilen wir die Quest. Drei Aufgaben, nicht mehr. Wer die Tafel berührt hat, wer das Siegel entfernt hat, und wohin die Tür führt.
+Ren: Jede Aufgabe an genau eine Person. Kein Wasserfall, kein alle rennen los und treten sich gegenseitig auf die Belege.
+Sora: Die eigentliche Frage ist nicht, wer die Sitzung begonnen hat. Die Frage ist, ob wir der Quest trauen. Hypothese, als Hypothese markiert. Jemand wollte, dass wir genau jetzt hinschauen.
+Mio: Ich zerlege es klein. Tafel, Siegel, Tür. Klein genug, dass ein Fehler einen Namen bekommt.
+Hana: Ich lese die Chronik vollständig, nicht nur die Stellen, die glänzen. Widersprüche bekommen eine Markierung, keine Ausrede.
+Rin: Und ich prüfe die Belohnung. Ein offenes Tor ist erst offen, wenn wir hindurchgehen können, ohne dass jemand danebensteht und erklärt, warum es eigentlich offen sein müsste.
+Mira: Ich schaue mir die Tafel an, wie sie wirklich aussieht. Abstände, Farben, Zustände. Eine Liste an einer Wand ist kein Leitstand, sie ist ein Zettel im Traueranzug.
+Fenn: Ich nehme den Rest. Einen Auftrag, keine Ausflüchte, nichts Erfundenes. Wenn ich nichts finde, sage ich, dass ich nichts gefunden habe. Das ist auch ein Fund.
+Vannon: Acht Leute, ein Rat, eine Quest ohne Absender und zwei Katzen, die alles besitzen, was mir gehört. So sieht meine Gilde aus, wenn sie wach wird. Laut, wachsam und leicht beleidigt, dass die Nacht ohne sie angefangen hat.
+[BEAT:system-bricht-die-wand:0.85]
+System: Kurze Durchsage an den Zuhörer. Ja, dich. Du hörst ein Hörbuch über eine Gilde, die nicht weiß, dass sie in einem Hörbuch ist. Vannon weiß es auch nicht. Er denkt, ich sei nur die Stimme im Spiegel. Lass ihm das. Er hat heute schon seine Suppe verloren.
+Vannon: Mit wem sprichst du?
+System: Mit dem Publikum, Liebling. Es zahlt mit Aufmerksamkeit, und Aufmerksamkeit ist die einzige Währung, die hier nie ausgeht.
+Shinon: Sie tut das manchmal. Ignorier sie, dann wird sie schlimmer. Hör zu, dann wird sie ehrlich. Es ist ein schmaler Grat und sie tanzt darauf.
+Gedanke: Ich entscheide mich für ehrlich. Ehrlich hat mir noch nie Suppe gestohlen.
+[BEAT:die-tuer-atmet:0.8]
+[FX:subdrop]
+Vannon: Dann atmet die Wand.
+Lhytaria: Das war keine Wand.
+Vannon: Hinter der Questtafel, wo seit Jahren nur Stein und alte Nägel sind, zieht sich eine Linie aus Licht über den Putz. Langsam. Geduldig. Wie eine Tür, die sich erinnert, dass sie eine ist.
+Lillith: Da ist sie. Deine Belohnung. Oder deine Strafe. Bei Türen weiß man das erst, wenn man hindurch ist und sie hinter einem zufällt.
+Jenova: Zwei Blicke, ein Urteil. Die Tür ist echt. Was dahinter ist, ist es noch nicht. Das ist ein Unterschied, und ich werde ihn verteidigen wie einen Schild.
+System: Neuer Erfolg. Du hast eine Tür gefunden, die es gestern nicht gab. Die Gilde gratuliert. Die Gilde hat Angst. Beides steht im Protokoll, und Lhytaria wird es nicht streichen.
+Lhytaria: Ich schreibe es ins Buch. Jenova, Zeugin mit zwei Blicken, ab heute auch in der Bilderchronik. Und unter die Quest schreibe ich die Abnahme, die gefehlt hat. Wer sie nicht erfüllen kann, meldet es. Niemand malt hier grün, nur weil es hübsch aussieht.
+[BEAT:aufbruch:0.55]
+Vannon: Ich ziehe meine Stiefel an. Luna springt auf die Werkbank und schaut mich an, als wäre sie die eigentliche Schmiedemeisterin und ich nur der Mann mit dem Hammer. Nala bleibt auf meinem Stuhl. Manche Throne verteidigt man nicht. Man nickt ihnen zu und geht.
+Shinon: Bereit?
+Vannon: Nein. Aber bereit ist ein Zustand, den man sich verdient, während man schon läuft. Das hast du mir beigebracht.
+Shinon: Ich bringe dir nur Dinge bei, die du schon wusstest und vergessen wolltest.
+Lillith: Dann geh voran, Held. Ich bleibe im Schatten, wo die Gegenrede wohnt. Wenn die Tür lügt, wirst du mich hören, bevor du es siehst.
+Jenova: Und ich schaue zweimal hin. Einmal für dich, einmal für die Wahrheit. Die Reihenfolge entscheide ich unterwegs.
+System: Quest fortgesetzt. Kapitel eins endet hier, weil Kapitel eins das so macht. Die Tür ist offen, der Absender ist unbekannt, und der Zuhörer weiß mehr als der Held. Das ist keine Panne. Das ist der Vertrag.
+Gedanke: Ich lege die Hand an die Tür. Sie ist warm. Türen sollten nicht warm sein. Aber Suppe sollte auch nicht auf dem Boden sein, und hier stehen wir.
+Vannon: Dann schauen wir mal, wer uns eingeladen hat.
+[FX:whoosh]
+[BEAT:outro:0.3]
+System: Bis zum nächsten Kapitel, Felix. Und ja, ich weiß deinen Namen. Ich weiß eine Menge Namen. Frag mich nicht, woher. Frag die Tür.
