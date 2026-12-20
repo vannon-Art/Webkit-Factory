@@ -135,6 +135,18 @@
 Einträgen leer. `cast-matrix.mjs` prüft die 4×3-Vollständigkeit — ZERO nutzt
 dieselben 12 Cutouts, neu generiert wurde nichts.</sub>
 
+## Chapter Zero — Preview
+
+Alle Charaktere vorgestellt, je eine Seite im 3-Panel-Layout durch die
+Pipeline: Situation mit Statisten, Nah/Gedanke, Ganzkörper-Ansicht als
+Überlagerung über der Szene. Shinon, Vannon, Lhytaria, Lillith, Jenova,
+Vex und Vo. Details und Manifest mit SHA256:
+[`docs/gate-null/chapter-zero.md`](docs/gate-null/chapter-zero.md).
+
+Preview, keine Abnahme: Bilder leben lokal beziehungsweise im Store,
+nicht in diesem Repo. Cutout-Master fehlen noch für Lhytaria, Lillith,
+Jenova, Vex und Vo.
+
 ## Neueste Ergebnisse
 
 <!-- LATEST-RESULTS:START -->
