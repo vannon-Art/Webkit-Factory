@@ -19,6 +19,7 @@ import {
   resolveAsset, resolveLayer, catalogEntry, loadCatalog, FAMILIES,
 } from './store-resolve.mjs';
 import { STANDING_ROLES, depthZ, floorOfItem, orderStanding, DepthOrderError } from './depth.mjs';
+import { assertAssetType } from './asset-types.mjs';
 
 export const STACK_ROLES = Object.freeze(['ext', 'room', 'opening', 'prop', 'figure']);
 // The backdrop bands. A standing layer gets its z from `depthZ(floor)`, inside
@@ -56,6 +57,7 @@ export function validateStack(stack) {
     if (item.store && (typeof item.store !== 'string' || !/^[a-z0-9/._-]+$/.test(item.store))) {
       throw new Error(`${label}: Store-ID "${item.store}" ist kein Pfad im Store (klein, ASCII, Schrägstrich)`);
     }
+    if (item.assetType) assertAssetType(item.assetType, item.role);
     checkRect(item.rect, label);
     checkRect(item.crop, `${label}.crop`);
     if (item.crop && (item.crop.x < 0 || item.crop.y < 0 || item.crop.x + item.crop.w > 1.0001 || item.crop.y + item.crop.h > 1.0001)) {
