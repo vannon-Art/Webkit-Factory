@@ -1,0 +1,20 @@
+{
+  "paket": "AP-7 Referenz-Abnahme",
+  "panels": [
+    {"panel": "begegnung-p01-zentrale", "dateiLokal": "novelle/demo/referenz-zentrale.jpg",
+     "checks": {"identitaet": true, "perspektive": true, "boden": true, "licht": true,
+       "kanten": true, "verdeckung": true, "massstab": true, "atmosphaere": true,
+       "stil": true, "komposition": true}, "ok": true},
+    {"panel": "begegnung-p17-werkstatt-gasse", "dateiLokal": "novelle/demo/referenz-werkstatt.jpg",
+     "checks": {"identitaet": true, "perspektive": true, "boden": true, "licht": true,
+       "kanten": true, "verdeckung": true, "massstab": true, "atmosphaere": true,
+       "stil": true, "komposition": true}, "ok": true}
+  ],
+  "iteration": [
+    "Rot 1: Cutout auf bewohnter Platte duplizierte Shinon/Vannon und wirkte als Sticker rechts. Fix: Duplikat entfernt, Platte traegt Figur und Statisten, Renderer setzt Caption, Blase, Grade und Korn.",
+    "Rot 2: Blase verdeckte Vannons Kopf. Fix: Blase in Negativraum unten links.",
+    "Verworfen: plate-empty Zentrale ist helles Buero-Sheet, Stil-Drift gegen Anker, nicht verwendet."
+  ],
+  "grenze": "Bewohnte Platten enthalten die Hauptfigur bereits. Fuer AP-8 braucht es Platten ohne Hauptfigur in Anker-Farbwelt, sonst bleibt Figur an Platte gebunden. Kein Skalieren ohne Felix-Wort.",
+  "registry": {"bausteine": 15, "wiederholungMax": 1}
+}
