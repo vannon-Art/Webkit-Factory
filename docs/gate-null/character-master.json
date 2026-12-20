@@ -3,29 +3,190 @@
   "regel": "Jede Generierung referenziert Master-ID und Version. Drift = neue Version oder Verwerfen, nie stilles Mischen. Binaer liegt im Store references/<figur>/, hier nur Manifest.",
   "master": [
     {
-      "id": "shinon", "version": "v1", "status": "candidate",
+      "id": "shinon",
+      "version": "v1",
+      "status": "candidate",
       "referenz": "references/shinon/shinon-master-v1-front.png",
       "sha256": "126decd5fbe5afa078542c5247741b26f0aec85c35b4b6ae083822d9e85ab1e5",
       "gesicht": "blaue Augen, ruhiger direkter Blick",
       "haar": "silber, Dutt, einzelne Straehnen",
       "kleidung": "schwarzer Anzug, hoher Kragen, Tuerkis-Piping",
       "proportion": "7,5 Koepfe",
-      "farbwerte": {"haar": "silber", "akzent": "tuerkis", "kleidung": "schwarz"},
-      "negativ": ["roetliches Haar", "offenes Haar als Standard", "fremde Augenfarbe", "Foto-Fake", "Stock-Gesicht"],
+      "farbwerte": {
+        "haar": "silber",
+        "akzent": "tuerkis",
+        "kleidung": "schwarz"
+      },
+      "negativ": [
+        "roetliches Haar",
+        "offenes Haar als Standard",
+        "fremde Augenfarbe",
+        "Foto-Fake",
+        "Stock-Gesicht"
+      ],
       "driftListe": []
     },
     {
-      "id": "vannon", "version": "v1", "status": "candidate",
+      "id": "vannon",
+      "version": "v1",
+      "status": "candidate",
       "referenz": "references/vannon/vannon-master-v1-front.webp",
       "sha256": "f5d22f8b3c4d0db33b5d43c316d9149042bdd55d2070fb9b0bdcd244f19364c2",
       "gesicht": "bernsteinfarbene Augen, unordentliches braunes Haar",
       "haar": "braun, zerzaust",
       "kleidung": "braune Hoodie-Jacke, Kopfhoerer um den Hals",
       "proportion": "7,5 Koepfe",
-      "farbwerte": {"haar": "braun", "akzent": "orange", "kleidung": "braun"},
-      "negativ": ["gepflegte Frisur als Standard", "fremde Augenfarbe", "Anzug", "Stock-Gesicht"],
-      "driftListe": ["Action-Sample ist Pose, kein neutrales Frontblatt: neutrales Master-Blatt in AP-5 nachgenerieren"]
+      "farbwerte": {
+        "haar": "braun",
+        "akzent": "orange",
+        "kleidung": "braun"
+      },
+      "negativ": [
+        "gepflegte Frisur als Standard",
+        "fremde Augenfarbe",
+        "Anzug",
+        "Stock-Gesicht"
+      ],
+      "driftListe": [
+        "Action-Sample ist Pose, kein neutrales Frontblatt: neutrales Master-Blatt in AP-5 nachgenerieren"
+      ]
+    },
+    {
+      "id": "lhytaria",
+      "version": "v1",
+      "status": "candidate",
+      "referenz": "references/lhytaria/sheet-lhytaria-3posen.webp",
+      "sha256": "cfc39ac262466e46f7ee5b11b4eb0f690604867e771a162de657449029215567",
+      "gesicht": "violette Augen, skeptisch",
+      "haar": "schwarz lang, violette Spitzen",
+      "kleidung": "schwarzer Anzug, Boots, Choker",
+      "proportion": "7,5 Koepfe",
+      "farbwerte": {
+        "haar": "schwarz/violett",
+        "akzent": "violett",
+        "kleidung": "schwarz"
+      },
+      "negativ": [
+        "fremde Augenfarbe",
+        "Stock-Gesicht"
+      ],
+      "driftListe": [],
+      "cutouts": [
+        "lhytaria-stehend-verschraenkt",
+        "lhytaria-gehend",
+        "lhytaria-sitzend-stuhl"
+      ]
+    },
+    {
+      "id": "lillith",
+      "version": "v1",
+      "status": "candidate",
+      "referenz": "references/lillith/sheet-lillith-3posen.webp",
+      "sha256": "804697fab455b2a1b21311c1a4d9a9ced3c407b3485ba16e2e88666b6f738e58",
+      "gesicht": "pink-violette Augen, spoettisch",
+      "haar": "schwarz Pferdeschwanz, pinke Straehnen",
+      "kleidung": "schwarz/pink Cargo, Ketten, Boots",
+      "proportion": "7,5 Koepfe",
+      "farbwerte": {
+        "haar": "schwarz/pink",
+        "akzent": "pink",
+        "kleidung": "schwarz"
+      },
+      "negativ": [
+        "fremde Augenfarbe",
+        "Stock-Gesicht"
+      ],
+      "driftListe": [],
+      "cutouts": [
+        "lillith-stehend-verschraenkt",
+        "lillith-lachend",
+        "lillith-gehend"
+      ]
+    },
+    {
+      "id": "jenova",
+      "version": "v1",
+      "status": "candidate",
+      "referenz": "references/jenova/sheet-jenova-3posen.webp",
+      "sha256": "33f31f22f38b8096177db543b7b5f3c7d644f43a239e357844ced56d0b054f43",
+      "gesicht": "blaue Augen, ruhig",
+      "haar": "silber lang, blaue Schleife",
+      "kleidung": "dunkelblaues Kleid, blaue Baender",
+      "proportion": "7,5 Koepfe",
+      "farbwerte": {
+        "haar": "silber",
+        "akzent": "blau",
+        "kleidung": "dunkelblau"
+      },
+      "negativ": [
+        "Dutt wie Shinon",
+        "fremde Augenfarbe",
+        "Stock-Gesicht"
+      ],
+      "driftListe": [
+        "Weiss-Key frass Gesicht: GrabCut Pflicht"
+      ],
+      "cutouts": [
+        "jenova-stehend",
+        "jenova-sitzend",
+        "jenova-profil"
+      ]
+    },
+    {
+      "id": "vex",
+      "version": "v1",
+      "status": "candidate",
+      "referenz": "references/vex/sheet-vex-vo-4posen.webp",
+      "sha256": "06dbdc206c091b873d2c2e798027cb04b364f177a8d3a51a9ddc8705c4dd7072",
+      "gesicht": "aelter, graue Schlaefen, ruhig maechtig",
+      "haar": "schwarz zurueck, grau an Schlaefen",
+      "kleidung": "schwarzer Anzug, Krawatte",
+      "proportion": "7,5 Koepfe",
+      "farbwerte": {
+        "haar": "schwarz/grau",
+        "akzent": "bordeaux",
+        "kleidung": "schwarz"
+      },
+      "negativ": [
+        "jung wie Vo",
+        "Stock-Gesicht"
+      ],
+      "driftListe": [],
+      "cutouts": [
+        "vex-stehend-front",
+        "vex-stehend-dreiviertel",
+        "vex-bueste"
+      ]
+    },
+    {
+      "id": "vo",
+      "version": "v1",
+      "status": "candidate",
+      "referenz": "references/vo/sheet-vex-vo-4posen.webp",
+      "sha256": "06dbdc206c091b873d2c2e798027cb04b364f177a8d3a51a9ddc8705c4dd7072",
+      "gesicht": "violette Augen, jung",
+      "haar": "schwarz zerzaust",
+      "kleidung": "offenes weisses Hemd, schwarzer Blazer",
+      "proportion": "7,5 Koepfe",
+      "farbwerte": {
+        "haar": "schwarz",
+        "akzent": "violett",
+        "kleidung": "schwarz/weiss"
+      },
+      "negativ": [
+        "Anzug/Krawatte wie Vex",
+        "Stock-Gesicht"
+      ],
+      "driftListe": [],
+      "cutouts": [
+        "vo-stehend",
+        "vo-lehnend",
+        "vo-bueste"
+      ]
     }
   ],
-  "offen": ["Profil/Ruecken/Gesicht nah je Figur", "Lhytaria/Vex/Vo Master erst AP-8"]
+  "offen": [
+    "Profil/Ruecken/Gesicht nah je Figur",
+    "Store-Batch der Master-Binaerdateien (Token)"
+  ]
 }

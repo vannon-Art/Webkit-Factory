@@ -1,87 +1,113 @@
 {
   "chapter": "zero-preview",
+  "muster": "v2",
   "pages": [
     {
       "character": "shinon",
       "page": "zero-shinon.jpg",
-      "layout": "3-panel, panel3 fullbody overlay",
+      "layout": "muster-v2: 3 panel, figur alle panels, panel3 ganzkoerper overlay",
       "assets": [
-        "zentrale-statisten-sample.webp",
-        "shinon-schreibtisch-sample.webp",
+        "bg-platte-1.jpg",
+        "shinon-gehend-liste.png",
+        "bg-detail-tafel.jpg",
+        "shinon-sitzend-gelangweilt.png",
         "bg-zentrale-gross.jpg",
         "shinon-stehend-nachdenkend.png"
       ],
-      "sha256": "88296929600cdef32aff63e159f89bd1314590902d752da091dd1fba651d5d67"
+      "sha256": "b4f11fbd47986ccb1ed8c98e7a4523fcb5188186ffa2adee2728319e95d913ec"
     },
     {
       "character": "vannon",
       "page": "zero-vannon.jpg",
-      "layout": "3-panel, panel3 fullbody overlay",
+      "layout": "muster-v2: 3 panel, figur alle panels, panel3 ganzkoerper overlay",
       "assets": [
-        "werkstatt-gasse-statisten-sample.webp",
-        "vannon-pc-nacht-sample.webp",
+        "gasse-abend.png",
+        "vannon-gehend-lampe.png",
         "bg-detail-regal-funk.jpg",
-        "vannon-gehend-lampe.png"
+        "vannon-sitzend-frustriert.png",
+        "bg-platte-2.jpg",
+        "vannon-action.png"
       ],
-      "sha256": "62edf191db2ae58ff33353930f0b452f59a500be474c8c3985cef742c87b8d5b"
+      "sha256": "e8b3e739558cdbc501852030bbdbb7b204111c030f00333b5ae5838d023d5ccc"
     },
     {
       "character": "lhytaria",
       "page": "zero-lhytaria.jpg",
-      "layout": "3-panel, panel3 fullbody overlay",
+      "layout": "muster-v2: 3 panel, figur alle panels, panel3 ganzkoerper overlay",
       "assets": [
-        "shinon-lhytaria-kuechentisch-sample.webp",
-        "lhytaria.jpg",
-        "szene-kueche-shinon-lhytaria.webp"
+        "bg-platte-3.jpg",
+        "lhytaria-gehend.png",
+        "bg-detail-fenster.jpg",
+        "lhytaria-sitzend-stuhl.png",
+        "bg-platte-4.jpg",
+        "lhytaria-stehend-verschraenkt.png"
       ],
-      "sha256": "922596fd83b91d72e79edb018377f118f95141679b1c02f6f12a753bce25e852"
+      "sha256": "706eb8f55d4683341733cd350c9e01ffe3a792b15950d36bca763202b620380c"
     },
     {
       "character": "lillith",
       "page": "zero-lillith.jpg",
-      "layout": "3-panel, panel3 fullbody overlay",
+      "layout": "muster-v2: 3 panel, figur alle panels, panel3 ganzkoerper overlay",
       "assets": [
-        "lillith.jpg",
-        "demo-seite-2.jpg",
-        "szene-gasse-vannon.webp"
+        "bg-platte-5.jpg",
+        "lillith-gehend.png",
+        "bg-detail-stuhl.jpg",
+        "lillith-stehend-verschraenkt.png",
+        "bg-zentrale-rechts.jpg",
+        "lillith-lachend.png"
       ],
-      "sha256": "2af60c67b802b5158da0505ccf14c70206c126baae9cc3e4a37885797e1c604c"
+      "sha256": "1ba1e811857b3dbb195ec231a34ce7e8f8fd2153bf40581878ce2d9573bbe7ee"
     },
     {
       "character": "jenova",
       "page": "zero-jenova.jpg",
-      "layout": "3-panel, panel3 fullbody overlay",
+      "layout": "muster-v2: 3 panel, figur alle panels, panel3 ganzkoerper overlay",
       "assets": [
-        "jenova.jpg",
-        "demo-seite-1.jpg",
-        "shinon-wohnung-abend-katze-sample.webp"
+        "bg-platte-6.jpg",
+        "jenova-profil.png",
+        "stadt-nacht.png",
+        "jenova-sitzend.png",
+        "bg-zentrale-links.jpg",
+        "jenova-stehend.png"
       ],
-      "sha256": "efbfdd784534904f9db1846845d7c430d302b5d2b0d9ee94018c9f6a35f7dfd8"
+      "sha256": "aaca2285f70628da1f8ef5f2725a1d8f410cdc8725a83c9e1ee1bf70cb92577b"
     },
     {
       "character": "vex",
       "page": "zero-vex.jpg",
-      "layout": "3-panel, panel3 fullbody overlay",
+      "layout": "muster-v2: 3 panel, figur alle panels, panel3 ganzkoerper overlay",
       "assets": [
-        "halle-vex-publikum-sample.webp",
-        "vex-fenster-sample.webp",
-        "szene-halle-vex.webp"
+        "bg-platte-7.jpg",
+        "vex-stehend-dreiviertel.png",
+        "bg-detail-liste.jpg",
+        "vex-bueste.png",
+        "bg-platte-8.jpg",
+        "vex-stehend-front.png"
       ],
-      "sha256": "899339b2e4f015e4da6c8c481d5839912d3943f4d5d1f294f19c51e5432ba921"
+      "sha256": "2c3dfc9710227fbeaa86d8e70c422c14545a0d1db43f0b0ee9e752fd7f1c2193"
     },
     {
       "character": "vo",
       "page": "zero-vo.jpg",
-      "layout": "3-panel, panel3 fullbody overlay",
+      "layout": "muster-v2: 3 panel, figur alle panels, panel3 ganzkoerper overlay",
       "assets": [
-        "szene-zentrale-shinon.webp",
-        "referenz-werkstatt.jpg",
-        "bg-detail-tafel.jpg",
-        "vannon-sitzend-frustriert.png"
+        "bg-platte-9.jpg",
+        "vo-lehnend.png",
+        "bg-detail-schreibtisch.jpg",
+        "vo-bueste.png",
+        "bg-platte-10.jpg",
+        "vo-stehend.png"
       ],
-      "sha256": "9c302264bc122f78f5d54d3583a10a3adb32716075f532e473e3278e1ac515a2"
+      "sha256": "7879d201d1e96c84e48d77f3d8bafd1cc6b9fc2e845b5e832042e60e36cecf99"
     }
   ],
   "asset_max_use": 1,
-  "note": "Binary pages local/store, not in webkit repo. Vo/Jenova/Lillith/Lhytaria/Vex without cutout master: overlay crop/silhouette, candidate."
+  "visual_gate": [
+    "layout identisch",
+    "figur=seitenfigur alle panels",
+    "kein fremder kopf/text/sfx (platten geblurrt)",
+    "ein satz, eine box",
+    "asset max 1x"
+  ],
+  "note": "Binary pages local/store, nicht im Webkit-Repo. Master v1 candidate."
 }

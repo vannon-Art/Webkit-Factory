@@ -201,6 +201,15 @@ Code: AGPL-3.0-or-later ([`LICENSE`](LICENSE)). Story-Texte: CC BY 4.0 ([`story/
 - [`story/`](story/README.md) — Beats, offene Fäden, Weltzustand, Seiten-Rezepte (Layout, Slots, Licht)
 - <strong><a href="https://github.com/vannon091118/agent-factory.git">Agent Factory</a></strong> — der Daemon/Swarm zu diesem Kit
 
+## Chapter Zero Preview (Gate Null)
+
+Alle sieben Figuren (Shinon, Vannon, Lhytaria, Lillith, Jenova, Vex, Vo)
+als 3-Panel-Seiten, Panel 3 Ganzkörper-Overlay, ein Satz pro Seite.
+Muster v2, visuelle Abnahme je Panel: [`docs/gate-null/abnahme.md`](docs/gate-null/abnahme.md),
+Manifest mit Hashes: [`docs/gate-null/chapter-zero-manifest.json`](docs/gate-null/chapter-zero-manifest.json),
+Character Master v1: [`docs/gate-null/character-master.json`](docs/gate-null/character-master.json).
+Seiten-Binärdateien liegen im Store, nicht in diesem Repo.
+
 <br>
 
 <p align="center"><sub>ZERO · v0.01 · Webkit Factory — gebaut, nicht gezeichnet. · <a href="https://github.com/vannon091118/agent-factory.git">Agent Factory</a></sub></p>
