@@ -21,11 +21,11 @@ import {
 import { STANDING_ROLES, depthZ, floorOfItem, orderStanding, DepthOrderError } from './depth.mjs';
 import { assertAssetType } from './asset-types.mjs';
 
-export const STACK_ROLES = Object.freeze(['ext', 'room', 'opening', 'prop', 'figure']);
+export const STACK_ROLES = Object.freeze(['ext', 'room', 'opening', 'glass', 'screen', 'extra', 'prop', 'figure']);
 // The backdrop bands. A standing layer gets its z from `depthZ(floor)`, inside
 // STANDING_Z, which starts right above the opening band.
-export const ROLE_Z = Object.freeze({ ext: 0, room: 100, opening: 200 });
-export const ROLE_FAMILY = Object.freeze({ ext: 'ext', room: 'room', opening: 'opening', prop: 'prop', figure: 'cutout' });
+export const ROLE_Z = Object.freeze({ ext: 0, room: 100, opening: 200, glass: 210, screen: 220, extra: 230 });
+export const ROLE_FAMILY = Object.freeze({ ext: 'ext', room: 'room', opening: 'opening', glass: 'glass', screen: 'screen', extra: 'extra', prop: 'prop', figure: 'cutout' });
 // Files that carry their matte as green instead of alpha.
 export const KEYED_ROLES = Object.freeze(['opening', 'prop']);
 
@@ -104,6 +104,9 @@ function stackLayer(item, index, { z, floor = null, light = null }) {
   }
   if (item.role === 'opening') {
     return { ...base, type: 'opening', key: item.key || true, rect: item.rect || { x: 0, y: 0, w: 1, h: 1 }, fit: item.fit || 'stretch', crop: item.crop || null };
+  }
+  if (['glass', 'screen', 'extra'].includes(item.role)) {
+    return { ...base, type: item.role, rect: item.rect || { x: 0, y: 0, w: 1, h: 1 }, fit: item.fit || 'stretch', crop: item.crop || null };
   }
   if (item.role === 'prop') {
     return { ...base, type: 'prop', key: item.key || true, rect: item.rect || { x: 0, y: 0, w: 1, h: 1 }, fit: item.fit || 'stretch', crop: item.crop || null };
