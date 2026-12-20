@@ -357,3 +357,135 @@ Erfolg heißt: Seite liest sich als ein Bild, Figuren sind dieselben Personen,
 Welt ist bewohnt, kein Asset wiederholt, jede Schicht austauschbar, Abnahme
 mit Beleg. Nicht Erfolg: mehr Panels, grüne Tests allein, generierte Szene
 als fertige Seite verkauft.
+
+---
+
+## 7. Externe Gap-Analyse (ChatGPT, von Felix eingefügt) — kritisch integriert
+
+Geprüft gegen Repo, nicht übernommen weil es gut klingt.
+
+### 7.1 Verifiziert / übernommen
+- **Architektur nicht ersetzen.** Composer ist mechanischer Schicht-Renderer
+  (`chapter01/v2/composer.mjs`, `composer-layers.mjs`), Cast-Matrix 4×3
+  (`cast.mjs`, `cast-matrix.mjs`), Gates existieren (`layout-guard.mjs`,
+  `depth-gate.mjs`, `quality-gate.mjs`, `usage.mjs`, Golden). Dependencies
+  exakt `@napi-rs/canvas`, `sharp`, `pdf-lib` (`package.json`). Storyboard
+  hat 31 Spalten inkl. Kamera/Gaze/Eyeline/Layer (`intro/storyboard.csv`).
+  Konsequenz: erweitern, kein zweiter Kernel, keine neue Runtime.
+- **Asset-Type vor Prompt.** Erst Typ entscheiden, dann Prompt-Template:
+  `scene-reference` (Abnahme, nie fertige Seite), `plate-empty`,
+  `plate-inhabited`, `cutout-bust`, `cutout-full` (nur mit Bodenbeweis),
+  `extra` (Statist), `prop`, `window-outside`, `screen-content`, `fx`,
+  `bonus`. Typ steht im Manifest, Renderer validiert Typ gegen Layer-Rolle.
+- **Character Master statt Designblatt lose.** Je Figur ein Master-Paket im
+  Store `references/<figur>/`: Front/Profil/Rücken, Gesicht, Haar, Standard-/
+  Privat-Kleidung, Schuhe, Proportion, Farbwerte, Negativ-Liste (was nie).
+  Jede Generierung referenziert Master-ID + Version. Drift = neue Version
+  oder Verwerfen, nie stilles Mischen.
+- **Materialprofile.** Je Schichttyp feste Behandlung: Platte (Grade,
+  Tiefen-Blur), Figur (Matte, Federung, Licht-Wrap, Kontaktschatten),
+  Statist (Blur/Desaturate/Alpha), Prop (Bodenpflicht), Glas (Reflexion/
+  Tönung), Screen (Emission, Spill), FX (Seed, Dichte). Profil als Daten,
+  nicht als Handparameter je Panel.
+- **Layer-Typen Fenster/Bildschirm.** `opening`/`room`-Stanzung existiert
+  (`composer-layers.mjs:drawRoomLayer`, `greenscreen.mjs:glassMask`); neu:
+  `glass` darüber, `screen` mit Viereck+Maske+Inhalt+Spill, beide im
+  Layout-Record pflichtig (heute Terminal-Blindfleck).
+- **Panel-Contract-Erweiterung.** Storyboard-Spalten plus: asset-type,
+  master-ref+version, material-profile, light-source/dir/temp, floor-line,
+  scale-reference, occlusion, prop-anchor, bubble-box/face-box, registry-id.
+- **Visual Acceptance Gate.** Checkliste §4 als Gate-Report je Panel,
+  Sichtprüfung Lesegröße, Anker-Vergleich, fail-closed: ein Nein = kein Keep.
+  Ergänzt bestehende Gates, ersetzt sie nicht.
+- **ZERO nicht still umschreiben.** ZERO/Abnahme sind Golden/Fixture
+  (`story-zero.mjs`, `story-abnahme01.mjs`); Begegnung/Gate Null ist neue
+  Erzählung mit eigenem Contract, eigenen Orten, eigenem Cast-Stand.
+  Funktionslabels aus Storyboard (Orchestratorin, Edit-Terminal) bleiben
+  Produktions-Abbildung, nicht Welt.
+
+### 7.2 Fehler / nicht übernommen
+- **Eingefügte Charakterbilder sind fremde Stock-Bilder, nicht unsere
+  Figuren.** Sie sind keine Shinon/Vannon/Lhytaria-Referenz, kein Master,
+  kein Store-Asset, keine Stil-Abnahme. Höchstens Kompositions-Idee ohne
+  Identitätswert. Wer sie als Referenz benutzt, generiert fremde Personen
+  konsistent — das Gegenteil des Ziels.
+- Behauptungen ohne Repo-Beleg (neue Tools, ML-Pflicht, Renderer ersetzen)
+  werden nicht übernommen; Dependency nur nach gemessenem Fehlschlag (§G10).
+- „Mehr Blending“ als Hauptlösung ist widerlegt (Beweis A/B): Geometrie
+  zuerst, Finish zuletzt.
+
+---
+
+## 8. Umsetzungsplanung — Arbeitspakete
+
+Regel: **Keine Massenproduktion vor Referenz-Abnahme.** Erst zwei Referenz-
+Panels bestehen das Visual Acceptance Gate, dann wird skaliert.
+Aufwand grob in Arbeitseinheiten (AE = ein fokussierter Block), keine Termine.
+
+### Referenz-Workflow zuerst (AP-R)
+Ziel: Shinon in der Zentrale (Anker S2-Abend + Demo-Zentrale als Referenz,
+nicht als fertige Seite) und Vannon in der Werkstatt (Anker S2-PC / Gasse).
+Braucht in dieser Reihenfolge:
+1. G0-Entscheidung + Contract für genau diese zwei Panels (AP-1, AP-2).
+2. Character Master Shinon + Vannon v1 (AP-3), nur diese zwei Figuren.
+3. Asset-Types + Materialprofile als Daten (AP-4).
+4. Bausteine: Platte Zentrale leer/bewohnt, Platte Werkstatt, Statisten,
+   Props (Lampe, Liste, Funk), Fenster-außen, Screen-Inhalt (AP-5).
+5. Renderer-Erweiterung nur soweit Referenz sie braucht: extra-Rolle,
+   screen/glass minimal, Gate-Report (AP-6).
+6. Render + Abnahme gegen Anker, iterieren bis Gate grün (AP-7).
+Erst danach: Lhytaria/Vex/Jenova/Lillith, restliche 18 Panels, Charakter-Seiten.
+
+### AP-1 Entscheidung und Erzähl-Contract [0,5 AE, keine Dependencies]
+Dateien: `docs/gate-null/bible.md` (trennen Welt/Abbildung), neuer Contract
+`docs/gate-null/begegnung-contract.md`. Abnahme: ein Einstieg benannt, Vex/Vo/
+Lillith/Jenova geklärt, ZERO unangetastet vermerkt.
+
+### AP-2 Panel-Contract Schema + Begegnung-Daten [1 AE, braucht AP-1]
+Dateien: Schema-Erweiterung an `story/schema.mjs`/`story/contract.mjs` prüfen,
+Daten als `docs/gate-null/begegnung-panels.json` (20 Panels, Felder §7.1),
+Validierung fail-closed. Abnahme: alle 20 Panels vollständig, fehlendes Feld
+= Fehler, Anker-Nummern korrigiert.
+
+### AP-3 Character Master Shinon/Vannon [1–2 AE, braucht AP-1]
+Store-Paket lokal `references/shinon/`, `references/vannon/` (Master-Bilder
+generiert mit Referenz, Manifest, Version, Negativ-Liste), Text/Manifest nach
+Webkit, Binär in Store sobald Token (G9). Abnahme: Sichtprüfung gegen Anker,
+Drift-Liste leer oder begründet.
+
+### AP-4 Asset-Types + Materialprofile [1 AE, braucht AP-2]
+Dateien: `chapter01/v2/visual-assets.mjs` erweitern (Typen/Profile als Daten),
+`layer-stack.mjs` Rollenvalidierung, Tests daneben. Abnahme: falscher Typ in
+falscher Rolle wirft, Profile deterministisch, `npm test` grün.
+
+### AP-5 Referenz-Bausteine generieren/schneiden [2 AE, braucht AP-3, AP-4]
+Templates T1–T8 (§5), Schnitt OpenCV/PIL, Manifeste mit Prompt/Master-Ref/
+sha256/Status candidate, Store-Paket lokal. Abnahme: Checkliste je Baustein,
+kein Baustein zweimal, Props verankert.
+
+### AP-6 Renderer minimal erweitern [2 AE, braucht AP-4]
+Module: `composer-layers.mjs` (screen/glass/extra), `layer-stack.mjs`
+(Rollen), `usage.mjs` (extra statt actor-unmapped), `layout-guard.mjs`
+(Screen/Text im Record), `quality-gate.mjs` (Visual-Acceptance-Report),
+Tests je Modul. Abnahme: Referenz-Panels rendern deterministisch,
+Gates melden Verstöße, keine Regression Golden/ZERO.
+
+### AP-7 Referenz-Abnahme [1 AE, braucht AP-5, AP-6]
+Zwei Panels rendern, Sichtprüfung Lesegröße gegen Anker, Gate-Report,
+Registry-Statistik. Abnahme: beide Panels ein Bild statt Sticker, Figuren =
+Master, Welt bewohnt. **Bei Rot: Ursache in AP-2..6 fixen, nicht skalieren.**
+
+### AP-8 Skalierung Begegnung [3–4 AE, braucht AP-7 grün]
+Master Lhytaria, Anker Vex, Jenova-Regel, Lillith-Test; restliche Orte/
+Statisten/Props; 20 Panels rendern; Charakter-Seiten neu. Abnahme je Panel
+wie AP-7, Kapitel-Registry max 1× je Datei/Pose.
+
+### AP-9 Store-Batch [1 AE, braucht Token, parallel zu AP-5..8 vorbereitet]
+factory-assets: Assets + Index, 284 Alt-Assets löschen, 11 Runtime-Assets
+umverdrahten, Stairwell-Entscheidung, `store:check` + Render-Check.
+Abnahme: Index/sha256 stimmen, ZERO rendert, kein stiller Fallback.
+
+### AP-10 Folgekapitel/Winkel-Queue [später, braucht AP-8]
+Serverraum als Folgekapitel eigener Contract, Winkel-Lücken priorisiert
+(profile/back vor Emotionen), Orte in Store. Keine Massenproduktion ohne
+Panel-Bedarf aus Contract.
