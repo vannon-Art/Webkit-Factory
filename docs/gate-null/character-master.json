@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "regel": "Jede Generierung referenziert Master-ID und Version. Drift = neue Version oder Verwerfen, nie stilles Mischen. Binaer liegt im Store references/<figur>/, hier nur Manifest.",
+  "master": [
+    {
+      "id": "shinon", "version": "v1", "status": "candidate",
+      "referenz": "references/shinon/shinon-master-v1-front.png",
+      "sha256": "126decd5fbe5afa078542c5247741b26f0aec85c35b4b6ae083822d9e85ab1e5",
+      "gesicht": "blaue Augen, ruhiger direkter Blick",
+      "haar": "silber, Dutt, einzelne Straehnen",
+      "kleidung": "schwarzer Anzug, hoher Kragen, Tuerkis-Piping",
+      "proportion": "7,5 Koepfe",
+      "farbwerte": {"haar": "silber", "akzent": "tuerkis", "kleidung": "schwarz"},
+      "negativ": ["roetliches Haar", "offenes Haar als Standard", "fremde Augenfarbe", "Foto-Fake", "Stock-Gesicht"],
+      "driftListe": []
+    },
+    {
+      "id": "vannon", "version": "v1", "status": "candidate",
+      "referenz": "references/vannon/vannon-master-v1-front.webp",
+      "sha256": "f5d22f8b3c4d0db33b5d43c316d9149042bdd55d2070fb9b0bdcd244f19364c2",
+      "gesicht": "bernsteinfarbene Augen, unordentliches braunes Haar",
+      "haar": "braun, zerzaust",
+      "kleidung": "braune Hoodie-Jacke, Kopfhoerer um den Hals",
+      "proportion": "7,5 Koepfe",
+      "farbwerte": {"haar": "braun", "akzent": "orange", "kleidung": "braun"},
+      "negativ": ["gepflegte Frisur als Standard", "fremde Augenfarbe", "Anzug", "Stock-Gesicht"],
+      "driftListe": ["Action-Sample ist Pose, kein neutrales Frontblatt: neutrales Master-Blatt in AP-5 nachgenerieren"]
+    }
+  ],
+  "offen": ["Profil/Ruecken/Gesicht nah je Figur", "Lhytaria/Vex/Vo Master erst AP-8"]
+}
