@@ -1,0 +1,44 @@
+{
+ "assets": [
+  {
+   "path": "references/szene-gasse-vannon.webp",
+   "kind": "reference",
+   "status": "candidate",
+   "sha256": "4fc55a441d3866abad6940bb86b66e1c041952a9f3c5c458e8791a3332b9a775",
+   "bytes": 937948,
+   "license": "CC-BY-4.0",
+   "origin": "generierte Szene 2026-12-20, Asset-Quelle, nicht fertiges Panel",
+   "notes": "In Bausteine schneiden: Hintergrund, Figuren, Statisten, Props. Fertige Szene nur per Renderer."
+  },
+  {
+   "path": "references/szene-halle-vex.webp",
+   "kind": "reference",
+   "status": "candidate",
+   "sha256": "fef55c295112f5ef601a90b7f936ceb9aaedebb9a3d79fc46a00cb99ec541f1b",
+   "bytes": 701932,
+   "license": "CC-BY-4.0",
+   "origin": "generierte Szene 2026-12-20, Asset-Quelle, nicht fertiges Panel",
+   "notes": "In Bausteine schneiden: Hintergrund, Figuren, Statisten, Props. Fertige Szene nur per Renderer."
+  },
+  {
+   "path": "references/szene-kueche-shinon-lhytaria.webp",
+   "kind": "reference",
+   "status": "candidate",
+   "sha256": "40afe8af44b68a38c61ae5909429a0794e4532d06286d561df4bb79b3fdeadfd",
+   "bytes": 543144,
+   "license": "CC-BY-4.0",
+   "origin": "generierte Szene 2026-12-20, Asset-Quelle, nicht fertiges Panel",
+   "notes": "In Bausteine schneiden: Hintergrund, Figuren, Statisten, Props. Fertige Szene nur per Renderer."
+  },
+  {
+   "path": "references/szene-zentrale-shinon.webp",
+   "kind": "reference",
+   "status": "candidate",
+   "sha256": "32222e3fb71889ad9cab5555213614d2db222ec8b36a040473d7f35994f65ee5",
+   "bytes": 539468,
+   "license": "CC-BY-4.0",
+   "origin": "generierte Szene 2026-12-20, Asset-Quelle, nicht fertiges Panel",
+   "notes": "In Bausteine schneiden: Hintergrund, Figuren, Statisten, Props. Fertige Szene nur per Renderer."
+  }
+ ]
+}
