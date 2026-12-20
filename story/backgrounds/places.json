@@ -124,7 +124,7 @@
       "id": "stairwell",
       "label": "Stairwell",
       "scene": "stairwell",
-      "plate": "backgrounds/stairwell-night.jpg",
+      "plate": "backgrounds/room-corridor-lobby-night.jpg",
       "master": null,
       "room": null,
       "opening": null,

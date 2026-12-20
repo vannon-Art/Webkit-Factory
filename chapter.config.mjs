@@ -55,7 +55,7 @@ export const CHAPTER = Object.freeze({
       backstreet: 'backgrounds/backstreet-night.jpg',
       'city-normal': 'backgrounds/city-street-night-legacy.jpg',
       'server-room': 'backgrounds/server-room-rack.jpg',
-      stairwell: 'backgrounds/stairwell-night-legacy.jpg',
+      stairwell: 'backgrounds/room-corridor-lobby-night.jpg',
     }),
     // Cutouts the store has no copy of. The repo keeps exactly these files;
     // adding one here without a file on disk breaks the cast gate.

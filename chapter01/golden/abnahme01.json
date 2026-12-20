@@ -10,7 +10,7 @@
       "file": "pages/00-artwork-hd.jpg",
       "width": 1600,
       "height": 2200,
-      "hash": "352879c9817aa1a66c8c645c43f59aaa36a28118b43da37037dd5a58b85554b8"
+      "hash": "627f3bf30f94f54f51593a74c3068132f9443b639c313b38ef3154cf72f8b2cf"
     },
     {
       "id": "ABN-ACT-01",
@@ -446,12 +446,12 @@
         "rhythm": "peak",
         "width": 1600,
         "height": 2200,
-        "hash": "352879c9817aa1a66c8c645c43f59aaa36a28118b43da37037dd5a58b85554b8",
-        "sourceHash": "f172756152dbf4f54d81bb41bcfc366e85962740912578ad7df6203384627212",
-        "meanAbsDiff": 6.412,
-        "maxDelta": 61,
-        "changedPixels": 3444881,
-        "changedRatio": 0.9787,
+        "hash": "627f3bf30f94f54f51593a74c3068132f9443b639c313b38ef3154cf72f8b2cf",
+        "sourceHash": "e9306dbf437a4491fe7581d4b2bf43a7e165909c7932949e34abcb8d1037d0fa",
+        "meanAbsDiff": 6.784,
+        "maxDelta": 57,
+        "changedPixels": 3469080,
+        "changedRatio": 0.9855,
         "layoutKind": null,
         "layout": {
           "format": "agent-factory.layout/1",
@@ -559,12 +559,12 @@
           ],
           "plates": [
             {
-              "src": "backgrounds/stairwell-night-legacy.jpg",
-              "file": "stairwell-night-legacy.jpg",
+              "src": "backgrounds/room-corridor-lobby-night.jpg",
+              "file": "room-corridor-lobby-night.jpg",
               "kind": "image",
               "source": {
-                "w": 880,
-                "h": 1184
+                "w": 832,
+                "h": 1248
               },
               "box": {
                 "x": 0,
@@ -572,7 +572,7 @@
                 "w": 1600,
                 "h": 2200
               },
-              "scale": 1.9324
+              "scale": 2
             }
           ]
         }
@@ -2108,7 +2108,7 @@
         "sourceUnchanged": true,
         "dimensionsPreserved": true,
         "allChanged": true,
-        "meanAbsDiff": 6.903,
+        "meanAbsDiff": 6.956,
         "maxDelta": 69
       },
       "checks": {
@@ -2174,7 +2174,7 @@
       },
       "artwork-hd": {
         "ok": true,
-        "detail": "{\"id\":\"ABN-ART-01\",\"file\":\"pages/00-artwork-hd.jpg\",\"scene\":\"artwork\",\"rhythm\":\"peak\",\"width\":1600,\"height\":2200,\"hash\":\"352879c9817aa1a66c8c645c43f59aaa36a28118b43da37037dd5a58b85554b8\",\"sourceHash\":\"f172756152dbf4f54d81bb41bcfc366e85962740912578ad7df6203384627212\",\"meanAbsDiff\":6.412,\"maxDelta\":61,\"changedPixels\":3444881,\"changedRatio\":0.9787,\"layoutKind\":null,\"layout\":{\"format\":\"agent-factory.layout/1\",\"width\":1600,\"height\":2200,\"text\":[{\"kind\":\"cover-kicker\",\"box\":{\"x\":88,\"y\":103,\"w\":403,\"h\":30}},{\"kind\":\"cover-title\",\"box\":{\"x\":88,\"y\":148,\"w\":1110,\"h\":139}},{\"kind\":\"cover-subtitle\",\"box\":{\"x\":88,\"y\":1954,\"w\":625,\"h\":44}},{\"kind\":\"cover-credits\",\"box\":{\"x\":88,\"y\":2082,\"w\":365,\"h\":23}}],\"actors\":[{\"src\":\"cutouts/vannon-stand-wary.png\",\"file\":\"vannon-stand-wary.png\",\"character\":\"vannon\",\"variant\":\"vannon-stand-wary\",\"slot\":\"action\",\"rect\":{\"x\":0.03,\"y\":0.4,\"w\":0.32,\"h\":0.47},\"mirror\":false,\"box\":{\"x\":48,\"y\":401,\"w\":512,\"h\":1513},\"source\":{\"w\":400,\"h\":1182},\"scale\":1.28,\"face\":{\"x\":304,\"y\":598,\"r\":106}},{\"src\":\"cutouts/lillith-challenge.png\",\"file\":\"lillith-challenge.png\",\"character\":\"lillith\",\"variant\":\"lillith-challenge\",\"slot\":\"action\",\"rect\":{\"x\":0.3,\"y\":0.17,\"w\":0.64,\"h\":0.75},\"mirror\":false,\"box\":{\"x\":480,\"y\":307,\"w\":1024,\"h\":1717},\"source\":{\"w\":681,\"h\":1142},\"scale\":1.5037,\"face\":{\"x\":992,\"y\":582,\"r\":120}}],\"plates\":[{\"src\":\"backgrounds/stairwell-night-legacy.jpg\",\"file\":\"stairwell-night-legacy.jpg\",\"kind\":\"image\",\"source\":{\"w\":880,\"h\":1184},\"box\":{\"x\":0,\"y\":0,\"w\":1600,\"h\":2200},\"scale\":1.9324}]}}"
+        "detail": "{\"id\":\"ABN-ART-01\",\"file\":\"pages/00-artwork-hd.jpg\",\"scene\":\"artwork\",\"rhythm\":\"peak\",\"width\":1600,\"height\":2200,\"hash\":\"627f3bf30f94f54f51593a74c3068132f9443b639c313b38ef3154cf72f8b2cf\",\"sourceHash\":\"e9306dbf437a4491fe7581d4b2bf43a7e165909c7932949e34abcb8d1037d0fa\",\"meanAbsDiff\":6.784,\"maxDelta\":57,\"changedPixels\":3469080,\"changedRatio\":0.9855,\"layoutKind\":null,\"layout\":{\"format\":\"agent-factory.layout/1\",\"width\":1600,\"height\":2200,\"text\":[{\"kind\":\"cover-kicker\",\"box\":{\"x\":88,\"y\":103,\"w\":403,\"h\":30}},{\"kind\":\"cover-title\",\"box\":{\"x\":88,\"y\":148,\"w\":1110,\"h\":139}},{\"kind\":\"cover-subtitle\",\"box\":{\"x\":88,\"y\":1954,\"w\":625,\"h\":44}},{\"kind\":\"cover-credits\",\"box\":{\"x\":88,\"y\":2082,\"w\":365,\"h\":23}}],\"actors\":[{\"src\":\"cutouts/vannon-stand-wary.png\",\"file\":\"vannon-stand-wary.png\",\"character\":\"vannon\",\"variant\":\"vannon-stand-wary\",\"slot\":\"action\",\"rect\":{\"x\":0.03,\"y\":0.4,\"w\":0.32,\"h\":0.47},\"mirror\":false,\"box\":{\"x\":48,\"y\":401,\"w\":512,\"h\":1513},\"source\":{\"w\":400,\"h\":1182},\"scale\":1.28,\"face\":{\"x\":304,\"y\":598,\"r\":106}},{\"src\":\"cutouts/lillith-challenge.png\",\"file\":\"lillith-challenge.png\",\"character\":\"lillith\",\"variant\":\"lillith-challenge\",\"slot\":\"action\",\"rect\":{\"x\":0.3,\"y\":0.17,\"w\":0.64,\"h\":0.75},\"mirror\":false,\"box\":{\"x\":480,\"y\":307,\"w\":1024,\"h\":1717},\"source\":{\"w\":681,\"h\":1142},\"scale\":1.5037,\"face\":{\"x\":992,\"y\":582,\"r\":120}}],\"plates\":[{\"src\":\"backgrounds/room-corridor-lobby-night.jpg\",\"file\":\"room-corridor-lobby-night.jpg\",\"kind\":\"image\",\"source\":{\"w\":832,\"h\":1248},\"box\":{\"x\":0,\"y\":0,\"w\":1600,\"h\":2200},\"scale\":2}]}}"
       },
       "action-five": {
         "ok": true,
@@ -2383,7 +2383,7 @@
       "accepted": [
         "upscale:ABN-ART-01:vannon-stand-wary.png",
         "upscale:ABN-ART-01:lillith-challenge.png",
-        "upscale:ABN-ART-01:stairwell-night-legacy.jpg"
+        "upscale:ABN-ART-01:room-corridor-lobby-night.jpg"
       ],
       "stale": [],
       "errors": []
@@ -2395,7 +2395,7 @@
         "file": "pages/00-artwork-hd.jpg",
         "width": 1600,
         "height": 2200,
-        "hash": "352879c9817aa1a66c8c645c43f59aaa36a28118b43da37037dd5a58b85554b8"
+        "hash": "627f3bf30f94f54f51593a74c3068132f9443b639c313b38ef3154cf72f8b2cf"
       },
       {
         "id": "ABN-ACT-01",

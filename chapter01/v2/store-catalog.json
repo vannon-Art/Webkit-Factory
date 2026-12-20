@@ -55,6 +55,19 @@
       "ref": "main",
       "indexed": true
     },
+    "backgrounds/room-corridor-lobby-night.jpg": {
+      "id": "backgrounds/room-corridor-lobby-night.jpg",
+      "family": "room",
+      "path": "backgrounds/room-corridor-lobby-night.jpg",
+      "width": 832,
+      "height": 1248,
+      "alpha": "none",
+      "sha256": "65e41d6483cdfeac8e13870d0c0109008330d2589597eb21652c87642488c54a",
+      "bytes": 101047,
+      "license": "CC-BY-4.0",
+      "ref": "main",
+      "indexed": true
+    },
     "backgrounds/room-vannon-desk-night.jpg": {
       "id": "backgrounds/room-vannon-desk-night.jpg",
       "family": "room",
@@ -103,19 +116,6 @@
       "alpha": "none",
       "sha256": "2130cd0b5472b213e04650b34cec9153b32e4fb938fa22b43760060ed40ad767",
       "bytes": 170309,
-      "license": "CC-BY-4.0",
-      "ref": "main",
-      "indexed": true
-    },
-    "backgrounds/stairwell-night-legacy.jpg": {
-      "id": "backgrounds/stairwell-night-legacy.jpg",
-      "family": "background",
-      "path": "backgrounds/stairwell-night-legacy.jpg",
-      "width": 880,
-      "height": 1184,
-      "alpha": "none",
-      "sha256": "be219153c87ecbef8d16a4f1a0d0dc9979dbc0f021f6dd174debf44367a411fb",
-      "bytes": 182733,
       "license": "CC-BY-4.0",
       "ref": "main",
       "indexed": true

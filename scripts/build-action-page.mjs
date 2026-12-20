@@ -40,7 +40,7 @@ const PAGES = [
   },
   {
     layout: 'act-two-shot-standoff',
-    plate: { store: 'backgrounds/stairwell-night-legacy.jpg', focus: [0.5, 0.45], zoom: 1.05 },
+    plate: { store: 'backgrounds/room-corridor-lobby-night.jpg', focus: [0.5, 0.45], zoom: 1.05 },
     dialogue: [{ speaker: 'lillith', text: 'Zwei Schritte zurück. Dann reden wir.' }],
     camera: { mode: 'side', strength: 0.3, side: 'left' },
   },

@@ -1,0 +1,3 @@
+[submodule "factory-assets"]
+	path = factory-assets
+	url = https://github.com/vannon-Art/factory-assets.git

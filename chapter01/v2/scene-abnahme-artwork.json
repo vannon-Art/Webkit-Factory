@@ -56,7 +56,7 @@
         {
           "id": "bg",
           "type": "image",
-          "src": "backgrounds/stairwell-night-legacy.jpg",
+          "src": "backgrounds/room-corridor-lobby-night.jpg",
           "rect": {
             "x": 0,
             "y": 0,

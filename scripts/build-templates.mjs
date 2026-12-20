@@ -163,7 +163,7 @@ const AMBIENTE = [
   // Migrated plates are named by store id; the rest stay repo files.
   { id: 'amb-city-street', source: 'backgrounds/city-street-night-legacy.jpg', label: 'Stadtstraße' },
   { id: 'amb-backstreet', source: 'backgrounds/backstreet-night.jpg', label: 'Hinterhof' },
-  { id: 'amb-stairwell', source: 'backgrounds/stairwell-night-legacy.jpg', label: 'Treppenhaus' },
+  { id: 'amb-stairwell', source: 'backgrounds/room-corridor-lobby-night.jpg', label: 'Treppenhaus' },
   { id: 'amb-server-room', source: 'backgrounds/server-room-rack.jpg', label: 'Serverraum' },
   { id: 'amb-workshop', source: 'proto/proto-bg-workshop-vertical.jpg', label: 'Werkstatt' },
   { id: 'amb-door', source: 'proto/proto-bg-door.jpg', label: 'Tür / Schwelle' },

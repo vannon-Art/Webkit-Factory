@@ -6824,7 +6824,7 @@
       "id": "amb-stairwell",
       "kind": "ambiente",
       "label": "Treppenhaus",
-      "source": "backgrounds/stairwell-night-legacy.jpg",
+      "source": "backgrounds/room-corridor-lobby-night.jpg",
       "width": 550,
       "height": 740,
       "hasAlpha": false,
