@@ -1,0 +1,924 @@
+{
+  "contract": "begegnung-contract.md",
+  "version": 1,
+  "panels": [
+    {
+      "panel": 1,
+      "registryId": "begegnung-p01",
+      "ort": "zentrale",
+      "farbwelt": "morgenblau",
+      "kamera": "weit, augenhoehe",
+      "figuren": [
+        "shinon"
+      ],
+      "statisten": "20 kollegen schichtwechsel",
+      "dialog": "FUNK: Tor drei, Schichtwechsel. / GEDANKE: Alle haben eine Lücke. Ich hab nur die Liste.",
+      "licht": {
+        "quelle": "fenster links, warm/kalt",
+        "richtung": "links",
+        "temperatur": "warm-kalt-kontrast"
+      },
+      "assetTypes": [
+        "plate-inhabited",
+        "cutout-bust",
+        "extra",
+        "prop",
+        "window-outside",
+        "screen-content"
+      ],
+      "masterRefs": [
+        {
+          "figur": "shinon",
+          "version": "v1"
+        }
+      ],
+      "materialProfiles": [
+        "plate",
+        "figur",
+        "extra",
+        "prop"
+      ],
+      "floorLine": "definiert im render, fusslinie pflicht",
+      "scaleReference": "tuer/tisch",
+      "occlusion": "vordergrund verdeckt hintergrund, nie gesicht",
+      "propAnchor": "boden oder tischflaeche, kein schweben",
+      "bubbleBox": "negativraum, nie ueber gesicht",
+      "faceBox": "frei",
+      "bonus": false,
+      "anker": "demo-zentrale",
+      "abnahme": "visual-acceptance-gate, ein nein = kein keep"
+    },
+    {
+      "panel": 2,
+      "registryId": "begegnung-p02",
+      "ort": "zentrale",
+      "farbwelt": "morgenblau",
+      "kamera": "halbnah liste",
+      "figuren": [
+        "shinon"
+      ],
+      "statisten": "kollege lacht nebenan",
+      "dialog": "SHINON: Und du? Wofür bist du da?",
+      "licht": {
+        "quelle": "fenster links",
+        "richtung": "links",
+        "temperatur": "warm-kalt-kontrast"
+      },
+      "assetTypes": [
+        "plate-inhabited",
+        "cutout-bust",
+        "extra",
+        "prop"
+      ],
+      "masterRefs": [
+        {
+          "figur": "shinon",
+          "version": "v1"
+        }
+      ],
+      "materialProfiles": [
+        "plate",
+        "figur",
+        "extra",
+        "prop"
+      ],
+      "floorLine": "definiert im render, fusslinie pflicht",
+      "scaleReference": "tuer/tisch",
+      "occlusion": "vordergrund verdeckt hintergrund, nie gesicht",
+      "propAnchor": "boden oder tischflaeche, kein schweben",
+      "bubbleBox": "negativraum, nie ueber gesicht",
+      "faceBox": "frei",
+      "bonus": false,
+      "anker": null,
+      "abnahme": "visual-acceptance-gate, ein nein = kein keep"
+    },
+    {
+      "panel": 3,
+      "registryId": "begegnung-p03",
+      "ort": "zentrale-tuer",
+      "farbwelt": "morgenblau kaltluft",
+      "kamera": "halbweit tuer",
+      "figuren": [
+        "shinon",
+        "vannon"
+      ],
+      "statisten": "zwei kollegen sehen auf",
+      "dialog": "VANNON: Ist hier die Werkstatt? / SHINON: Nein. Die ist da, wo das Schild Werkstatt sagt. / VANNON: Dann ist das Schild falsch. Hier ist mehr Platz.",
+      "licht": {
+        "quelle": "tuerlicht",
+        "richtung": "links",
+        "temperatur": "warm-kalt-kontrast"
+      },
+      "assetTypes": [
+        "plate-inhabited",
+        "cutout-bust",
+        "extra",
+        "prop"
+      ],
+      "masterRefs": [
+        {
+          "figur": "shinon",
+          "version": "v1"
+        },
+        {
+          "figur": "vannon",
+          "version": "v1"
+        }
+      ],
+      "materialProfiles": [
+        "plate",
+        "figur",
+        "extra",
+        "prop"
+      ],
+      "floorLine": "definiert im render, fusslinie pflicht",
+      "scaleReference": "tuer/tisch",
+      "occlusion": "vordergrund verdeckt hintergrund, nie gesicht",
+      "propAnchor": "boden oder tischflaeche, kein schweben",
+      "bubbleBox": "negativraum, nie ueber gesicht",
+      "faceBox": "frei",
+      "bonus": false,
+      "anker": null,
+      "abnahme": "visual-acceptance-gate, ein nein = kein keep"
+    },
+    {
+      "panel": 4,
+      "registryId": "begegnung-p04",
+      "ort": "zentrale",
+      "farbwelt": "morgenblau",
+      "kamera": "halbnah tisch",
+      "figuren": [
+        "shinon",
+        "vannon"
+      ],
+      "statisten": "keine, fokus",
+      "dialog": "VANNON: Sie könnte sich merken, wo Licht gebraucht wurde. / SHINON: Für wen? / VANNON: Keine Ahnung. Aber stell dir vor, sie wüsste es.",
+      "licht": {
+        "quelle": "tischlicht",
+        "richtung": "links",
+        "temperatur": "warm-kalt-kontrast"
+      },
+      "assetTypes": [
+        "plate-inhabited",
+        "cutout-bust",
+        "extra",
+        "prop"
+      ],
+      "masterRefs": [
+        {
+          "figur": "shinon",
+          "version": "v1"
+        },
+        {
+          "figur": "vannon",
+          "version": "v1"
+        }
+      ],
+      "materialProfiles": [
+        "plate",
+        "figur",
+        "extra",
+        "prop"
+      ],
+      "floorLine": "definiert im render, fusslinie pflicht",
+      "scaleReference": "tuer/tisch",
+      "occlusion": "vordergrund verdeckt hintergrund, nie gesicht",
+      "propAnchor": "boden oder tischflaeche, kein schweben",
+      "bubbleBox": "negativraum, nie ueber gesicht",
+      "faceBox": "frei",
+      "bonus": true,
+      "anker": null,
+      "abnahme": "visual-acceptance-gate, ein nein = kein keep"
+    },
+    {
+      "panel": 5,
+      "registryId": "begegnung-p05",
+      "ort": "zentrale-fenster",
+      "farbwelt": "tag-abend",
+      "kamera": "halbnah fenster",
+      "figuren": [
+        "shinon",
+        "vannon"
+      ],
+      "statisten": "feierabendverkehr draussen",
+      "dialog": "SHINON: Bis wann? / VANNON: Bis sie funktioniert. / SHINON: Das ist kein Termin. Das ist eine Hoffnung mit Kabel.",
+      "licht": {
+        "quelle": "fenster warm",
+        "richtung": "links",
+        "temperatur": "warm-kalt-kontrast"
+      },
+      "assetTypes": [
+        "plate-inhabited",
+        "cutout-bust",
+        "extra",
+        "prop"
+      ],
+      "masterRefs": [
+        {
+          "figur": "shinon",
+          "version": "v1"
+        },
+        {
+          "figur": "vannon",
+          "version": "v1"
+        }
+      ],
+      "materialProfiles": [
+        "plate",
+        "figur",
+        "extra",
+        "prop"
+      ],
+      "floorLine": "definiert im render, fusslinie pflicht",
+      "scaleReference": "tuer/tisch",
+      "occlusion": "vordergrund verdeckt hintergrund, nie gesicht",
+      "propAnchor": "boden oder tischflaeche, kein schweben",
+      "bubbleBox": "negativraum, nie ueber gesicht",
+      "faceBox": "frei",
+      "bonus": false,
+      "anker": null,
+      "abnahme": "visual-acceptance-gate, ein nein = kein keep"
+    },
+    {
+      "panel": 6,
+      "registryId": "begegnung-p06",
+      "ort": "zentrale-flur",
+      "farbwelt": "tag-abend",
+      "kamera": "halbweit flur",
+      "figuren": [
+        "shinon",
+        "vannon"
+      ],
+      "statisten": "lieferroboter wartet",
+      "dialog": "VANNON: Behalt sie. Ich verlier die eh. / SHINON: Ich bin kein Fundbüro. / VANNON: Dann wirf sie weg. Ordentlich.",
+      "licht": {
+        "quelle": "flurlicht",
+        "richtung": "links",
+        "temperatur": "warm-kalt-kontrast"
+      },
+      "assetTypes": [
+        "plate-inhabited",
+        "cutout-bust",
+        "extra",
+        "prop"
+      ],
+      "masterRefs": [
+        {
+          "figur": "shinon",
+          "version": "v1"
+        },
+        {
+          "figur": "vannon",
+          "version": "v1"
+        }
+      ],
+      "materialProfiles": [
+        "plate",
+        "figur",
+        "extra",
+        "prop"
+      ],
+      "floorLine": "definiert im render, fusslinie pflicht",
+      "scaleReference": "tuer/tisch",
+      "occlusion": "vordergrund verdeckt hintergrund, nie gesicht",
+      "propAnchor": "boden oder tischflaeche, kein schweben",
+      "bubbleBox": "negativraum, nie ueber gesicht",
+      "faceBox": "frei",
+      "bonus": false,
+      "anker": null,
+      "abnahme": "visual-acceptance-gate, ein nein = kein keep"
+    },
+    {
+      "panel": 7,
+      "registryId": "begegnung-p07",
+      "ort": "shinon-wohnung",
+      "farbwelt": "regenabend",
+      "kamera": "weit still",
+      "figuren": [
+        "shinon"
+      ],
+      "statisten": "katze fensterbank",
+      "dialog": "GEDANKE: Wo es gebraucht wurde … Wer sagt so was und geht dann einfach?",
+      "licht": {
+        "quelle": "eine warme lichtinsel, rest kuehl",
+        "richtung": "links",
+        "temperatur": "warm-kalt-kontrast"
+      },
+      "assetTypes": [
+        "plate-inhabited",
+        "cutout-bust",
+        "extra",
+        "prop"
+      ],
+      "masterRefs": [
+        {
+          "figur": "shinon",
+          "version": "v1"
+        }
+      ],
+      "materialProfiles": [
+        "plate",
+        "figur",
+        "extra",
+        "prop"
+      ],
+      "floorLine": "definiert im render, fusslinie pflicht",
+      "scaleReference": "tuer/tisch",
+      "occlusion": "vordergrund verdeckt hintergrund, nie gesicht",
+      "propAnchor": "boden oder tischflaeche, kein schweben",
+      "bubbleBox": "negativraum, nie ueber gesicht",
+      "faceBox": "frei",
+      "bonus": false,
+      "anker": "s2p3-abends",
+      "abnahme": "visual-acceptance-gate, ein nein = kein keep"
+    },
+    {
+      "panel": 8,
+      "registryId": "begegnung-p08",
+      "ort": "vannon-wohnung",
+      "farbwelt": "monitornacht",
+      "kamera": "halbnah seite",
+      "figuren": [
+        "vannon"
+      ],
+      "statisten": "nachbar kocht im fenster",
+      "dialog": "VANNON: Nein. Nein, nein. Wer hat das gebaut? Ich. Gestern. Großartig.",
+      "licht": {
+        "quelle": "monitorlicht",
+        "richtung": "links",
+        "temperatur": "warm-kalt-kontrast"
+      },
+      "assetTypes": [
+        "plate-inhabited",
+        "cutout-bust",
+        "extra",
+        "prop",
+        "window-outside",
+        "screen-content"
+      ],
+      "masterRefs": [
+        {
+          "figur": "vannon",
+          "version": "v1"
+        }
+      ],
+      "materialProfiles": [
+        "plate",
+        "figur",
+        "extra",
+        "prop"
+      ],
+      "floorLine": "definiert im render, fusslinie pflicht",
+      "scaleReference": "tuer/tisch",
+      "occlusion": "vordergrund verdeckt hintergrund, nie gesicht",
+      "propAnchor": "boden oder tischflaeche, kein schweben",
+      "bubbleBox": "negativraum, nie ueber gesicht",
+      "faceBox": "frei",
+      "bonus": false,
+      "anker": "s2p4-pc",
+      "abnahme": "visual-acceptance-gate, ein nein = kein keep"
+    },
+    {
+      "panel": 9,
+      "registryId": "begegnung-p09",
+      "ort": "vannon-wohnung",
+      "farbwelt": "monitornacht",
+      "kamera": "boden nah",
+      "figuren": [
+        "vannon"
+      ],
+      "statisten": "keine",
+      "dialog": "GEDANKE: Nicht besser. Nur neu. / VANNON: Okay. Anders. Größer. Nein — ehrlicher.",
+      "licht": {
+        "quelle": "monitorlicht",
+        "richtung": "links",
+        "temperatur": "warm-kalt-kontrast"
+      },
+      "assetTypes": [
+        "plate-inhabited",
+        "cutout-bust",
+        "extra",
+        "prop"
+      ],
+      "masterRefs": [
+        {
+          "figur": "vannon",
+          "version": "v1"
+        }
+      ],
+      "materialProfiles": [
+        "plate",
+        "figur",
+        "extra",
+        "prop"
+      ],
+      "floorLine": "definiert im render, fusslinie pflicht",
+      "scaleReference": "tuer/tisch",
+      "occlusion": "vordergrund verdeckt hintergrund, nie gesicht",
+      "propAnchor": "boden oder tischflaeche, kein schweben",
+      "bubbleBox": "negativraum, nie ueber gesicht",
+      "faceBox": "frei",
+      "bonus": false,
+      "anker": null,
+      "abnahme": "visual-acceptance-gate, ein nein = kein keep"
+    },
+    {
+      "panel": 10,
+      "registryId": "begegnung-p10",
+      "ort": "shinon-wohnung",
+      "farbwelt": "nachtblau",
+      "kamera": "nah liste",
+      "figuren": [
+        "shinon"
+      ],
+      "statisten": "keine, uhr",
+      "dialog": "SHINON: Ich hasse leere Zeilen.",
+      "licht": {
+        "quelle": "tischlicht",
+        "richtung": "links",
+        "temperatur": "warm-kalt-kontrast"
+      },
+      "assetTypes": [
+        "plate-inhabited",
+        "cutout-bust",
+        "extra",
+        "prop"
+      ],
+      "masterRefs": [
+        {
+          "figur": "shinon",
+          "version": "v1"
+        }
+      ],
+      "materialProfiles": [
+        "plate",
+        "figur",
+        "extra",
+        "prop"
+      ],
+      "floorLine": "definiert im render, fusslinie pflicht",
+      "scaleReference": "tuer/tisch",
+      "occlusion": "vordergrund verdeckt hintergrund, nie gesicht",
+      "propAnchor": "boden oder tischflaeche, kein schweben",
+      "bubbleBox": "negativraum, nie ueber gesicht",
+      "faceBox": "frei",
+      "bonus": false,
+      "anker": null,
+      "abnahme": "visual-acceptance-gate, ein nein = kein keep"
+    },
+    {
+      "panel": 11,
+      "registryId": "begegnung-p11",
+      "ort": "kueche",
+      "farbwelt": "kuechenwarm",
+      "kamera": "halbnah tisch",
+      "figuren": [
+        "shinon",
+        "lhytaria"
+      ],
+      "statisten": "nachbarin waesche draussen",
+      "dialog": "LHYTARIA: Seit wann sammelst du fremde Skizzen? / SHINON: Seit gestern. Er hat sie vergessen. / LHYTARIA: Du vergisst nie was. Du hast sie behalten.",
+      "licht": {
+        "quelle": "warm",
+        "richtung": "links",
+        "temperatur": "warm-kalt-kontrast"
+      },
+      "assetTypes": [
+        "plate-inhabited",
+        "cutout-bust",
+        "extra",
+        "prop"
+      ],
+      "masterRefs": [
+        {
+          "figur": "shinon",
+          "version": "v1"
+        }
+      ],
+      "materialProfiles": [
+        "plate",
+        "figur",
+        "extra",
+        "prop"
+      ],
+      "floorLine": "definiert im render, fusslinie pflicht",
+      "scaleReference": "tuer/tisch",
+      "occlusion": "vordergrund verdeckt hintergrund, nie gesicht",
+      "propAnchor": "boden oder tischflaeche, kein schweben",
+      "bubbleBox": "negativraum, nie ueber gesicht",
+      "faceBox": "frei",
+      "bonus": false,
+      "anker": "s3p3-kueche",
+      "abnahme": "visual-acceptance-gate, ein nein = kein keep"
+    },
+    {
+      "panel": 12,
+      "registryId": "begegnung-p12",
+      "ort": "kueche",
+      "farbwelt": "kuechenwarm",
+      "kamera": "nah zwei gesichter",
+      "figuren": [
+        "shinon",
+        "lhytaria"
+      ],
+      "statisten": "keine",
+      "dialog": "LHYTARIA: Ich hab da was. Die nächste große Sache. / GEDANKE: Sag es nicht. Noch gehört es mir. / SHINON: Dann sprich es nicht aus. Zeig mir nur, was es braucht.",
+      "licht": {
+        "quelle": "warm, tee-dampf",
+        "richtung": "links",
+        "temperatur": "warm-kalt-kontrast"
+      },
+      "assetTypes": [
+        "plate-inhabited",
+        "cutout-bust",
+        "extra",
+        "prop"
+      ],
+      "masterRefs": [
+        {
+          "figur": "shinon",
+          "version": "v1"
+        }
+      ],
+      "materialProfiles": [
+        "plate",
+        "figur",
+        "extra",
+        "prop"
+      ],
+      "floorLine": "definiert im render, fusslinie pflicht",
+      "scaleReference": "tuer/tisch",
+      "occlusion": "vordergrund verdeckt hintergrund, nie gesicht",
+      "propAnchor": "boden oder tischflaeche, kein schweben",
+      "bubbleBox": "negativraum, nie ueber gesicht",
+      "faceBox": "frei",
+      "bonus": false,
+      "anker": null,
+      "abnahme": "visual-acceptance-gate, ein nein = kein keep"
+    },
+    {
+      "panel": 13,
+      "registryId": "begegnung-p13",
+      "ort": "dach",
+      "farbwelt": "wind tag",
+      "kamera": "weit stadt",
+      "figuren": [
+        "shinon",
+        "lhytaria"
+      ],
+      "statisten": "stadt unten",
+      "dialog": "LHYTARIA: Leute. Zeit. Einen Ort, der uns nicht gehört. / SHINON: Und wer entscheidet, ob wir den kriegen? / LHYTARIA: Mein Vater.",
+      "licht": {
+        "quelle": "tageslicht",
+        "richtung": "links",
+        "temperatur": "warm-kalt-kontrast"
+      },
+      "assetTypes": [
+        "plate-inhabited",
+        "cutout-bust",
+        "extra",
+        "prop"
+      ],
+      "masterRefs": [
+        {
+          "figur": "shinon",
+          "version": "v1"
+        }
+      ],
+      "materialProfiles": [
+        "plate",
+        "figur",
+        "extra",
+        "prop"
+      ],
+      "floorLine": "definiert im render, fusslinie pflicht",
+      "scaleReference": "tuer/tisch",
+      "occlusion": "vordergrund verdeckt hintergrund, nie gesicht",
+      "propAnchor": "boden oder tischflaeche, kein schweben",
+      "bubbleBox": "negativraum, nie ueber gesicht",
+      "faceBox": "frei",
+      "bonus": false,
+      "anker": null,
+      "abnahme": "visual-acceptance-gate, ein nein = kein keep"
+    },
+    {
+      "panel": 14,
+      "registryId": "begegnung-p14",
+      "ort": "halle",
+      "farbwelt": "gold marmor",
+      "kamera": "weit buehne",
+      "figuren": [
+        "lhytaria",
+        "vex-silhouette"
+      ],
+      "statisten": "publikum 100 stuehle",
+      "dialog": "VEX: Mehr Leute. Mehr Mittel. Eine größere Halle. Probleme werden kleiner, wenn man sie überbaut. / GEDANKE LHYTARIA: Er baut über alles. Auch über mich.",
+      "licht": {
+        "quelle": "scheinwerfer",
+        "richtung": "links",
+        "temperatur": "warm-kalt-kontrast"
+      },
+      "assetTypes": [
+        "plate-inhabited",
+        "cutout-bust",
+        "extra",
+        "prop"
+      ],
+      "masterRefs": [],
+      "materialProfiles": [
+        "plate",
+        "figur",
+        "extra",
+        "prop"
+      ],
+      "floorLine": "definiert im render, fusslinie pflicht",
+      "scaleReference": "tuer/tisch",
+      "occlusion": "vordergrund verdeckt hintergrund, nie gesicht",
+      "propAnchor": "boden oder tischflaeche, kein schweben",
+      "bubbleBox": "negativraum, nie ueber gesicht",
+      "faceBox": "frei",
+      "bonus": false,
+      "anker": "s4p2-halle",
+      "abnahme": "visual-acceptance-gate, ein nein = kein keep"
+    },
+    {
+      "panel": 15,
+      "registryId": "begegnung-p15",
+      "ort": "halle-flur",
+      "farbwelt": "gedaempft",
+      "kamera": "halbnah tuer",
+      "figuren": [
+        "lhytaria",
+        "vo"
+      ],
+      "statisten": "leute mit glaesern",
+      "dialog": "VO: Er hat schon unterschrieben. Für den Fall, dass du Nein sagst. / LHYTARIA: Für den Fall. / VO: Er nennt es Vorsorge. Ich nenne es: Er kennt dich.",
+      "licht": {
+        "quelle": "flurlicht",
+        "richtung": "links",
+        "temperatur": "warm-kalt-kontrast"
+      },
+      "assetTypes": [
+        "plate-inhabited",
+        "cutout-bust",
+        "extra",
+        "prop"
+      ],
+      "masterRefs": [],
+      "materialProfiles": [
+        "plate",
+        "figur",
+        "extra",
+        "prop"
+      ],
+      "floorLine": "definiert im render, fusslinie pflicht",
+      "scaleReference": "tuer/tisch",
+      "occlusion": "vordergrund verdeckt hintergrund, nie gesicht",
+      "propAnchor": "boden oder tischflaeche, kein schweben",
+      "bubbleBox": "negativraum, nie ueber gesicht",
+      "faceBox": "frei",
+      "bonus": false,
+      "anker": null,
+      "abnahme": "visual-acceptance-gate, ein nein = kein keep"
+    },
+    {
+      "panel": 16,
+      "registryId": "begegnung-p16",
+      "ort": "shinon-wohnung",
+      "farbwelt": "nachtblau",
+      "kamera": "nah blatt",
+      "figuren": [
+        "shinon"
+      ],
+      "statisten": "keine",
+      "dialog": "BLATT: WAS FEHLT WIRKLICH? / SHINON: Nicht mehr. Genauer.",
+      "licht": {
+        "quelle": "tischlicht",
+        "richtung": "links",
+        "temperatur": "warm-kalt-kontrast"
+      },
+      "assetTypes": [
+        "plate-inhabited",
+        "cutout-bust",
+        "extra",
+        "prop"
+      ],
+      "masterRefs": [
+        {
+          "figur": "shinon",
+          "version": "v1"
+        }
+      ],
+      "materialProfiles": [
+        "plate",
+        "figur",
+        "extra",
+        "prop"
+      ],
+      "floorLine": "definiert im render, fusslinie pflicht",
+      "scaleReference": "tuer/tisch",
+      "occlusion": "vordergrund verdeckt hintergrund, nie gesicht",
+      "propAnchor": "boden oder tischflaeche, kein schweben",
+      "bubbleBox": "negativraum, nie ueber gesicht",
+      "faceBox": "frei",
+      "bonus": false,
+      "anker": null,
+      "abnahme": "visual-acceptance-gate, ein nein = kein keep"
+    },
+    {
+      "panel": 17,
+      "registryId": "begegnung-p17",
+      "ort": "gasse",
+      "farbwelt": "nass warm-kalt",
+      "kamera": "weit gasse",
+      "figuren": [
+        "vannon"
+      ],
+      "statisten": "essende, mechaniker, katze",
+      "dialog": "GEDANKE: Sie weiß es. Jetzt muss nur noch jemand fragen, wofür. / VANNON: Sie hat gelernt, wo es fehlt.",
+      "licht": {
+        "quelle": "werkstattlicht, reflexe",
+        "richtung": "links",
+        "temperatur": "warm-kalt-kontrast"
+      },
+      "assetTypes": [
+        "plate-inhabited",
+        "cutout-bust",
+        "extra",
+        "prop"
+      ],
+      "masterRefs": [
+        {
+          "figur": "vannon",
+          "version": "v1"
+        }
+      ],
+      "materialProfiles": [
+        "plate",
+        "figur",
+        "extra",
+        "prop"
+      ],
+      "floorLine": "definiert im render, fusslinie pflicht",
+      "scaleReference": "tuer/tisch",
+      "occlusion": "vordergrund verdeckt hintergrund, nie gesicht",
+      "propAnchor": "boden oder tischflaeche, kein schweben",
+      "bubbleBox": "negativraum, nie ueber gesicht",
+      "faceBox": "frei",
+      "bonus": false,
+      "anker": "s5p1-gasse",
+      "abnahme": "visual-acceptance-gate, ein nein = kein keep"
+    },
+    {
+      "panel": 18,
+      "registryId": "begegnung-p18",
+      "ort": "werkstatt",
+      "farbwelt": "warm",
+      "kamera": "halbnah tisch",
+      "figuren": [
+        "shinon",
+        "vannon"
+      ],
+      "statisten": "regen draussen",
+      "dialog": "SHINON: Freitag. Du bringst sie mit. Ich bringe die Liste. / VANNON: Und wenn es nicht klappt? / SHINON: Dann steht es wenigstens ordentlich da, warum.",
+      "licht": {
+        "quelle": "warm",
+        "richtung": "links",
+        "temperatur": "warm-kalt-kontrast"
+      },
+      "assetTypes": [
+        "plate-inhabited",
+        "cutout-bust",
+        "extra",
+        "prop"
+      ],
+      "masterRefs": [
+        {
+          "figur": "shinon",
+          "version": "v1"
+        },
+        {
+          "figur": "vannon",
+          "version": "v1"
+        }
+      ],
+      "materialProfiles": [
+        "plate",
+        "figur",
+        "extra",
+        "prop"
+      ],
+      "floorLine": "definiert im render, fusslinie pflicht",
+      "scaleReference": "tuer/tisch",
+      "occlusion": "vordergrund verdeckt hintergrund, nie gesicht",
+      "propAnchor": "boden oder tischflaeche, kein schweben",
+      "bubbleBox": "negativraum, nie ueber gesicht",
+      "faceBox": "frei",
+      "bonus": false,
+      "anker": null,
+      "abnahme": "visual-acceptance-gate, ein nein = kein keep"
+    },
+    {
+      "panel": 19,
+      "registryId": "begegnung-p19",
+      "ort": "tisch-abend",
+      "farbwelt": "warm",
+      "kamera": "halbweit tisch",
+      "figuren": [
+        "shinon",
+        "vannon",
+        "lhytaria"
+      ],
+      "statisten": "passant draussen",
+      "dialog": "LHYTARIA: Nicht sein Weg. Unserer. Aber ich schaff das nicht allein. / SHINON: Du musst auch nicht. Schritt eins steht schon. / VANNON: Welcher? / SHINON: Heute Abend. Hier. Anfangen.",
+      "licht": {
+        "quelle": "lampe auf blatt",
+        "richtung": "links",
+        "temperatur": "warm-kalt-kontrast"
+      },
+      "assetTypes": [
+        "plate-inhabited",
+        "cutout-bust",
+        "extra",
+        "prop"
+      ],
+      "masterRefs": [
+        {
+          "figur": "shinon",
+          "version": "v1"
+        },
+        {
+          "figur": "vannon",
+          "version": "v1"
+        }
+      ],
+      "materialProfiles": [
+        "plate",
+        "figur",
+        "extra",
+        "prop"
+      ],
+      "floorLine": "definiert im render, fusslinie pflicht",
+      "scaleReference": "tuer/tisch",
+      "occlusion": "vordergrund verdeckt hintergrund, nie gesicht",
+      "propAnchor": "boden oder tischflaeche, kein schweben",
+      "bubbleBox": "negativraum, nie ueber gesicht",
+      "faceBox": "frei",
+      "bonus": false,
+      "anker": null,
+      "abnahme": "visual-acceptance-gate, ein nein = kein keep"
+    },
+    {
+      "panel": 20,
+      "registryId": "begegnung-p20",
+      "ort": "strasse-gegenueber",
+      "farbwelt": "nacht neon sparsam",
+      "kamera": "weit still",
+      "figuren": [
+        "vex-silhouette"
+      ],
+      "statisten": "keine, leere",
+      "dialog": "VEX STIMME: Dann kaufen wir eben die Straße.",
+      "licht": {
+        "quelle": "fensterlichter nacheinander",
+        "richtung": "links",
+        "temperatur": "warm-kalt-kontrast"
+      },
+      "assetTypes": [
+        "plate-inhabited",
+        "cutout-bust",
+        "extra",
+        "prop"
+      ],
+      "masterRefs": [],
+      "materialProfiles": [
+        "plate",
+        "figur",
+        "extra",
+        "prop"
+      ],
+      "floorLine": "definiert im render, fusslinie pflicht",
+      "scaleReference": "tuer/tisch",
+      "occlusion": "vordergrund verdeckt hintergrund, nie gesicht",
+      "propAnchor": "boden oder tischflaeche, kein schweben",
+      "bubbleBox": "negativraum, nie ueber gesicht",
+      "faceBox": "frei",
+      "bonus": false,
+      "anker": "s5p4-strasse",
+      "abnahme": "visual-acceptance-gate, ein nein = kein keep"
+    }
+  ],
+  "regeln": {
+    "assetMaxProKapitel": 1,
+    "bonusMax": 1,
+    "fertigGeneriertIstNichtErgebnis": true,
+    "ankerPanels": {
+      "s2p3-abends": 7,
+      "s2p4-pc": 8,
+      "s3p3-kueche": 11,
+      "s4p2-halle": 14,
+      "s5p1-gasse": 17,
+      "s5p4-strasse": 20
+    }
+  }
+}
