@@ -1,0 +1,166 @@
+[
+  {
+    "id": "szene-a-shinon",
+    "panels": [
+      {
+        "id": "p1",
+        "height": 760,
+        "camera": "weit augenhoehe",
+        "light": "warm links, kuehl rechts",
+        "floorLine": "0.92",
+        "occlusion": "schreibtisch/props vor figur",
+        "layers": [
+          {
+            "role": "room",
+            "asset": "platte-zentrale.webp"
+          },
+          {
+            "role": "figure",
+            "asset": "shinon-gehend-liste.png",
+            "floor": 0.92
+          }
+        ],
+        "texts": [
+          {
+            "kind": "caption",
+            "text": "06:12. Tor drei, Schichtwechsel. Alle haben eine Lücke."
+          }
+        ]
+      },
+      {
+        "id": "p2",
+        "height": 430,
+        "camera": "nah sitzend",
+        "light": "warm links, kuehl rechts",
+        "floorLine": "0.92",
+        "occlusion": "schreibtisch/props vor figur",
+        "layers": [
+          {
+            "role": "room",
+            "asset": "bg-detail-tafel.jpg"
+          },
+          {
+            "role": "figure",
+            "asset": "shinon-sitzend-gelangweilt.png",
+            "floor": 0.92
+          }
+        ],
+        "texts": [
+          {
+            "kind": "gedanke",
+            "text": "Ich hab nur die Liste. Und eine Zeile, die leer bleibt."
+          }
+        ]
+      },
+      {
+        "id": "p3",
+        "height": 560,
+        "camera": "halbnah",
+        "light": "warm links, kuehl rechts",
+        "floorLine": "0.92",
+        "occlusion": "schreibtisch/props vor figur",
+        "layers": [
+          {
+            "role": "room",
+            "asset": "morgen-zentrale.png"
+          },
+          {
+            "role": "figure",
+            "asset": "shinon-stehend-nachdenkend.png",
+            "floor": 0.92
+          }
+        ],
+        "texts": [
+          {
+            "kind": "dialog",
+            "text": "Für wen? — Das hat mich noch keiner gefragt."
+          }
+        ]
+      }
+    ],
+    "page": "szene-a-shinon.jpg",
+    "sha256": "8940efed61c39c4862563c03dc47e4717ef3a9f82ea04a3170d51aa5371568b9"
+  },
+  {
+    "id": "szene-b-vannon",
+    "panels": [
+      {
+        "id": "p1",
+        "height": 700,
+        "camera": "weit augenhoehe",
+        "light": "warm links, kuehl rechts",
+        "floorLine": "0.92",
+        "occlusion": "schreibtisch/props vor figur",
+        "layers": [
+          {
+            "role": "room",
+            "asset": "platte-werkstatt.webp"
+          },
+          {
+            "role": "figure",
+            "asset": "vannon-gehend-lampe.png",
+            "floor": 0.92
+          }
+        ],
+        "texts": [
+          {
+            "kind": "dialog",
+            "text": "Ist hier die Werkstatt? Nein. Die ist da, wo das Schild steht."
+          }
+        ]
+      },
+      {
+        "id": "p2",
+        "height": 460,
+        "camera": "nah sitzend",
+        "light": "warm links, kuehl rechts",
+        "floorLine": "0.92",
+        "occlusion": "schreibtisch/props vor figur",
+        "layers": [
+          {
+            "role": "room",
+            "asset": "bg-detail-regal-funk.jpg"
+          },
+          {
+            "role": "figure",
+            "asset": "vannon-sitzend-frustriert.png",
+            "floor": 0.92
+          }
+        ],
+        "texts": [
+          {
+            "kind": "gedanke",
+            "text": "Wer hat das gebaut? Ich. Gestern. Großartig."
+          }
+        ]
+      },
+      {
+        "id": "p3",
+        "height": 620,
+        "camera": "halbnah",
+        "light": "warm links, kuehl rechts",
+        "floorLine": "0.92",
+        "occlusion": "schreibtisch/props vor figur",
+        "layers": [
+          {
+            "role": "room",
+            "asset": "gasse-abend.png"
+          },
+          {
+            "role": "figure",
+            "asset": "vannon-action.png",
+            "floor": 0.92
+          }
+        ],
+        "texts": [
+          {
+            "kind": "dialog",
+            "text": "Sie könnte sich merken, wo Licht gebraucht wurde. Für wen? Keine Ahnung."
+          }
+        ]
+      }
+    ],
+    "page": "szene-b-vannon.jpg",
+    "sha256": "3c71aa9e69f5c43ecaca5925ec3866a636ca4efb095b498072e4444c772709cc"
+  }
+]
