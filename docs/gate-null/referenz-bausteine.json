@@ -1,0 +1,176 @@
+{
+  "paket": "referenz-zentrale-werkstatt",
+  "version": 1,
+  "bausteine": [
+    {
+      "assetType": "scene-reference",
+      "datei": "szene-zentrale-shinon.webp",
+      "quelle": "demo/szene-zentrale-shinon.webp",
+      "sha256": "32222e3fb71889ad9cab5555213614d2db222ec8b36a040473d7f35994f65ee5",
+      "bytes": 539468,
+      "status": "candidate",
+      "masterRef": "shinon/vannon v1",
+      "notiz": "zentrale referenz, nie fertige seite",
+      "lizenz": "CC BY 4.0 (KI-generiert)"
+    },
+    {
+      "assetType": "scene-reference",
+      "datei": "szene-gasse-vannon.webp",
+      "quelle": "demo/szene-gasse-vannon.webp",
+      "sha256": "4fc55a441d3866abad6940bb86b66e1c041952a9f3c5c458e8791a3332b9a775",
+      "bytes": 937948,
+      "status": "candidate",
+      "masterRef": "shinon/vannon v1",
+      "notiz": "gasse referenz",
+      "lizenz": "CC BY 4.0 (KI-generiert)"
+    },
+    {
+      "assetType": "plate-empty",
+      "datei": "bg-zentrale-leer.webp",
+      "quelle": "assets-kit/bg-zentrale-leer.webp",
+      "sha256": "e8e9f34189813de49bb51b387dd62840d5e96243f96089e1f0d7bdfecb244363",
+      "bytes": 759322,
+      "status": "candidate",
+      "masterRef": null,
+      "notiz": "zentrale leer",
+      "lizenz": "CC BY 4.0 (KI-generiert)"
+    },
+    {
+      "assetType": "plate-inhabited",
+      "datei": "zentrale-statisten-sample.webp",
+      "quelle": "samples/zentrale-statisten-sample.webp",
+      "sha256": "88dc7208dce613cb6432edfb2f5c36a3029bdc73763f914e0acc10d75e934a41",
+      "bytes": 846730,
+      "status": "candidate",
+      "masterRef": null,
+      "notiz": "zentrale bewohnt",
+      "lizenz": "CC BY 4.0 (KI-generiert)"
+    },
+    {
+      "assetType": "plate-inhabited",
+      "datei": "werkstatt-gasse-statisten-sample.webp",
+      "quelle": "samples/werkstatt-gasse-statisten-sample.webp",
+      "sha256": "7aad1e176586b323468176d01af11eae479a35943f4cf5908fbd2bb7b6ab96a3",
+      "bytes": 975260,
+      "status": "candidate",
+      "masterRef": null,
+      "notiz": "gasse bewohnt",
+      "lizenz": "CC BY 4.0 (KI-generiert)"
+    },
+    {
+      "assetType": "cutout-bust",
+      "datei": "shinon-sitzend-gelangweilt.png",
+      "quelle": "design-system/figuren/shinon-sitzend-gelangweilt.png",
+      "sha256": "5b6d53303459cf1ebccf0b0ac02ecbebf38b74423938186319fd46a7f898f63e",
+      "bytes": 477446,
+      "status": "candidate",
+      "masterRef": "shinon/vannon v1",
+      "notiz": "shinon sitzend",
+      "lizenz": "CC BY 4.0 (KI-generiert)"
+    },
+    {
+      "assetType": "cutout-full",
+      "datei": "vannon-gehend-lampe.png",
+      "quelle": "design-system/figuren/vannon-gehend-lampe.png",
+      "sha256": "1144ed061828766b1018cbb76638f0379d9ad028a575cf1af99e69b12d492437",
+      "bytes": 472039,
+      "status": "candidate",
+      "masterRef": "shinon/vannon v1",
+      "notiz": "vannon gehend lampe",
+      "lizenz": "CC BY 4.0 (KI-generiert)"
+    },
+    {
+      "assetType": "cutout-bust",
+      "datei": "vannon-sitzend-frustriert.png",
+      "quelle": "design-system/figuren/vannon-sitzend-frustriert.png",
+      "sha256": "32570c8e400436db3efb4856901693ee3f7f48133277946d696a4dd101332a72",
+      "bytes": 549884,
+      "status": "candidate",
+      "masterRef": "shinon/vannon v1",
+      "notiz": "vannon pc",
+      "lizenz": "CC BY 4.0 (KI-generiert)"
+    },
+    {
+      "assetType": "extra",
+      "datei": "silhouette-sitzend.png",
+      "quelle": "design-system/statisten/silhouette-sitzend.png",
+      "sha256": "e0850deb51f54318a1bd8442369be775d0a69835da512b41575a10bad32bcc31",
+      "bytes": 42958,
+      "status": "candidate",
+      "masterRef": null,
+      "notiz": "statist sitzend",
+      "lizenz": "CC BY 4.0 (KI-generiert)"
+    },
+    {
+      "assetType": "extra",
+      "datei": "silhouette-gehend.png",
+      "quelle": "design-system/statisten/silhouette-gehend.png",
+      "sha256": "def87f1fb0f9b29348e8452cb543049dfbfbc734f621d4c5d5d8388956f21400",
+      "bytes": 55414,
+      "status": "candidate",
+      "masterRef": null,
+      "notiz": "statist gehend",
+      "lizenz": "CC BY 4.0 (KI-generiert)"
+    },
+    {
+      "assetType": "prop",
+      "datei": "prop-lampe-kaputt.png",
+      "quelle": "design-system/props/prop-lampe-kaputt.png",
+      "sha256": "aacfdc92dff560e8cc8e5cf078c6533eeadc753bcd0bf39a95998f197e295ad3",
+      "bytes": 169001,
+      "status": "candidate",
+      "masterRef": null,
+      "notiz": "lampe, boden/tisch pflicht",
+      "lizenz": "CC BY 4.0 (KI-generiert)"
+    },
+    {
+      "assetType": "prop",
+      "datei": "prop-funkgeraet.png",
+      "quelle": "design-system/props/prop-funkgeraet.png",
+      "sha256": "4b97de501457dde0a0e7fcc2720346600ef89cb7c2fd51772c069b0c8c4a724a",
+      "bytes": 150314,
+      "status": "candidate",
+      "masterRef": null,
+      "notiz": "funk, tisch pflicht",
+      "lizenz": "CC BY 4.0 (KI-generiert)"
+    },
+    {
+      "assetType": "prop",
+      "datei": "prop-klemmbrett-liste.png",
+      "quelle": "design-system/props/prop-klemmbrett-liste.png",
+      "sha256": "1318fd9165a8d3696f51589d39c90bd48170c1200e1ab5072ba6bfdc4c1895a8",
+      "bytes": 226482,
+      "status": "candidate",
+      "masterRef": null,
+      "notiz": "liste",
+      "lizenz": "CC BY 4.0 (KI-generiert)"
+    },
+    {
+      "assetType": "window-outside",
+      "datei": "morgen-zentrale.png",
+      "quelle": "design-system/fenster-aussen/morgen-zentrale.png",
+      "sha256": "c94361de70d389bf96224694206363d4fc524f8618f386e036922144ac2bf05d",
+      "bytes": 1337279,
+      "status": "candidate",
+      "masterRef": null,
+      "notiz": "fenster morgen",
+      "lizenz": "CC BY 4.0 (KI-generiert)"
+    },
+    {
+      "assetType": "screen-content",
+      "datei": "liste-schichtplan.png",
+      "quelle": "design-system/bildschirm-inhalt/liste-schichtplan.png",
+      "sha256": "02d6beaf4ae46e078194b3352f1fd5ca63f04c2a4a05bb852548f07e4e9f49e0",
+      "bytes": 21179,
+      "status": "candidate",
+      "masterRef": null,
+      "notiz": "screen schichtplan",
+      "lizenz": "CC BY 4.0 (KI-generiert)"
+    }
+  ],
+  "regeln": {
+    "maxProKapitel": 1,
+    "binaer": "store-paket lokal, push erst mit token (AP-9)",
+    "checkliste": "typ, master-ref, sha256, status candidate, prop verankert"
+  }
+}
