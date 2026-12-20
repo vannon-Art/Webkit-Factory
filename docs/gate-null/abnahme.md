@@ -31,3 +31,16 @@ Vo grün. Asset-Nutzung maximal 1x, Manifest chapter-zero-manifest.json.
 Ehrliche Grenze: Platten bürolastig, Overlay bleibt Overlay;
 Atmosphäre-Platten je Ort sind der nächste Ausbau, kein Abnahme-Grün
 für ein fertiges Kapitel.
+
+## Chapter Zero v3 (2026-12-20)
+Hintergrund je Seite an Figur/Situation: Shinon Zentrale, Vannon
+Werkstatt/Gasse, Lhytaria Küche/Wohnung, Lillith Gasse/Spiel,
+Jenova Serverraum/Fenster, Vex Halle, Vo Straße/Tür/Halle.
+Text je Seite Mini-Bogen Situation→Reibung→Entscheidung, Datei
+texte-v3.md, keine Ein-Satz-Platzhalter.
+ROT 1: Panel-3-Box verdeckte Kopf auf allen Seiten → Box unten
+links, Figur rechts. ROT 2: Lillith/Jenova/Vo Panel 3 bürolastig →
+Gasse/Wohnung/Halle-Atmosphäre geblurrt.
+Abnahme alle 7 Seiten einzeln gesehen: grün als Preview.
+Grenze: Panel-2-Details teils büroartig, Overlay bleibt Overlay,
+Platten candidate, Store-Batch tokenabhängig.

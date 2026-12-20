@@ -1,112 +1,147 @@
 {
   "chapter": "zero-preview",
-  "muster": "v2",
+  "muster": "v3",
   "pages": [
     {
       "character": "shinon",
       "page": "zero-shinon.jpg",
-      "layout": "muster-v2: 3 panel, figur alle panels, panel3 ganzkoerper overlay",
+      "layout": "muster-v3: 3 panel, hintergrund je figur/situation, panel3 ganzkoerper overlay",
       "assets": [
-        "bg-platte-1.jpg",
+        "platte-zentrale.webp",
         "shinon-gehend-liste.png",
         "bg-detail-tafel.jpg",
         "shinon-sitzend-gelangweilt.png",
-        "bg-zentrale-gross.jpg",
+        "morgen-zentrale.png",
         "shinon-stehend-nachdenkend.png"
       ],
-      "sha256": "b4f11fbd47986ccb1ed8c98e7a4523fcb5188186ffa2adee2728319e95d913ec"
+      "texte": [
+        "06:12. Tor drei, Schichtwechsel. Alle haben eine Lücke.",
+        "Ich hab nur die Liste. Und eine Zeile, die leer bleibt.",
+        "Dann trag ich mich eben selbst ein. Letzte auf der Liste."
+      ],
+      "sha256": "83af64b640aea291e0c0cf1d649df7ff3815d73fada5a307daba73c3009a370a"
     },
     {
       "character": "vannon",
       "page": "zero-vannon.jpg",
-      "layout": "muster-v2: 3 panel, figur alle panels, panel3 ganzkoerper overlay",
+      "layout": "muster-v3: 3 panel, hintergrund je figur/situation, panel3 ganzkoerper overlay",
       "assets": [
-        "gasse-abend.png",
+        "platte-werkstatt.webp",
         "vannon-gehend-lampe.png",
         "bg-detail-regal-funk.jpg",
         "vannon-sitzend-frustriert.png",
-        "bg-platte-2.jpg",
+        "gasse-abend.png",
         "vannon-action.png"
       ],
-      "sha256": "e8b3e739558cdbc501852030bbdbb7b204111c030f00333b5ae5838d023d5ccc"
+      "texte": [
+        "Ist hier die Werkstatt? Nein. Die ist da, wo das Schild steht.",
+        "Wer hat das gebaut? Ich. Gestern. Großartig.",
+        "Sie könnte sich merken, wo Licht gebraucht wurde. Für wen? Keine Ahnung."
+      ],
+      "sha256": "52b080f107e4b32087d8ed2ae2816bca020daa673a8fe0660b7d9cdc8d623425"
     },
     {
       "character": "lhytaria",
       "page": "zero-lhytaria.jpg",
-      "layout": "muster-v2: 3 panel, figur alle panels, panel3 ganzkoerper overlay",
+      "layout": "muster-v3: 3 panel, hintergrund je figur/situation, panel3 ganzkoerper overlay",
       "assets": [
-        "bg-platte-3.jpg",
+        "platte-kueche.webp",
         "lhytaria-gehend.png",
         "bg-detail-fenster.jpg",
         "lhytaria-sitzend-stuhl.png",
-        "bg-platte-4.jpg",
+        "platte-wohnung.webp",
         "lhytaria-stehend-verschraenkt.png"
       ],
-      "sha256": "706eb8f55d4683341733cd350c9e01ffe3a792b15950d36bca763202b620380c"
+      "texte": [
+        "Abends, Küche. Das Blatt bleibt gefaltet, solange ich es nicht ausspreche.",
+        "Sag es nicht. Noch gehört es mir. Er baut über alles. Auch über mich.",
+        "Leute. Zeit. Ein Ort, der uns nicht gehört. Und wer entscheidet? Mein Vater."
+      ],
+      "sha256": "d988627026dd5448ad0a6caae388b27b1908928d19df6102bbaf06c13df01008"
     },
     {
       "character": "lillith",
       "page": "zero-lillith.jpg",
-      "layout": "muster-v2: 3 panel, figur alle panels, panel3 ganzkoerper overlay",
+      "layout": "muster-v3: 3 panel, hintergrund je figur/situation, panel3 ganzkoerper overlay",
       "assets": [
-        "bg-platte-5.jpg",
+        "platte-gasse-spiel.webp",
         "lillith-gehend.png",
         "bg-detail-stuhl.jpg",
         "lillith-stehend-verschraenkt.png",
-        "bg-zentrale-rechts.jpg",
+        "werkstatt-gasse-statisten-sample.webp",
         "lillith-lachend.png"
       ],
-      "sha256": "1ba1e811857b3dbb195ec231a34ce7e8f8fd2153bf40581878ce2d9573bbe7ee"
+      "texte": [
+        "Du hast schon dreimal verloren. Noch eine Karte?",
+        "Es war zu leicht. Gewinnen hält mich hier fest.",
+        "Dann spiel ich gegen mich. Die einzige, die mich noch überrascht."
+      ],
+      "sha256": "52ed1bfa01cfead0c3c7860ec22b2c41d346129c815dd605897be49e202b75d9"
     },
     {
       "character": "jenova",
       "page": "zero-jenova.jpg",
-      "layout": "muster-v2: 3 panel, figur alle panels, panel3 ganzkoerper overlay",
+      "layout": "muster-v3: 3 panel, hintergrund je figur/situation, panel3 ganzkoerper overlay",
       "assets": [
-        "bg-platte-6.jpg",
+        "platte-serverraum.webp",
         "jenova-profil.png",
         "stadt-nacht.png",
         "jenova-sitzend.png",
-        "bg-zentrale-links.jpg",
+        "shinon-wohnung-abend-katze-sample.webp",
         "jenova-stehend.png"
       ],
-      "sha256": "aaca2285f70628da1f8ef5f2725a1d8f410cdc8725a83c9e1ee1bf70cb92577b"
+      "texte": [
+        "Zwei Nächte liegen auf dem Tisch. Nur eine darf wahr werden.",
+        "Welche Nacht wird eure? Die andere behalte ich.",
+        "Ich erfahre nie, welche ihr gewählt habt. Das ist der Preis."
+      ],
+      "sha256": "5cf684b31d932943232513c511ccc8b234dc9297bc15da85ea2657cd4cc9a95b"
     },
     {
       "character": "vex",
       "page": "zero-vex.jpg",
-      "layout": "muster-v2: 3 panel, figur alle panels, panel3 ganzkoerper overlay",
+      "layout": "muster-v3: 3 panel, hintergrund je figur/situation, panel3 ganzkoerper overlay",
       "assets": [
-        "bg-platte-7.jpg",
+        "platte-halle.webp",
         "vex-stehend-dreiviertel.png",
         "bg-detail-liste.jpg",
         "vex-bueste.png",
         "bg-platte-8.jpg",
         "vex-stehend-front.png"
       ],
-      "sha256": "2c3dfc9710227fbeaa86d8e70c422c14545a0d1db43f0b0ee9e752fd7f1c2193"
+      "texte": [
+        "Mehr Leute. Mehr Mittel. Eine größere Halle.",
+        "Probleme werden kleiner, wenn man sie überbaut.",
+        "Dann kaufen wir eben die Straße. Unterschrieben ist schon."
+      ],
+      "sha256": "6d6173a31c8ea7ba4685d3db965ef9e74a18d2650ea0ea33b3469691351ba1f5"
     },
     {
       "character": "vo",
       "page": "zero-vo.jpg",
-      "layout": "muster-v2: 3 panel, figur alle panels, panel3 ganzkoerper overlay",
+      "layout": "muster-v3: 3 panel, hintergrund je figur/situation, panel3 ganzkoerper overlay",
       "assets": [
-        "bg-platte-9.jpg",
+        "platte-strasse-tuer.webp",
         "vo-lehnend.png",
         "bg-detail-schreibtisch.jpg",
         "vo-bueste.png",
-        "bg-platte-10.jpg",
+        "halle-vex-publikum-sample.webp",
         "vo-stehend.png"
       ],
-      "sha256": "7879d201d1e96c84e48d77f3d8bafd1cc6b9fc2e845b5e832042e60e36cecf99"
+      "texte": [
+        "Abends, vor der Tür. Drinnen wird schon gezählt.",
+        "Er hat schon unterschrieben. Für den Fall, dass du Nein sagst.",
+        "Ich bringe nur die Nachricht. Aber ich entscheide, wann sie ankommt."
+      ],
+      "sha256": "d3c79fe8ae42b575883b044482409d4aa2d1366995adaf9a1d20bfebef3f00d5"
     }
   ],
   "asset_max_use": 1,
   "visual_gate": [
     "layout identisch",
     "figur=seitenfigur alle panels",
-    "kein fremder kopf/text/sfx (platten geblurrt)",
-    "ein satz, eine box",
+    "hintergrund je figur/situation",
+    "mini-bogen 3 texte je seite",
     "asset max 1x"
   ],
   "note": "Binary pages local/store, nicht im Webkit-Repo. Master v1 candidate."
