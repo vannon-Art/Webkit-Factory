@@ -15,6 +15,6 @@
     "Rot 2: Blase verdeckte Vannons Kopf. Fix: Blase in Negativraum unten links.",
     "Verworfen: plate-empty Zentrale ist helles Buero-Sheet, Stil-Drift gegen Anker, nicht verwendet."
   ],
-  "grenze": "Bewohnte Platten enthalten die Hauptfigur bereits. Fuer AP-8 braucht es Platten ohne Hauptfigur in Anker-Farbwelt, sonst bleibt Figur an Platte gebunden. Kein Skalieren ohne Felix-Wort.",
+  "grenze": "Bewohnte Platten enthalten die Hauptfigur bereits. Fuer AP-8 braucht es Platten ohne Hauptfigur in Anker-Farbwelt, sonst bleibt Figur an Platte gebunden. Kein Skalieren ohne ausdrueckliche Freigabe.",
   "registry": {"bausteine": 15, "wiederholungMax": 1}
 }
